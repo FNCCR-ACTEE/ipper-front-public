@@ -1,0 +1,13 @@
+@if (usage()) {
+  <actee-icon [name]="usage() | usageIcon" aria-hidden="true" />
+  <span
+    ipperCheckOverflow
+    #usageOverflow="ipperCheckOverflow"
+    [acteeTooltip]="usage() | usage"
+    [acteeTooltipDisabled]="!usageOverflow.isOverflowing()"
+    class="usage-text"
+    >{{ usage() | usage }}</span
+  >
+} @else {
+  -
+}

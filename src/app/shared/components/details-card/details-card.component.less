@@ -1,0 +1,82 @@
+@import 'mixins/index.less';
+
+.actee-details-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--stroke-standard);
+  border-radius: var(--border-radius-large);
+  background: var(--surface-background-empty);
+  transition: background linear 300ms;
+
+  &--edit-mode {
+    background: var(--surface-background-subtle);
+  }
+
+  .details-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-16);
+    padding: var(--spacing-12) var(--spacing-16);
+    border-bottom: 1px solid var(--stroke-standard);
+    max-height: var(--size-48);
+    height: 100%;
+    box-sizing: border-box;
+
+    &:has([slot='description']) {
+      align-items: flex-start;
+      max-height: none;
+      height: auto;
+      padding: var(--spacing-16);
+    }
+
+    .details-card-title {
+      .text-lg-medium();
+      color: var(--text-primary);
+      margin: 0;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--spacing-8);
+      min-width: 0;
+
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-4);
+      }
+
+      actee-icon {
+        font-size: var(--size-20);
+        color: var(--icon-primary);
+      }
+
+      [slot='description'] {
+        .text-md-regular();
+        color: var(--icon-tertiary);
+        margin: 0;
+      }
+    }
+
+    .details-card-actions {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: var(--spacing-8);
+    }
+  }
+
+  .details-card-content {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+
+    > * {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+}

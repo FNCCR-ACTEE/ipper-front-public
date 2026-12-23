@@ -1,0 +1,15 @@
+<div class="pdl-search-toolbar">
+  <div class="search-input">
+    <actee-input
+      type="search"
+      [formControl]="searchQuery"
+      placeholder="Chercher un site..."
+    >
+      <actee-icon name="search" startIcon />
+      @if (searchQuery.value.length > 0) {
+        <actee-icon class="clear-search" (click)="clearSearch()" name="close" endIcon />
+      }
+    </actee-input>
+  </div>
+  <div class="results-count">{{ resultsCount() }} résultats</div>
+</div>

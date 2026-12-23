@@ -1,0 +1,29 @@
+<button
+  type="button"
+  class="actee-sidebar-item"
+  [class.bordered]="bordered()"
+  [class.active]="active()"
+  [class.expandable]="expandable()"
+  [class.outstanding]="outstanding()"
+  [attr.aria-expanded]="expandable() ? expanded() : null"
+  (click)="handleClick()"
+>
+  <div class="label">
+    <ng-content />
+  </div>
+  @if (expandable()) {
+    <actee-icon
+      class="actee-sidebar-item__chevron"
+      [name]="expanded() ? 'chevron-up' : 'chevron-down'"
+    />
+  }
+</button>
+@if (expandable() && expanded()) {
+  <div class="actee-sidebar-item__subnav">
+    <ng-container [ngTemplateOutlet]="projectedSubMenu" />
+  </div>
+}
+
+<ng-template #projectedSubMenu>
+  <ng-content select="actee-subnav, [slot='actee-subnav']" />
+</ng-template>

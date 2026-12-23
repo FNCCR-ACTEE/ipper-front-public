@@ -1,0 +1,20 @@
+<h2 class="demandes-historique__heading">
+  <button
+    type="button"
+    class="demandes-historique__toggle"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-controls]="contentId"
+    (click)="toggle()"
+  >
+    <actee-icon [name]="expanded() ? 'chevron-up' : 'chevron-down'" aria-hidden="true" />
+    {{ expanded() ? 'Cacher' : 'Afficher' }} l’historique des {{ label() }} ({{
+      count()
+    }})
+  </button>
+</h2>
+
+@if (expanded()) {
+  <div class="demandes-historique__content" [id]="contentId">
+    <ng-content />
+  </div>
+}

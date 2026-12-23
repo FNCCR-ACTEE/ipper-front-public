@@ -1,0 +1,26 @@
+<div
+  class="actee-form-completion-progress"
+  [class.actee-form-completion-progress--mandatory]="state() === 'mandatory'"
+  [class.actee-form-completion-progress--complete]="state() === 'complete'"
+  [class.actee-form-completion-progress--optional]="state() === 'optional'"
+>
+  <div class="actee-form-completion-progress__bar">
+    <div
+      class="actee-form-completion-progress__fill"
+      [style.width.%]="progressPercentage()"
+    ></div>
+  </div>
+  <div
+    class="actee-form-completion-progress__text"
+    [class.actee-form-completion-progress__text--mandatory]="state() === 'mandatory'"
+    [class.actee-form-completion-progress__text--complete]="state() === 'complete'"
+    [class.actee-form-completion-progress__text--optional]="state() === 'optional'"
+  >
+    <span class="actee-form-completion-progress__text-completed">{{
+      completedValue()
+    }}</span>
+    <span class="actee-form-completion-progress__text-separator">/</span>
+    <span class="actee-form-completion-progress__text-total">{{ totalValue() }}</span>
+    <span class="actee-form-completion-progress__text-label">complétés</span>
+  </div>
+</div>

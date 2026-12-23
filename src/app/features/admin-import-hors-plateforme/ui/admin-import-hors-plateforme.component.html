@@ -1,0 +1,210 @@
+<div class="page-wrapper">
+  @if (declaration(); as declaration) {
+    @let result = controle()!;
+    <section class="import-result" aria-labelledby="import-result-title">
+      <div class="import-result__header">
+        <h3 id="import-result-title">Périmètre de {{ opLabel() }} remplacé</h3>
+        <button acteeButton type="button" variant="primary" (click)="newImport()">
+          <actee-icon name="upload" aria-hidden="true" />
+          Nouvel import
+        </button>
+      </div>
+
+      <dl class="import-result__summary">
+        <dt>OP parent</dt>
+        <dd>{{ opLabel() }} ({{ declaration.opId | siren }})</dd>
+        <dt>Fichier</dt>
+        <dd>{{ declaration.fichierNom ?? '—' }}</dd>
+        <dt>Expéditeur</dt>
+        <dd>{{ declaration.expediteur }}</dd>
+        <dt>Commentaire</dt>
+        <dd class="import-result__commentaire">{{ declaration.commentaire }}</dd>
+        <dt>Périmètre</dt>
+        <dd>
+          {{ declaration.enfantsActuels.length }} →
+          {{ declaration.enfantsCibles.length }} collectivités
+        </dd>
+      </dl>
+
+      <div class="import-result__counts">
+        <actee-badge color="success">
+          {{ result.nbLignesRetenues }} ligne(s) retenue(s)
+        </actee-badge>
+        <actee-badge [color]="result.nbLignesIgnorees > 0 ? 'warning' : 'info'">
+          {{ result.nbLignesIgnorees }} ligne(s) ignorée(s)
+        </actee-badge>
+        <actee-badge [color]="doublons().length > 0 ? 'warning' : 'info'">
+          {{ doublons().length }} doublon(s)
+        </actee-badge>
+      </div>
+
+      @if (lignesIgnoreesRows().length > 0) {
+        <h4>Lignes ignorées</h4>
+        <actee-data-table
+          [data]="lignesIgnoreesRows()"
+          [headersConfig]="LIGNES_IGNOREES_HEADERS"
+          emptyTableMessage="Aucune ligne ignorée"
+        >
+          <ng-template #row let-row="row">
+            <td>{{ row.data.valeur }}</td>
+            <td>{{ row.data.motifLabel }}</td>
+          </ng-template>
+        </actee-data-table>
+      }
+
+      @if (doublons().length > 0) {
+        <h4>Doublons</h4>
+        <p class="import-result__hint">
+          Ces SIREN apparaissent plusieurs fois dans le fichier : ils n'ont été retenus
+          qu'une fois.
+        </p>
+        <ul class="import-result__doublons">
+          @for (siren of doublons(); track siren) {
+            <li>{{ siren | siren }}</li>
+          }
+        </ul>
+      }
+
+      <h4>Collectivités retenues</h4>
+      <actee-data-table
+        [data]="lignesRetenuesRows()"
+        [headersConfig]="LIGNES_RETENUES_HEADERS"
+        emptyTableMessage="Aucune collectivité retenue"
+      >
+        <ng-template #row let-row="row">
+          <td>{{ row.data.siren | siren }}</td>
+          <td>{{ row.data.raisonSociale }}</td>
+        </ng-template>
+      </actee-data-table>
+    </section>
+  } @else {
+    <section class="import-form" aria-labelledby="import-form-title">
+      <h3 id="import-form-title">Importer un fichier reçu hors plateforme</h3>
+      <p class="import-form__intro">
+        Importez pour le compte d'un OP parent le fichier de SIREN reçu par email (boîte
+        support / CSM). Le fichier est contrôlé comme lors d'un import par le membre, puis
+        les collectivités retenues remplacent son périmètre.
+      </p>
+
+      <actee-infobox type="warning">
+        <actee-icon slot="actee-infobox-icon" name="warning-triangle" />
+        <div slot="actee-infobox-content">
+          L'import <strong>remplace tout le périmètre</strong> de l'OP : les collectivités
+          absentes du fichier en sont retirées (leurs données sont conservées).
+        </div>
+      </actee-infobox>
+
+      <form [formRoot]="form" class="import-form__fields">
+        <actee-form-field>
+          <actee-field-label
+            required
+            inputId="import-hp-siren"
+            label="SIREN de l'OP parent"
+          />
+          <ipper-siren-field inputId="import-hp-siren" [formField]="form.opId" />
+          <div aria-live="polite">
+            @let opId = form.opId();
+            @if (
+              !opId.pending() && (opId.dirty() || opId.touched()) && opId.errors().length
+            ) {
+              <actee-error-message>{{ opId.errors()[0].message }}</actee-error-message>
+            }
+          </div>
+        </actee-form-field>
+
+        <actee-form-field>
+          <actee-field-label required inputId="import-hp-file" label="Fichier de SIREN" />
+          @let files = form.files();
+          @let filesInError =
+            (files.dirty() || files.touched()) && files.errors().length > 0;
+          <button
+            acteeFileInput
+            type="button"
+            id="import-hp-file"
+            [accept]="acceptedExtensions"
+            [formField]="form.files"
+            [state]="filesInError ? 'error' : 'default'"
+          >
+            <actee-icon name="upload" aria-hidden="true" />
+            Glissez-déposez un fichier ou parcourez vos fichiers
+            <span slot="actee-file-input-helper">
+              Fichier .csv ou .xlsx, 1 Mo maximum, SIREN en colonne A
+            </span>
+            <span slot="actee-file-input-dragover-hint">Déposez le fichier ici</span>
+          </button>
+          @for (file of files.value(); track file.name) {
+            <div
+              acteeFileInputAttachment
+              downloadAriaLabel=""
+              [file]="file"
+              [error]="filesInError"
+              [removeAriaLabel]="'Retirer le fichier ' + file.name"
+              (remove)="removeFile()"
+            ></div>
+          }
+          <div aria-live="polite">
+            @if (filesInError) {
+              <actee-error-message>{{ files.errors()[0].message }}</actee-error-message>
+            }
+          </div>
+        </actee-form-field>
+
+        <actee-form-field>
+          <actee-field-label required inputId="import-hp-expediteur" label="Expéditeur" />
+          <actee-input
+            inputId="import-hp-expediteur"
+            placeholder="Ex : Jeanne Dupont, j.dupont@mairie.fr"
+            [formField]="form.expediteur"
+          />
+          <div aria-live="polite">
+            @let expediteur = form.expediteur();
+            @if (
+              (expediteur.dirty() || expediteur.touched()) && expediteur.errors().length
+            ) {
+              <actee-error-message>{{
+                expediteur.errors()[0].message
+              }}</actee-error-message>
+            }
+          </div>
+        </actee-form-field>
+
+        <actee-form-field>
+          <actee-field-label
+            required
+            inputId="import-hp-commentaire"
+            label="Commentaire"
+          />
+          <actee-textarea-input
+            inputId="import-hp-commentaire"
+            placeholder="Ex : reçu sur support@ipper.fr le 14/10"
+            [formField]="form.commentaire"
+          />
+          <div aria-live="polite">
+            @let commentaire = form.commentaire();
+            @if (
+              (commentaire.dirty() || commentaire.touched()) &&
+              commentaire.errors().length
+            ) {
+              <actee-error-message>{{
+                commentaire.errors()[0].message
+              }}</actee-error-message>
+            }
+          </div>
+        </actee-form-field>
+
+        <div class="import-form__actions">
+          <button
+            acteeButton
+            type="submit"
+            variant="primary"
+            [loading]="isImporting()"
+            [disabled]="isImporting() || form().invalid()"
+          >
+            <actee-icon name="upload" aria-hidden="true" />
+            Importer et remplacer le périmètre
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+</div>

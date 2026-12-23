@@ -1,0 +1,109 @@
+<form (submit)="validate(); $event.preventDefault()">
+  <div class="modal-content">
+    <ipper-required-fields-legend />
+
+    <section class="substitution" aria-labelledby="correction-substitution-title">
+      <h3 class="substitution__title" id="correction-substitution-title">
+        Substitution pour {{ input().periodeLabel }}
+      </h3>
+
+      <div class="substitution__cards">
+        <div class="value-card value-card--current">
+          <span class="value-card__label"
+            >Valeur {{ input().distributor }} télérelevée</span
+          >
+          <span class="value-card__value"
+            >{{ input().valeurApi | consommationVolume: '-' }} {{ input().unit }}</span
+          >
+          <span class="value-card__helper">{{ importDateLabel() }}</span>
+        </div>
+
+        <actee-icon class="substitution__arrow" name="arrow-right" aria-hidden="true" />
+
+        <div class="value-card value-card--replacement">
+          <span class="value-card__label">Votre valeur manuelle</span>
+          <span class="value-card__value"
+            >{{ valeurManuelle() | consommationVolume: '-' }} {{ input().unit }}</span
+          >
+          <span class="value-card__helper">utilisée dans le reporting</span>
+        </div>
+      </div>
+    </section>
+
+    <actee-form-field>
+      <actee-field-label
+        label="Motif de remplacement"
+        inputId="correction-motif"
+        required
+      />
+      <actee-select-input
+        inputId="correction-motif"
+        [formField]="form.motif"
+        [options]="motifOptions()"
+        placeholder="Sélectionner un motif"
+      />
+      @if (form.motif().touched() && hasError(form.motif().errors(), 'required')) {
+        <actee-error-message>{{ 'ER_002' | errorMessage }}</actee-error-message>
+      }
+    </actee-form-field>
+
+    <actee-form-field>
+      <actee-field-label
+        label="Consommation ({{ input().unit }})"
+        inputId="correction-consommation"
+        required
+      />
+      <div class="input-with-unit">
+        <actee-input
+          inputId="correction-consommation"
+          type="number"
+          [formField]="form.consommation"
+          placeholder="Saisir une consommation"
+          ariaLabel="Consommation ({{ input().unit }})"
+        />
+        <span class="unit-label">{{ input().unit }}</span>
+      </div>
+      @if (form.consommation().touched() || form.consommation().dirty()) {
+        @let consommationErrors = form.consommation().errors();
+        @if (hasError(consommationErrors, 'required')) {
+          <actee-error-message>{{ 'ER_002' | errorMessage }}</actee-error-message>
+        } @else if (hasError(consommationErrors, 'positiveNumberRequired')) {
+          <actee-error-message>{{ 'ER_040' | errorMessage }}</actee-error-message>
+        } @else if (hasError(consommationErrors, 'maxDecimals')) {
+          <actee-error-message>{{ 'ER_011' | errorMessage }}</actee-error-message>
+        }
+      }
+    </actee-form-field>
+
+    <actee-checkbox [formField]="form.confirmation" checkboxId="correction-confirmation">
+      <actee-field-label
+        required
+        inputId="correction-confirmation"
+        label="Je confirme remplacer la valeur {{
+          input().distributor
+        }} par cette correction pour le reporting."
+      />
+    </actee-checkbox>
+  </div>
+
+  <div class="modal-footer">
+    <button
+      acteeButton
+      type="button"
+      variant="secondary"
+      size="medium"
+      (click)="cancel()"
+    >
+      Annuler
+    </button>
+    <button
+      acteeButton
+      type="submit"
+      variant="primary"
+      size="medium"
+      [disabled]="form().invalid()"
+    >
+      Valider
+    </button>
+  </div>
+</form>

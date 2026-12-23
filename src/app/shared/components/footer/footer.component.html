@@ -1,0 +1,59 @@
+<div class="footer-section">
+  @if (!minimized()) {
+    <img src="images/logo.svg" alt="" />
+    <div class="ipper-droits">© {{ currentYear }} IPPER - Tous droits réservés</div>
+  }
+  <a
+    routerLink="/legal/accessibilite"
+    target="_blank"
+    aria-label="accéder à la page accessiblité"
+    class="ipper-accessibilite"
+    >Accessibilité : non conforme</a
+  >
+</div>
+<div class="footer-section links">
+  <div class="section-links">
+    @if (!minimized()) {
+      <div class="links-heading">Légal</div>
+    }
+    <a
+      routerLink="/legal/mentions-legales"
+      target="_blank"
+      aria-label="accéder à la page de présentation des mentions légales"
+      >Mentions légales</a
+    >
+    <a
+      routerLink="/legal/politique-de-confidentialite"
+      target="_blank"
+      aria-label="accéder à la page de présentation de la politique de confidentialité"
+      >Politique de confidentialité</a
+    >
+    <a
+      routerLink="/legal/cgu"
+      target="_blank"
+      aria-label="accéder à la page de présentation des conditions générales d'utilisation"
+      >CGU</a
+    >
+    <a
+      routerLink="/legal/cookies"
+      target="_blank"
+      aria-label="accéder à la page de présentation des cookies"
+      >Cookies</a
+    >
+  </div>
+  @if (!minimized()) {
+    <div class="section-links">
+      <div class="links-heading">Support</div>
+      <a [href]="mailToSupportLink" aria-label="accéder au formulaire de contact"
+        >Contact</a
+      >
+      <a
+        href="https://ipper.zendesk.com/hc/fr"
+        target="_blank"
+        ipperTrackEvent="help_clicked"
+        aria-label="accéder à la page d'aide et des ressources"
+        >Aides et ressources</a
+      >
+    </div>
+  }
+</div>

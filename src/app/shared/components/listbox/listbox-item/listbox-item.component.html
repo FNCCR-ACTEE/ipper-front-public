@@ -1,0 +1,14 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<!-- Content -->
+<ng-template #content><ng-content /></ng-template>
+
+<!-- Template -->
+@if (isListboxMultiple()) {
+  <actee-checkbox #checkbox [checked]="computedSelected()" [disabled]="disabled()" />
+  <label [for]="checkbox.checkboxId()" (click)="$event.preventDefault()">
+    <ng-container [ngTemplateOutlet]="content" />
+  </label>
+} @else {
+  <ng-container [ngTemplateOutlet]="content" />
+}

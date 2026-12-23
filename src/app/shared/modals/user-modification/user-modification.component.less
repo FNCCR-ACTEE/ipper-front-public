@@ -1,0 +1,74 @@
+@import 'mixins/index.less';
+
+.user-info {
+  margin-bottom: var(--spacing-24);
+
+  dt,
+  dd  {
+    .text-md-regular();
+    display: inline-flex;
+
+    &:not(:last-child) {
+      margin-bottom: var(--spacing-8);
+    }
+  }
+
+  dt {
+    width: 100px;
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  dd {
+    width: calc(100% - 100px);
+    color: var(--text-tertiary);
+  }
+}
+
+.user-preform {
+  .text-md-regular();
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--spacing-16);
+  background: #f5f5ff;
+  color: var(--brand-primary);
+  border-radius: var(--border-radius-standard);
+
+  i {
+    margin-right: var(--spacing-8);
+  }
+}
+
+.add-op {
+  .text-md-regular();
+  margin: var(--spacing-24) 0;
+  color: var(--text-tertiary);
+}
+
+form {
+  margin-top: var(--spacing-24);
+}
+
+.op-item {
+  display: flex;
+  align-items: center;
+
+  .field {
+    flex: 0 0 calc(100% - var(--spacing-48));
+  }
+
+  .button {
+    margin-left: var(--spacing-8);
+    margin-bottom: var(--spacing-12);
+  }
+}
+
+.op-help {
+  margin-bottom: var(--spacing-8);
+}
+
+.open-search {
+  margin-top: var(--spacing-8);
+}

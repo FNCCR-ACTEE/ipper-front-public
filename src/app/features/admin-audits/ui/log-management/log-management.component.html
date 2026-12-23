@@ -1,0 +1,103 @@
+<div class="log-management">
+  <h2>Gestion des Logs</h2>
+
+  <div class="deletion-section">
+    <h3>Suppression des Logs</h3>
+    <p class="help-text">
+      Supprimez les logs plus anciens qu'une période de rétention spécifiée. Cette action
+      est irréversible.
+    </p>
+
+    <form [formGroup]="deletionForm" class="deletion-form">
+      <div class="form-group">
+        <label for="logType">Type de logs</label>
+        <select id="logType" formControlName="logType" class="form-control">
+          @for (option of logTypeOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+        <small class="form-text">{{ selectedLogTypeDescription() }}</small>
+      </div>
+
+      <div class="form-group">
+        <label for="retentionDays">Période de rétention (jours)</label>
+        <input
+          type="number"
+          id="retentionDays"
+          formControlName="retentionDays"
+          class="form-control"
+          min="0"
+          max="365"
+          placeholder="30"
+        />
+        <small class="form-text">
+          @if (currentRetentionDays() === 0) {
+            Tous les logs seront supprimés
+          } @else {
+            Les logs antérieurs à
+            {{ retentionDate() | date: 'dd/MM/yyyy HH:mm' }} seront supprimés
+          }
+        </small>
+        @if (deletionForm.get('retentionDays')?.errors?.['min']) {
+          <div class="error-text">La période doit être comprise entre 0 et 365 jours</div>
+        }
+        @if (deletionForm.get('retentionDays')?.errors?.['max']) {
+          <div class="error-text">La période maximale est de 365 jours</div>
+        }
+      </div>
+
+      <div class="button-group">
+        <button
+          type="button"
+          class="btn btn-danger"
+          [disabled]="deletionForm.invalid || isDeleting() || isLoadingPreview()"
+          (click)="onDeleteClick()"
+        >
+          @if (isDeleting()) {
+            <span class="spinner-border spinner-border-sm"></span>
+            Suppression en cours...
+          } @else if (isLoadingPreview()) {
+            <span class="spinner-border spinner-border-sm"></span>
+            Calcul en cours...
+          } @else {
+            Supprimer les logs
+          }
+        </button>
+      </div>
+    </form>
+
+    @if (lastDeletionResult()) {
+      <div class="deletion-result">
+        <h4>Résultat de la dernière suppression</h4>
+        <div class="result-details">
+          <p>
+            <strong>Nombre de logs supprimés :</strong>
+            {{ lastDeletionResult()!.deleted_count }}
+          </p>
+          <p>
+            <strong>Date de rétention :</strong>
+            {{ lastDeletionResult()!.retention_date | date: 'dd/MM/yyyy HH:mm' }}
+          </p>
+          <p>
+            <strong>Période de rétention :</strong>
+            {{ lastDeletionResult()!.retention_days }} jours
+          </p>
+        </div>
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <div class="alert alert-danger">{{ errorMessage() }}</div>
+    }
+  </div>
+</div>
+
+<ipper-deletion-confirmation-modal
+  [isOpen]="showConfirmation()"
+  [logTypeLabel]="selectedLogTypeLabel()"
+  [retentionDate]="retentionDate()"
+  [retentionDays]="currentRetentionDays()"
+  [logsCount]="previewCount()"
+  (confirm)="confirmDeletion()"
+  (cancelled)="cancelDeletion()"
+/>

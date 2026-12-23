@@ -1,0 +1,14 @@
+<section class="comparaison-card" role="region" aria-labelledby="comparaison-eau-title">
+  <div class="comparaison-card__header">
+    <h2 class="comparaison-card__title" id="comparaison-eau-title">{{ title() }}</h2>
+  </div>
+  <div class="comparaison-card__chart">
+    <ipper-combo-chart
+      [data]="chartData()"
+      [barYAxisLabel]="yAxisLabel()"
+      [barSeriesUnit]="unit()"
+      [categoryEmpties]="emptyYears()"
+      [tooltipFormatter]="formatTooltip"
+    />
+  </div>
+</section>

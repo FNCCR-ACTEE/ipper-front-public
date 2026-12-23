@@ -1,0 +1,31 @@
+@if (tab(); as currentTab) {
+  <actee-dropover cdkTrapFocus [cdkTrapFocusAutoCapture]="true">
+    <actee-dropover-item (clicked)="selectOverview()">
+      <span class="pdl-menu__row">
+        <actee-icon-energy [name]="currentTab.iconName" />
+        <span class="pdl-menu__label"
+          >Voir l'ensemble ({{ currentTab.pdls.length }})</span
+        >
+        @if (isOverview()) {
+          <actee-icon name="checkmark" aria-hidden="true" />
+        }
+      </span>
+    </actee-dropover-item>
+    @for (pdl of currentTab.pdls; track pdl.id) {
+      <actee-dropover-item (clicked)="selectPdl(pdl.id)">
+        <span class="pdl-menu__row">
+          <actee-icon-energy [name]="currentTab.iconName" />
+          <span class="pdl-menu__identity">
+            <span class="pdl-menu__identifier">{{ pdl.pdlIdentifier }}</span>
+            @if (pdl.customIdentifier) {
+              <span class="pdl-menu__name">{{ pdl.customIdentifier }}</span>
+            }
+          </span>
+          @if (selectedPdlId() === pdl.id) {
+            <actee-icon name="checkmark" aria-hidden="true" />
+          }
+        </span>
+      </actee-dropover-item>
+    }
+  </actee-dropover>
+}

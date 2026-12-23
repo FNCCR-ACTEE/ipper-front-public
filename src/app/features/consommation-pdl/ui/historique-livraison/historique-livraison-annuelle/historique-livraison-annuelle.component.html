@@ -1,0 +1,99 @@
+@if (isLoading() && !hasContent()) {
+  <div class="loading-state" role="status" aria-live="polite" aria-busy="true">
+    <actee-spinner size="large" />
+    <span class="sr-only">Chargement de l'historique</span>
+  </div>
+} @else if (!hasContent()) {
+  <p class="empty-state" role="status">{{ emptyMessage() }}</p>
+} @else {
+  <actee-data-table
+    [data]="rows()"
+    [headersConfig]="headersConfig()"
+    [sortable]="false"
+    [displaySortable]="false"
+    [expandable]="true"
+    (expandRow)="toggleYear($event)"
+  >
+    <ng-template #header let-columns="columns">
+      @for (column of columns; track $index) {
+        <th scope="col">
+          <div class="actee-data-table__header-cell">
+            {{ column.title }}
+            @if (column.tooltip) {
+              <button
+                type="button"
+                class="header-info"
+                [acteeTooltip]="column.tooltip"
+                aria-label="Coefficient appliqué"
+              >
+                <actee-icon name="info" aria-hidden="true" />
+              </button>
+            }
+          </div>
+        </th>
+      }
+    </ng-template>
+
+    <ng-template #row let-row="row">
+      @let data = asRow(row);
+      @if (data.kind === 'year') {
+        <td class="year-label">{{ data.annee }}</td>
+      } @else {
+        <td>{{ data.dateLabel }}</td>
+      }
+      <td class="text-right">
+        @if (data.quantite !== null) {
+          <span class="livraison-cell__value">{{ data.quantite | livraisonVolume }}</span>
+          <span class="livraison-cell__unit">{{ unitPdl() }}</span>
+        } @else {
+          <span class="livraison-cell__value">—</span>
+        }
+      </td>
+      <td class="text-right">
+        @if (data.energieFinale !== null) {
+          <span class="livraison-cell__value livraison-cell__value--energy">{{
+            data.energieFinale | livraisonVolume
+          }}</span>
+          <span class="livraison-cell__unit">kWh</span>
+        } @else {
+          <span class="livraison-cell__value">—</span>
+        }
+      </td>
+      <td
+        class="detail-cell"
+        [class.detail-cell--year]="data.kind === 'year'"
+        [class.detail-cell--delivery]="data.kind === 'delivery'"
+      >
+        <span
+          ipperCheckOverflow
+          #detailOverflow="ipperCheckOverflow"
+          class="detail-cell__text"
+          [acteeTooltip]="data.detail"
+          [acteeTooltipDisabled]="!detailOverflow.isOverflowing()"
+          acteeTooltipPositioning="top"
+          >{{ data.detail }}</span
+        >
+      </td>
+      <td [class.actions]="data.kind === 'delivery'">
+        @if (data.kind === 'delivery') {
+          <div class="actions-wrapper">
+            <button
+              acteeButton
+              variant="secondary"
+              size="small"
+              type="button"
+              iconOnly
+              [disabled]="!canAct()"
+              [acteeTooltip]="NO_PERMISSION_MESSAGE"
+              [acteeTooltipDisabled]="canAct()"
+              [attr.aria-label]="'Actions sur la livraison du ' + data.dateLabel"
+              [acteeContextMenu]="rowMenu(data.livraison)"
+            >
+              <actee-icon name="menu" aria-hidden="true" />
+            </button>
+          </div>
+        }
+      </td>
+    </ng-template>
+  </actee-data-table>
+}

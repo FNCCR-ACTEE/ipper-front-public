@@ -1,0 +1,135 @@
+.filter-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  margin-top: var(--spacing-24);
+  padding: 0 var(--spacing-16);
+}
+
+.empty-state {
+  color: var(--text-secondary);
+  font-size: var(--spacing-14);
+  text-align: left;
+  padding: 0;
+  margin: 0;
+}
+
+.filter-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+}
+
+actee-select-input.logical-operator {
+  max-width: var(--spacing-128);
+  flex-shrink: 0;
+}
+
+.when-label {
+  width: var(--spacing-128);
+  font-size: var(--spacing-14);
+  color: var(--text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+actee-select-input,
+actee-input {
+  flex: 1;
+  min-width: var(--spacing-128);
+}
+
+.energy-types-select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  width: 100%;
+}
+
+.multi-select-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.selected-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}
+
+actee-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+actee-button-link.badge-remove {
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  actee-icon {
+    font-size: var(--spacing-12);
+  }
+}
+
+actee-button.delete-button,
+actee-button.drag-button {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+actee-button.drag-button {
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.add-condition {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: var(--spacing-4);
+
+  actee-button-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-8);
+  }
+}
+
+// Drag and drop styles
+.filter-row.cdk-drag-preview {
+  background: var(--surface-background);
+  border: 1px solid var(--stroke-brand);
+  border-radius: var(--border-radius-standard);
+  box-shadow: var(--shadow-neutral);
+}
+
+.filter-row.cdk-drag-placeholder {
+  opacity: 0.3;
+  background: var(--surface-background-slight);
+  border: 1px dashed var(--stroke-standard);
+  border-radius: var(--border-radius-standard);
+}
+
+.filter-row.cdk-drag-animating {
+  transition: transform 100ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.filter-container.cdk-drop-list-dragging .filter-row:not(.cdk-drag-placeholder) {
+  transition: transform 100ms cubic-bezier(0, 0, 0.2, 1);
+}

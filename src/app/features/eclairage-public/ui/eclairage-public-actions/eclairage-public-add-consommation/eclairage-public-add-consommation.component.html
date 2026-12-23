@@ -1,0 +1,21 @@
+<div class="eclairage-public-action-cta">
+  <div>
+    <div class="eclairage-public-action-cta--title">
+      <actee-icon name="vehicles-active" /> Je renseigne une donnée
+    </div>
+    <p>
+      Pour répondre à l'article 5 de la directive, le minimum obligatoire à renseigner est
+      la consommation annuelle en kWh de votre parc d'éclairage public, ainsi que le
+      nombre total de points lumineux.
+    </p>
+  </div>
+  <actee-button
+    [disabled]="!canWrite()"
+    [acteeTooltip]="NO_PERMISSION_MESSAGE"
+    [acteeTooltipDisabled]="canWrite()"
+    (clicked)="openAddConsommation()"
+    variant="primary"
+  >
+    <actee-icon name="add" /> Renseigner des données
+  </actee-button>
+</div>

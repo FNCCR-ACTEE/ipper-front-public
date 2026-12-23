@@ -1,0 +1,14 @@
+@if (adresse()) {
+  <span
+    class="adresse-text"
+    ipperCheckOverflow
+    #adresseOverflow="ipperCheckOverflow"
+    [acteeTooltip]="adresse()!"
+    [acteeTooltipDisabled]="!adresseOverflow.isOverflowing()"
+    >{{ adresse() }}</span
+  >
+} @else if (adresseManquante()) {
+  <span class="adresse-manquante">Manquante</span>
+} @else {
+  -
+}

@@ -1,0 +1,29 @@
+<section
+  class="site-not-located-card"
+  role="region"
+  aria-labelledby="site-not-located-card-title"
+>
+  <img
+    class="site-not-located-card__illu"
+    src="/images/adresse_site_non_localisee.svg"
+    alt=""
+    width="101"
+    height="68"
+  />
+  <div class="site-not-located-card__body">
+    <h2 id="site-not-located-card-title" class="site-not-located-card__title">
+      Pourquoi mon site est non-localisé ?
+    </h2>
+    <p class="site-not-located-card__text">
+      Cela peut être dû à une anomalie dans l'adresse renseignée ou à une parcelle
+      cadastrale invalide ou manquante. Sans localisation confirmée, certaines
+      fonctionnalités IPPER ne sont pas disponibles pour ce site, notamment la
+      cartographie et la modélisation 3D de vos bâtiments. Veuillez vérifier et corriger
+      l'adresse ou la parcelle associée à ce site.
+    </p>
+  </div>
+  <actee-button variant="secondary" size="small" (clicked)="locate()">
+    <actee-icon name="location-target" aria-hidden="true" />
+    Je localise mon site sur la carte
+  </actee-button>
+</section>

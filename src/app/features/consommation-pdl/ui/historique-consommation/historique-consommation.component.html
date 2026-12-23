@@ -1,0 +1,45 @@
+<section class="historique-card" role="region" aria-labelledby="historique-card-title">
+  <div class="historique-card__header">
+    <h2 class="historique-card__title" id="historique-card-title">{{ cardTitle() }}</h2>
+    <div class="historique-card__toolbar">
+      <span class="historique-card__count" aria-live="polite"
+        >{{ displayedCount() }} résultats</span
+      >
+      <div class="historique-card__actions">
+        <button
+          acteeButton
+          variant="primary"
+          size="small"
+          [disabled]="!canWrite()"
+          [acteeTooltip]="NO_PERMISSION_MESSAGE"
+          [acteeTooltipDisabled]="canWrite()"
+          (click)="addConsommation()"
+        >
+          <actee-icon name="add" aria-hidden="true" />
+          Ajouter une consommation
+        </button>
+        <ipper-period-switch [(view)]="view" />
+      </div>
+    </div>
+  </div>
+
+  <div class="historique-card__body">
+    @if (isLoading() && totalCount() === 0) {
+      <div class="loading-state" role="status" aria-live="polite" aria-busy="true">
+        <actee-spinner size="large" />
+        <span class="sr-only">Chargement de l'historique</span>
+      </div>
+    } @else if (totalCount() === 0) {
+      <p class="empty-state" role="status">{{ emptyMessage() }}</p>
+    } @else {
+      @switch (view()) {
+        @case (PERIOD_VIEW.ANNUELLE) {
+          <ipper-historique-consommation-annuelle />
+        }
+        @default {
+          <ipper-historique-consommation-mensuelle />
+        }
+      }
+    }
+  </div>
+</section>

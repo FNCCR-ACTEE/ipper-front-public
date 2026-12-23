@@ -1,0 +1,22 @@
+<div class="configuration-perimetre-footer">
+  <button acteeButton (click)="cancel()" variant="tertiary">Annuler</button>
+  @if (hasResultatImport()) {
+    <button
+      acteeButton
+      (click)="declarerPerimetre()"
+      variant="primary"
+      [disabled]="!canConfirm()"
+    >
+      Confirmer {{ nbRetenues() }} {{ collectivitesLabel() }}
+    </button>
+  } @else {
+    <button
+      acteeButton
+      (click)="declarerPerimetre()"
+      variant="primary"
+      [disabled]="!canConfirm()"
+    >
+      Confirmer le périmètre
+    </button>
+  }
+</div>

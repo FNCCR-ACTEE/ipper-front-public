@@ -1,0 +1,23 @@
+.actee-inline-input {
+  --actee-inline-input-min-height: var(--size-28);
+  --actee-inline-input-padding-block: var(--spacing-2);
+  --actee-inline-input-padding-inline: var(--spacing-6);
+  --actee-inline-input-border-radius: var(--border-radius-standard);
+  --actee-inline-input-bg-color: transparent;
+  --actee-inline-input-bg-color-edit: var(--field-bg-color);
+  --actee-inline-input-color: var(--field-color);
+  --actee-inline-input-color-error: var(--field-color-error);
+  --actee-inline-input-placeholder-color: var(--field-placeholder-color);
+  --actee-inline-input-border-color: transparent;
+  --actee-inline-input-border-color-hover: var(--field-border-color-hover);
+  --actee-inline-input-border-color-focus: var(--field-border-color-focus);
+  --actee-inline-input-border-color-committed: var(--field-border-color-focus);
+  --actee-inline-input-border-color-error: var(--field-border-color-error);
+  --actee-inline-input-border-color-error-hover: var(--field-border-color-error-hover);
+  --actee-inline-input-disabled-color: var(--text-tertiary);
+  --actee-inline-input-chevron-size: var(--size-16);
+}
+
+// `--actee-inline-input-bleed` (0 or 1) is not a token of the element: containers set it
+// (`actee-data-table` cells do) and the element inherits it. Never declare it on
+// `.actee-inline-input`, it would hide the inherited value.

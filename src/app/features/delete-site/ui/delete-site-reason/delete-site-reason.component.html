@@ -1,0 +1,34 @@
+<div class="step-description">
+  <h3>Choisissez le motif de la suppression</h3>
+  <p>Veuillez indiquer la raison pour laquelle vous souhaitez supprimer ce site.</p>
+</div>
+<div class="step-content">
+  <div class="reasons">
+    <actee-button-card [active]="reason() === 'error'">
+      <actee-icon aria-hidden="true" name="no-site" />
+      Site créé par erreur
+      <p slot="acteeDescription">
+        Doublon, mauvaise adresse, ou site hors périmètre de votre collectivité.
+      </p>
+    </actee-button-card>
+    <actee-button-card [disabled]="true" acteeTooltip="Fonctionnalité bientôt disponible">
+      <actee-icon aria-hidden="true" name="construction" />
+      Démolition
+      <p slot="acteeDescription">Ce site a été récemment démoli</p>
+    </actee-button-card>
+    <actee-button-card [disabled]="true" acteeTooltip="Fonctionnalité bientôt disponible">
+      <actee-icon aria-hidden="true" name="sold" />
+      Vente
+      <p slot="acteeDescription">Ce site a été récemment vendu</p>
+    </actee-button-card>
+  </div>
+  @if (reason() === 'error') {
+    <actee-infobox type="alert">
+      <actee-icon slot="actee-infobox-icon" aria-hidden="true" name="warning-round" />
+      <p acteeInfoboxContent>
+        Cette suppression sera <strong>définitive et irréversible</strong>. Toutes les
+        données associées à ce site seront perdues.
+      </p>
+    </actee-infobox>
+  }
+</div>

@@ -1,0 +1,29 @@
+<div class="modal-content">
+  <b>Êtes-vous sûr•e de vouloir supprimer le bâtiment "{{ buildingName() }}"? </b><br />
+  Tout RNB associé à ce bâtiment sera automatiquement déplacé dans la catégorie “RNB
+  dissociés”
+  @if (hasPdl()) {
+    <actee-infobox type="warning">
+      <actee-icon name="warning-round" slot="actee-infobox-icon" />
+      <div slot="actee-infobox-title">
+        Un ou plusieurs points de livraisons pour ce bâtiment
+      </div>
+      <div slot="actee-infobox-content">
+        Les PDL ventilés sur ce bâtiment seront répartis à l’ensemble du site uniquement.
+        Vous pourrez ajuster la répartition ultérieurement.
+      </div>
+    </actee-infobox>
+  }
+</div>
+<div class="modal-footer">
+  <button acteeButton (click)="close()" variant="secondary" size="medium">Annuler</button>
+  <button
+    acteeButton
+    class="ipper-delete-button"
+    (click)="confirm()"
+    variant="primary"
+    size="medium"
+  >
+    <actee-icon name="delete" /> Supprimer le bâtiment
+  </button>
+</div>

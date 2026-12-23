@@ -1,0 +1,15 @@
+<ipper-edit-cell #cell="ipperEditCell" [cellKey]="cellKey()" [field]="field()">
+  <input
+    acteeInlineInput
+    ipperEditCellControl
+    [acteeInputType]="type()"
+    [formField]="field()"
+    [attr.aria-label]="label()"
+    (committed)="cell.commit()"
+    (cancelled)="cell.cancel($event)"
+    (focusout)="cell.leave()"
+  />
+  @if (displayedSuffix(); as suffix) {
+    <span class="text-cell__suffix" aria-hidden="true">{{ suffix }}</span>
+  }
+</ipper-edit-cell>

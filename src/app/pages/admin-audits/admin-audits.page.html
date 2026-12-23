@@ -1,0 +1,61 @@
+<ipper-page-header>
+  <div class="header-content-inner">
+    <h2 data-testid="page-heading-audits">Audits</h2>
+    <div class="vertical-separator"></div>
+    <ul class="inner-nav">
+      <li>
+        <button
+          class="button button-nav"
+          [class.active]="selectedTab() === 'activities'"
+          (click)="selectTab('activities')"
+        >
+          Activités des membres
+        </button>
+      </li>
+      <li>
+        <button
+          class="button button-nav"
+          [class.active]="selectedTab() === 'http-logs'"
+          (click)="selectTab('http-logs')"
+        >
+          HTTP Logs
+        </button>
+      </li>
+      <li>
+        <button
+          class="button button-nav"
+          [class.active]="selectedTab() === 'sql-logs'"
+          (click)="selectTab('sql-logs')"
+        >
+          SQL Logs
+        </button>
+      </li>
+      <li>
+        <button
+          class="button button-nav"
+          [class.active]="selectedTab() === 'log-management'"
+          (click)="selectTab('log-management')"
+        >
+          Gestion des logs
+        </button>
+      </li>
+    </ul>
+  </div>
+</ipper-page-header>
+
+<div class="audits-content">
+  @switch (selectedTab()) {
+    @case ('activities') {
+      <ipper-activities-list />
+    }
+    @case ('http-logs') {
+      <ipper-http-logs-list />
+    }
+    @case ('sql-logs') {
+      <ipper-sql-logs-list />
+    }
+    @case ('log-management') {
+      <ipper-log-management />
+    }
+  }
+</div>

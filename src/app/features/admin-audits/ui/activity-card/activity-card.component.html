@@ -1,0 +1,70 @@
+<div class="activity-card" [style.border-left-color]="borderColor()">
+  <div class="activity-card__header">
+    <div class="activity-card__action">
+      <actee-badge [color]="badgeColor()">{{ actionLabel() }}</actee-badge>
+      <span class="entity-description">{{ activity().description }}</span>
+    </div>
+    <span class="user-name">{{ actorLabel() }}</span>
+  </div>
+
+  <div class="activity-card__content">
+    @if (entityName()) {
+      <div class="activity-entity">
+        <strong>Entité :</strong>
+        <span>{{ entityName() }}</span>
+      </div>
+    }
+
+    @if (fieldChanges().length > 0) {
+      <div class="activity-changes">
+        @for (fieldChange of fieldChanges(); track $index) {
+          <div class="change-item">
+            <span class="change-key">{{ fieldChange.label }}</span>
+            @if (fieldChange.removed || fieldChange.added) {
+              <div class="change-values">
+                @if (fieldChange.removed) {
+                  <ipper-site-history-value-badge
+                    type="removed"
+                    [value]="fieldChange.removed"
+                  />
+                }
+                @if (fieldChange.added) {
+                  <ipper-site-history-value-badge
+                    type="added"
+                    [value]="fieldChange.added"
+                  />
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (activity().reason) {
+      <div class="activity-reason"><strong>Motif :</strong> {{ activity().reason }}</div>
+    }
+  </div>
+
+  <div class="activity-card__footer">
+    <div class="footer-left">
+      @if (activity().opId) {
+        <span class="footer-item">
+          <strong>OP :</strong>
+          <span class="value">{{ activity().opName || activity().opId }}</span>
+        </span>
+      }
+      <span class="footer-item">
+        <strong>{{ entityTypeLabel() }} :</strong>
+        <span class="value">{{ activity().entityId }}</span>
+      </span>
+      @if (activity().requestId) {
+        <span class="footer-item">
+          <strong>HTTP Request ID :</strong>
+          <span class="request-id">{{ activity().requestId }}</span>
+        </span>
+      }
+    </div>
+    <span class="time-ago">{{ timeAgo() }}</span>
+  </div>
+</div>

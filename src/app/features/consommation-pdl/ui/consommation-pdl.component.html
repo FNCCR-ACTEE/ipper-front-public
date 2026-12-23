@@ -1,0 +1,21 @@
+@let pdl = selectedPdl();
+@if (pdl) {
+  @if (isLoading() && totalCount() === 0) {
+    <div class="loading-state" role="status" aria-live="polite" aria-busy="true">
+      <actee-spinner size="large" />
+      <span class="sr-only">Chargement des données</span>
+    </div>
+  } @else if (hasEmptyHistory()) {
+    <ipper-consommation-pdl-empty-state />
+  } @else if (isWaterMeter()) {
+    <ipper-consommation-eau-pdl />
+  } @else {
+    <ipper-comparaison-consommation-card />
+
+    @if (isLivraison()) {
+      <ipper-historique-livraison />
+    } @else {
+      <ipper-historique-consommation />
+    }
+  }
+}

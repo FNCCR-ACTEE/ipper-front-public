@@ -1,0 +1,75 @@
+@import 'mixins/index.less';
+
+@interactions-width: calc(var(--size-240) + var(--size-8));
+@chart-height: calc(var(--size-240) - var(--size-18));
+
+:host {
+  flex: 1;
+  min-width: 0;
+}
+
+.empty-state-wrapper {
+  background-image: url('/images/empty-state/empty-vehicules-graph.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-16);
+  height: @chart-height;
+  padding-top: var(--size-48);
+  text-align: center;
+  flex: 1;
+
+  h3 {
+    .display-xs-bold();
+  }
+
+  p {
+    .text-sd-regular();
+    width: var(--size-320);
+  }
+}
+
+.vehicules-graph-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--stroke-standard);
+  border-radius: calc(var(--border-radius-standard) * 2);
+  background: var(--surface-background-empty);
+  padding: var(--spacing-20);
+
+  h2.vehicules-graph-head {
+    .text-lg-medium();
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    margin: 0 0 var(--spacing-32);
+
+    actee-icon {
+      font-size: var(--size-24);
+    }
+  }
+
+  .chart-wrapper {
+    display: flex;
+    gap: var(--spacing-56);
+
+    ipper-combo-chart {
+      flex: 1;
+      height: @chart-height;
+    }
+
+    ipper-vehicules-graph-interactions {
+      flex: 0 0 @interactions-width;
+    }
+  }
+}
+
+@media (max-width: 1350px) {
+  ipper-combo-chart {
+    flex: none;
+    height: var(--size-288);
+  }
+}

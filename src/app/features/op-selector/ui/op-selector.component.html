@@ -1,0 +1,57 @@
+<div
+  class="op-selector"
+  [class.opened]="isOpened()"
+  [class.minimized]="isNavigationMinimized()"
+>
+  <div class="op-selector-header">
+    <div class="op-selector-title">
+      <actee-icon name="star" />
+      Favoris
+      <span>({{ opFavoriteListLength() }})</span>
+    </div>
+    <actee-button (clicked)="openFavoriteSelection()" variant="primary"
+      >Configurer mes favoris</actee-button
+    >
+  </div>
+  <div class="op-selector-search">
+    <actee-input
+      placeholder="Rechercher une collectivité en favoris..."
+      [ngModel]="searchQuery()"
+      (ngModelChange)="setSearchQuery($event)"
+      type="search"
+    >
+      <actee-icon name="search" startIcon />
+      @if (searchQuery().length > 0) {
+        <actee-icon class="clear-search" (click)="clearSearch()" name="close" endIcon />
+      }
+    </actee-input>
+  </div>
+  <div class="op-list">
+    @if (opList().length === 0) {
+      <div class="no-results">
+        <img src="images/empty-state.png" alt="image d'un tiroir vide" />
+        Aucune collectivité ne correspond à votre recherche
+      </div>
+    }
+    @for (op of opList(); track op.id) {
+      <actee-dropover-item
+        [selected]="op.id === selectedOpId()"
+        (clicked)="selectOp(op.id)"
+      >
+        <div class="op-selection">
+          {{ op.nom }}
+          @if (op.id === selectedOpId()) {
+            <actee-icon name="checkmark" />
+          }
+        </div>
+      </actee-dropover-item>
+    }
+  </div>
+  @if (isOpened()) {
+    <ipper-encart-collectivites-adherentes
+      format="drawer"
+      (declarationOpened)="close()"
+    />
+    <ipper-barre-collectivites-adherentes (declarationOpened)="close()" />
+  }
+</div>

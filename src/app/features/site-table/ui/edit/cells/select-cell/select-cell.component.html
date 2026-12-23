@@ -1,0 +1,71 @@
+<ipper-edit-cell #cell="ipperEditCell" [cellKey]="cellKey()" [field]="field()">
+  <span class="actee-sr-only" [id]="labelId">{{ label() }}</span>
+  <button
+    #origin="cdkOverlayOrigin"
+    class="select-cell__trigger"
+    cdkOverlayOrigin
+    ipperEditCellControl
+    [id]="buttonId"
+    [acteeInlineSelect]="popover"
+    [listboxId]="listboxId"
+    [disabled]="field()().disabled() || field()().readonly()"
+    [attr.aria-labelledby]="labelId + ' ' + buttonId"
+  >
+    <span class="select-cell__value">
+      @if (optionTemplate(); as template) {
+        <ng-container
+          [ngTemplateOutlet]="template"
+          [ngTemplateOutletContext]="{ $implicit: field()().value() }"
+        />
+      } @else if (selectedOption(); as option) {
+        @if (option.icon) {
+          <actee-icon [name]="option.icon" aria-hidden="true" />
+        }
+        <span class="select-cell__label">{{ option.label }}</span>
+      } @else {
+        <span class="select-cell__label">-</span>
+      }
+    </span>
+  </button>
+  <ng-template
+    acteePopover
+    #popover="acteePopover"
+    acteeSelectOverlay
+    [cdkConnectedOverlayOrigin]="origin"
+    [cdkConnectedOverlayWidth]="fitContent() ? 'auto' : ''"
+    [cdkConnectedOverlayMinWidth]="fitContent() ? triggerWidth() : 0"
+    (attach)="measureTrigger(origin.elementRef.nativeElement)"
+  >
+    <actee-listbox
+      role="listbox"
+      [id]="listboxId"
+      [attr.aria-labelledby]="labelId"
+      [maxHeight]="maxHeight"
+      [value]="selectedIndex()"
+      (valueChange)="select($event, popover, cell)"
+    >
+      @for (option of options(); track $index) {
+        <button
+          type="button"
+          acteeListboxItem
+          role="option"
+          aria-selected="false"
+          [value]="$index"
+          (click)="closeOnCurrentOption($index, popover)"
+        >
+          @if (optionTemplate(); as template) {
+            <ng-container
+              [ngTemplateOutlet]="template"
+              [ngTemplateOutletContext]="{ $implicit: option.value }"
+            />
+          } @else {
+            @if (option.icon) {
+              <actee-icon [name]="option.icon" aria-hidden="true" />
+            }
+            {{ option.label }}
+          }
+        </button>
+      }
+    </actee-listbox>
+  </ng-template>
+</ipper-edit-cell>

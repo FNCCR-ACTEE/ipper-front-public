@@ -1,0 +1,70 @@
+@import 'mixins/index.less';
+
+.rnb-tutorial-wrapper {
+  max-height: none;
+
+  .rnb-tutorial-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--spacing-16);
+    padding-right: var(--spacing-44);
+    height: var(--spacing-36);
+  }
+
+  .rnb-tutorial-content {
+    margin-top: var(--spacing-20);
+    display: flex;
+
+    .content-text {
+      width: 50%;
+      padding: var(--spacing-48);
+
+      h2 {
+        .text-md-regular();
+        margin-bottom: var(--spacing-40);
+      }
+
+      p {
+        .text-md-regular();
+
+        &:not(:last-child) {
+          margin-bottom: var(--spacing-20);
+        }
+      }
+
+      ul {
+        .text-md-regular();
+        list-style: disc;
+        padding-left: var(--spacing-12);
+      }
+    }
+
+    .content-image {
+      width: 50%;
+
+      img {
+        width: 100%;
+        height: clamp(310px, 50vh, 435px);
+        object-fit: contain;
+      }
+    }
+  }
+}
+
+.modal-footer {
+  align-items: center;
+  justify-content: space-between;
+  border-bottom-right-radius: var(--border-radius-standard);
+  border-bottom-left-radius: var(--border-radius-standard);
+  padding: var(--spacing-20) var(--spacing-24) var(--spacing-24);
+  border-top: 1px solid var(--stroke-medium);
+  margin-top: var(--spacing-20);
+
+  .footer-right {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: var(--spacing-16);
+  }
+}

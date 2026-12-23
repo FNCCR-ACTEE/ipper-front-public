@@ -1,0 +1,79 @@
+<div class="step-description">
+  <h3>Gestion des PDL rattachés avant suppression</h3>
+  <p>Veuillez indiquer ce que vous souhaitez en faire avant de supprimer le site.</p>
+</div>
+<actee-infobox type="warning">
+  <actee-icon slot="actee-infobox-icon" name="warning-round" aria-hidden="true" />
+  <div slot="actee-infobox-title">
+    {{ sitePdls().length }} PDL sont rattachés à ce site
+  </div>
+  <p slot="actee-infobox-content">
+    Ce site contient des points de livraison avec des données associées.
+  </p>
+</actee-infobox>
+<div class="pdl-list">
+  @for (pdl of sitePdls(); track $index) {
+    <div class="pdl-description">
+      <div class="pdl-heading">
+        <div class="pdl-identifier">
+          <div class="pdl-energy-icon">
+            <actee-icon-energy aria-hidden="true" [name]="pdl.energyInfo.iconName" />
+            @if (pdl.estCommunicant) {
+              <div class="energie-connecte">
+                <span class="sr-only">Point de livraison connecté</span>
+                <actee-icon name="remote" />
+              </div>
+            }
+          </div>
+          <div class="pdl-name">
+            <div class="pdl-energy">{{ pdl.energyInfo.label }}</div>
+            {{ pdl.pdlIdentifier }}
+          </div>
+        </div>
+        @if (pdl.distribution.items.length > 1) {
+          <actee-badge rounded color="light-yellow">
+            <actee-icon aria-hidden="true" name="warning-round" /> Multi-sites
+          </actee-badge>
+        }
+      </div>
+      <div class="pdl-content">
+        @if (pdl.distribution.items.length > 1) {
+          <actee-infobox type="alert">
+            <actee-icon
+              slot="actee-infobox-icon"
+              aria-hidden="true"
+              name="warning-round"
+            />
+            <div slot="actee-infobox-title">Impossible de supprimer ce PDL</div>
+            <p slot="actee-infobox-content">
+              Rattaché à plusieurs sites, ce PDL sera uniquement dissocié.
+            </p>
+          </actee-infobox>
+        }
+        <div class="pdl-actions">
+          <actee-button-card
+            [active]="isDissociate(pdl.id)"
+            (clicked)="addToDissociate(pdl.id)"
+          >
+            <actee-icon
+              class="pdl-actions_icon"
+              aria-hidden="true"
+              name="attach-file-off"
+            />
+            Dissocier
+            <p slot="acteeDescription">Données conservées, PDL non rattaché</p>
+          </actee-button-card>
+          <actee-button-card
+            [disabled]="pdl.distribution.items.length > 1"
+            [active]="isDelete(pdl.id)"
+            (clicked)="addToDelete(pdl.id)"
+          >
+            <actee-icon class="pdl-actions_icon" name="delete" aria-hidden="true" />
+            Supprimer avec le site
+            <p slot="acteeDescription">PDL et données supprimés définitivement</p>
+          </actee-button-card>
+        </div>
+      </div>
+    </div>
+  }
+</div>

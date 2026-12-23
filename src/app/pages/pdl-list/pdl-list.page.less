@@ -1,0 +1,20 @@
+@import 'mixins/index.less';
+
+.pdl-drawer-content {
+  height: 100vh;
+}
+
+// Hauteur fixe (header + contenu), comme la page Sites : le tableau (ou son
+// empty-state) occupe toute la hauteur restante sous le header.
+:host {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--content-height) + var(--size-56));
+}
+
+.page-wrapper {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+}

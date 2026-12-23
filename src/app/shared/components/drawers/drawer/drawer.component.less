@@ -1,0 +1,96 @@
+@drawer-animation-duration: 0.2s;
+
+:host {
+  display: flex;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  &.is-right {
+    flex-direction: row-reverse;
+  }
+
+  .drawer {
+    width: var(--drawer-width);
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: var(--actee-drawer-background-color);
+
+    &.drawer-over {
+      z-index: var(--drawer-z-index);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      transition: all ease-out 0.2s;
+
+      &.drawer-left {
+        left: calc(var(--drawer-width) * -1);
+
+        &.opened {
+          transform: translateX(var(--drawer-width));
+        }
+      }
+
+      &.drawer-right {
+        right: calc(var(--drawer-width) * -1);
+
+        &.opened {
+          transform: translateX(calc(var(--drawer-width) * -1));
+        }
+      }
+    }
+  }
+
+  .content {
+    flex: 1;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+.drawer-backdrop {
+  background: rgba(0, 0, 0, 0.25);
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+
+  &.backdrop-animation-enter {
+    animation: backdrop-fade-in 0.2s ease-in-out;
+  }
+
+  &.backdrop-animation-leaving {
+    animation: backdrop-fade-out 0.2s ease-in-out;
+  }
+}
+
+@keyframes backdrop-fade-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(4px);
+  }
+}
+
+@keyframes backdrop-fade-out {
+  from {
+    opacity: 1;
+    backdrop-filter: blur(4px);
+  }
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+}

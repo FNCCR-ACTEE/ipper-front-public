@@ -1,0 +1,22 @@
+<div class="energy-tabs" role="tablist" aria-label="Énergies du site">
+  @for (tab of tabs(); track tab.id) {
+    <button
+      #tabButton
+      type="button"
+      class="energy-tabs__tab"
+      role="tab"
+      [class.energy-tabs__tab--active]="activeTab().id === tab.id"
+      [attr.aria-selected]="activeTab().id === tab.id"
+      [attr.aria-haspopup]="tab.pdls.length > 1 ? 'menu' : null"
+      (click)="onTabClick(tab, tabButton)"
+    >
+      <span class="energy-tabs__icon">
+        <actee-icon-energy [name]="tab.iconName" size="var(--size-24)" />
+      </span>
+      <span class="energy-tabs__label">{{ tabLabel(tab) }}</span>
+      @if (tab.pdls.length > 1) {
+        <actee-icon class="energy-tabs__chevron" name="chevron-down" aria-hidden="true" />
+      }
+    </button>
+  }
+</div>

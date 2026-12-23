@@ -1,0 +1,53 @@
+<div class="sql-log-card" [style.border-left-color]="borderColor()">
+  <div class="sql-log-card__header">
+    <div class="sql-log-card__operation-table">
+      <actee-badge [color]="operationConfig().badgeColor">{{
+        log().operation
+      }}</actee-badge>
+      @if (log().tableName) {
+        <span class="table-name">{{ log().tableName }}</span>
+      }
+    </div>
+    <span class="duration" [class.slow]="isSlow()">{{ log().durationMs }}ms</span>
+  </div>
+
+  <div class="sql-log-card__content">
+    <div class="query-container">
+      <pre class="query">{{ log().statement }}</pre>
+    </div>
+
+    @if (log().parameters) {
+      <div class="parameters-info">
+        <strong>Paramètres:</strong> {{ log().parameters | json }}
+      </div>
+    }
+  </div>
+
+  <div class="sql-log-card__footer">
+    <div class="footer-left">
+      @if (log().rowsAffected !== null) {
+        <span class="footer-item">
+          <strong>Lignes affectées:</strong>
+          <span class="value">{{ log().rowsAffected }}</span>
+        </span>
+      }
+      @if (log().userName || log().userId) {
+        <span class="footer-item">
+          <strong>User:</strong>
+          <span class="user-id">{{ log().userName || log().userId }}</span>
+        </span>
+      }
+      @if (log().requestId) {
+        <span class="footer-item">
+          <strong>HTTP Request ID:</strong>
+          <span class="request-id">{{ log().requestId }}</span>
+        </span>
+      }
+      <span class="footer-item">
+        <strong>SQL Request ID:</strong>
+        <span class="request-id">{{ log().id }}</span>
+      </span>
+    </div>
+    <span class="time-ago">{{ timeAgo() }}</span>
+  </div>
+</div>

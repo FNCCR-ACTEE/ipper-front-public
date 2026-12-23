@@ -1,0 +1,148 @@
+<actee-data-table
+  class="historique-consommation-data-table"
+  [class.historique-consommation-data-table--with-finale]="energieFinaleKind() === 'gaz'"
+  [data]="rows()"
+  [headersConfig]="headersConfig()"
+  [sortable]="false"
+  [displaySortable]="false"
+  emptyTableMessage="Aucune consommation ne correspond aux filtres"
+>
+  <ng-template #header let-columns="columns">
+    @for (column of columns; track $index) {
+      @let header = asHeader(column);
+      @let filter = header.filter;
+      <th scope="col" [class.is-filtering]="openFilterColumn() === $index">
+        <div class="actee-data-table__header-cell">
+          {{ header.title }}
+          @if (header.tooltip) {
+            <button
+              type="button"
+              class="header-info"
+              [acteeTooltip]="header.tooltip"
+              aria-label="Coefficient appliqué"
+            >
+              <actee-icon name="info" aria-hidden="true" />
+            </button>
+          }
+          @if (filter) {
+            <ipper-column-filter
+              [label]="header.title"
+              [options]="filter.options"
+              [selected]="filter.selected"
+              (selectedChange)="filter.select($event)"
+              (openChange)="onFilterOpenChange($index, $event)"
+            />
+          }
+        </div>
+      </th>
+    }
+  </ng-template>
+
+  <ng-template #row let-row="row">
+    @let data = asRow(row);
+    <td [class.is-conflict]="data.isConflict">{{ data.annee }}</td>
+    <td [class.is-conflict]="data.isConflict">{{ data.moisLabel }}</td>
+
+    <td class="text-right consommation-cell" [class.is-conflict]="data.isConflict">
+      @for (valueLine of data.values; track $index) {
+        <span class="consommation-line consommation-line--{{ valueLine.style }}">
+          @if (valueLine.srPrefix) {
+            <span class="sr-only">{{ valueLine.srPrefix }}</span>
+          }
+          @if (valueLine.label) {
+            <!-- `&ngsp;` : Angular retire les blancs entre éléments, sans quoi le
+                 lecteur d'écran restitue « Enedis :5 100kWh » d'un seul tenant. -->
+            <span class="consommation-line__label">{{ valueLine.label }} :</span>&ngsp;
+          }
+          @if (valueLine.value !== null) {
+            <span class="consommation-line__value">{{
+              valueLine.value | consommationVolume
+            }}</span>&ngsp;
+            <span class="consommation-line__unit">{{ valueLine.unit }}</span>
+          } @else {
+            <span class="consommation-line__value">aucune donnée</span>
+          }
+        </span>
+      } @empty {
+        <span class="consommation-line consommation-line--retenue">-</span>
+      }
+    </td>
+
+    @if (energieFinaleKind() === 'gaz') {
+      <td class="text-right consommation-cell" [class.is-conflict]="data.isConflict">
+        @if (data.energieFinale !== null) {
+          <span class="consommation-line__value">{{
+            data.energieFinale | consommationVolume
+          }}</span>&ngsp;
+          <span class="consommation-line__unit">{{ kwhPci() }}</span>
+        } @else {
+          <span class="consommation-line consommation-line--retenue">-</span>
+        }
+      </td>
+    }
+
+    <td [class.is-conflict]="data.isConflict">
+      <actee-badge
+        [color]="data.source.badgeColor"
+        [acteeTooltip]="data.source.tooltip ?? ''"
+        [acteeTooltipDisabled]="!data.source.tooltip"
+        acteeTooltipPositioning="top"
+      >
+        <actee-icon [name]="data.source.icon" aria-hidden="true" />
+        <span class="source-badge__label">{{ data.source.label }}</span>
+        @if (data.source.tooltip) {
+          <span class="sr-only">. {{ data.source.tooltip }}</span>
+        }
+      </actee-badge>
+    </td>
+
+    <td class="detail-cell" [class.is-conflict]="data.isConflict">
+      @for (detailLine of data.details; track $index) {
+        <span
+          class="detail-cell__line"
+          [class.detail-cell__line--italic]="detailLine.italic"
+          >{{ detailLine.text }}</span
+        >
+      } @empty {
+        <span class="detail-cell__line">-</span>
+      }
+    </td>
+
+    <td class="actions" [class.is-conflict]="data.isConflict">
+      <div class="actions-wrapper">
+        @if (data.isConflict) {
+          <button
+            acteeButton
+            variant="secondary"
+            size="small"
+            type="button"
+            [disabled]="!canWrite()"
+            [acteeTooltip]="NO_PERMISSION_MESSAGE"
+            [acteeTooltipDisabled]="canWrite()"
+            [attr.aria-label]="data.resolveAriaLabel"
+            (click)="resolveConflict(data)"
+          >
+            <actee-icon name="edit" aria-hidden="true" /> Résoudre
+          </button>
+        } @else if (data.actions.length) {
+          <button
+            acteeButton
+            variant="secondary"
+            size="small"
+            type="button"
+            iconOnly
+            [disabled]="!canWrite()"
+            [acteeTooltip]="NO_PERMISSION_MESSAGE"
+            [acteeTooltipDisabled]="canWrite()"
+            [attr.aria-label]="data.actionsAriaLabel"
+            [acteeContextMenu]="rowMenu(data)"
+          >
+            <actee-icon name="menu" aria-hidden="true" />
+          </button>
+        }
+      </div>
+    </td>
+  </ng-template>
+
+  <actee-paginator [(pageIndex)]="pageIndex" [(pageSize)]="pageSize" />
+</actee-data-table>

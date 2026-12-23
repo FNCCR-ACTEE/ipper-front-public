@@ -1,0 +1,149 @@
+<form (ngSubmit)="validate()" [formGroup]="form">
+  <div class="modal-content">
+    <actee-form-field>
+      <actee-field-label label="Date de livraison" [required]="true" />
+      <actee-input-datepicker formControlName="dateLivraison" />
+      @if (form.controls.dateLivraison.hasError(INPUT_DATEPICKER_INVALID_FORMAT_ERROR)) {
+        <actee-error-message>
+          {{ 'ER_014' | errorMessage }}
+        </actee-error-message>
+      } @else if (
+        form.controls.dateLivraison.hasError(INPUT_DATEPICKER_INVALID_DATE_ERROR)
+      ) {
+        <actee-error-message>
+          {{ 'ER_022' | errorMessage }}
+        </actee-error-message>
+      } @else if (
+        form.controls.dateLivraison.hasError('required') &&
+        form.controls.dateLivraison.touched
+      ) {
+        <actee-error-message>
+          {{ 'ER_002' | errorMessage }}
+        </actee-error-message>
+      }
+    </actee-form-field>
+
+    <div class="row-fields">
+      <actee-form-field>
+        <actee-field-label label="Quantité livrée" required />
+        <actee-input
+          formControlName="quantiteLivree"
+          type="number"
+          placeholder="0"
+          ariaLabel="Quantité livrée"
+        />
+        @if (
+          form.controls.quantiteLivree.hasError('required') &&
+          form.controls.quantiteLivree.touched
+        ) {
+          <actee-error-message>
+            {{ 'ER_002' | errorMessage }}
+          </actee-error-message>
+        }
+        @if (form.controls.quantiteLivree.hasError('integerRequired')) {
+          <actee-error-message>
+            {{ 'ER_013' | errorMessage }}
+          </actee-error-message>
+        }
+        @if (form.controls.quantiteLivree.hasError('min')) {
+          <actee-error-message>
+            {{ 'ER_010' | errorMessage }}
+          </actee-error-message>
+        }
+      </actee-form-field>
+
+      <actee-form-field>
+        <actee-field-label label="Unité" [required]="true">
+          <actee-icon
+            slot="actee-field-tooltip"
+            name="info"
+            acteeTooltip="L'unité est définie lors de la création du point de livraison."
+          />
+        </actee-field-label>
+        <actee-select-input
+          readonly
+          formControlName="unite"
+          [options]="unitOptions()"
+          placeholder="Sélectionner"
+        />
+      </actee-form-field>
+    </div>
+
+    <!-- <actee-form-field>
+      <actee-field-label label="Coût (€ TTC)">
+        <actee-field-description>
+          <p>
+            Saisir le coût de chaque livraison améliore la qualité de vos données et de
+            leurs analyses statistiques pour votre organisation.
+          </p>
+        </actee-field-description>
+      </actee-field-label>
+      <div class="input-with-unit">
+        <actee-input
+          type="number"
+          formControlName="coutTTC"
+          placeholder="Saisissez un montant"
+          ariaLabel="Coût TTC"
+        />
+        <span class="unit-label">€ TTC</span>
+      </div>
+      @if (form.controls.coutTTC.hasError('min')) {
+        <actee-error-message>
+          {{ 'ER_010' | errorMessage }}
+        </actee-error-message>
+      }
+      @if (
+        form.controls.coutTTC.hasError('decimalFormat') ||
+        form.controls.coutTTC.hasError('maxDecimals')
+      ) {
+        <actee-error-message>
+          {{ 'ER_011' | errorMessage }}
+        </actee-error-message>
+      }
+    </actee-form-field> -->
+
+    <actee-form-field>
+      <actee-field-label label="Stock avant livraison" />
+      <actee-input
+        type="number"
+        formControlName="stockAvantLivraison"
+        placeholder="0"
+        ariaLabel="Stock avant livraison"
+      />
+      @if (form.controls.stockAvantLivraison.hasError('min')) {
+        <actee-error-message>
+          {{ 'ER_010' | errorMessage }}
+        </actee-error-message>
+      }
+      @if (
+        form.controls.stockAvantLivraison.hasError('decimalFormat') ||
+        form.controls.stockAvantLivraison.hasError('maxDecimals')
+      ) {
+        <actee-error-message>
+          {{ 'ER_011' | errorMessage }}
+        </actee-error-message>
+      }
+    </actee-form-field>
+  </div>
+
+  <div class="modal-footer">
+    <actee-button (clicked)="cancel()" variant="secondary" size="medium">
+      Annuler
+    </actee-button>
+    <div class="modal-footer__valid-actions">
+      <actee-button submit [disabled]="form.invalid" variant="primary" size="medium">
+        Valider
+      </actee-button>
+      @if (!editMode()) {
+        <actee-button
+          [disabled]="form.invalid"
+          (clicked)="validateAndAdd()"
+          variant="primary"
+          size="medium"
+        >
+          Valider et ajouter une autre livraison
+        </actee-button>
+      }
+    </div>
+  </div>
+</form>

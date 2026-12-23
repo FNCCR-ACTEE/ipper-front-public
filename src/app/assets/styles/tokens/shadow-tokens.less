@@ -1,0 +1,76 @@
+/**
+ * Shadow Design Tokens
+ * Generated from Figma - Exact variable names and shadow styles
+ */
+
+:root {
+  --button-secondary-neutral:
+    0 1px 1px 0 var(--neutral-alpha-15), 0 0 0 1px var(--neutral-alpha-15);
+
+  --button-secondary-hover:
+    0 3px 4px 0 var(--neutral-alpha-15), 0 1px 1px 0 var(--neutral-alpha-15),
+    0 0 0 1px var(--neutral-alpha-15);
+
+  /* button-secondary-colored */
+  --button-secondary-colored:
+    0 1px 1px 0 var(--stroke-brand), 0 0 0 1px var(--stroke-brand);
+  --button-secondary-colored-hover:
+    0 3px 4px 0 var(--stroke-brand), 0 1px 1px 0 var(--stroke-brand),
+    0 0 0 1px var(--stroke-brand);
+  --button-secondary-colored-active:
+    0 1px 1px 0 var(--stroke-brand), 0 0 0 1px var(--stroke-brand);
+
+  /* Shadow Styles */
+  --shadow-border: 0 1px 1px 0 var(--neutral-alpha-15), 0 0 0 1px var(--neutral-alpha-15);
+
+  --shadow-sidebar-item:
+    0 0px 0px 1px var(--neutral-alpha-10), 0 2px 0px 0 var(--neutral-alpha-10);
+
+  /* neutral: X = 0 / Y = 1 / Blur = 1 */
+  --shadow-neutral: 0px 1px 1px 0px var(--neutral-alpha-10);
+
+  /* hover: X = 0 / Y = 3 / Blur = 4 */
+  --shadow-hover: 0px 3px 4px 0px var(--neutral-alpha-10);
+
+  --shadow-focus: 0 0 0 var(--spacing-3) var(--main-accent-alpha-40);
+  --shadow-focus-primary:
+    0 0 0 2px var(--base-contrast) inset, 0 0 0 1px var(--brand-primary);
+  --shadow-focus-secondary:
+    0 1px 1px 0 var(--neutral-alpha-15), 0 0 0 1px var(--neutral-85, #d8d9d9),
+    0 0 0 2px var(--brand-primary, #0b16a6);
+  --shadow-focus-secondary-colored:
+    0 0 0 1px var(--brand-primary) inset, 0 0 0 1px var(--surface-background-empty),
+    0 0 0 2px var(--brand-primary);
+  --shadow-focus-tertiary:
+    0 0 0 2px var(--base-contrast, #fff) inset, 0 0 0 1px var(--brand-primary, #0b16a6);
+
+  /* raised: X = 0 / Y = 3 / Blur = 4 */
+  --shadow-raised: 0px 3px 4px 0px var(--neutral-alpha-10);
+
+  --shadow-button-secondary-neutral:
+    box-shadow: 0 1px 1px 0 var(--neutral-alpha-15), 0 0 0 1px var(--neutral-alpha-15);
+
+  /* button-secondary-hover */
+  --shadow-button-secondary-hover:
+    0 3px 4px 0 var(--neutral-alpha-15), 0 1px 1px 0 var(--neutral-alpha-15),
+    0 0 0 1px var(--neutral-alpha-15);
+
+  /* dropover: X = 0 / Y = 8 / Blur = 22 / Spread = -2 */
+  --shadow-dropover: 0px 8px 22px -2px var(--neutral-alpha-25);
+
+  /* modal: X = 0 / Y = 8 / Blur = 32 */
+  --shadow-modal: 0px 8px 32px 0px var(--neutral-alpha-10);
+
+  --input-hover:
+    0px 0px 0px 4px rgba(11, 22, 166, 0.4), 0px 3px 4px 0px var(--neutral-alpha-15),
+    0px 0px 0px 1px var(--neutral-alpha-15), 0px 0px 0px 1px var(--neutral-alpha-30);
+
+  /* button-tertiary-contrast-focus: Focus ring for tertiary button in contrast mode */
+  --shadow-button-tertiary-contrast-focus:
+    0 0 0 var(--spacing-4) var(--main-accent-alpha-40),
+    0 3px 4px 0 var(--neutral-alpha-15), 0 0 0 1px var(--neutral-alpha-15),
+    0 0 0 1px var(--neutral-alpha-30);
+
+  /* shadow-input-error-focus: Focus ring for inputs in error state */
+  --shadow-input-error-focus: 0 0 0 4px var(--signal-error-60);
+}

@@ -1,0 +1,13 @@
+@if (isVisible()) {
+  <div class="back-to-top-wrapper">
+    <actee-button
+      (clicked)="scrollToTop()"
+      variant="secondary"
+      size="medium"
+      ariaLabel="Retour en haut de la page"
+    >
+      <actee-icon name="arrow-up" />
+      Retour en haut
+    </actee-button>
+  </div>
+}

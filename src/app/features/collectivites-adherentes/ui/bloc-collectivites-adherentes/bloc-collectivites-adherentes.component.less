@@ -1,0 +1,27 @@
+@import 'details-info-list.less';
+
+:host {
+  display: block;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.bloc-collectivites-adherentes__header {
+  .details-info-header();
+}
+
+.bloc-collectivites-adherentes__content {
+  padding: var(--spacing-16);
+}
+
+.bloc-collectivites-adherentes__count {
+  color: var(--text-tertiary);
+}
+
+.bloc-collectivites-adherentes__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}

@@ -1,0 +1,14 @@
+@import 'mixins/index.less';
+
+// The overlay pane is outside of the template: it is styled from its content.
+.actee-popover:has(> .actee-anchored-popover__content--clipped) {
+  visibility: hidden;
+}
+
+.actee-anchored-popover__content {
+  .text-sd-medium();
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}

@@ -1,0 +1,13 @@
+@for (row of rows(); track row.id; let i = $index) {
+  <ng-container
+    [ngTemplateOutlet]="rowRenderer()"
+    [ngTemplateOutletContext]="{
+      row: row,
+      index: i,
+      dataIndex: null,
+      ariaRowIndex: null,
+    }"
+  />
+} @empty {
+  <ng-container [ngTemplateOutlet]="emptyRowRenderer()" />
+}

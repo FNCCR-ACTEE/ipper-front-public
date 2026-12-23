@@ -1,0 +1,21 @@
+<div class="tunnel-modal-stage">
+  <div class="tunnel-modal-halo tunnel-modal-halo--top-left" aria-hidden="true"></div>
+  <div
+    class="tunnel-modal-halo tunnel-modal-halo--bottom-right-large"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="tunnel-modal-halo tunnel-modal-halo--bottom-right-small"
+    aria-hidden="true"
+  ></div>
+
+  <main class="tunnel-modal-panel">
+    <ng-content select="ipper-tunnel-modal-header" />
+
+    <div class="tunnel-modal-content">
+      <ng-content />
+    </div>
+
+    <ng-content select="[ipperFooterTunnel], ipper-footer-tunnel" />
+  </main>
+</div>

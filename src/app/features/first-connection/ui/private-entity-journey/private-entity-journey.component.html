@@ -1,0 +1,16 @@
+@if (op()) {
+  @switch (step()) {
+    @case (1) {
+      <ipper-user-account-info />
+    }
+    @case (2) {
+      <ipper-organism-selection />
+    }
+    @case (3) {
+      <ipper-verification-droits />
+    }
+    @case (4) {
+      <ipper-pending-user />
+    }
+  }
+}

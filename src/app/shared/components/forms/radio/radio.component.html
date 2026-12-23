@@ -1,0 +1,19 @@
+<div class="radio-container">
+  @if (!isReadonly()) {
+    <input
+      class="radio"
+      type="radio"
+      [checked]="isChecked()"
+      [class.disabled]="isDisabled()"
+      [disabled]="isDisabled()"
+      [name]="name()"
+      [value]="value()"
+      (click)="handleClick()"
+      (keydown.space)="handleKeydown($event)"
+      (keydown.enter)="handleKeydown($event)"
+    />
+  }
+  <div class="label-container" [class.disabled]="isDisabled()">
+    <ng-content />
+  </div>
+</div>

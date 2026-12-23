@@ -1,0 +1,37 @@
+<div class="http-logs-container">
+  <!-- Loading state -->
+  @if (facade.httpLogsLoading()) {
+    <div class="loading-state">
+      <actee-spinner />
+      <p>Chargement des logs HTTP...</p>
+    </div>
+  }
+
+  <!-- Error state -->
+  @if (facade.httpLogsError(); as error) {
+    <div class="error-state">
+      <actee-icon name="warning-triangle" />
+      <p>Erreur lors du chargement</p>
+      <actee-button variant="primary" (clicked)="facade.reloadHttpLogs()">
+        Réessayer
+      </actee-button>
+    </div>
+  }
+
+  <!-- Empty state -->
+  @if (facade.httpLogsIsEmpty() && !facade.httpLogsLoading() && !facade.httpLogsError()) {
+    <div class="empty-state">
+      <actee-icon name="empty-table-circular-icon" />
+      <p>Aucun log HTTP trouvé</p>
+    </div>
+  }
+
+  <!-- HTTP logs list -->
+  @if (facade.hasHttpLogs() && !facade.httpLogsError()) {
+    <div class="http-logs-list">
+      @for (log of facade.httpLogs(); track log.id) {
+        <ipper-http-log-card [log]="log" />
+      }
+    </div>
+  }
+</div>

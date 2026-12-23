@@ -1,0 +1,220 @@
+@import 'mixins/index.less';
+
+.repartition-list-wrapper {
+  margin-top: var(--spacing-12);
+
+  .repartition-wrapper {
+    padding: var(--spacing-12);
+    border-radius: var(--border-radius-standard);
+    border: 1px solid var(--stroke-transparent-20);
+    background: var(--surface-table-row);
+    overflow: hidden;
+    max-height: calc(var(--size-64) - var(--size-10));
+    transition: max-height ease-in-out 0.3s;
+
+    actee-badge {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-6);
+    }
+
+    .usage-icon {
+      font-size: var(--size-16);
+    }
+
+    .usage-missing {
+      --actee-badge-color: var(--text-error);
+      border: 1px dashed var(--signal-error-50);
+    }
+
+    &:not(:last-child) {
+      margin-bottom: var(--spacing-12);
+    }
+
+    &.remaining {
+      background: var(--neutral-alpha-10);
+
+      .repartition-identite {
+        color: var(--text-tertiary);
+      }
+
+      .repartition-percent {
+        color: var(--text-disabled);
+
+        .info {
+          color: var(--text-tertiary);
+          cursor: pointer;
+        }
+      }
+    }
+
+    &.opened {
+      max-height: var(--size-320);
+      background: var(--surface-table-row-active);
+
+      .repartition-identite {
+        actee-badge {
+          max-width: 1000px;
+        }
+      }
+    }
+
+    &.hovered:not(.opened) {
+      background: var(--surface-table-row-hover);
+
+      .repartition-identite {
+        actee-badge {
+          max-width: 1000px;
+        }
+      }
+    }
+  }
+
+  .repartition {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    transition: all ease-in-out 0.3s;
+    padding: 0;
+
+    &:disabled {
+      cursor: default;
+      color: var(--text-primary);
+    }
+
+    .repartition-identite {
+      .text-md-medium();
+      color: var(--brand-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-12);
+
+      actee-badge {
+        max-width: var(--size-30);
+        white-space: nowrap;
+        overflow: hidden;
+        transition: max-width ease-out 0.3s;
+
+        actee-icon {
+          flex: 0 0 var(--size-16);
+        }
+      }
+    }
+
+    .repartition-info {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-24);
+
+      .repartition-consommation {
+        .text-sd-regular();
+        padding: 0 var(--spacing-8);
+        display: flex;
+        gap: var(--spacing-4);
+        width: var(--size-112);
+        box-sizing: content-box;
+        justify-content: end;
+        align-items: center;
+
+        actee-icon {
+          font-size: var(--size-16);
+        }
+      }
+
+      .repartition-surface {
+        .text-sd-regular();
+        display: flex;
+        gap: var(--spacing-4);
+        width: var(--size-80);
+        box-sizing: content-box;
+        justify-content: start;
+        align-items: center;
+
+        actee-icon {
+          font-size: var(--size-16);
+        }
+      }
+
+      .repartition-percent {
+        .display-md-medium();
+        width: var(--size-96);
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-12);
+        justify-content: end;
+
+        actee-icon {
+          font-size: var(--size-16);
+        }
+      }
+    }
+  }
+
+  .batiment-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-12);
+    overflow-y: auto;
+    max-height: calc(var(--size-256) + var(--size-10));
+  }
+
+  .repartition-batiment {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+
+    .batiment-occurence {
+      .text-sd-bold();
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--size-24);
+      height: var(--size-24);
+      border-radius: 50%;
+      background: var(--surface-background-empty);
+      border: 1px solid var(--stroke-medium);
+    }
+
+    .batiment-repartition {
+      .text-md-regular();
+      padding: 0 var(--spacing-12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      background: var(--surface-background-empty);
+      border-radius: var(--border-radius-standard);
+      height: calc(var(--size-30) + var(--size-4));
+    }
+
+    .batiment-percent {
+      .text-md-bold();
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-12);
+
+      .batiment-bar {
+        width: var(--size-80);
+        height: var(--size-6);
+        position: relative;
+        background: var(--surface-background-slight);
+        border-radius: var(--border-radius-small);
+
+        .percent {
+          position: absolute;
+          background: var(--brand-primary);
+          height: var(--size-6);
+          border-radius: var(--border-radius-small);
+          left: 0;
+          top: 0;
+        }
+      }
+    }
+  }
+}

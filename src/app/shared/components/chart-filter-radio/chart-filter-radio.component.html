@@ -1,0 +1,11 @@
+<button (click)="handleClick()" [class.selected]="selected()">
+  <div class="chart-radio-label">
+    <div class="radio-color" [style.background]="color()"></div>
+    <ng-content />
+  </div>
+  <div class="chart-radio" [class.selected]="selected()">
+    @if (selected()) {
+      <actee-icon name="checkmark" />
+    }
+  </div>
+</button>

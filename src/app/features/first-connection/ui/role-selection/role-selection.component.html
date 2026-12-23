@@ -1,0 +1,146 @@
+<div class="pending-content">
+  <div class="title">
+    <p class="role-selection__header">
+      <span class="role-selection__org-identity">
+        <span class="role-selection__org-name">{{ op()?.nom }}</span> :
+        <span class="role-selection__org-siren">SIREN {{ proconnectSiren() }}</span>
+      </span>
+      <actee-badge color="var(--main-accent-plus-55)"
+        >Récupéré via ProConnect</actee-badge
+      >
+    </p>
+
+    <h1>Votre rôle pour {{ op()?.nom }}</h1>
+    <p class="subtitle">
+      Ce choix définit ce que vous pourrez faire dans IPPER. Il pourra être modifié par un
+      administrateur de votre organisme ou via le support.
+    </p>
+  </div>
+
+  <div class="role-selection-group">
+    <div class="role-selection">
+      <p class="role-selection__label" id="role-selection-label">
+        Veuillez sélectionner le rôle qui correspond à votre utilisation d'IPPER pour
+        {{ op()?.nom }} ?<span class="role-selection__required">*</span>
+      </p>
+
+      <div
+        class="role-selection__cards"
+        role="radiogroup"
+        aria-labelledby="role-selection-label"
+      >
+        <actee-button-card
+          class="role-card"
+          topAligned
+          role="radio"
+          [attr.aria-checked]="selectedRole() === USER_ROLE.USER"
+          [active]="selectedRole() === USER_ROLE.USER"
+          (clicked)="onSelectRole(USER_ROLE.USER)"
+          ariaLabel="Membre"
+        >
+          <actee-icon class="role-card__icon" name="cdm" aria-hidden="true" />
+          <span class="role-card__heading">
+            <span class="role-card__title">Membre</span>
+            <span class="role-card__tagline"
+              >Je travaille sur les données de mon organisme</span
+            >
+          </span>
+          <div slot="acteeDescription" class="role-card__body">
+            <ul class="role-card__permissions">
+              @for (permission of permissions(); track permission.label) {
+                <li
+                  class="role-card__permission"
+                  [class.role-card__permission--denied]="
+                    !isAllowed(permission, USER_ROLE.USER)
+                  "
+                >
+                  <span
+                    class="role-card__permission-badge"
+                    [class.role-card__permission-badge--denied]="
+                      !isAllowed(permission, USER_ROLE.USER)
+                    "
+                  >
+                    <actee-icon
+                      [name]="
+                        isAllowed(permission, USER_ROLE.USER) ? 'checkmark' : 'close'
+                      "
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span>{{ permission.label }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </actee-button-card>
+
+        <actee-button-card
+          class="role-card"
+          topAligned
+          role="radio"
+          [attr.aria-checked]="selectedRole() === USER_ROLE.ADMIN"
+          [active]="selectedRole() === USER_ROLE.ADMIN"
+          (clicked)="onSelectRole(USER_ROLE.ADMIN)"
+          ariaLabel="Administrateur"
+        >
+          <actee-icon class="role-card__icon" name="admin" aria-hidden="true" />
+          <span class="role-card__heading">
+            <span class="role-card__title">Administrateur</span>
+            <span class="role-card__tagline"
+              >Je pilote la plateforme IPPER pour mon organisme</span
+            >
+          </span>
+          <div slot="acteeDescription" class="role-card__body">
+            <ul class="role-card__permissions">
+              @for (permission of permissions(); track permission.label) {
+                <li
+                  class="role-card__permission"
+                  [class.role-card__permission--denied]="
+                    !isAllowed(permission, USER_ROLE.ADMIN)
+                  "
+                >
+                  <span
+                    class="role-card__permission-badge"
+                    [class.role-card__permission-badge--denied]="
+                      !isAllowed(permission, USER_ROLE.ADMIN)
+                    "
+                  >
+                    <actee-icon
+                      [name]="
+                        isAllowed(permission, USER_ROLE.ADMIN) ? 'checkmark' : 'close'
+                      "
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span>{{ permission.label }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </actee-button-card>
+      </div>
+
+      @if (selectedRole() === USER_ROLE.ADMIN) {
+        <actee-infobox
+          class="first-connect__warning role-selection__warning"
+          type="warning"
+          aria-live="polite"
+        >
+          <actee-icon slot="actee-infobox-icon" name="info-outline" aria-hidden="true" />
+          <span slot="actee-infobox-content">
+            En choisissant ce rôle, je déclare en toute bonne foi être légitime et
+            habilité par ma collectivité à exercer ces responsabilités.
+          </span>
+        </actee-infobox>
+      }
+
+      <p class="role-selection__legend">
+        Les champs marqués d’un<span class="role-selection__required">*</span>sont requis.
+      </p>
+    </div>
+
+    @if (!hasChildren()) {
+      <ipper-cgu-opt-in />
+    }
+  </div>
+</div>

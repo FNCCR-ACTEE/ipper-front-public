@@ -1,0 +1,26 @@
+<div
+  class="historique-annee-card"
+  role="region"
+  [attr.aria-label]="'Historique éclairage public année ' + consommation()?.annee"
+>
+  <div class="historique-annee-card__header">
+    <h3 class="historique-annee-card__year">
+      <actee-icon name="calendar" />
+      <span>{{ consommation()?.annee }}</span>
+    </h3>
+    <actee-button
+      [disabled]="!canWrite()"
+      [acteeTooltip]="NO_PERMISSION_MESSAGE"
+      [acteeTooltipDisabled]="canWrite()"
+      (clicked)="openEditConsoModal(consommation()?.id)"
+      variant="secondary"
+      size="medium"
+    >
+      Modifier
+      <actee-icon name="edit" />
+    </actee-button>
+  </div>
+  <div class="historique-annee-card__body">
+    <ipper-eclairage-public-historique-consommation [consommation]="consommation()" />
+  </div>
+</div>

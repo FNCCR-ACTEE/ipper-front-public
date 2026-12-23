@@ -1,0 +1,117 @@
+.actee-checkbox {
+  display: flex;
+  gap: var(--spacing-10);
+
+  input[type='checkbox'] {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+    font: inherit;
+    width: var(--size-18);
+    height: var(--size-18);
+    border: 1px solid var(--stroke-strong);
+    border-radius: var(--spacing-4);
+    display: grid;
+    place-content: center;
+    box-shadow: var(--shadow-neutral);
+    position: relative;
+
+    &:focus-visible:not(:disabled) {
+      outline: 1px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+
+    &:hover:not(:disabled) {
+      box-shadow: var(--shadow-hover);
+    }
+
+    &:checked {
+      &::before {
+        transform: scale(1);
+        background-color: var(--surface-button-primary);
+      }
+
+      &::after {
+        content: '';
+        mask-image: url('/assets/svg/checkbox-checkmark.svg');
+        background-color: var(--surface-background-empty);
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        width: var(--size-18);
+        height: var(--size-18);
+        display: block;
+        position: absolute;
+        top: 3px;
+        left: 2px;
+      }
+    }
+
+    &:disabled {
+      border: 1px solid var(--stroke-transparent-10);
+      box-shadow: none;
+
+      &::before {
+        background-color: var(--surface-button-primary-disabled);
+      }
+
+      &:checked {
+        border: none;
+      }
+    }
+
+    &::before {
+      content: '';
+      width: var(--size-18);
+      height: var(--size-18);
+      border-radius: 4px;
+      transform: scale(0.9);
+      transition: 0.2s transform ease-in-out;
+      background-color: var(--surface-background-empty);
+    }
+
+    &:indeterminate {
+      &:disabled {
+        border: 1px solid var(--stroke-transparent-10);
+        box-shadow: none;
+
+        &::before {
+          background-color: var(--surface-button-primary-disabled);
+        }
+      }
+
+      &::before {
+        transform: scale(1);
+        background-color: var(--surface-button-primary);
+      }
+
+      &::after {
+        content: '';
+        mask-image: url('/assets/svg/checkbox-indeterminate.svg');
+        background-color: var(--surface-background-empty);
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        width: var(--size-18);
+        height: var(--size-18);
+        display: block;
+        position: absolute;
+        top: 7px;
+        left: 3px;
+      }
+    }
+  }
+
+  &__label-container {
+    padding-top: 1px;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  input[type='checkbox']:disabled ~ &__label-container {
+    .actee-field-label__label,
+    .actee-field-label__description {
+      color: var(--text-disabled);
+    }
+  }
+}

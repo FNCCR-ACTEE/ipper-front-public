@@ -1,0 +1,22 @@
+<actee-form-field>
+  <actee-checkbox class="cgu-opt-in" [formField]="form" [checkboxId]="checkboxId">
+    <actee-field-label
+      required
+      label="J'ai lu et j'accepte les conditions générales"
+      [inputId]="checkboxId"
+    >
+      <span acteeFieldDescription>
+        J'ai pris connaissance des
+        <a
+          class="cgu-opt-in__link"
+          routerLink="/legal/cgu"
+          target="_blank"
+          rel="noopener"
+          aria-label="Conditions Générales d'Utilisation (ouvre un nouvel onglet)"
+          >Conditions Générales d'Utilisation</a
+        >
+        de la plateforme IPPER et je les accepte expressément et sans réserve.
+      </span>
+    </actee-field-label>
+  </actee-checkbox>
+</actee-form-field>

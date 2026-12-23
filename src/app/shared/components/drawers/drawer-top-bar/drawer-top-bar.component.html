@@ -1,0 +1,22 @@
+<div class="actee-drawer-top-bar__start">
+  <div class="actee-drawer-title">
+    <ng-content select="[acteeDrawerTitle]" />
+  </div>
+  <ng-content select="actee-tabs-bar" />
+</div>
+
+<div class="actee-drawer-top-bar__end">
+  <ng-content select="[drawerTopBarEnd]" />
+  <div class="actee-drawer-top-bar__separator"></div>
+  @if (showCloseButton()) {
+    <actee-button
+      variant="tertiary"
+      size="small"
+      [color]="color() === 'dark' ? 'contrast' : 'default'"
+      (clicked)="closeClick.emit()"
+    >
+      Fermer
+      <actee-icon name="close" />
+    </actee-button>
+  }
+</div>

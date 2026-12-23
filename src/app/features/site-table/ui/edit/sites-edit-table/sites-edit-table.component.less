@@ -1,0 +1,184 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--icon-outstanding);
+  border-radius: var(--border-radius-medium);
+  margin: var(--spacing-8);
+  overflow: auto;
+}
+
+.sites-edit-table__datatable {
+  flex: 1 1 0;
+  min-height: 0;
+
+  // Unités obligatoires : ces valeurs entrent dans des `calc()` de la data-table.
+  --actee-data-table-row-gap: 0px;
+  --actee-data-table-row-radius: 0px;
+}
+
+.sites-edit-table__header-label {
+  white-space: nowrap;
+}
+
+.sites-edit-table__header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin-left: var(--spacing-8);
+}
+
+.sort-icon {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.sort-icon:focus-visible {
+  outline: 2px solid var(--main-accent-base);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.selection-cell {
+  actee-checkbox {
+    justify-content: center;
+    gap: 0;
+  }
+}
+
+td:has(ipper-text-cell, ipper-select-cell, ipper-adresse-edit-cell):is(
+    :hover,
+    :focus-within
+  ) {
+  --actee-data-table-cell-bg: var(--surface-background-slight-main);
+  --actee-data-table-cell-bg-hover: var(--surface-background-slight-main);
+}
+
+// Cellules non modifiables : hachures diagonales sur toute la cellule.
+// `background-image` se superpose au `background-color` géré par la data-table.
+td:has(> ipper-readonly-cell) {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 var(--size-12),
+    var(--neutral-90) var(--size-12) calc(var(--size-12) + 1px)
+  );
+}
+
+.sites-edit-table__header-icon {
+  color: var(--text-secondary);
+}
+
+.sites-edit-table__nom-cell {
+  min-width: var(--size-320);
+}
+
+@selection-width: var(--size-36);
+@verified-width: var(--size-40);
+
+.sticky-column(@left) {
+  position: sticky;
+  left: @left;
+  z-index: 1;
+
+  &:is(th) {
+    z-index: 2;
+  }
+}
+
+.fixed-width(@width) {
+  box-sizing: border-box;
+  width: @width;
+  min-width: @width;
+  max-width: @width;
+  padding: 0;
+}
+
+.sites-edit-table__th--selection,
+.selection-cell {
+  .sticky-column(0);
+  .fixed-width(@selection-width);
+}
+
+.sites-edit-table__th--verified,
+.valid-site {
+  .sticky-column(@selection-width);
+  .fixed-width(@verified-width);
+}
+
+.sites-edit-table__th--selection,
+.sites-edit-table__th--verified {
+  .actee-data-table__header-cell {
+    justify-content: center;
+  }
+}
+
+.sites-edit-table__th--nom,
+.sites-edit-table__nom-cell {
+  .sticky-column(calc(@selection-width + @verified-width));
+}
+
+.sites-edit-table__nom {
+  .text-md-medium();
+  display: flex;
+  align-items: center;
+  gap: var(--size-4);
+  min-width: 0;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  &--sub-row {
+    .text-md-regular();
+
+    i {
+      margin-right: var(--spacing-12);
+
+      &::before {
+        width: var(--spacing-16);
+        height: var(--spacing-16);
+        color: var(--text-tertiary);
+      }
+    }
+  }
+}
+
+.sites-edit-table__nom-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.sites-edit-table__readonly-number {
+  justify-content: flex-end;
+}
+
+.sites-edit-table__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  height: calc(var(--content-height) - var(--size-192));
+
+  img {
+    height: var(--size-192);
+    margin-bottom: var(--spacing-64);
+  }
+
+  h2 {
+    .text-xl-bold();
+    color: var(--text-primary);
+  }
+
+  p {
+    .text-md-regular();
+    margin-top: var(--spacing-24);
+    max-width: var(--size-384);
+    text-align: center;
+  }
+}

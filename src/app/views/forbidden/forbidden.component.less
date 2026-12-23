@@ -1,0 +1,33 @@
+@import 'mixins/index.less';
+
+.forbidden-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  height: 100vh;
+  background: var(--surface-background-slight);
+
+  .forbidden-content {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    img {
+      width: 85px;
+    }
+
+    h1 {
+      .text-lg-bold();
+      margin-top: var(--spacing-48);
+      color: var(--text-primary);
+    }
+
+    p {
+      .text-md-regular();
+      margin: var(--spacing-24) 0;
+    }
+  }
+}

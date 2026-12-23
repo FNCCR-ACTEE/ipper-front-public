@@ -1,0 +1,143 @@
+@import 'mixins/index.less';
+
+@illustration-height: 352px;
+@illustration-card-scale: 0.8;
+@stacked-layout-max-width: 1399px;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.mon-profil__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.mon-profil__avatar {
+  .display-xs-bold();
+  display: flex;
+  flex: 0 0 var(--size-40);
+  align-items: center;
+  justify-content: center;
+  height: var(--size-40);
+  border-radius: 50%;
+  background: var(--other-lavender-alpha-60);
+  color: var(--icon-primary);
+
+  &--admin {
+    background: var(--other-coral-alpha-60);
+  }
+}
+
+.mon-profil__identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
+.mon-profil__name {
+  .display-sm-bold();
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.mon-profil__last-login {
+  .text-md-regular();
+  margin: 0;
+  color: var(--text-tertiary);
+
+  strong {
+    .text-md-bold();
+  }
+}
+
+.mon-profil__layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-24);
+  align-items: flex-start;
+}
+
+.mon-profil__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  min-width: 0;
+
+  &--left {
+    flex: 0 1 var(--size-384);
+  }
+
+  &--right {
+    flex: 1 1 var(--size-400);
+  }
+}
+
+.mon-profil__card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+
+  h4 {
+    margin: 0;
+  }
+}
+
+.mon-profil__support-link {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.mon-profil__illustration {
+  position: relative;
+  height: @illustration-height;
+  border-radius: var(--border-radius-large);
+  border: 1px solid var(--stroke-standard);
+  background-color: var(--surface-table-row);
+  background-image: url('/images/users-background.svg');
+  overflow: hidden;
+}
+
+.mon-profil__illustration-card {
+  position: absolute;
+  width: calc(var(--size-320) + var(--size-40));
+  height: fit-content;
+  overflow: hidden;
+  zoom: @illustration-card-scale;
+
+  &--back {
+    left: 33%;
+    top: 5%;
+    transform: rotate(5.5deg);
+    z-index: 2;
+  }
+
+  &--front {
+    left: 0%;
+    top: 40%;
+    transform: rotate(-4.5deg);
+    z-index: 1;
+  }
+}
+
+@media (max-width: @stacked-layout-max-width) {
+  .mon-profil__layout {
+    flex-direction: column;
+  }
+
+  .mon-profil__col {
+    &--left,
+    &--right {
+      flex: 1 1 100%;
+      width: 100%;
+    }
+  }
+
+  .mon-profil__illustration {
+    display: none;
+  }
+}

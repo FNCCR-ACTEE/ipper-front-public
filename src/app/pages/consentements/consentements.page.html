@@ -1,0 +1,21 @@
+<ipper-page-header>
+  <div class="header-content-inner">
+    <div>Partage et gestion de vos données de consommation éléctriques</div>
+
+    <div class="creation-site-close">
+      <actee-button (clicked)="leavePage()" variant="tertiary" size="medium">
+        Quitter sans enregistrer
+        <actee-icon name="close" />
+      </actee-button>
+    </div>
+  </div>
+</ipper-page-header>
+
+<div class="consentements-layout">
+  <div class="consentements-layout__scroll">
+    <ipper-consentements-content />
+  </div>
+  <ipper-consentements-footer />
+</div>
+
+<router-outlet />

@@ -1,0 +1,124 @@
+<div class="pdl-filter-bar">
+  <div class="pdl-filter-bar__filters">
+    @for (filter of filters; track filter.key) {
+      @let isOpen = openFilter() === filter.key;
+      @let selection = activeFilters()[filter.key];
+      <div class="pdl-filter-bar__control">
+        <button
+          acteeButton
+          type="button"
+          variant="secondary"
+          aria-haspopup="listbox"
+          [active]="isOpen"
+          [attr.aria-expanded]="isOpen"
+          (click)="toggle(filter.key)"
+        >
+          <span>{{ filter.label }}</span>
+          @if (selection.length > 0) {
+            <actee-badge color="var(--signal-warning-60)">{{
+              selection.length
+            }}</actee-badge>
+          }
+          <actee-icon name="chevron-down" aria-hidden="true" />
+        </button>
+
+        @if (isOpen) {
+          <actee-listbox
+            class="pdl-filter-bar__panel"
+            multiple
+            role="listbox"
+            [attr.aria-label]="filter.label"
+            [maxHeight]="270"
+            [value]="selection"
+            (valueChange)="onSelectionChange(filter.key, $event)"
+          >
+            <div slot="acteeListboxHeader" class="pdl-filter-bar__header">
+              <p class="pdl-filter-bar__title">{{ filter.label }}</p>
+              <button
+                acteeLink
+                type="button"
+                variant="tertiary"
+                [disabled]="selection.length === 0"
+                (click)="clear(filter.key)"
+              >
+                Tout effacer
+              </button>
+              <div class="pdl-filter-bar__separator"></div>
+            </div>
+            @if (filter.key === 'typeEnergie') {
+              @for (option of energyOptions(); track option.value) {
+                <button
+                  type="button"
+                  acteeListboxItem
+                  role="option"
+                  aria-selected="false"
+                  [value]="option.value"
+                >
+                  <span class="pdl-filter-bar__option">
+                    <span class="pdl-filter-bar__option-label">{{ option.label }}</span>
+                    <actee-icon-energy [name]="option.iconName" />
+                  </span>
+                </button>
+              }
+            } @else {
+              @for (option of typeRattachementOptions(); track option.value) {
+                <button
+                  type="button"
+                  acteeListboxItem
+                  role="option"
+                  aria-selected="false"
+                  [value]="option.value"
+                >
+                  <span class="pdl-filter-bar__option">
+                    <span class="pdl-filter-bar__option-label">{{ option.label }}</span>
+                    <span
+                      class="pdl-filter-bar__option-icon"
+                      [style.background]="option.color"
+                    >
+                      <actee-icon [name]="option.iconName" aria-hidden="true" />
+                    </span>
+                  </span>
+                </button>
+              }
+            }
+          </actee-listbox>
+        }
+      </div>
+    }
+  </div>
+
+  <span class="pdl-filter-bar__results" role="status">
+    {{ resultsCount() }} {{ resultsCount() > 1 ? 'résultats' : 'résultat' }}
+  </span>
+
+  <button
+    acteeLink
+    type="button"
+    class="pdl-filter-bar__action"
+    [disabled]="!hasActiveFilters()"
+    (click)="clearAll()"
+  >
+    <actee-icon name="refresh" aria-hidden="true" />
+    Tout effacer
+  </button>
+
+  @if (canSaveView()) {
+    <button acteeLink type="button" class="pdl-filter-bar__action" (click)="saveView()">
+      <actee-icon name="save" aria-hidden="true" />
+      Sauvegarder la vue
+    </button>
+  }
+
+  <button
+    acteeButton
+    type="button"
+    class="pdl-filter-bar__close"
+    variant="tertiary"
+    size="small"
+    iconOnly
+    aria-label="Masquer les filtres"
+    (click)="close()"
+  >
+    <actee-icon name="close" aria-hidden="true" />
+  </button>
+</div>

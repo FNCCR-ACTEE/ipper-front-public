@@ -1,0 +1,81 @@
+# Dependencies
+node_modules
+npm-debug.log
+npm-debug.log.*
+yarn-error.log
+
+# Build artifacts
+dist
+.angular
+.cache
+*.tgz
+
+# Development files
+.git
+.gitignore
+.gitattributes
+README.md
+CHANGELOG.md
+CONTRIBUTING.md
+LICENSE
+*.md
+
+# IDE and editor files
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage
+.nyc_output
+*.lcov
+test-results
+reports/
+e2e/
+*.spec.ts
+karma.conf.js
+
+# CI/CD
+.github
+Jenkinsfile
+azure-pipelines.yml
+
+# Documentation
+docs/
+*.md
+documentation/
+
+# Environment files (should be injected at runtime)
+.env
+.env.*
+!.env.example
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+*.log
+
+# Docker files (not needed in build context)
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Linting and formatting
+.eslintrc*
+.prettierrc*
+.stylelintrc*
+.editorconfig
+.browserslistrc
+
+# Other unnecessary files
+*.orig
+*.rej
+*.bak
+.husky/
+lint-staged.config*

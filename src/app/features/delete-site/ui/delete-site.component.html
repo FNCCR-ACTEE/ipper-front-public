@@ -1,0 +1,15 @@
+@switch (currentStep()) {
+  @case (1) {
+    <ipper-delete-site-reason />
+  }
+  @case (2) {
+    @if (sitePdlsLength() > 0) {
+      <ipper-delete-site-pdls />
+    } @else {
+      <ipper-delete-site-confirmation />
+    }
+  }
+  @case (3) {
+    <ipper-delete-site-confirmation />
+  }
+}

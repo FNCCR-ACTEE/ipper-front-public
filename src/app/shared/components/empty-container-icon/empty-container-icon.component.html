@@ -1,0 +1,81 @@
+<div class="empty-icon-container">
+  <svg
+    width="138"
+    height="138"
+    viewBox="0 0 138 138"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <mask id="outer-frame-mask">
+        <rect x="0" y="0" width="138" height="138" fill="white" />
+        <circle cx="39.79" cy="7" r="6.49" fill="black" />
+        <circle cx="98.21" cy="7" r="6.49" fill="black" />
+        <circle cx="39.79" cy="131" r="6.49" fill="black" />
+        <circle cx="98.21" cy="131" r="6.49" fill="black" />
+        <circle cx="7" cy="39.79" r="6.49" fill="black" />
+        <circle cx="7" cy="98.21" r="6.49" fill="black" />
+        <circle cx="131" cy="39.79" r="6.49" fill="black" />
+        <circle cx="131" cy="98.21" r="6.49" fill="black" />
+      </mask>
+      <mask id="inner-frame-mask">
+        <rect x="0" y="0" width="138" height="138" fill="white" />
+        <circle cx="53" cy="31" r="4" fill="black" />
+        <circle cx="85" cy="31" r="4" fill="black" />
+        <circle cx="31" cy="52.75" r="4" fill="black" />
+        <circle cx="31" cy="84.75" r="4" fill="black" />
+        <circle cx="53" cy="107" r="4" fill="black" />
+        <circle cx="85" cy="107" r="4" fill="black" />
+        <circle cx="107" cy="52.75" r="4" fill="black" />
+        <circle cx="107" cy="84.75" r="4" fill="black" />
+      </mask>
+    </defs>
+    <!-- Cadre extérieur -->
+    <rect
+      x="7"
+      y="7"
+      width="124"
+      height="124"
+      rx="15.711"
+      ry="15.711"
+      fill="none"
+      class="frame-stroke"
+      stroke-width="1"
+      mask="url(#outer-frame-mask)"
+    />
+    <!-- Points cadre extérieur -->
+    <circle cx="39.79" cy="7" r="3.247" class="frame-fill" />
+    <circle cx="98.21" cy="7" r="3.247" class="frame-fill" />
+    <circle cx="39.79" cy="131" r="3.247" class="frame-fill" />
+    <circle cx="98.21" cy="131" r="3.247" class="frame-fill" />
+    <circle cx="7" cy="39.79" r="3.247" class="frame-fill" />
+    <circle cx="7" cy="98.21" r="3.247" class="frame-fill" />
+    <circle cx="131" cy="39.79" r="3.247" class="frame-fill" />
+    <circle cx="131" cy="98.21" r="3.247" class="frame-fill" />
+    <!-- Cadre intérieur -->
+    <rect
+      x="31"
+      y="31"
+      width="76"
+      height="76"
+      rx="9.708"
+      ry="9.708"
+      fill="none"
+      class="frame-stroke"
+      stroke-width="1"
+      mask="url(#inner-frame-mask)"
+    />
+    <!-- Points cadre intérieur -->
+    <circle cx="53" cy="31" r="2" class="frame-fill" />
+    <circle cx="85" cy="31" r="2" class="frame-fill" />
+    <circle cx="31" cy="52.75" r="2" class="frame-fill" />
+    <circle cx="31" cy="84.75" r="2" class="frame-fill" />
+    <circle cx="53" cy="107" r="2" class="frame-fill" />
+    <circle cx="85" cy="107" r="2" class="frame-fill" />
+    <circle cx="107" cy="52.75" r="2" class="frame-fill" />
+    <circle cx="107" cy="84.75" r="2" class="frame-fill" />
+  </svg>
+  <div class="icon-wrapper">
+    <ng-content select="actee-icon" />
+  </div>
+</div>

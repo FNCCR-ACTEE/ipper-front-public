@@ -1,0 +1,54 @@
+<footer class="consentements-footer">
+  <div class="consentements-footer__legal">
+    <h2 class="consentements-footer__title">Autorisation de collecte</h2>
+    <p class="consentements-footer__text">
+      En validant le partage, vous autorisez IPPER à collecter, stocker et traiter ces
+      données à des fins d’analyse énergétique. L’autorisation est valable 3 ans,
+      renouvelable, et vous pouvez la retirer à tout moment depuis votre espace membre ou
+      en écrivant à
+      <a class="consentements-footer__mailto" href="mailto:contact@ipper.fr"
+        >contact@ipper.fr</a
+      >.
+    </p>
+  </div>
+
+  <form class="consentements-footer__form" novalidate (submit)="onSubmit($event)">
+    <div class="consentements-footer__fields">
+      <actee-checkbox [formField]="form.declareHolder">
+        <span class="consentements-footer__checkbox-label">
+          Je déclare être le
+          <strong class="consentements-footer__strong"
+            >titulaire, ou mandataire, du contrat d’électricité</strong
+          >
+          et j’accepte que mes données soient utilisées conformément aux
+          <button
+            type="button"
+            class="consentements-footer__link"
+            (click)="scrollToConditions($event)"
+          >
+            conditions ci-dessus.
+          </button>
+        </span>
+      </actee-checkbox>
+
+      <actee-checkbox [formField]="form.authorizeScope">
+        <span class="consentements-footer__checkbox-label">
+          J’autorise la collecte de données selon le
+          <strong class="consentements-footer__strong"
+            >périmètre défini ci-dessus.</strong
+          >
+        </span>
+      </actee-checkbox>
+    </div>
+
+    <actee-button
+      variant="primary"
+      size="medium"
+      [submit]="true"
+      [disabled]="form().invalid()"
+      ariaLabel="Valider l’autorisation de collecte"
+    >
+      Valider l’autorisation de collecte
+    </actee-button>
+  </form>
+</footer>

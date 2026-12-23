@@ -1,0 +1,198 @@
+<div class="hpe-form">
+  <p class="hpe-instruction">
+    Sélectionnez le niveau de performance énergétique de ce bâtiment :
+  </p>
+
+  <div
+    class="hpe-cards"
+    [class.hpe-cards--stacked]="stackedCards()"
+    role="radiogroup"
+    aria-label="Niveau de performance énergétique"
+  >
+    <actee-button-card
+      role="radio"
+      [attr.aria-checked]="niveauHpe() === NiveauHpe.NonAtteint"
+      [active]="niveauHpe() === NiveauHpe.NonAtteint"
+      (clicked)="selectNiveau(NiveauHpe.NonAtteint)"
+      [ariaLabel]="NIVEAU_HPE_LABELS[NiveauHpe.NonAtteint]"
+    >
+      <ipper-batiment-hpe-icon slot="acteeIcon" [niveau]="NiveauHpe.NonAtteint" />
+      <span class="card-title">{{
+        NIVEAU_HPE_LABELS[NiveauHpe.NonAtteint] | capitalize
+      }}</span>
+      <p slot="acteeDescription">
+        Ce bâtiment n’est pas performant et aucun audit ou rénovation thermique n'ont été
+        réalisés ou planifiés. Concerne généralement les bâtiments construits avant 2013.
+      </p>
+    </actee-button-card>
+
+    <actee-button-card
+      role="radio"
+      [attr.aria-checked]="niveauHpe() === NiveauHpe.EnCours"
+      [active]="niveauHpe() === NiveauHpe.EnCours"
+      (clicked)="selectNiveau(NiveauHpe.EnCours)"
+      [ariaLabel]="NIVEAU_HPE_LABELS[NiveauHpe.EnCours]"
+    >
+      <ipper-batiment-hpe-icon slot="acteeIcon" [niveau]="NiveauHpe.EnCours" />
+      <span class="card-title">{{
+        NIVEAU_HPE_LABELS[NiveauHpe.EnCours] | capitalize
+      }}</span>
+      <p slot="acteeDescription">
+        Un audit énergétique a été réalisé et/ou des travaux sont planifiés pour améliorer
+        la performance. Concerne généralement les bâtiments construits avant 2013.
+      </p>
+    </actee-button-card>
+
+    <actee-button-card
+      role="radio"
+      [attr.aria-checked]="niveauHpe() === NiveauHpe.Atteint"
+      [active]="niveauHpe() === NiveauHpe.Atteint"
+      (clicked)="selectNiveau(NiveauHpe.Atteint)"
+      [ariaLabel]="NIVEAU_HPE_LABELS[NiveauHpe.Atteint]"
+    >
+      <ipper-batiment-hpe-icon slot="acteeIcon" [niveau]="NiveauHpe.Atteint" />
+      <span class="card-title">{{
+        NIVEAU_HPE_LABELS[NiveauHpe.Atteint] | capitalize
+      }}</span>
+      <p slot="acteeDescription">
+        Ce bâtiment respecte le standard RT 2012 (construit après 2013 ou rénové selon les
+        exigences RT 2012 ou niveau équivalent).
+      </p>
+    </actee-button-card>
+  </div>
+
+  <div class="hpe-fields-container">
+    @if (niveauHpe() === NiveauHpe.EnCours) {
+      <div class="hpe-fields hpe-fields--en-cours">
+        <actee-form-field>
+          <actee-field-label label="Référence de l'audit" />
+          <actee-input
+            [formField]="niveauHpeEnCoursField().referenceAudit"
+            type="text"
+            placeholder="N° de référence"
+          />
+          @let referenceAuditField = niveauHpeEnCoursField().referenceAudit();
+          @if (referenceAuditField.dirty() && referenceAuditField.errors().length > 0) {
+            <actee-error-message>
+              {{ referenceAuditField.errors()[0].message }}
+            </actee-error-message>
+          }
+        </actee-form-field>
+
+        <actee-form-field>
+          <actee-field-label label="Date de réalisation de l'audit" />
+          <actee-input-datepicker
+            [formField]="niveauHpeEnCoursField().dateRealisationAudit"
+            [maxDate]="today"
+          />
+          @let dateRealisationAuditField = niveauHpeEnCoursField().dateRealisationAudit();
+          @if (
+            dateRealisationAuditField.dirty() &&
+            dateRealisationAuditField.errors().length > 0
+          ) {
+            @let dateRealisationAuditErrors = dateRealisationAuditField.errors();
+            @if (
+              hasError(dateRealisationAuditErrors, INPUT_DATEPICKER_INVALID_FORMAT_ERROR)
+            ) {
+              <actee-error-message>
+                {{ 'ER_014' | errorMessage }}
+              </actee-error-message>
+            } @else if (
+              hasError(dateRealisationAuditErrors, INPUT_DATEPICKER_INVALID_DATE_ERROR)
+            ) {
+              <actee-error-message>
+                {{ 'ER_022' | errorMessage }}
+              </actee-error-message>
+            } @else {
+              <actee-error-message>
+                {{ dateRealisationAuditErrors[0].message }}
+              </actee-error-message>
+            }
+          }
+        </actee-form-field>
+
+        <actee-form-field>
+          <actee-field-label label="Date prévue d'amélioration de performance">
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip="Date à laquelle des travaux seront planifiés pour améliorer la performance énergétique du bâtiment"
+            />
+          </actee-field-label>
+          <actee-input-datepicker
+            [formField]="niveauHpeEnCoursField().dateEnvisageeAtteinteHpe"
+            [minDate]="dateRealisationAuditMin()"
+          />
+          @let dateEnvisageeAtteinteHpeField =
+            niveauHpeEnCoursField().dateEnvisageeAtteinteHpe();
+          @if (
+            dateEnvisageeAtteinteHpeField.dirty() &&
+            dateEnvisageeAtteinteHpeField.errors().length > 0
+          ) {
+            @let dateEnvisageeAtteinteHpeErrors = dateEnvisageeAtteinteHpeField.errors();
+            @if (
+              hasError(
+                dateEnvisageeAtteinteHpeErrors,
+                INPUT_DATEPICKER_INVALID_FORMAT_ERROR
+              )
+            ) {
+              <actee-error-message>
+                {{ 'ER_014' | errorMessage }}
+              </actee-error-message>
+            } @else if (
+              hasError(
+                dateEnvisageeAtteinteHpeErrors,
+                INPUT_DATEPICKER_INVALID_DATE_ERROR
+              )
+            ) {
+              <actee-error-message>
+                {{ 'ER_022' | errorMessage }}
+              </actee-error-message>
+            } @else {
+              <actee-error-message>
+                {{ dateEnvisageeAtteinteHpeErrors[0].message }}
+              </actee-error-message>
+            }
+          }
+        </actee-form-field>
+      </div>
+    }
+
+    @if (niveauHpe() === NiveauHpe.Atteint) {
+      <div class="hpe-fields hpe-fields--atteint">
+        <actee-form-field>
+          <actee-field-label label="Date à laquelle le bâtiment a été performant">
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip="Date à laquelle des travaux ont été réalisés pour améliorer la performance énergétique du bâtiment"
+            />
+          </actee-field-label>
+          <actee-input-datepicker
+            [formField]="niveauHpeAtteintField().dateAtteinteHpe"
+            [maxDate]="today"
+          />
+          @let dateAtteinteHpeField = niveauHpeAtteintField().dateAtteinteHpe();
+          @if (dateAtteinteHpeField.dirty() && dateAtteinteHpeField.errors().length > 0) {
+            @let dateAtteinteHpeErrors = dateAtteinteHpeField.errors();
+            @if (hasError(dateAtteinteHpeErrors, INPUT_DATEPICKER_INVALID_FORMAT_ERROR)) {
+              <actee-error-message>
+                {{ 'ER_014' | errorMessage }}
+              </actee-error-message>
+            } @else if (
+              hasError(dateAtteinteHpeErrors, INPUT_DATEPICKER_INVALID_DATE_ERROR)
+            ) {
+              <actee-error-message>
+                {{ 'ER_022' | errorMessage }}
+              </actee-error-message>
+            } @else {
+              <actee-error-message>
+                {{ dateAtteinteHpeErrors[0].message }}
+              </actee-error-message>
+            }
+          }
+        </actee-form-field>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,19 @@
+@import 'mixins/index.less';
+
+.pdl-orphan-banner {
+  margin: var(--spacing-24);
+}
+
+.pdl-orphan-banner:has(+ ipper-bandeau-consentement:not([hidden])) {
+  margin-bottom: 0;
+}
+
+.pdl-details-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+ipper-bandeau-consentement {
+  margin: var(--spacing-24) var(--spacing-24) 0;
+}

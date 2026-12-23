@@ -1,0 +1,307 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--surface-background-empty);
+}
+
+:host:has(.acces-distants__empty) {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(var(--content-height) - 56px);
+
+  .acces-distants {
+    flex: 1;
+  }
+}
+
+.acces-distants {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-24) var(--spacing-24) var(--spacing-16);
+}
+
+.acces-distants__empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  margin: 0 calc(var(--spacing-24) * -1) calc(var(--spacing-16) * -1);
+  padding: var(--spacing-48) var(--spacing-24);
+  background: linear-gradient(
+    115deg,
+    var(--other-alpha-20-coral-alpha-20, rgba(234, 131, 64, 0.12)) -1.69%,
+    var(--surface-background-empty, rgba(255, 255, 255, 0.6)) 21.05%,
+    var(--surface-background-empty, rgba(255, 255, 255, 0.6)) 70.81%,
+    var(--other-alpha-20-sky-blue-alpha-20, rgba(164, 218, 246, 0.12)) 163.27%
+  );
+
+  @media (min-width: 90rem) {
+    padding: 4.5rem 7.5rem;
+  }
+}
+
+.acces-distants__empty-card {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: min-content;
+  padding: var(--spacing-64);
+  border: 1px solid var(--stroke-standard);
+  border-radius: 1rem;
+  background: var(--surface-background-empty);
+  box-shadow: 0 5px 50px -5px rgba(138, 150, 168, 0.15);
+}
+
+.acces-distants__empty-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-32);
+  width: 25.125rem;
+  max-width: 100%;
+}
+
+.acces-distants__empty-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-16);
+  text-align: center;
+
+  h2 {
+    .display-sm-medium();
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  p {
+    .text-md-regular();
+    line-height: 1.4;
+    color: var(--text-tertiary);
+    margin: 0;
+  }
+}
+
+.acces-distants__intro {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-24);
+}
+
+.acces-distants__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  max-width: 45rem;
+
+  p {
+    .text-md-regular();
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  a {
+    align-self: flex-start;
+    gap: var(--spacing-8);
+
+    actee-icon {
+      font-size: var(--size-8);
+    }
+  }
+}
+
+.acces-distants__intro > button {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.acces-distants__loader {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-32);
+}
+
+.acces-distants__error {
+  .text-md-regular();
+  color: var(--text-error);
+  margin: 0;
+}
+
+actee-infobox.acces-distants__limit {
+  align-items: center;
+  background-color: var(--outstanding-accent-plus-60);
+  color: var(--text-primary);
+}
+
+.acces-distants__created-banner {
+  position: relative;
+}
+
+.acces-distants__created-dismiss {
+  position: absolute;
+  top: var(--spacing-4);
+  right: var(--spacing-4);
+}
+
+actee-infobox.acces-distants__created {
+  background-color: var(--signal-success-85);
+  color: var(--text-primary);
+  padding-right: var(--spacing-40);
+
+  [slot='actee-infobox-title'] {
+    line-height: 1.4;
+  }
+}
+
+.acces-distants__table {
+  --actee-data-table-row-gap: var(--spacing-6);
+  --actee-data-table-row-radius: var(--border-radius-small);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+:host ::ng-deep .acces-distants__table .actee-data-table table {
+  width: 100%;
+  min-width: 78.625rem;
+  table-layout: fixed;
+
+  col:last-child {
+    width: 14.5rem;
+  }
+
+  tbody tr:not(.empty-table) {
+    cursor: pointer;
+  }
+
+  td {
+    height: auto;
+    vertical-align: middle;
+    padding: var(--spacing-8) var(--spacing-12);
+    white-space: normal;
+  }
+
+  td.scope-cell,
+  td.status-cell,
+  td.actions-host {
+    overflow: visible;
+    max-width: none;
+    text-overflow: clip;
+  }
+
+  td.status-cell {
+    white-space: nowrap;
+
+    actee-badge {
+      white-space: nowrap;
+    }
+  }
+
+  .key-prefix::first-letter {
+    text-transform: none;
+  }
+}
+
+.key-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.key-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.key-name {
+  .text-md-medium();
+  color: var(--text-primary);
+}
+
+:host ::ng-deep .acces-distants__table .actee-data-table table tr:has(.key-title--new) {
+  --actee-data-table-cell-bg: var(--signal-success-95);
+  --actee-data-table-cell-bg-hover: var(--signal-success-90);
+  background: var(--signal-success-95);
+  background-color: var(--signal-success-95);
+}
+
+.key-comment {
+  .text-md-regular();
+  color: var(--text-secondary);
+}
+
+.key-prefix {
+  .text-md-regular();
+  color: var(--text-tertiary);
+  opacity: 0.8;
+}
+
+.scope-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+
+  actee-badge {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+.actions-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--spacing-8);
+  white-space: nowrap;
+}
+
+// 80rem = 1280px : en dessous, les actions tiennent dans le menu.
+.actions-cell--menu {
+  display: none;
+}
+
+@media (max-width: 80rem) {
+  :host ::ng-deep .acces-distants__table .actee-data-table table {
+    min-width: 67.375rem;
+
+    col:last-child {
+      width: 3.25rem;
+    }
+  }
+
+  .actions-cell--inline {
+    display: none;
+  }
+
+  .actions-cell--menu {
+    display: flex;
+  }
+}
+
+.date-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  .text-md-regular();
+  color: var(--text-primary);
+
+  &__by {
+    color: var(--text-tertiary);
+  }
+}
+
+button.sort-icon {
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+}

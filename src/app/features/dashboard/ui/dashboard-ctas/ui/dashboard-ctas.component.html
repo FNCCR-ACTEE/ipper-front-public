@@ -1,0 +1,29 @@
+<div class="left-part">
+  <div class="title">Gérez votre inventaire</div>
+  <div class="description">
+    Ajouter des nouveaux sites ou points de livraison, renseignez voter consommation
+    d’énergie pour votre flotte de véhicules et votre éclairage public.
+  </div>
+</div>
+<div class="right-part">
+  <ipper-card class="building-card">
+    <ng-container slot="title">Sites & bâtiments</ng-container>
+    <ng-container slot="description"
+      >Vous avez un nouveau site dans votre patrimoine ?</ng-container
+    >
+    <actee-button [variant]="'secondary'" (clicked)="goToSiteCreation()">
+      <actee-icon name="site" />
+      Ajouter un site
+    </actee-button>
+  </ipper-card>
+  <ipper-card class="pdl-card">
+    <ng-container slot="title">Points de livraison</ng-container>
+    <ng-container slot="description"
+      >Vous souhaitez ajouter un PDL ou l’associer à un site ?</ng-container
+    >
+    <actee-button [variant]="'secondary'" (clicked)="goToPdlCreation()">
+      <actee-icon name="actee-delivery-point" />
+      Ajouter un PDL
+    </actee-button>
+  </ipper-card>
+</div>

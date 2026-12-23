@@ -1,0 +1,67 @@
+<section class="comparaison-card" role="region" aria-labelledby="comparaison-card-title">
+  <div class="comparaison-card__header">
+    <div class="comparaison-card__title-row">
+      <h2 class="comparaison-card__title" id="comparaison-card-title">{{ title() }}</h2>
+      @if (showChartUnitSwitch()) {
+        <actee-select-input
+          class="comparaison-card__unit-switch"
+          variant="link"
+          ariaLabel="Unité du graphique"
+          [options]="unitOptions()"
+          [value]="chartUnit()"
+          [overlayMinWidth]="160"
+          (valueChange)="onChartUnit($event)"
+        />
+      }
+      @if (showEquivalenceInfo()) {
+        <button
+          type="button"
+          class="comparaison-card__coefficient"
+          [acteeTooltip]="equivalenceTooltip() ?? ''"
+          aria-label="Coefficient appliqué"
+        >
+          <actee-icon name="info" aria-hidden="true" />
+        </button>
+      }
+      @if (view() === PERIOD_VIEW.MENSUELLE) {
+        <actee-icon
+          class="comparaison-card__info"
+          tabindex="0"
+          name="info-outline"
+          [acteeTooltip]="
+            isLivraison()
+              ? LIVRAISON_MENSUELLE_INFO_TOOLTIP
+              : COMPARAISON_MENSUELLE_INFO_TOOLTIP
+          "
+        />
+      }
+    </div>
+    <ipper-period-switch
+      [view]="view()"
+      [monthlyDisabled]="!isMonthlyViewAvailable()"
+      [monthlyDisabledHint]="consommationMessages.MONTHLY_VIEW_UNAVAILABLE_HINT"
+      (viewChange)="selectedView.set($event)"
+    />
+  </div>
+
+  <div class="comparaison-card__body">
+    @switch (view()) {
+      @case (PERIOD_VIEW.ANNUELLE) {
+        <div class="comparaison-card__chart">
+          <ipper-comparaison-consommation-annuelle />
+        </div>
+      }
+      @default {
+        @if (isLivraison()) {
+          <div class="comparaison-card__chart comparaison-card__chart--mensuelle">
+            <ipper-comparaison-livraison-mensuelle />
+          </div>
+        } @else {
+          <div class="comparaison-card__chart comparaison-card__chart--mensuelle">
+            <ipper-comparaison-consommation-mensuelle />
+          </div>
+        }
+      }
+    }
+  </div>
+</section>

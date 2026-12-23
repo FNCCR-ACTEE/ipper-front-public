@@ -1,0 +1,165 @@
+@import 'mixins/index.less';
+
+.pdl-card-body {
+  display: flex;
+  gap: var(--spacing-20);
+}
+
+.info-card,
+.repartition-card {
+  background-color: var(--surface-background-empty);
+  border-radius: var(--border-radius-small);
+  box-shadow: var(--shadow-neutral);
+  padding: var(--spacing-20);
+}
+
+.info-card {
+  flex: 1 1 auto;
+}
+
+.repartition-card {
+  overflow: hidden;
+  flex: 0 0 var(--size-320);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-bottom: var(--spacing-8);
+
+  actee-icon {
+    color: var(--icon-tertiary);
+  }
+}
+
+.card-title {
+  .text-sd-medium();
+  color: var(--text-tertiary);
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  .text-md-medium();
+}
+
+.info-card .card-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--spacing-8);
+  row-gap: var(--spacing-12);
+  padding-top: var(--spacing-12);
+
+  .attribute-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-4);
+    padding: 0;
+  }
+
+  .attribute-label {
+    width: auto;
+    .text-sd-medium();
+    color: var(--text-tertiary);
+  }
+
+  .attribute-row--compteur {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .attribute-row--pdl {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .attribute-row--interne {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .attribute-row--unite {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  &--water {
+    .attribute-row--pdl {
+      grid-row: 1;
+    }
+
+    .attribute-row--distributeur-eau {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .attribute-row--description {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+}
+
+.attribute-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-24);
+  padding: var(--spacing-10) var(--spacing-32) var(--spacing-12) 0;
+}
+
+.attribute-label {
+  width: 220px;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  .text-md-medium();
+
+  actee-icon {
+    font-size: var(--size-16);
+  }
+}
+
+.repartition-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  height: var(--size-32);
+  .text-md-regular();
+
+  &.repartition-ensemble-site {
+    color: var(--text-primary);
+  }
+
+  .distribution-sub-level {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow: hidden;
+    min-width: 0;
+
+    .batiment-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .distribution-icon {
+    width: var(--size-16);
+    height: var(--size-16);
+    flex-shrink: 0;
+  }
+}
+
+.multi-site-info {
+  .text-sd-regular();
+  margin-top: var(--spacing-8);
+  color: var(--text-tertiary);
+
+  a {
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}

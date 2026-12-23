@@ -1,0 +1,53 @@
+<div class="modal-content">
+  @if (!hasChildren()) {
+    <p>
+      {{ selectedUser()?.prenom }} {{ selectedUser()?.nom }} perdra l'accès aux
+      informations de {{ selectedCollectivite()?.nom }}<br />
+      Les autres collectivités rattachées à son compte ne sont pas concernées.
+    </p>
+  } @else {
+    <p>
+      {{ selectedCollectivite()?.nom }} gère {{ collectiviteEnfants().length }}
+      <span [ngPlural]="collectiviteEnfants().length">
+        <ng-template ngPluralCase="=1">collectivité adhérente</ng-template>
+        <ng-template ngPluralCase="other">collectivités adhérentes</ng-template>
+      </span>
+      dans le cadre de son suivi énergétique et patrimonial. En révoquant cet accès,
+      {{ selectedUser()?.prenom }} {{ selectedUser()?.nom }} perdra également l'accès à
+      <span [ngPlural]="collectiviteEnfants().length">
+        <ng-template ngPluralCase="=1">cette collectivité adhérente.</ng-template>
+        <ng-template ngPluralCase="other"
+          >ces {{ collectiviteEnfants().length }} collectivités adhérentes.</ng-template
+        >
+      </span>
+    </p>
+    <actee-accordeon [(opened)]="accordeonOpened">
+      <div class="children-list-header" slot="actee-accordeon-header">
+        @if (accordeonOpened()) {
+          Cacher la liste des OP concernés
+        } @else {
+          Consulter la liste des OP concernés
+        }
+      </div>
+      <div class="child-list" slot="actee-accordeon-content">
+        <div class="collectivite-name">{{ selectedCollectivite()?.nom }}</div>
+        <ul>
+          @for (child of collectiviteEnfants(); track $index) {
+            <li><actee-icon name="sublevel" /> {{ child.name }}</li>
+          }
+        </ul>
+      </div>
+    </actee-accordeon>
+  }
+</div>
+<div class="modal-footer">
+  <button acteeButton variant="secondary" (click)="close()">Annuler</button>
+  <button
+    acteeButton
+    class="ipper-delete-button"
+    variant="primary"
+    (click)="revoqueUser()"
+  >
+    <actee-icon name="delete" aria-hidden="true" /> Révoquer l'accès
+  </button>
+</div>

@@ -1,0 +1,131 @@
+@import 'mixins/index.less';
+
+.role-selection-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+}
+
+.role-selection {
+  background: var(--surface-background-empty);
+  border: 1px solid var(--stroke-transparent-10);
+  border-radius: var(--border-radius-standard);
+  padding: var(--spacing-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-8);
+    margin-bottom: var(--spacing-20);
+  }
+
+  &__org-identity,
+  &__org-name,
+  &__org-siren {
+    .text-md-regular();
+    color: var(--text-secondary);
+  }
+
+  &__label {
+    .text-md-regular();
+    color: var(--text-primary);
+  }
+
+  &__required {
+    color: var(--text-error);
+    margin: 0 var(--spacing-4);
+  }
+
+  &__cards {
+    display: flex;
+    flex-direction: row;
+    gap: var(--spacing-16);
+    align-items: stretch;
+  }
+
+  &__warning {
+    margin-top: var(--spacing-12);
+  }
+
+  &__legend {
+    margin-top: var(--spacing-12);
+    .text-sd-regular();
+    color: var(--text-tertiary);
+  }
+}
+
+.role-card {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+
+  &__icon {
+    font-size: var(--size-24);
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  &__title {
+    .text-md-medium();
+    color: var(--text-primary);
+  }
+
+  &__tagline {
+    .text-md-regular();
+    color: var(--text-primary);
+  }
+
+  &__permissions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-12);
+  }
+
+  &__permission {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-12);
+    .text-md-regular();
+    color: var(--text-primary);
+
+    &-badge {
+      flex-shrink: 0;
+      width: var(--size-28);
+      height: var(--size-28);
+      border-radius: var(--size-8);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--signal-success-90);
+
+      actee-icon {
+        font-size: var(--size-14);
+        color: var(--text-success);
+      }
+
+      &--denied {
+        background: var(--signal-error-95);
+
+        actee-icon {
+          color: var(--text-error);
+        }
+      }
+    }
+
+    &--denied {
+      color: var(--neutral-40);
+    }
+  }
+}

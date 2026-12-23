@@ -1,0 +1,136 @@
+<section class="historique-card" role="region" aria-labelledby="historique-eau-title">
+  <div class="historique-card__header">
+    <h2 class="historique-card__title" id="historique-eau-title">
+      Historique des consommations
+    </h2>
+    <div class="historique-card__toolbar">
+      <span class="historique-card__count"
+        >{{ resultCount() }} résultat{{ resultCount() > 1 ? 's' : '' }}</span
+      >
+      @if (isEditing()) {
+        <button
+          acteeButton
+          type="button"
+          variant="primary"
+          size="small"
+          (click)="finishEditing()"
+        >
+          <actee-icon name="checkmark" aria-hidden="true" />
+          Terminer
+        </button>
+      } @else if (canWrite()) {
+        <button
+          acteeButton
+          type="button"
+          variant="secondary"
+          size="small"
+          (click)="enterEditMode()"
+        >
+          <actee-icon name="edit" aria-hidden="true" />
+          Modifier
+        </button>
+        <button
+          acteeButton
+          type="button"
+          variant="primary"
+          size="small"
+          (click)="addConsumption()"
+        >
+          <actee-icon name="add" aria-hidden="true" />
+          Ajouter une consommation
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (isEditing()) {
+    <div class="historique-eau__edit">
+      <ipper-edit-banner
+        [saveState]="saveState()"
+        [minutesSinceLastSave]="minutesSinceLastSave()"
+      />
+      <actee-data-table
+        class="historique-eau__edit-table"
+        [data]="rows()"
+        [headersConfig]="editColumns"
+        [sortable]="false"
+        headerMatchesColumns
+        aria-label="Historique des consommations en mode Édition"
+      >
+        <ng-template #header>
+          <th scope="col" class="historique-eau__th--selection">
+            <div class="actee-data-table__header-cell">
+              <actee-icon
+                class="historique-eau__header-icon"
+                name="delete"
+                aria-hidden="true"
+              />
+              <span class="sr-only">Sélection</span>
+            </div>
+          </th>
+          @for (column of readColumns; track column.title) {
+            <th scope="col">
+              <div class="actee-data-table__header-cell">{{ column.title }}</div>
+            </th>
+          }
+        </ng-template>
+        <ng-template #row let-row="row">
+          @let data = asRow(row);
+          @let selected = isYearSelected(data.annee);
+          <td
+            class="cell-center selection-cell"
+            [class.selection-cell--selected]="selected"
+          >
+            <actee-checkbox
+              [checkboxId]="'select-annee-eau-' + data.annee"
+              [checked]="selected"
+              [disabled]="!canDelete()"
+              [acteeTooltip]="noPermissionMessage"
+              [acteeTooltipDisabled]="canDelete()"
+              (checkedChange)="toggleYearSelection(data.annee)"
+            >
+              <actee-field-label
+                class="sr-only"
+                [label]="'Sélectionner l’année ' + data.annee + ' pour suppression'"
+                [inputId]="'select-annee-eau-' + data.annee"
+              />
+            </actee-checkbox>
+          </td>
+          <td class="readonly-cell">{{ data.annee }}</td>
+          <td class="volume-cell">
+            <input
+              #volumeInput
+              acteeInlineInput
+              type="text"
+              inputmode="decimal"
+              [value]="data.volumeLabel"
+              [attr.aria-label]="'Consommation ' + data.annee + ' en ' + unit()"
+              (committed)="volumeInput.blur()"
+              (cancelled)="cancel(data, volumeInput)"
+              (focusout)="save(data, volumeInput)"
+            />
+            <span class="volume-cell__suffix" aria-hidden="true">{{ unit() }}</span>
+          </td>
+          <td class="readonly-cell detail-cell">{{ data.detail }}</td>
+        </ng-template>
+      </actee-data-table>
+    </div>
+    <ipper-suppression-annees-eau />
+  } @else {
+    <actee-data-table
+      [data]="rows()"
+      [headersConfig]="readColumns"
+      [sortable]="false"
+      [displaySortable]="false"
+    >
+      <ng-template #row let-row="row">
+        @let data = asRow(row);
+        <td>{{ data.annee }}</td>
+        <td class="text-right">
+          <span class="volume-value">{{ data.volumeLabel }} {{ unit() }}</span>
+        </td>
+        <td class="detail-cell">{{ data.detail }}</td>
+      </ng-template>
+    </actee-data-table>
+  }
+</section>

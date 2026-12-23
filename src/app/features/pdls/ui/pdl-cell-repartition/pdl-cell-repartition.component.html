@@ -1,0 +1,28 @@
+<div class="repartition">
+  @if (sites().length === 0) {
+    <span class="site-orphan">{{ missingLabel }}</span>
+  } @else {
+    @let site = singleSite();
+    @if (isMultiSite()) {
+      <span class="multi-sites" tabindex="0" [acteeTooltip]="sitesTooltip()">
+        <actee-badge>
+          <actee-icon name="connect-path" aria-hidden="true" />
+          Multi-sites ({{ sites().length }})
+        </actee-badge>
+      </span>
+    } @else if (site) {
+      <span
+        class="site-name"
+        ipperCheckOverflow
+        #overflow="ipperCheckOverflow"
+        [acteeTooltip]="site.siteName"
+        [acteeTooltipDisabled]="!overflow.isOverflowing()"
+      >
+        {{ site.siteName }}
+      </span>
+    }
+    <span class="percentage" [attr.aria-label]="percentageAriaLabel()">
+      {{ totalPercentage() }}%
+    </span>
+  }
+</div>

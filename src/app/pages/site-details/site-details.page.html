@@ -1,0 +1,10 @@
+<div class="selected-site-wrapper">
+  <router-outlet />
+  @if (isSiteDetails()) {
+    <aside class="selected-site-navigation">
+      <ipper-batiments-navigation />
+      <ipper-site-details-map />
+      <ipper-rnb-list />
+    </aside>
+  }
+</div>

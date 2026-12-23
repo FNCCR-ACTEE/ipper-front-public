@@ -1,0 +1,24 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  min-width: 0;
+}
+
+.usage-icon {
+  flex: 0 0 var(--size-32);
+  height: var(--size-32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--size-6);
+  border: 1px solid var(--stroke-transparent-10);
+  background: var(--surface-background-mid);
+  font-size: var(--size-20);
+}
+
+.name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,39 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.header-content-inner {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  height: var(--size-56);
+
+  h2 {
+    .text-xl-bold();
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0 var(--spacing-20);
+  }
+}
+
+.vertical-separator {
+  background: var(--stroke-medium);
+  height: var(--size-20);
+  width: 1px;
+  flex-shrink: 0;
+}
+
+.inner-nav {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.mon-espace {
+  min-height: calc(100vh - var(--size-56));
+  background: var(--surface-background-subtle);
+}

@@ -1,0 +1,33 @@
+<ipper-details-card role="region" aria-labelledby="mon-organisme-infos-title">
+  <div slot="title" class="infos-card__header">
+    <actee-icon name="identity-general" aria-hidden="true" />
+    <h4 id="mon-organisme-infos-title">Informations générales</h4>
+  </div>
+  <dl slot="content" class="infos-card__content">
+    <div>
+      <dt>SIREN</dt>
+      <dd>{{ siren() | siren }}</dd>
+    </div>
+    <div>
+      @if (hasNoAdministrator()) {
+        <dt>Administrateur(s)</dt>
+        <dd class="infos-card__no-admin">
+          <span class="infos-card__no-admin-label">Aucun administrateur désigné</span>
+          <button
+            acteeButton
+            type="button"
+            variant="secondary"
+            size="medium"
+            (click)="proposeAdmin()"
+          >
+            <actee-icon name="user" aria-hidden="true" />
+            Proposer un administrateur
+          </button>
+        </dd>
+      } @else {
+        <dt>{{ administratorsTitle() }}</dt>
+        <dd>{{ administratorNames() }}</dd>
+      }
+    </div>
+  </dl>
+</ipper-details-card>

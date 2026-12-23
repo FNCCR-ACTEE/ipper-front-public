@@ -1,0 +1,31 @@
+<div class="cles-api-tabs" role="tablist" aria-label="Types de clés API">
+  <button
+    #internesTab
+    type="button"
+    role="tab"
+    class="cles-api-tabs__tab"
+    id="cles-api-tab-internes"
+    aria-controls="cles-api-panel"
+    [attr.aria-selected]="isInternesActive()"
+    [attr.tabindex]="isInternesActive() ? 0 : -1"
+    (click)="goTo(tabs.INTERNES)"
+    (keydown)="onKeydown($event)"
+  >
+    Clés internes
+  </button>
+  <button
+    #collectivitesTab
+    type="button"
+    role="tab"
+    class="cles-api-tabs__tab"
+    id="cles-api-tab-collectivites"
+    aria-controls="cles-api-panel"
+    [attr.aria-selected]="!isInternesActive()"
+    [attr.tabindex]="isInternesActive() ? -1 : 0"
+    (click)="goTo(tabs.COLLECTIVITES)"
+    (keydown)="onKeydown($event)"
+  >
+    Clés des collectivités
+    <actee-icon name="chevron-down" aria-hidden="true" />
+  </button>
+</div>

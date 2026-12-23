@@ -1,0 +1,104 @@
+@import 'mixins/index.less';
+
+.op-selector {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  width: 384px;
+  height: 100vh;
+  background: #fff;
+  left: -125px;
+  z-index: var(--op-selector-z-index);
+  border-right: 1px solid var(--stroke-medium);
+  box-shadow: 0px 45px 29px 0px rgba(0, 0, 0, 0.1);
+  transition: all ease-in-out 300ms;
+
+  &.minimized {
+    left: -345px;
+  }
+
+  &.opened {
+    left: 280px;
+  }
+
+  &.opened.minimized {
+    left: 64px;
+  }
+
+  .op-selector-header {
+    flex: none;
+    height: var(--size-56);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-20);
+
+    .op-selector-title {
+      .text-xl-bold();
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-6);
+
+      actee-icon {
+        font-size: var(--size-20);
+        color: var(--status-processing);
+      }
+
+      span {
+        .text-md-regular();
+        color: var(--text-tertiary);
+      }
+    }
+  }
+
+  .op-selector-search {
+    flex: none;
+    padding: 0 var(--spacing-20) var(--spacing-16);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .op-list {
+    padding: var(--spacing-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+
+    .op-selection {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .no-results {
+      .text-md-regular();
+      padding: var(--spacing-20);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-20);
+      align-items: center;
+      text-align: center;
+      justify-items: center;
+      margin-top: var(--size-80);
+
+      img {
+        width: 30%;
+      }
+    }
+  }
+
+  ipper-encart-collectivites-adherentes {
+    flex: none;
+    max-height: 60%;
+    margin: var(--spacing-8);
+    overflow-y: auto;
+  }
+
+  ipper-barre-collectivites-adherentes {
+    flex: none;
+  }
+}

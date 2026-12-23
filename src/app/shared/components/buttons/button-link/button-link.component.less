@@ -1,0 +1,125 @@
+@import 'mixins/index.less';
+
+/* Button Link component styles - design tokens imported globally */
+
+/* Button Link wrapper */
+.actee-button-link-wrapper {
+  display: inline-block;
+}
+
+/* Base button-link styles */
+.actee-button-link {
+  .text-md-bold();
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: start;
+  gap: var(--spacing-6);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  outline: none;
+  padding: var(--spacing-4) var(--spacing-8);
+  position: relative;
+  white-space: nowrap;
+  user-select: none;
+  border-radius: var(--border-radius-standard);
+  text-decoration: underline;
+
+  span {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Primary variant */
+  // Only difference between primary and tertiary is the underline so using same styles
+  &--primary,
+  &--tertiary {
+    color: var(--text-link);
+    box-shadow: none;
+    background-color: transparent;
+
+    &:focus-visible:not(:disabled) {
+      color: var(--text-link-hover);
+      background-color: var(--main-accent-alpha-10);
+      box-shadow: var(--shadow-focus-primary);
+      outline: none;
+    }
+
+    &:hover:not(:disabled) {
+      color: var(--text-link-hover);
+      box-shadow: none;
+      background-color: transparent;
+    }
+
+    &:active:not(:disabled) {
+      color: var(--surface-button-primary-active);
+      box-shadow: none;
+      background-color: transparent;
+    }
+
+    &:disabled {
+      color: var(--text-disabled);
+    }
+  }
+
+  /* Secondary variant */
+  &--secondary {
+    color: var(--text-secondary);
+    background-color: transparent;
+
+    &:focus-visible:not(:disabled) {
+      color: var(--text-primary);
+      background-color: var(--main-accent-alpha-10);
+      box-shadow: var(--shadow-focus-primary);
+      outline: none;
+    }
+
+    &:hover:not(:disabled) {
+      color: var(--text-primary);
+      background-color: transparent;
+    }
+
+    &:active:not(:disabled) {
+      color: var(--neutral-0);
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    &:disabled {
+      color: var(--text-disabled);
+    }
+  }
+
+  /* Tertiary variant */
+  &--tertiary {
+    text-decoration: none;
+  }
+
+  /* Label with underline - always 1px, 2px on hover/focus */
+  &__label {
+    position: relative;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1px;
+      background-color: currentColor;
+      transition: height 0.2s ease;
+    }
+  }
+}

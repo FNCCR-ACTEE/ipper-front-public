@@ -1,0 +1,186 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.creation {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 100%;
+  margin: 0;
+}
+
+.creation__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  padding: var(--spacing-16) var(--spacing-24);
+  background: var(--surface-background-subtle-main);
+
+  h2 {
+    .display-sm-bold();
+    margin: 0;
+    color: var(--text-primary);
+  }
+}
+
+.creation__identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-24);
+  min-width: 0;
+}
+
+.creation__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.creation__notices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  width: 100%;
+  color: var(--text-tertiary);
+
+  actee-infobox.actee-infobox--type-success {
+    background-color: var(--signal-success-85);
+  }
+
+  [acteeInfoboxTitle] {
+    color: var(--text-primary);
+  }
+}
+
+.creation__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-24);
+  flex: 1 1 auto;
+  padding: var(--spacing-24);
+}
+
+.card {
+  width: 100%;
+  background: var(--surface-background-empty);
+  border: 1px solid var(--stroke-standard);
+  border-radius: var(--border-radius-large);
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+  border-bottom: 1px solid var(--stroke-standard);
+
+  actee-icon {
+    flex-shrink: 0;
+    font-size: var(--size-20);
+    color: var(--icon-primary);
+  }
+
+  h3 {
+    .display-xs-medium();
+    margin: 0;
+    color: var(--text-primary);
+  }
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-16) var(--spacing-16) var(--spacing-20);
+}
+
+.info-fields {
+  display: grid;
+  grid-template-columns: minmax(16rem, 25.625rem) minmax(0, 1fr);
+  gap: var(--spacing-24);
+  padding-bottom: var(--spacing-16);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}
+
+.choice {
+  .text-md-medium();
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-44);
+  padding: var(--spacing-16);
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-standard);
+  background: var(--surface-background-empty);
+  box-shadow: var(--shadow-border);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.choice--selected {
+  border-color: var(--stroke-brand);
+  box-shadow: none;
+  background: var(--surface-background-slight-main);
+  color: var(--text-link);
+}
+
+.choice:focus-within {
+  box-shadow: var(--shadow-focus-primary);
+}
+
+.help {
+  .text-md-regular();
+  margin: 0;
+  color: var(--text-tertiary);
+}
+
+.data-options {
+  align-items: flex-start;
+  gap: var(--spacing-12);
+}
+
+.data-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.secret {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+
+  actee-input {
+    flex: 1 1 auto;
+  }
+}
+
+.creation__status {
+  .text-md-regular();
+  margin: 0;
+  padding: var(--spacing-24);
+  color: var(--text-secondary);
+}
+
+.creation__body > actee-infobox {
+  width: 100%;
+}
+
+.creation__error {
+  .text-md-regular();
+  margin: 0;
+  color: var(--signal-error-85);
+}

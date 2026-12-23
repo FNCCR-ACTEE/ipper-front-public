@@ -1,0 +1,256 @@
+<section class="acces-distants">
+  @if (createdNotice(); as notice) {
+    <div class="acces-distants__created-banner">
+      <actee-infobox class="acces-distants__created" type="success" role="status">
+        <actee-icon slot="actee-infobox-icon" name="info" aria-hidden="true" />
+        @if (notice.renewedFrom) {
+          <p slot="actee-infobox-title">Nouvelle clé « {{ notice.name }} » créée</p>
+        } @else {
+          <p slot="actee-infobox-title">Clé « {{ notice.name }} » créée</p>
+        }
+        @if (notice.renewedFrom; as previous) {
+          <p slot="actee-infobox-content">
+            L’ancienne clé ({{ previous.prefix }}) reste active jusqu’au
+            {{ previous.expiresAtLabel }}. Révoquez-la une fois la nouvelle clé configurée
+            dans votre outil.
+          </p>
+        } @else {
+          <p slot="actee-infobox-content">
+            Elle est active dès maintenant. Son secret a été affiché lors de la création
+            et ne le sera plus.
+          </p>
+        }
+      </actee-infobox>
+      <button
+        class="acces-distants__created-dismiss"
+        acteeButton
+        type="button"
+        variant="tertiary"
+        size="small"
+        iconOnly
+        aria-label="Fermer"
+        (click)="dismissCreatedKey()"
+      >
+        <actee-icon name="close" aria-hidden="true" />
+      </button>
+    </div>
+  }
+
+  <div class="acces-distants__intro">
+    <div class="acces-distants__copy">
+      <p>
+        Autorisez un outil externe (logiciel métier, prestataire, partenaire) à lire les
+        données de votre collectivité dans IPPER, avec une clé d’accès.
+      </p>
+      <a acteeLink [href]="partnerDocsUrl" target="_blank" rel="noopener noreferrer">
+        Consulter la documentation de l’API IPPER
+        <actee-icon rightIcon name="arrow-outward" aria-hidden="true" />
+      </a>
+    </div>
+    <button
+      acteeButton
+      type="button"
+      variant="primary"
+      size="medium"
+      [disabled]="creationBlocked()"
+      (click)="createKey()"
+    >
+      <actee-icon name="add" aria-hidden="true" />
+      Créer une clé
+    </button>
+  </div>
+
+  @if (creationBlocked()) {
+    <actee-infobox class="acces-distants__limit" type="neutral">
+      <actee-icon slot="actee-infobox-icon" name="info" aria-hidden="true" />
+      <p slot="actee-infobox-content" role="alert">{{ limitMessage }}</p>
+    </actee-infobox>
+  }
+
+  <actee-infobox type="information">
+    <actee-icon slot="actee-infobox-icon" name="info" aria-hidden="true" />
+    <p slot="actee-infobox-content">
+      Une clé donne un accès en lecture seule, limité aux données que vous choisissez.
+      Vous êtes prévenu par e-mail 30 jours avant son expiration. Pour la prolonger,
+      renouvelez-la : une nouvelle clé est créée et l’ancienne reste active jusqu’à son
+      échéance. 10 clés actives au maximum. Cet onglet n’est visible que par les admins.
+    </p>
+  </actee-infobox>
+
+  @if (isLoading() && dataTable().length === 0) {
+    <div class="acces-distants__loader" role="status">
+      <ipper-loader />
+      <span class="sr-only">Chargement des clés d’accès</span>
+    </div>
+  } @else if (error()) {
+    <p class="acces-distants__error" role="alert">
+      Impossible de charger les clés d’accès.
+    </p>
+  } @else if (dataTable().length === 0) {
+    <div class="acces-distants__empty" role="status">
+      <div class="acces-distants__empty-card">
+        <div class="acces-distants__empty-body">
+          <img
+            ngSrc="images/empty-state/empty-state-api-key.svg"
+            width="181"
+            height="181"
+            alt=""
+          />
+          <div class="acces-distants__empty-copy">
+            <h2>Vous n’avez aucune clé API générée</h2>
+            <p>Cliquez sur Créer une clé pour démarrer.</p>
+          </div>
+          <button
+            acteeButton
+            type="button"
+            variant="primary"
+            size="medium"
+            [disabled]="creationBlocked()"
+            (click)="createKey()"
+          >
+            <actee-icon name="add" aria-hidden="true" />
+            Créer une clé
+          </button>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <actee-data-table
+      class="acces-distants__table"
+      headerMatchesColumns
+      aria-label="Clés d’accès distant"
+      [data]="dataTable()"
+      [headersConfig]="columns"
+      [displaySortable]="true"
+      [sortable]="sortTogglesActive()"
+      [sortValue]="sortValue()"
+      (sortValueChange)="onSort($event)"
+      (rowClicked)="open($event)"
+    >
+      <ng-template
+        #header
+        let-columns="columns"
+        let-sortValue="sortValue"
+        let-sort="sort"
+        let-columnIds="columnIds"
+      >
+        @for (column of columns; track column.title; let index = $index) {
+          <th
+            scope="col"
+            [id]="columnIds[index]"
+            [attr.aria-sort]="ariaSort(column.title, sortValue)"
+          >
+            <div class="actee-data-table__header-cell">
+              <span>{{ column.title }}</span>
+              @if (isSortable(column.title)) {
+                <button
+                  type="button"
+                  class="sort-icon"
+                  [class.active-asc]="
+                    sortValue.active === column.title && sortValue.direction === 'asc'
+                  "
+                  [class.active-desc]="
+                    sortValue.active === column.title && sortValue.direction === 'desc'
+                  "
+                  [class.disabled]="!sortTogglesActive()"
+                  [disabled]="!sortTogglesActive()"
+                  [attr.aria-label]="'Trier par ' + column.title"
+                  (click)="sort(column.title)"
+                ></button>
+              }
+            </div>
+          </th>
+        }
+      </ng-template>
+
+      <ng-template #row let-row="row">
+        @let key = row.data;
+        <td>
+          <div class="key-cell">
+            <span class="key-title" [class.key-title--new]="key.isNew">
+              <span class="key-name">{{ key.name }}</span>
+              @if (key.isNew) {
+                <actee-badge rounded color="var(--signal-success-85)"
+                  >Nouvelle</actee-badge
+                >
+              }
+            </span>
+            @if (key.commentaire) {
+              <span class="key-comment">{{ key.commentaire }}</span>
+            }
+            <span class="key-prefix">{{ key.keyPrefix }}</span>
+          </div>
+        </td>
+        <td class="scope-cell">
+          <div class="scope-list">
+            @for (label of key.scopeLabels; track label) {
+              <actee-badge rounded color="var(--surface-background-mid-main)">{{
+                label
+              }}</actee-badge>
+            }
+          </div>
+        </td>
+        <td>
+          <div class="date-cell">
+            <span>{{ key.createdAtLabel }}</span>
+            @if (key.createdByName) {
+              <span class="date-cell__by">par {{ key.createdByName }}</span>
+            }
+          </div>
+        </td>
+        <td>{{ key.expiresAtLabel }}</td>
+        <td>{{ key.lastUsedLabel }}</td>
+        <td class="status-cell">
+          <actee-badge rounded [color]="badgeColor(key.status)">{{
+            key.statusLabel
+          }}</actee-badge>
+        </td>
+        <td class="actions-host" (click)="$event.stopPropagation()">
+          @if (key.canRenew || key.canRevoke) {
+            <div class="actions-cell actions-cell--menu">
+              <button
+                acteeButton
+                type="button"
+                variant="secondary"
+                size="small"
+                iconOnly
+                aria-haspopup="menu"
+                [attr.aria-label]="'Actions pour ' + key.name"
+                [acteeContextMenu]="rowMenu(key)"
+              >
+                <actee-icon name="menu" aria-hidden="true" />
+              </button>
+            </div>
+          }
+          <div class="actions-cell actions-cell--inline">
+            @if (key.canRenew) {
+              <button
+                acteeButton
+                type="button"
+                variant="secondary"
+                size="medium"
+                [disabled]="creationBlocked()"
+                [attr.aria-label]="'Renouveler ' + key.name"
+                (click)="renew(key)"
+              >
+                Renouveler
+              </button>
+            }
+            @if (key.canRevoke) {
+              <button
+                acteeButton
+                type="button"
+                variant="secondary"
+                size="medium"
+                [attr.aria-label]="'Révoquer ' + key.name"
+                (click)="revoke(key)"
+              >
+                Révoquer
+              </button>
+            }
+          </div>
+        </td>
+      </ng-template>
+    </actee-data-table>
+  }
+</section>

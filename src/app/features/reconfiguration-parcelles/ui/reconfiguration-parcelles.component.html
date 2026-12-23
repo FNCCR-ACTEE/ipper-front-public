@@ -1,0 +1,114 @@
+<ipper-header-tunnel [showStepperBar]="false">
+  <div class="header-reconfiguration-parcelles">
+    <div class="reconfiguration-parcelles-title">
+      <h1>Modifier le site</h1>
+      @if (isSuccess()) {
+        <div class="reconfiguration-parcelles-subtitle">Succès</div>
+      } @else {
+        <ipper-tunnel-stepper
+          class="reconfiguration-parcelles-stepper"
+          [steps]="steps"
+          [currentStep]="step()"
+          (stepSelected)="goToStep($event)"
+        />
+      }
+    </div>
+    <button acteeButton (click)="leave()" variant="tertiary" size="medium">
+      Quitter {{ isSuccess() ? '' : 'sans enregistrer' }}
+      <actee-icon name="close" />
+    </button>
+  </div>
+</ipper-header-tunnel>
+
+@if (isSuccess()) {
+  <div class="reconfiguration-parcelles-wrapper">
+    <div class="reconfiguration-parcelles-content success">
+      <div class="reconfiguration-parcelles-form full">
+        <ipper-reconfiguration-parcelles-success />
+      </div>
+    </div>
+    <div class="reconfiguration-parcelles-map small">
+      <ipper-map
+        [batiments]="finalBatiments()"
+        [sites]="finalSite()"
+        [pitched]="true"
+        [interactive]="false"
+        [animated]="true"
+        [selection]="finalBatimentsIds()"
+      />
+    </div>
+  </div>
+} @else if (isLoaded()) {
+  <div class="reconfiguration-parcelles-wrapper">
+    <div class="reconfiguration-parcelles-content" [class.full]="step() === 3">
+      <div class="reconfiguration-parcelles-form">
+        @if (step() === 1) {
+          <actee-infobox type="warning">
+            <actee-icon name="scissors" slot="actee-infobox-icon" />
+            <div slot="actee-infobox-title">
+              Corrigez la composition réelle de votre site
+            </div>
+            <div slot="actee-infobox-content">
+              Ajoutez d'autres parcelles directement sur la carte, ou retirez celles
+              existantes pour reconfigurer le périmètre du site.
+            </div>
+          </actee-infobox>
+          <ipper-definition-parcelles
+            [parcelles]="parcelles()"
+            [initialParcelles]="initialParcelles()"
+            [initialSearch]="initialAdresse()"
+            (addressSet)="setMapPosition($event)"
+            (parcelleRemoved)="removeParcelle($event)"
+            (parcelleRestored)="restoreParcelle($event)"
+          />
+        } @else if (step() === 2) {
+          <ipper-identification-site
+            [form]="form"
+            [adresseOptions]="adresseOptions()"
+            [adresseSuggestionsEmpty]="adresseSuggestionsEmpty()"
+            [adresseUpdateRequired]="adresseUpdateRequired()"
+            (goBack)="goToPreviousStep()"
+          />
+        } @else {
+          <ipper-reconfiguration-parcelles-recap />
+        }
+      </div>
+      <div class="reconfiguration-parcelles-footer">
+        <button
+          acteeButton
+          [disabled]="!isStepValid() || isSaving()"
+          [loading]="isSaving()"
+          (click)="goToNextStep()"
+          variant="primary"
+        >
+          {{ step() === totalSteps ? 'Confirmer les modifications' : 'Suivant' }}
+        </button>
+        @if (step() > 1) {
+          <button
+            acteeButton
+            [disabled]="isSaving()"
+            (click)="goToPreviousStep()"
+            variant="tertiary"
+          >
+            Précédent
+          </button>
+        }
+      </div>
+    </div>
+    @if (step() < 3) {
+      <div class="reconfiguration-parcelles-map">
+        <ipper-map-parcelles
+          [(mapCenter)]="mapPosition"
+          [interactive]="step() === 1"
+          [parcelles]="parcelles()"
+          [siteShape]="siteFeatureList()"
+          [rnbFeatures]="rnbFeatures()"
+          [pendingParcelles]="pendingParcelles()"
+          (parcelleAdded)="addParcelle($event)"
+          (parcelleRemoved)="removeParcelle($event)"
+          (parcellesResolved)="resolveParcelles($event)"
+        />
+      </div>
+    }
+  </div>
+}

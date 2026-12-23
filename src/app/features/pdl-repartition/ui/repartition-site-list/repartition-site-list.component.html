@@ -1,0 +1,22 @@
+<div class="chip-wrapper">
+  @for (site of visibleSites(); track $index) {
+    <actee-badge class="site-badge" color="var(--surface-background-empty)">
+      <span
+        class="site-name"
+        ipperCheckOverflow
+        #overflow="ipperCheckOverflow"
+        [acteeTooltip]="site.siteName"
+        [acteeTooltipDisabled]="!overflow.isOverflowing()"
+        >{{ site.siteName }}</span
+      >
+    </actee-badge>
+  }
+  @if (remainingSitesCount() > 0) {
+    <actee-badge color="var(--surface-background-empty)"
+      >+{{ remainingSitesCount() }}</actee-badge
+    >
+  }
+</div>
+<actee-button-link (clicked)="onModifySelection()"
+  >Modifier la sélection</actee-button-link
+>

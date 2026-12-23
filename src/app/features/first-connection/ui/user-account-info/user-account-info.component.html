@@ -1,0 +1,64 @@
+<div class="pending-content">
+  <div class="title">
+    <h1>Votre identité et collectivité de rattachement</h1>
+    <p class="subtitle">Données récupérées via ProConnect</p>
+  </div>
+  @let currentUser = user();
+  @let currentOp = op();
+  <div>
+    <dl class="user-info">
+      <div class="info-row info-row__prive">
+        <div class="info">
+          <dt>Collectivité</dt>
+          <dd>{{ currentOp?.nom }}</dd>
+        </div>
+        @if (isPrivateOrganisme()) {
+          <actee-badge color="var(--signal-warning-70)">Organisme privé</actee-badge>
+        }
+      </div>
+      <div class="info-row">
+        <dt>SIREN</dt>
+        <dd>{{ proconnectSiren() }}</dd>
+      </div>
+      <div class="info-row">
+        <dt>Nom</dt>
+        <dd>{{ currentUser?.nom }}</dd>
+      </div>
+      <div class="info-row">
+        <dt>Prénom</dt>
+        <dd>{{ currentUser?.prenom }}</dd>
+      </div>
+      <div class="info-row">
+        <dt>Email</dt>
+        <dd>{{ currentUser?.email }}</dd>
+      </div>
+    </dl>
+    @if (isPrivateOrganisme()) {
+      <actee-infobox
+        class="first-connect__warning"
+        type="information"
+        role="status"
+        aria-live="polite"
+      >
+        <actee-icon slot="actee-infobox-icon" name="assist" aria-hidden="true" />
+        <strong slot="actee-infobox-title">
+          Votre identité a été récupérée incorrectement?
+        </strong>
+        <span slot="actee-infobox-content">
+          Contactez notre équipe support en
+          <a tabindex="0" (keyup.enter)="contactSupport()" (click)="contactSupport()"
+            >cliquant ici</a
+          >
+          pour toute question à propos de votre connexion.
+        </span>
+      </actee-infobox>
+    }
+  </div>
+
+  <p class="other-user">
+    Ce n'est pas vous ?
+    <actee-button-link (clicked)="onConnectOtherAccount()"
+      >Se connecter avec un autre compte</actee-button-link
+    >
+  </p>
+</div>

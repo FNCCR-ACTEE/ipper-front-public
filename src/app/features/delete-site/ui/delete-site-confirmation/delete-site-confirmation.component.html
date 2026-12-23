@@ -1,0 +1,69 @@
+<div class="step-description">
+  <h3>Récapitulatif avant suppression définitive</h3>
+  <p>Confirmer la suppression définitive après avoir vérifié le récapitulatif.</p>
+</div>
+<div class="deletion-resume">
+  <div class="deletion-resume-heading" [class.only]="sitePdlsLength() === 0">
+    <div class="site-name">Site: {{ siteName() }}</div>
+    <div class="reason">
+      Motif:
+      @switch (reason()) {
+        @case ('error') {
+          <span>Site créé par erreur</span>
+        }
+      }
+    </div>
+    <img src="images/delete-persona.svg" alt="" />
+  </div>
+  @if (sitePdlsLength() > 0) {
+    <div class="deletion-resume-content">
+      @for (pdl of sitePdls(); track $index) {
+        <div class="pdl">
+          <div class="pdl-title">
+            <div class="pdl-energy-icon">
+              <actee-icon-energy [name]="pdl.energyInfo.iconName" />
+              @if (pdl.estCommunicant) {
+                <div class="energie-connecte">
+                  <actee-icon name="remote" />
+                  <span class="sr-only">Point de libraison connecté</span>
+                </div>
+              }
+            </div>
+            <div class="pdl-identity">
+              {{ pdl.energyInfo.label }}
+              <div class="pdl-identifier">{{ pdl.pdlIdentifier }}</div>
+            </div>
+            @if (pdl.distribution.items.length > 1) {
+              <actee-badge rounded color="light-yellow">
+                <actee-icon name="warning-round" aria-hidden="true" /> Multi-sites
+              </actee-badge>
+            }
+          </div>
+          @let isDissociated = isDissociate(pdl.id);
+          <actee-badge
+            [color]="isDissociated ? 'var(--neutral-alpha-10)' : 'var(--signal-error-85)'"
+          >
+            @if (isDissociated) {
+              <actee-icon aria-hidden="true" name="attach-file-off" />Dissocié
+            } @else {
+              <actee-icon aria-hidden="true" name="delete" />Supprimé
+            }
+          </actee-badge>
+        </div>
+      }
+    </div>
+  }
+  <actee-infobox type="alert">
+    <actee-icon slot="actee-infobox-icon" aria-hidden="true" name="warning-round" />
+    <p acteeInfoboxContent>
+      Cette suppression sera <strong>définitive et irréversible</strong>. Le site et
+      <ng-container [ngPlural]="deletedPdls().length"
+        ><ng-template ngPluralCase="=1">le PDL marqué "Supprimé"</ng-template
+        ><ng-template ngPluralCase="other"
+          >les PDLs marqués "Supprimés"</ng-template
+        ></ng-container
+      >
+      ne pourront pas être récupérés.
+    </p>
+  </actee-infobox>
+</div>

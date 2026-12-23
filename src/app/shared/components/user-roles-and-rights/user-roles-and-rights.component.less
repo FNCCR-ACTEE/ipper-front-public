@@ -1,0 +1,135 @@
+@import 'mixins/index.less';
+
+.user-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+actee-select-input {
+  width: var(--size-320);
+}
+
+.user-card-content {
+  padding: var(--spacing-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+
+  hr {
+    margin: var(--spacing-8) 0;
+    display: block;
+    height: 1px;
+    border: 0;
+    border-top: 1px solid var(--stroke-standard);
+    padding: 0;
+  }
+
+  & > div,
+  & > dl {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+
+    dd {
+      display: flex;
+      align-items: center;
+      margin: 0;
+      .text-md-medium();
+      color: var(--text-primary);
+      min-height: var(--size-36);
+      padding: var(--spacing-4) 0;
+      box-sizing: border-box;
+      word-break: break-word;
+    }
+
+    dt,
+    span {
+      .text-sd-medium();
+      color: var(--text-tertiary);
+    }
+  }
+
+  &__role {
+    flex-grow: 1;
+
+    &--delete-action {
+      flex-grow: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: var(--spacing-12);
+      align-items: baseline;
+    }
+  }
+
+  &.user-card-content-roles {
+    & > div {
+      flex-direction: row;
+      gap: var(--spacing-48);
+    }
+  }
+
+  &__identity {
+    display: flex;
+    gap: var(--spacing-48);
+  }
+}
+
+:host(.user-roles-and-rights--split) .user-card-content-roles > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  & > .user-card-content__identity {
+    display: contents;
+  }
+}
+
+.collectivites-enfant {
+  display: block;
+  padding: var(--spacing-16);
+  background-color: var(--surface-background-empty);
+  border: 1px solid var(--stroke-standard);
+  border-radius: var(--border-radius-standard);
+  box-sizing: border-box;
+  max-height: calc(var(--size-256) + var(--size-4));
+  overflow-y: auto;
+
+  &__table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0 var(--spacing-16);
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      width: 50%;
+      word-break: break-word;
+      padding-right: var(--spacing-24);
+    }
+
+    th:last-child,
+    td:last-child {
+      padding-right: 0;
+    }
+
+    th {
+      .text-sd-medium();
+      color: var(--text-tertiary);
+      font-weight: inherit;
+    }
+
+    td {
+      .text-md-medium();
+      color: var(--text-primary);
+    }
+  }
+
+  &__caption-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+}

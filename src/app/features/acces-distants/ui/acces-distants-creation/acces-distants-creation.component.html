@@ -1,0 +1,233 @@
+@if (recap(); as createdKey) {
+  <section class="creation">
+    <header class="creation__bar">
+      <div class="creation__identity">
+        <h2>{{ createdKey.name }}</h2>
+        <actee-badge rounded color="var(--signal-success-85)">Active</actee-badge>
+      </div>
+      <button acteeButton type="button" variant="primary" size="small" (click)="finish()">
+        <actee-icon name="checkmark" aria-hidden="true" />
+        J’ai copié la clé
+      </button>
+    </header>
+    <div class="creation__body">
+      <div class="creation__notices">
+        <actee-infobox type="success">
+          <actee-icon acteeInfoboxIcon name="info" aria-hidden="true" />
+          <p acteeInfoboxTitle>Clé « {{ createdKey.name }} » créée</p>
+          <p acteeInfoboxContent>
+            Données accessibles : {{ createdKey.accessibleData }}. Lecture seule. Expire
+            le {{ createdKey.expiresAtLabel }}.
+          </p>
+        </actee-infobox>
+        <actee-infobox type="warning">
+          <actee-icon acteeInfoboxIcon name="warning-round" aria-hidden="true" />
+          <p acteeInfoboxTitle>Copiez cette clé maintenant</p>
+          <p acteeInfoboxContent>
+            Transmettez-la à l’outil concerné : elle ne sera plus jamais affichée. En cas
+            de perte, révoquez-la et créez-en une nouvelle.
+          </p>
+        </actee-infobox>
+      </div>
+
+      <article class="card">
+        <div class="card__header">
+          <actee-icon name="note" aria-hidden="true" />
+          <h3>Votre clé d’accès</h3>
+        </div>
+        <div class="card__body">
+          <div class="secret">
+            <actee-input
+              [value]="createdKey.secret"
+              [readonly]="true"
+              ariaLabel="Clé API"
+            />
+            <button
+              acteeButton
+              type="button"
+              variant="secondary"
+              size="medium"
+              (click)="copySecret()"
+            >
+              Copier
+            </button>
+          </div>
+          @if (copyError()) {
+            <p class="creation__error" role="alert">{{ copyError() }}</p>
+          }
+        </div>
+      </article>
+
+      <ipper-acces-distants-key-summary
+        title="Récapitulatif"
+        [keyPrefix]="createdKey.keyPrefix"
+        [commentaire]="createdKey.commentaire"
+        [scopeSummary]="createdKey.scopeSummary"
+        [createdAtLabel]="createdKey.createdAtLabel"
+        [createdByName]="createdKey.createdByName"
+        [expiresAtLabel]="createdKey.expiresAtLabel"
+        [lastUsedLabel]="createdKey.lastUsedLabel"
+        (openDocs)="openDocs()"
+      />
+    </div>
+  </section>
+} @else if (renewing && missingSource()) {
+  <p class="creation__status" role="status">Cette clé est introuvable.</p>
+} @else if (renewing && !source()) {
+  <p class="creation__status" role="status">Chargement de la clé…</p>
+} @else {
+  <form class="creation" novalidate [formRoot]="form" (submit)="onSubmit($event)">
+    <header class="creation__bar">
+      <h2>
+        @if (renewing) {
+          Renouveler la clé « {{ sourceName() }} »
+        } @else {
+          Créer une clé
+        }
+      </h2>
+      <div class="creation__actions">
+        <button
+          acteeButton
+          type="button"
+          variant="secondary"
+          size="small"
+          (click)="cancel()"
+        >
+          <actee-icon name="close" aria-hidden="true" />
+          Annuler
+        </button>
+        <button
+          acteeButton
+          type="submit"
+          variant="primary"
+          size="small"
+          [loading]="saving()"
+        >
+          <actee-icon name="add" aria-hidden="true" />
+          @if (renewing) {
+            Créer la nouvelle clé
+          } @else {
+            Créer la clé
+          }
+        </button>
+      </div>
+    </header>
+
+    <div class="creation__body">
+      @if (renewNotice(); as notice) {
+        <actee-infobox type="information">
+          <actee-icon acteeInfoboxIcon name="info" aria-hidden="true" />
+          <p acteeInfoboxContent>{{ notice }}</p>
+        </actee-infobox>
+      }
+      <article class="card">
+        <div class="card__header">
+          <actee-icon name="note" aria-hidden="true" />
+          <h3>Informations de la clé</h3>
+        </div>
+        <div class="card__body info-fields">
+          <actee-form-field>
+            <actee-field-label label="Nom de la clé" />
+            <actee-input [formField]="form.name" />
+            @let name = form.name();
+            @if (
+              !name.pending() && (name.dirty() || name.touched()) && name.errors().length
+            ) {
+              <actee-error-message>{{ name.errors()[0].message }}</actee-error-message>
+            }
+          </actee-form-field>
+          <actee-form-field>
+            <actee-field-label label="Commentaire (facultatif)" />
+            <actee-input [formField]="form.comment" />
+          </actee-form-field>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__header">
+          <actee-icon name="note" aria-hidden="true" />
+          <h3>Données accessibles</h3>
+        </div>
+        <div class="card__body data-options">
+          <p class="help">
+            Cochez au moins un type de données. L’accès est en lecture seule.
+          </p>
+          @let dataField = form.sitesBatiments();
+          @if (
+            !dataField.pending() &&
+            (dataField.touched() || dataField.dirty()) &&
+            dataField.errors().length
+          ) {
+            <actee-error-message>{{ dataField.errors()[0].message }}</actee-error-message>
+          }
+          <actee-checkbox [formField]="form.sitesBatiments">
+            <span class="data-option">
+              Sites et bâtiments
+              <actee-badge rounded color="var(--surface-background-mid-main)"
+                >Lecture</actee-badge
+              >
+            </span>
+          </actee-checkbox>
+          <actee-checkbox [formField]="form.energiesPdl">
+            <span class="data-option">
+              Points de livraison et consommations
+              <actee-badge rounded color="var(--surface-background-mid-main)"
+                >Lecture</actee-badge
+              >
+            </span>
+          </actee-checkbox>
+          <actee-checkbox [formField]="form.vehicules">
+            <span class="data-option">
+              Véhicules
+              <actee-badge rounded color="var(--surface-background-mid-main)"
+                >Lecture</actee-badge
+              >
+            </span>
+          </actee-checkbox>
+          <actee-checkbox [formField]="form.eclairagePublic">
+            <span class="data-option">
+              Éclairage public
+              <actee-badge rounded color="var(--surface-background-mid-main)"
+                >Lecture</actee-badge
+              >
+            </span>
+          </actee-checkbox>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__header">
+          <actee-icon name="note" aria-hidden="true" />
+          <h3>Durée de validité</h3>
+        </div>
+        <div class="card__body">
+          <div class="choices" role="radiogroup" aria-label="Durée de validité">
+            @for (option of durations; track option.value) {
+              <label
+                class="choice"
+                [class.choice--selected]="form.duration().value() === option.value"
+              >
+                <input
+                  class="sr-only"
+                  type="radio"
+                  name="op-api-key-duration"
+                  [checked]="form.duration().value() === option.value"
+                  (change)="setDuration(option.value)"
+                />
+                {{ option.label }}
+              </label>
+            }
+          </div>
+          <p class="help">
+            Un rappel est envoyé aux admins 30 jours avant l’expiration. Vous pourrez
+            alors renouveler la clé.
+          </p>
+        </div>
+      </article>
+
+      @if (serverError()) {
+        <p class="creation__error" role="alert">{{ serverError() }}</p>
+      }
+    </div>
+  </form>
+}

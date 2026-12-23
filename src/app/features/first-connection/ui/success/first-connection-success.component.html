@@ -1,0 +1,68 @@
+<div class="pending-content">
+  <div class="title">
+    <img src="images/success_check.svg" alt="" />
+    <h1>Votre compte a bien été créé</h1>
+    <p class="subtitle">
+      Vous pouvez désormais inviter des personnes ou continuer vers l'application
+    </p>
+  </div>
+  <div class="success-actions">
+    @if (showDeclarationCta()) {
+      <div class="descendants-actions">
+        <actee-button-card
+          (clicked)="goToConfiguration()"
+          size="big"
+          class="descendants-cta"
+        >
+          <actee-icon class="success-redirect" name="pdl-configuration" />
+          Déclarez les collectivités gérées par {{ op()?.nom }}
+          <actee-badge class="badge" rounded color="var(--other-lilac)">
+            <actee-icon name="star" /> Recommandé
+          </actee-badge>
+          <div slot="acteeDescription">
+            Cette liste sera partagée avec l'ensemble des membres de {{ op()?.nom }}. En
+            déclarant votre habilitation, vous engagez l'organisme, pas seulement votre
+            propre compte.
+          </div>
+        </actee-button-card>
+        <actee-button-link variant="primary" (clicked)="openOpSelection()">
+          <actee-icon name="arrow-right" /> Accéder à IPPER
+        </actee-button-link>
+      </div>
+    } @else {
+      <actee-button-card (clicked)="openOpSelection()" size="big">
+        <actee-icon class="success-redirect" name="default-value" />
+        Commencez à utiliser l'application dès maintenant
+        <div slot="acteeDescription">
+          Découvrez comment utiliser votre plateforme IPPER.
+        </div>
+      </actee-button-card>
+    }
+  </div>
+
+  <div class="send-invitations-container">
+    <div class="field-row">
+      <actee-form-field class="field-cell">
+        <actee-field-label
+          inputId="first-connection-invite-emails"
+          label="Inviter des collègues"
+          align="left"
+        />
+        <actee-chips-input
+          inputId="first-connection-invite-emails"
+          type="email"
+          placeholder="Saisissez une ou plusieurs adresse(s) email..."
+          [emailValidator]="emailValidator"
+          [formControl]="emailsControl"
+        />
+      </actee-form-field>
+      <actee-button
+        type="button"
+        [disabled]="emailsControl.invalid"
+        [loading]="isSendingInvitations()"
+        (clicked)="onSendInvitations()"
+        >Inviter</actee-button
+      >
+    </div>
+  </div>
+</div>

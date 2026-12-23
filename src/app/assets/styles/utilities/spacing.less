@@ -1,0 +1,78 @@
+@spacing-values: {
+  0: 0;
+  2: var(--spacing-2);
+  3: var(--spacing-3);
+  4: var(--spacing-4);
+  6: var(--spacing-6);
+  8: var(--spacing-8);
+  10: var(--spacing-10);
+  12: var(--spacing-12);
+  14: var(--spacing-14);
+  16: var(--spacing-16);
+  20: var(--spacing-20);
+  24: var(--spacing-24);
+  28: var(--spacing-28);
+  32: var(--spacing-32);
+  36: var(--spacing-36);
+  40: var(--spacing-40);
+  44: var(--spacing-44);
+  48: var(--spacing-48);
+  56: var(--spacing-56);
+  64: var(--spacing-64);
+  80: var(--spacing-80);
+  88: var(--spacing-88);
+  96: var(--spacing-96);
+  112: var(--spacing-112);
+  128: var(--spacing-128);
+  144: var(--spacing-144);
+  160: var(--spacing-160);
+  192: var(--spacing-192);
+  208: var(--spacing-208);
+  224: var(--spacing-224);
+  240: var(--spacing-240);
+  256: var(--spacing-256);
+  288: var(--spacing-288);
+  320: var(--spacing-320);
+  384: var(--spacing-384);
+};
+
+@margin-values: {
+  @spacing-values();
+  auto: auto;
+};
+
+each({ margin: actee-m; padding: actee-p; }, #(@abbrev, @property) {
+  @values: if((@property = margin), @margin-values, @spacing-values);
+
+  each(@values, #(@length, @size) {
+    .@{abbrev}-@{size} {
+      @{property}: @length !important;
+    }
+
+    .@{abbrev}t-@{size},
+    .@{abbrev}y-@{size} {
+      @{property}-top: @length !important;
+    }
+
+    .@{abbrev}r-@{size},
+    .@{abbrev}x-@{size} {
+      @{property}-right: @length !important;
+    }
+
+    .@{abbrev}b-@{size},
+    .@{abbrev}y-@{size} {
+      @{property}-bottom: @length !important;
+    }
+
+    .@{abbrev}l-@{size},
+    .@{abbrev}x-@{size} {
+      @{property}-left: @length !important;
+    }
+  });
+});
+
+each(@spacing-values, #(@length, @size) {
+  .actee-g-@{size} {
+    gap: @length !important;
+  }
+});

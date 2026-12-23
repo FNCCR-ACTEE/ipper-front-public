@@ -1,0 +1,186 @@
+<ipper-header-tunnel [showStepperBar]="false">
+  <div class="header-reconfiguration">
+    <div class="reconfiguration-title">
+      <h1>Reconfigurer les bâtiments</h1>
+      @if (isSuccess()) {
+        <div class="reconfiguration-subtitle">Succès</div>
+      } @else {
+        <ipper-tunnel-stepper
+          class="reconfiguration-stepper"
+          [steps]="steps"
+          [currentStep]="step()"
+          (stepSelected)="goToStep($event)"
+        />
+      }
+    </div>
+    <div class="reconfiguration-close">
+      @if (step() === 1 && !isSuccess()) {
+        <button class="tuto-cta" acteeButton (click)="openRNBTutorial()">
+          <actee-icon name="tutorial" aria-hidden="true" /> Tutoriel: Comprendre les RNB
+        </button>
+      }
+      <button acteeButton (click)="leave()" variant="tertiary" size="medium">
+        Quitter {{ isSuccess() ? '' : 'sans enregistrer' }}
+        <actee-icon name="close" />
+      </button>
+    </div>
+  </div>
+</ipper-header-tunnel>
+
+<div class="reconfiguration-wrapper">
+  @if (isSuccess()) {
+    <div class="reconfiguration-content info-building">
+      <div class="reconfiguration-form full">
+        <ipper-reconfiguration-success />
+      </div>
+    </div>
+    <div class="reconfiguration-map small">
+      <ipper-map
+        [batiments]="finalBatiments()"
+        [sites]="finalSite()"
+        [pitched]="true"
+        [interactive]="false"
+        [animated]="true"
+        [selection]="finalBatimentsIds()"
+      />
+    </div>
+  } @else if (isLoaded()) {
+    <div class="reconfiguration-content" [class.info-building]="step() >= 2">
+      <div class="reconfiguration-form">
+        @if (step() === 1) {
+          <actee-infobox type="warning">
+            <actee-icon name="scissors" slot="actee-infobox-icon" />
+            <div slot="actee-infobox-title">
+              Corrigez la composition réelle de votre site
+            </div>
+            <div slot="actee-infobox-content">
+              Réorganisez librement vos RNB entre bâtiments. Attention : selon les
+              changements effectués, certaines surfaces de bâtiments et la répartition de
+              vos PDL devront être revérifiées après validation.
+            </div>
+          </actee-infobox>
+          <ipper-definition-batiments
+            [batimentsField]="batimentsField"
+            [rnbFeatures]="rnbFeatures()"
+            [buildingColors]="buildingColors()"
+            [newBatimentIds]="newBatimentIds()"
+            [modifiedBatimentIds]="modifiedBatimentIds()"
+            [batimentIdsWithPdl]="batimentIdsWithPdl()"
+            [hoveredRnb]="hoveredRnb()"
+            (hoveredRnbChange)="setHoveredRnb($event)"
+            [selectedRnb]="selectedRnb()"
+            (selectedRnbChange)="setSelectedRnb($event)"
+            [selectedBatiment]="selectedBatiment()"
+            (selectedBatimentChange)="setSelectedBatiment($event)"
+            (repartitionReset)="resetRepartition()"
+          />
+        }
+        @if (step() === 2) {
+          <ipper-formulaire-batiments
+            [batimentsField]="batimentsField"
+            [buildingColors]="buildingColors()"
+            [newBatimentIds]="newBatimentIds()"
+            [modifiedBatimentIds]="modifiedBatimentIds()"
+            [adresseOptions]="batimentAdresseOptions()"
+            [adresseSuggestionsEmpty]="batimentAdresseSuggestionsEmpty()"
+            [importAdresse]="batimentImportAdresse()"
+            [selectedBatiment]="selectedBatiment()"
+            (selectedBatimentChange)="setSelectedBatiment($event)"
+          >
+            <actee-infobox type="warning" class="stepper-infobox">
+              <actee-icon name="warning-triangle" slot="actee-infobox-icon" />
+              <div slot="actee-infobox-title">À vérifier</div>
+              <div slot="actee-infobox-content">
+                Suite aux modifications, vous pouvez vérifier les informations de vos
+                bâtiments.
+              </div>
+            </actee-infobox>
+          </ipper-formulaire-batiments>
+        }
+        @if (step() === 3) {
+          <ipper-reconfiguration-recap />
+        }
+      </div>
+      <div class="reconfiguration-footer">
+        @if (step() === 2) {
+          <div class="batiment-form-actions">
+            <button
+              acteeButton
+              [disabled]="!isStepValid()"
+              (click)="goToNextStep()"
+              [variant]="canGoToNextBatiment() ? 'secondary' : 'primary'"
+            >
+              {{ canGoToNextBatiment() ? 'Passer cette étape' : 'Suivant' }}
+            </button>
+            @if (canGoToNextBatiment()) {
+              <button acteeButton (click)="goToNextBatiment()" variant="primary">
+                Bâtiment suivant
+              </button>
+            }
+          </div>
+        } @else {
+          <button
+            acteeButton
+            [disabled]="!isStepValid() || isSaving()"
+            [loading]="isSaving()"
+            (click)="goToNextStep()"
+            variant="primary"
+          >
+            {{ step() === totalSteps() ? 'Confirmer les modifications' : 'Suivant' }}
+          </button>
+        }
+        @if (step() > 1) {
+          <button
+            acteeButton
+            [disabled]="isSaving()"
+            (click)="goToPreviousStep()"
+            variant="tertiary"
+          >
+            Précédent
+          </button>
+        }
+      </div>
+    </div>
+    <div class="reconfiguration-map" [class.small]="step() >= 2">
+      @if (step() === 1) {
+        <ipper-map-batiments
+          [featureList]="rnbFeatureList()"
+          [siteShape]="siteFeatureList()"
+          [siteName]="siteName()"
+          [siteAdress]="siteAdress()"
+          [batiments]="batiments()"
+          [buildingColors]="buildingColors()"
+          [adresses]="adressesForRnb()"
+          [hoveredRnb]="hoveredRnb()"
+          (hoveredRnbChange)="setHoveredRnb($event)"
+          [selectedRnb]="selectedRnb()"
+          (selectedRnbChange)="setSelectedRnb($event)"
+          [selectedBatiment]="selectedBatiment()"
+          (selectedBatimentChange)="setSelectedBatiment($event)"
+          (rnbMoved)="moveRnb($event)"
+          (batimentCreatedFromRnb)="createBatimentFromRnb($event)"
+        />
+      }
+      @if (step() >= 2) {
+        <ipper-map-batiments
+          useMergedShapes
+          [featureList]="batimentFeatureList()"
+          [siteShape]="siteFeatureList()"
+          [siteName]="siteName()"
+          [siteAdress]="siteAdress()"
+          [batiments]="batiments()"
+          [buildingColors]="buildingColors()"
+          [adresses]="adressesForRnb()"
+          [hoveredRnb]="hoveredRnb()"
+          (hoveredRnbChange)="setHoveredRnb($event)"
+          [selectedRnb]="selectedRnb()"
+          (selectedRnbChange)="setSelectedRnb($event)"
+          [selectedBatiment]="selectedBatiment()"
+          (selectedBatimentChange)="setSelectedBatiment($event)"
+          (rnbMoved)="moveRnb($event)"
+          (batimentCreatedFromRnb)="createBatimentFromRnb($event)"
+        />
+      }
+    </div>
+  }
+</div>

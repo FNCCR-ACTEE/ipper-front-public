@@ -1,0 +1,63 @@
+<div class="pdl-select-site-container">
+  <header class="select-site-header">
+    <ng-content />
+    <h2>Sélectionnez le(s) site(s) de rattachement de ce PDL</h2>
+    <div class="site-selection-chips-wrapper">
+      <span [ngPlural]="selectedSiteIds().length">
+        <ng-template ngPluralCase="=0">Aucun site sélectionné.</ng-template>
+        <ng-template ngPluralCase="=1"
+          >{{ selectedSiteIds().length }} site sélectionné :</ng-template
+        >
+        <ng-template ngPluralCase="other"
+          >{{ selectedSiteIds().length }} sites sélectionnés :</ng-template
+        >
+      </span>
+      @for (site of selectedSites(); track site.id) {
+        <actee-chip removable (removed)="removeSite(site.id)">{{ site.nom }}</actee-chip>
+      }
+    </div>
+  </header>
+
+  @if (isLoading()) {
+    <actee-spinner size="large"></actee-spinner>
+  } @else {
+    <ipper-pdl-select-site-search class="search-container" />
+
+    <div class="table-container">
+      <actee-data-table
+        (rowClicked)="onToggleSiteId($event)"
+        [expandable]="false"
+        [data]="tableData()"
+        [headersConfig]="headersConfig()"
+        class="pdl-select-site-table"
+        data-test="pdl-select-site-table"
+      >
+        <ng-template #row let-row="row" let-index="index">
+          @let rowDat = row.data;
+          <td>
+            <actee-checkbox [checked]="isSelected(row.id)">
+              {{ rowDat.nom || 'Site non identifié' }}
+            </actee-checkbox>
+          </td>
+          <td>{{ rowDat.commune || '-' }}</td>
+          <td>{{ rowDat.adresse || '-' }}</td>
+          <td>{{ rowDat.usagePrincipal || '-' }}</td>
+          <td class="text-right">
+            {{ rowDat.surfacePlancher ? (rowDat.surfacePlancher | surface) : '-' }}
+          </td>
+        </ng-template>
+
+        <ng-template #emptyTemplate>
+          <div class="empty-filter-container">
+            <img src="images/empty-state.png" alt="image d'un tiroir vide" />
+            <h2>Aucun site trouvé</h2>
+            <p>
+              Vous n'avez actuellement aucun site répondant à cette recherche. Veuillez
+              vérifier les données.
+            </p>
+          </div>
+        </ng-template>
+      </actee-data-table>
+    </div>
+  }
+</div>

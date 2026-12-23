@@ -1,0 +1,79 @@
+@import 'mixins/index.less';
+
+.header-content-inner {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  height: 56px;
+
+  h2 {
+    .text-xl-medium();
+    color: var(--text-primary);
+    padding: 0 var(--spacing-24);
+  }
+}
+
+.page-wrapper {
+  background: var(--surface-background-empty);
+  min-height: calc(100vh - 200px);
+  padding: var(--spacing-24);
+}
+
+.feature-flags-info {
+  margin-bottom: var(--spacing-24);
+}
+
+.feature-flags-toolbar {
+  display: flex;
+  gap: var(--spacing-12);
+  margin-bottom: var(--spacing-24);
+}
+
+.feature-flags-loader {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-24) 0;
+}
+
+// The design-system table caps cells at 320px without wrapping.
+.feature-cell {
+  white-space: normal;
+  max-width: none;
+  height: auto;
+  padding-top: var(--spacing-12);
+  padding-bottom: var(--spacing-12);
+}
+
+.feature-flag-label {
+  .text-md-medium();
+  color: var(--text-primary);
+}
+
+.feature-flag-description {
+  .text-md-regular();
+  color: var(--text-secondary);
+  margin-top: var(--spacing-4);
+}
+
+.feature-flag-name {
+  display: inline-block;
+  margin-top: var(--spacing-4);
+  .text-sd-regular();
+  color: var(--text-secondary);
+}
+
+.obsolete-flags {
+  margin-top: var(--spacing-32);
+
+  h3 {
+    .text-lg-bold();
+    color: var(--text-primary);
+  }
+}
+
+.obsolete-flags-intro {
+  .text-md-regular();
+  color: var(--text-secondary);
+  margin: var(--spacing-8) 0 var(--spacing-16);
+}

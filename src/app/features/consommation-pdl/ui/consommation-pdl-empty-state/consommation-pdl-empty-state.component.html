@@ -1,0 +1,22 @@
+<div class="empty-state" role="status" aria-live="polite">
+  <ipper-empty-container-icon aria-hidden="true" class="empty-state__icon">
+    <actee-icon name="consumption" />
+  </ipper-empty-container-icon>
+  <div class="empty-state__copy">
+    <h2 class="empty-state__title">Aucune donnée disponible</h2>
+    <p class="empty-state__description">{{ description() }}</p>
+    <button
+      acteeButton
+      type="button"
+      variant="primary"
+      size="medium"
+      [disabled]="!canWrite()"
+      [acteeTooltip]="NO_PERMISSION_MESSAGE"
+      [acteeTooltipDisabled]="canWrite()"
+      (click)="addEntry()"
+    >
+      <actee-icon name="add" aria-hidden="true" />
+      {{ addButtonLabel() }}
+    </button>
+  </div>
+</div>

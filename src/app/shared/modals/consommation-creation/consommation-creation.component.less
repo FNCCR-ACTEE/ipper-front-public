@@ -1,0 +1,50 @@
+@import 'mixins/index.less';
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: var(--spacing-24);
+  padding: 0 var(--spacing-20) var(--spacing-24);
+}
+
+.row-fields {
+  display: flex;
+  gap: var(--spacing-16);
+
+  actee-form-field {
+    flex: 1;
+  }
+}
+
+.input-with-unit {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  position: relative;
+
+  actee-input {
+    flex: 1;
+  }
+
+  .unit-label {
+    .text-md-medium();
+    color: var(--text-secondary);
+    position: absolute;
+    right: var(--spacing-16);
+    pointer-events: none;
+  }
+}
+
+.modal-footer {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+
+  &__valid-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: end;
+    gap: var(--spacing-16);
+  }
+}

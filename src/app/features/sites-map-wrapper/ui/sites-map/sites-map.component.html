@@ -1,0 +1,66 @@
+<div class="sites-map">
+  <div #mapHost class="sites-map__canvas" data-test="sites-map"></div>
+
+  @if (hoveredSiteLabel(); as h) {
+    <div class="sites-map__hover-label" [style.left.px]="h.x" [style.top.px]="h.y">
+      <actee-badge [color]="h.usagePrincipal | usageColor">
+        <actee-icon [name]="h.usagePrincipal | usageIcon" aria-hidden="true" />
+        <span>{{ h.nom }}</span>
+      </actee-badge>
+    </div>
+  }
+
+  <div class="sites-map__controls">
+    <div class="zoom-control">
+      <button
+        acteeButton
+        variant="tertiary"
+        size="small"
+        iconOnly
+        aria-label="Zoomer"
+        (click)="zoomIn()"
+      >
+        <actee-icon name="add" />
+      </button>
+      <button
+        acteeButton
+        variant="tertiary"
+        size="small"
+        iconOnly
+        aria-label="Dézoomer"
+        (click)="zoomOut()"
+      >
+        <actee-icon name="minus" />
+      </button>
+    </div>
+    <div class="zoom-control button-tilt">
+      <button
+        acteeButton
+        variant="tertiary"
+        size="small"
+        iconOnly
+        aria-label="Basculer la vue 3D"
+        (click)="togglePitch()"
+      >
+        3D
+      </button>
+    </div>
+  </div>
+
+  <div class="sites-map__legend">
+    @if (scale(); as s) {
+      <div class="scale">
+        <span class="scale__label">{{ s.label }}</span>
+        <span class="scale__bar" [style.width.px]="s.widthPx"></span>
+      </div>
+    }
+    <span class="attribution">Contributeurs © IGN</span>
+  </div>
+
+  @if (selectedMiniFiche()) {
+    <ipper-mini-fiche-site
+      animate.enter="sites-map__mini-fiche--entering"
+      animate.leave="sites-map__mini-fiche--leaving"
+    />
+  }
+</div>

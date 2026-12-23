@@ -1,0 +1,91 @@
+<form [formGroup]="form" (ngSubmit)="validate()">
+  <div class="modal-content">
+    <p>
+      Renseignez les données de consommation pour l'éclairage public pour l'année
+      sélectionnée. Si aucune donnée n'est disponible, indiquez 0.
+    </p>
+    <p class="form-disclaimer">Les champs marqués d'un <span>*</span> sont requis.</p>
+    <actee-form-field>
+      <actee-field-label label="Année" align="left" />
+      <actee-select-input
+        formControlName="annee"
+        [options]="yearSelectOptions()"
+      ></actee-select-input>
+    </actee-form-field>
+    <div class="fields-row">
+      <div class="field-card field-card--points">
+        <div class="field-card__head">
+          <span class="field-card__icon field-card__icon--points">
+            <actee-icon name="street-lightning" />
+          </span>
+          <span class="field-card__title">Points lumineux</span>
+        </div>
+        <actee-form-field>
+          <actee-field-label label="Nombre d'unités" align="left" />
+          <actee-input type="number" formControlName="nombrePointsLumineux" />
+
+          @if (form.controls.nombrePointsLumineux.dirty) {
+            @if (form.controls.nombrePointsLumineux.hasError('required')) {
+              <actee-error-message>{{ 'ER_002' | errorMessage }}</actee-error-message>
+            } @else if (
+              form.controls.nombrePointsLumineux.hasError('positiveNumberRequired')
+            ) {
+              <actee-error-message>{{ 'ER_010' | errorMessage }}</actee-error-message>
+            } @else if (form.controls.nombrePointsLumineux.hasError('integerRequired')) {
+              <actee-error-message>{{ 'ER_013' | errorMessage }}</actee-error-message>
+            } @else if (form.controls.nombrePointsLumineux.hasError('min')) {
+              <actee-error-message>{{ 'ER_014' | errorMessage }}</actee-error-message>
+            }
+          }
+        </actee-form-field>
+      </div>
+      <div class="field-card field-card--conso">
+        <div class="field-card__head">
+          <span class="field-card__icon field-card__icon--conso">
+            <actee-icon name="energy" />
+          </span>
+          <span class="field-card__title">Consommation</span>
+        </div>
+        <actee-form-field>
+          <actee-field-label label="Consommation annuelle en KWh" align="left">
+            <actee-icon
+              slot="actee-field-tooltip"
+              [acteeTooltip]="tooltipConsommationKwh"
+              name="info-outline"
+            />
+          </actee-field-label>
+          <div class="input-with-unit">
+            <actee-input type="number" formControlName="donneePointsLumineux" />
+            <span class="unit-label">KWh/an</span>
+          </div>
+          @if (form.controls.donneePointsLumineux.dirty) {
+            @if (form.controls.donneePointsLumineux.hasError('required')) {
+              <actee-error-message>{{ 'ER_002' | errorMessage }}</actee-error-message>
+            } @else if (
+              form.controls.donneePointsLumineux.hasError('positiveNumberRequired')
+            ) {
+              <actee-error-message>{{ 'ER_010' | errorMessage }}</actee-error-message>
+            } @else if (form.controls.donneePointsLumineux.hasError('maxDecimals')) {
+              <actee-error-message>{{ 'ER_011' | errorMessage }}</actee-error-message>
+            } @else if (form.controls.donneePointsLumineux.hasError('min')) {
+              <actee-error-message>{{ 'ER_014' | errorMessage }}</actee-error-message>
+            }
+          }
+        </actee-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <actee-button (clicked)="close()" variant="secondary" size="medium">
+      Annuler
+    </actee-button>
+    <actee-button
+      submit
+      [disabled]="!form.dirty || !form.valid"
+      variant="primary"
+      size="medium"
+    >
+      Valider
+    </actee-button>
+  </div>
+</form>

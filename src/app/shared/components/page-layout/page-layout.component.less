@@ -1,0 +1,13 @@
+.page-layout {
+  .page-content {
+    position: absolute;
+    left: 280px;
+    transition: all ease-in-out 300ms;
+    width: calc(100% - 280px);
+
+    &.nav-closed {
+      left: 64px;
+      width: calc(100% - 64px);
+    }
+  }
+}

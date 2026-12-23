@@ -1,0 +1,9 @@
+<header class="tunnel-modal-header-bar">
+  <h1 class="tunnel-modal-header-title">
+    <ng-content select="[slot=heading]">{{ heading() }}</ng-content>
+  </h1>
+  <div class="tunnel-modal-header-actions">
+    <ng-content select="[slot=actions]" />
+  </div>
+</header>
+<div class="tunnel-modal-header-stepper"><ng-content select="[slot=stepper]" /></div>

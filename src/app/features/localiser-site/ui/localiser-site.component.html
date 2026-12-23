@@ -1,0 +1,37 @@
+<aside class="localiser-site__sidebar">
+  @if (nonLocatedSiteLength() > 0) {
+    <div class="localiser-site__sidebar-content">
+      <ipper-unlocated-site-list />
+    </div>
+  }
+  @if (localizedSites().length > 0) {
+    <div
+      class="localiser-site__sidebar-footer"
+      [class.localiser-site__sidebar-footer--panel]="nonLocatedSiteLength() === 0"
+    >
+      <ipper-localized-sites />
+    </div>
+  }
+</aside>
+
+<section class="localiser-site__map">
+  @if (isLoading()) {
+    <ipper-loader />
+  } @else if (nonLocatedSiteLength() > 0) {
+    <ipper-map-localiser [mapCenter]="mapCenter()" />
+  } @else {
+    <div class="localiser-site__empty-state">
+      <div class="localiser-site__empty-state-content">
+        <img src="images/adresse_site_valide.svg" alt="" />
+        <h3>Tous vos sites ont été localisés avec succès !</h3>
+        <p>
+          Ils font maintenant partie de votre inventaire.<br />Vous pouvez vérifier leur
+          configuration et détails...
+        </p>
+        <button acteeLink (click)="goToSites()">
+          <actee-icon leftIcon aria-hidden="true" name="arrow-right" /> Retour à mes sites
+        </button>
+      </div>
+    </div>
+  }
+</section>

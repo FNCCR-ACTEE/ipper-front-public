@@ -1,0 +1,53 @@
+@import 'mixins/index.less';
+
+:host {
+  --tunnel-modal-width: var(--size-1024);
+  .halo-background-vars();
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: var(--spacing-40) var(--spacing-24);
+  overflow: hidden;
+  background-color: var(--surface-background-subtle);
+}
+
+.halo-background-themes(tunnel-modal);
+
+.tunnel-modal-stage {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: var(--tunnel-modal-width);
+}
+
+.tunnel-modal-halo {
+  .halo-background-shapes();
+}
+
+.tunnel-modal-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100vh - 2 * var(--spacing-40));
+  overflow: hidden;
+  border-radius: var(--border-radius-large);
+  background-color: var(--surface-background-subtle);
+  box-shadow: var(--shadow-modal);
+}
+
+.tunnel-modal-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--spacing-48) var(--spacing-24);
+}
+
+:host(.tunnel-modal--full-width-content) .tunnel-modal-content {
+  padding-right: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+}

@@ -1,0 +1,138 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  position: relative;
+  z-index: var(--map-filter-bar-z-index);
+  padding: var(--spacing-12) var(--spacing-20);
+  background: var(--surface-subtle-neutral);
+  border-bottom: 1px solid var(--stroke-standard);
+}
+
+.pdl-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-8);
+  }
+
+  &__results {
+    .text-md-regular();
+    color: var(--text-tertiary);
+    white-space: nowrap;
+  }
+
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    white-space: nowrap;
+  }
+
+  &__close {
+    margin-left: auto;
+  }
+
+  &__control {
+    position: relative;
+  }
+
+  &__panel {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + var(--spacing-8));
+    left: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    width: var(--size-320);
+    max-height: calc(var(--size-288) - var(--size-18));
+    padding: var(--spacing-12);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--surface-background-empty);
+    border: 1px solid var(--stroke-standard);
+    border-radius: var(--border-radius-standard);
+    box-shadow: var(--shadow-dropover);
+
+    .actee-listbox-item {
+      box-sizing: border-box;
+      width: 100%;
+      height: var(--size-36);
+      min-width: 0;
+      max-width: 100%;
+      padding: 0 var(--spacing-12);
+      overflow: hidden;
+
+      ::ng-deep > label {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+      }
+    }
+  }
+
+  &__header {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-8) var(--spacing-12);
+  }
+
+  &__title {
+    .text-lg-medium();
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  &__separator {
+    flex-basis: 100%;
+    height: 1px;
+    background: var(--stroke-standard);
+  }
+
+  &__option {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--spacing-6);
+    min-width: 0;
+    overflow: hidden;
+
+    actee-icon-energy {
+      flex-shrink: 0;
+    }
+  }
+
+  &__option-label {
+    .text-md-regular();
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__option-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-24);
+    height: var(--size-24);
+    border: 1px solid var(--stroke-transparent-10);
+    border-radius: var(--border-radius-small);
+    color: var(--text-primary);
+  }
+}

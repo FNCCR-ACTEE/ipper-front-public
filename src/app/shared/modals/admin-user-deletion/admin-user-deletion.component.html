@@ -1,0 +1,14 @@
+<h2 class="tm-user-deletion__title">Supprimer ce membre&nbsp;?</h2>
+<p class="tm-user-deletion__body">
+  Le membre n'aura plus accès à la plateforme et ne pourra plus se connecter à son compte.
+  Cette action est irréversible.
+</p>
+
+<div class="modal-footer" role="group" aria-label="Actions de suppression">
+  <actee-button variant="secondary" size="medium" (clicked)="close()"
+    >Annuler</actee-button
+  >
+  <actee-button variant="primary" size="medium" (clicked)="confirmDelete()">
+    Supprimer le membre
+  </actee-button>
+</div>

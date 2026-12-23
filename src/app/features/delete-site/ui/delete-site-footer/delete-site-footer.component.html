@@ -1,0 +1,23 @@
+<button acteeButton ipperPreviousButton variant="tertiary" (click)="leaveTunnel()">
+  Annuler
+</button>
+@if (isLastStep()) {
+  <button
+    acteeButton
+    class="actee-delete-button"
+    variant="primary"
+    (click)="deleteSite()"
+  >
+    Supprimer définitivement
+  </button>
+} @else {
+  <button
+    acteeButton
+    ipperNextButton
+    variant="primary"
+    [disabled]="!isStepActive()"
+    (click)="goToNextStep()"
+  >
+    Suivant
+  </button>
+}

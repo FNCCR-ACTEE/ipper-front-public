@@ -1,0 +1,105 @@
+<span class="identite-batiment-num" [attr.aria-label]="'Bâtiment ' + (index() + 1)">{{
+  index() + 1
+}}</span>
+<div
+  class="identite-batiment-card"
+  (click)="goToBatiment(batiment().id)"
+  (keydown.enter)="goToBatiment(batiment().id)"
+  (keydown.space)="$event.preventDefault(); goToBatiment(batiment().id)"
+  tabindex="0"
+  role="button"
+>
+  <div class="identite-batiment-card-first-part">
+    <div class="identite-batiment-card__col identite-batiment-card__col--info">
+      <div class="identite-batiment-card__title-row">
+        <ipper-batiment-hpe-icon
+          [niveau]="niveauHpe()"
+          [tooltipText]="getNiveauHpeTooltip(niveauHpe())"
+        />
+        <span
+          ipperCheckOverflow
+          #overflowNom="ipperCheckOverflow"
+          [acteeTooltip]="batiment().nom"
+          [acteeTooltipDisabled]="!overflowNom.isOverflowing()"
+          class="identite-batiment-card__title-link"
+          >{{ batiment().nom }}</span
+        >
+      </div>
+      <div class="identite-batiment-card__location">
+        <actee-icon name="location-map" />
+        @if (adresse(); as adresse) {
+          <span
+            ipperCheckOverflow
+            #overflowAdresse="ipperCheckOverflow"
+            [acteeTooltip]="adresse.texte"
+            [acteeTooltipDisabled]="!overflowAdresse.isOverflowing()"
+            class="identite-batiment-card__location-value"
+            >{{ adresse.texte }}</span
+          >
+        } @else {
+          <span class="identite-batiment-card__manquante">Manquante</span>
+        }
+      </div>
+    </div>
+    <div class="identite-batiment-card__col identite-batiment-card__col--energies">
+      <span class="identite-batiment-card__label">Énergies :</span>
+      <span class="identite-batiment-card__energies-value">
+        @for (
+          energy of energiesLabel(batiment()).slice(0, maxItemsToShow());
+          track energy.name
+        ) {
+          <actee-icon-energy [name]="energy.iconName" [acteeTooltip]="energy.name" />
+        } @empty {
+          <span>Aucune</span>
+        }
+        @if (energiesLabel(batiment()).length > maxItemsToShow()) {
+          <span
+            class="identite-batiment-card__energies-more"
+            [acteeTooltip]="remainingEnergiesTooltip(batiment())"
+            >+{{ energiesLabel(batiment()).length - maxItemsToShow() }}</span
+          >
+        }
+      </span>
+    </div>
+  </div>
+
+  <div class="identite-batiment-card__col identite-batiment-card__col--details">
+    <div class="identite-batiment-card__meta-row">
+      <span class="identite-batiment-card__meta identite-batiment-card__meta--annee">
+        <actee-icon
+          name="calendar"
+          class="identite-batiment-card__meta-icon"
+          acteeTooltip="Date de construction"
+        />
+        @if (batiment().anneeConstruction !== null) {
+          {{ batiment().anneeConstruction }}
+        } @else {
+          <span class="identite-batiment-card__missing">?</span>
+        }
+      </span>
+      <span class="identite-batiment-card__meta identite-batiment-card__meta--surface">
+        <actee-icon
+          name="identity-surface"
+          class="identite-batiment-card__meta-icon"
+          acteeTooltip="Surface plancher"
+        />
+        @if (batiment().surfacePlancher) {
+          <span
+            class="identite-batiment-card__surface-value"
+            [acteeTooltip]="getSurfaceTooltip(batiment().surfacePlancher | surface)"
+            >{{ batiment().surfacePlancher | surface }}</span
+          >
+        } @else {
+          <span class="identite-batiment-card__missing">?</span>
+        }
+      </span>
+    </div>
+  </div>
+  <actee-badge color="var(--surface-table-row-hover)" acteeTooltip="Usage">
+    @if (batiment().usagePrincipal) {
+      <actee-icon [name]="getUsageIcon(batiment().usagePrincipal)" />
+    }
+
+    <span>{{ (batiment().usagePrincipal | usage) || 'Usage non-renseigné' }}</span>
+  </actee-badge>
+</div>

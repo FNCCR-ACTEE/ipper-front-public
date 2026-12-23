@@ -1,0 +1,35 @@
+@import 'mixins/index.less';
+
+.reasons {
+  display: flex;
+  align-items: stretch;
+  gap: var(--spacing-16);
+
+  actee-button-card {
+    flex: 1;
+    min-width: 0;
+
+    // TODO(design-system): contournement via ::ng-deep car actee-button-card
+    // (encapsulation Emulated) n'expose pas d'API de personnalisation. Faire évoluer
+    // le DS pour exposer des tokens de personnalisation de button-card (hauteur pleine,
+    // wrap du titre, couleur du texte désactivé) consommés uniquement par delete-pdl,
+    // puis supprimer ces overrides ::ng-deep.
+    ::ng-deep .button-card {
+      height: 100%;
+
+      .text-content {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+      }
+
+      &:disabled .description-slot {
+        color: var(--text-disabled);
+      }
+    }
+
+    actee-icon {
+      font-size: var(--size-24);
+    }
+  }
+}

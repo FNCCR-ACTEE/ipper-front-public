@@ -1,0 +1,61 @@
+.adress-option-wrapper {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+
+  .adress-option-content {
+    display: flex;
+    gap: var(--spacing-8);
+
+    actee-icon {
+      font-size: var(--size-24);
+      color: var(--text-secondary);
+    }
+
+    .option-label {
+      .text-md-regular();
+
+      div {
+        .text-sd-regular();
+        margin-top: var(--spacing-4);
+        color: var(--text-secondary);
+      }
+    }
+  }
+}
+
+.building-option-wrapper {
+  display: flex;
+  gap: var(--spacing-8);
+  align-items: center;
+}
+
+.building-option-occurence {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 var(--size-24);
+  height: var(--size-24);
+  border: 1px solid var(--stroke-strongest);
+  border-radius: 50%;
+}
+
+.empty-occurence {
+  width: var(--size-24);
+  height: var(--size-24);
+  border: 1px solid var(--stroke-strongest);
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+
+  &:after {
+    content: '';
+    position: absolute;
+    transform: rotate(-45deg);
+    border-top: 1px solid var(--stroke-strongest);
+    width: var(--size-24);
+    left: calc(var(--spacing-2) * -1);
+    top: calc(var(--spacing-44) / 4);
+  }
+}

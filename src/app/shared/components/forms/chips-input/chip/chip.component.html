@@ -1,0 +1,12 @@
+<ng-content />
+@if (showRemoveButton()) {
+  <button
+    type="button"
+    class="actee-chip__remove"
+    tabindex="-1"
+    [attr.aria-label]="label() ? 'Supprimer ' + label() : 'Supprimer'"
+    (click)="onRemove($event)"
+  >
+    <actee-icon name="close-circle" />
+  </button>
+}

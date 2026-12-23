@@ -1,0 +1,12 @@
+<div class="grouped-bar-chart-layout">
+  @if (yAxisLabel()) {
+    <span class="axis-title">{{ yAxisLabel() }}</span>
+  }
+
+  <div
+    echarts
+    [options]="chartOptions()"
+    [autoResize]="true"
+    class="grouped-bar-chart"
+  ></div>
+</div>

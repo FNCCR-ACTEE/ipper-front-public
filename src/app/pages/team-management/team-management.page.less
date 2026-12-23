@@ -1,0 +1,49 @@
+@import 'mixins/index.less';
+
+:host {
+  background: var(--surface-background-empty);
+}
+
+.header-content-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-24);
+  min-width: 0;
+
+  h2 {
+    .text-xl-bold();
+    padding-right: 0;
+    white-space: nowrap;
+  }
+}
+
+.header-separator {
+  width: 1px;
+  height: var(--size-20);
+  background: var(--stroke-standard);
+  flex-shrink: 0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  actee-tabs-bar {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  actee-icon {
+    font-size: var(--size-24);
+  }
+}
+
+.team-management-page__content {
+  padding: var(--size-32) var(--size-12) var(--size-32) var(--size-32);
+  background-color: var(--surface-background-empty);
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--content-height);
+}

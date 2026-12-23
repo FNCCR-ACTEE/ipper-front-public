@@ -1,0 +1,15 @@
+<div class="modal-content">
+  <p class="description">
+    Êtes-vous sûr(e) de vouloir révoquer l'accès de cet assistant ?<br />
+    Il sera refusé dès son prochain appel et devra être reconnecté à IPPER pour agir à
+    nouveau.
+  </p>
+</div>
+
+<div class="modal-footer">
+  <button acteeButton variant="secondary" (click)="cancel()">Annuler</button>
+  <button acteeButton class="actee-delete-button" (click)="confirm()">
+    <actee-icon name="disable" aria-hidden="true" />
+    Révoquer
+  </button>
+</div>

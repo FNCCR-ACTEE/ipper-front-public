@@ -1,0 +1,22 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  height: 100%;
+}
+
+ipper-combo-chart {
+  display: flex;
+  height: 100%;
+}
+
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: var(--spacing-32);
+  margin: 0;
+  .text-md-regular();
+  color: var(--text-tertiary);
+}

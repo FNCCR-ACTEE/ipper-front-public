@@ -1,0 +1,13 @@
+<div
+  class="header-tunnel-wrapper"
+  [class.header-tunnel-wrapper--bordered]="!showStepperBar()"
+>
+  <div class="header-tunnel-content">
+    <ng-content></ng-content>
+  </div>
+  @if (showStepperBar()) {
+    <div class="stepper">
+      <div class="step" [style.width]="stepWidth()"></div>
+    </div>
+  }
+</div>

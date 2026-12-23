@@ -1,0 +1,28 @@
+@import 'mixins/index.less';
+
+// ============================================================================
+// Variables surchargeables par le consommateur
+// ----------------------------------------------------------------------------
+// --actee-switch-button-group-width
+// ============================================================================
+
+:host {
+  display: flex;
+  width: var(--actee-switch-button-group-width, var(--size-256));
+  padding: var(--spacing-2);
+  align-items: center;
+  gap: var(--spacing-2);
+  border-radius: var(--border-radius-standard);
+  background: var(--surface-background-slight);
+  box-sizing: border-box;
+}
+
+:host([aria-disabled='true']) {
+  cursor: not-allowed;
+}
+
+:host(.actee-switch-button-group--readonly) {
+  background: transparent;
+  padding: 0;
+  .text-md-regular();
+}

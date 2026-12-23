@@ -1,0 +1,29 @@
+@import 'mixins/index.less';
+
+:host {
+  .text-sd-regular();
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+:host(.save-state--saving),
+:host(.save-state--saved),
+:host(.save-state--error) {
+  justify-content: center;
+}
+
+:host(.save-state--saved) {
+  color: var(--text-success);
+}
+
+:host(.save-state--error) {
+  color: var(--text-error);
+}
+
+.save-state-icon {
+  display: flex;
+  font-size: var(--size-16);
+}

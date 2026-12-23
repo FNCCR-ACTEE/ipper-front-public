@@ -1,0 +1,55 @@
+@import 'mixins/index.less';
+
+:host {
+  display: inline-block;
+}
+
+.ipper-filter-select__chevron {
+  transition: transform 0.2s ease;
+
+  &--open {
+    transform: rotate(180deg);
+  }
+}
+
+.ipper-filter-select__option {
+  .text-md-medium();
+  color: var(--text-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  span {
+    .text-md-regular();
+    color: var(--text-tertiary);
+  }
+}
+
+.ipper-filter-select__listbox {
+  min-width: var(--size-240);
+}
+
+.ipper-filter-select__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+
+  button {
+    width: 100%;
+    justify-content: start;
+  }
+}
+
+.ipper-filter-select__option--error {
+  color: var(--text-error);
+
+  span {
+    color: var(--text-error);
+  }
+}
+
+.ipper-filter-list {
+  max-height: var(--size-256);
+  overflow-y: auto;
+}

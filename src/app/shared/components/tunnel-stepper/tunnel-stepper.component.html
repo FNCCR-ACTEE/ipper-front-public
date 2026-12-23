@@ -1,0 +1,47 @@
+<nav class="tunnel-stepper" aria-label="Étapes du parcours">
+  <ol class="tunnel-stepper__list">
+    @for (item of items(); track item.number; let first = $first) {
+      <li class="tunnel-stepper__entry">
+        @if (!first) {
+          <actee-icon
+            class="tunnel-stepper__separator"
+            name="chevron-right"
+            aria-hidden="true"
+          />
+        }
+        @if (item.state === 'current') {
+          <span
+            class="tunnel-stepper__step tunnel-stepper__step--current"
+            aria-current="step"
+          >
+            <span class="tunnel-stepper__number">{{ item.number }}</span>
+            <span class="tunnel-stepper__label">{{ item.label }}</span>
+          </span>
+        } @else {
+          <button
+            type="button"
+            class="tunnel-stepper__step"
+            [class.tunnel-stepper__step--done]="item.state === 'done'"
+            [class.tunnel-stepper__step--todo]="item.state === 'todo'"
+            [attr.aria-disabled]="item.state === 'todo' ? 'true' : null"
+            [attr.aria-label]="
+              item.state === 'done'
+                ? 'Revenir à l’étape ' + item.number + ' : ' + item.label
+                : 'Étape ' + item.number + ' : ' + item.label
+            "
+            [acteeTooltip]="item.tooltipDescription"
+            [acteeTooltipTitle]="item.tooltipTitle"
+            [acteeTooltipDisabled]="!item.hasTooltip"
+            acteeTooltipPositioning="bottom"
+            (mouseenter)="measureLabel(label)"
+            (focus)="measureLabel(label)"
+            (click)="selectStep(item)"
+          >
+            <span class="tunnel-stepper__number">{{ item.number }}</span>
+            <span #label class="tunnel-stepper__label">{{ item.label }}</span>
+          </button>
+        }
+      </li>
+    }
+  </ol>
+</nav>

@@ -1,0 +1,36 @@
+@import 'mixins/index.less';
+
+.historique-annee-card {
+  border: 1px solid var(--stroke-standard);
+  border-radius: var(--border-radius-medium);
+  background: var(--surface-background-empty);
+  padding: var(--spacing-16) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.historique-annee-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-24);
+  padding: 0 var(--spacing-16);
+}
+
+.historique-annee-card__year {
+  .text-lg-bold();
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-width: 0;
+
+  actee-icon {
+    font-size: var(--size-20);
+    flex-shrink: 0;
+  }
+}
+
+.historique-annee-card__body {
+  padding: 0 var(--spacing-16);
+}

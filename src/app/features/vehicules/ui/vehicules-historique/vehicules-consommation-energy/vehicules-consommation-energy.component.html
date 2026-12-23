@@ -1,0 +1,47 @@
+<section [attr.aria-label]="'Énergie ' + sectionLabel()">
+  <div class="consommation-head">
+    <ng-content />
+  </div>
+  <div class="consommation-vehicules">
+    <div
+      class="consommation-badge"
+      ipperCheckOverflow
+      #nbrVehicules="ipperCheckOverflow"
+      [acteeTooltip]="
+        (consommationEnergy()?.nombreVehicules ?? '-') +
+        (consommationEnergy()?.nombreVehicules === 1 ? ' véhicule' : ' véhicules')
+      "
+      [acteeTooltipDisabled]="!nbrVehicules.isOverflowing()"
+    >
+      <actee-icon name="vehicles" aria-hidden="true" /><span
+        role="status"
+        [attr.aria-label]="'Nombre de véhicules ' + sectionLabel()"
+      >
+        @if (consommationEnergy()?.nombreVehicules) {
+          {{ consommationEnergy()?.nombreVehicules }}
+          {{ consommationEnergy()?.nombreVehicules === 1 ? 'véhicule' : 'véhicules' }}
+        } @else {
+          -
+        }
+      </span>
+    </div>
+    <div
+      class="consommation-badge"
+      ipperCheckOverflow
+      #conso="ipperCheckOverflow"
+      [acteeTooltip]="(consommationEnergy()?.valeur ?? '-') + ' ' + unit()"
+      [acteeTooltipDisabled]="!conso.isOverflowing()"
+    >
+      <actee-icon name="consumption" aria-hidden="true" /><span
+        role="status"
+        [attr.aria-label]="'Consommation ' + sectionLabel()"
+      >
+        @if (consommationEnergy()?.valeur) {
+          {{ consommationEnergy()?.valeur }} {{ unit() }}
+        } @else {
+          -
+        }
+      </span>
+    </div>
+  </div>
+</section>

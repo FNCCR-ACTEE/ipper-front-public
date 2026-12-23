@@ -1,0 +1,47 @@
+<div class="sort-container" cdkDropList (cdkDropListDropped)="drop($event)">
+  @for (condition of conditions(); track condition.id; let index = $index) {
+    <div class="sort-row" cdkDrag>
+      @if (index === 0) {
+        <span class="sort-label">Trier par</span>
+      } @else {
+        <span class="sort-label">Puis par</span>
+      }
+
+      <actee-select-input
+        [options]="categoryOptions()"
+        placeholder="Catégorie"
+        [value]="condition.category"
+        (valueChange)="updateCategory(condition.id, $event)"
+        size="m"
+      />
+
+      <actee-select-input
+        [options]="getDirectionOptions(condition.category)"
+        placeholder="Direction"
+        [value]="condition.direction"
+        (valueChange)="updateDirection(condition.id, $event)"
+        size="m"
+      />
+
+      <actee-button
+        variant="secondary"
+        size="medium"
+        ariaLabel="Supprimer le tri"
+        (clicked)="removeCondition(condition.id)"
+        class="delete-button"
+      >
+        <actee-icon name="delete" />
+      </actee-button>
+
+      <actee-button
+        cdkDragHandle
+        variant="secondary"
+        size="medium"
+        ariaLabel="Réorganiser"
+        class="drag-button"
+      >
+        <actee-icon name="drag-dots" />
+      </actee-button>
+    </div>
+  }
+</div>

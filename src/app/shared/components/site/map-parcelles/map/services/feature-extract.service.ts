@@ -1,0 +1,228 @@
+import { Injectable } from '@angular/core';
+import maplibregl from 'maplibre-gl';
+import { feature, featureCollection, union, intersect, area, bbox } from '@turf/turf';
+import type { FilterSpecification } from 'maplibre-gl';
+import { captureException } from '@sentry/angular';
+import type {
+  Geometry,
+  Polygon,
+  MultiPolygon,
+  Feature,
+  FeatureCollection,
+} from 'geojson';
+import { Tools } from '@shared/tools/tools';
+import { Parcelle } from '@domains/sites/site-creation.models';
+import { LayerIds, SourceIds, SourceLayerIds } from '../constants/layer-ids';
+import { MAP_CONFIG } from '../constants/map-config';
+
+@Injectable()
+export class FeatureExtractService {
+  private map!: maplibregl.Map;
+
+  /**
+   * Initialise le service avec l'instance de la carte
+   */
+  initialize(map: maplibregl.Map): void {
+    this.map = map;
+  }
+
+  /**
+   * Récupère les features d'une parcelle depuis la carte
+   */
+  private getParcelleFeatures(idu: string): maplibregl.GeoJSONFeature[] {
+    return this.map.querySourceFeatures(SourceIds.PCI, {
+      sourceLayer: SourceLayerIds.PARCELLE,
+      filter: ['==', 'idu', idu] as FilterSpecification,
+    });
+  }
+
+  /**
+   * Fusionne les géométries d'une parcelle en une seule pour les stocker dans le formulaire
+   */
+  private mergeParcelleGeometries(
+    features: maplibregl.GeoJSONFeature[],
+  ): Geometry | null {
+    if (features.length === 0) {
+      return null;
+    }
+
+    if (features.length === 1) {
+      return features[0].geometry as Geometry;
+    }
+
+    const turfFeatures = features.map((f) =>
+      feature(f.geometry as Polygon | MultiPolygon),
+    );
+    const unionResult = union(featureCollection(turfFeatures));
+    return unionResult?.geometry ?? null;
+  }
+
+  /**
+   * Récupère l'objet Parcelle complet depuis la carte
+   */
+  getParcelleFromMap(idu: string): Parcelle | null {
+    const features = this.getParcelleFeatures(idu);
+    const geometry = this.mergeParcelleGeometries(features);
+
+    if (!geometry) {
+      return null;
+    }
+
+    return {
+      id: idu,
+      referenceCadastrale: idu,
+      geom: Tools.convertToMultiPolygon(geometry as Polygon | MultiPolygon),
+      adresseBan: [],
+    };
+  }
+
+  /**
+   * Récupère les IDs RNB contenus dans une parcelle
+   */
+  getRnbIdsForParcelle(idu: string): string[] {
+    return this.calculateRnbIds(idu);
+  }
+
+  /**
+   * Récupère la feature de la parcelle cliquée pour affichage
+   */
+  getParcelleFeature(idu: string): FeatureCollection {
+    const features = this.getParcelleFeatures(idu);
+
+    if (features.length === 0) {
+      return { type: 'FeatureCollection', features: [] };
+    }
+
+    const turfFeature =
+      features.length === 1
+        ? feature(features[0].geometry as Polygon | MultiPolygon)
+        : union(
+            featureCollection(
+              features.map((f) => feature(f.geometry as Polygon | MultiPolygon)),
+            ),
+          );
+
+    if (!turfFeature) {
+      return { type: 'FeatureCollection', features: [] };
+    }
+
+    turfFeature.properties = features[0].properties;
+
+    return {
+      type: 'FeatureCollection',
+      features: [turfFeature],
+    };
+  }
+
+  /**
+   * Vérifie si deux bounding boxes se chevauchent
+   */
+  private doBboxesIntersect(bbox1: number[], bbox2: number[]): boolean {
+    return !(
+      bbox1[0] > bbox2[2] ||
+      bbox1[2] < bbox2[0] ||
+      bbox1[1] > bbox2[3] ||
+      bbox1[3] < bbox2[1]
+    );
+  }
+
+  /**
+   * Calcule le ratio d'intersection entre un bâtiment RNB et une parcelle
+   */
+  private calculateIntersectionRatio(
+    rnbGeom: Feature<Polygon | MultiPolygon>,
+    parcelleGeom: Feature<Polygon | MultiPolygon>,
+  ): number | null {
+    try {
+      const intersection = intersect(featureCollection([rnbGeom, parcelleGeom]));
+
+      if (!intersection) {
+        return null;
+      }
+
+      const intersectionArea = area(intersection);
+      const rnbArea = area(rnbGeom);
+
+      return intersectionArea / rnbArea;
+    } catch (error) {
+      console.warn('[featureExtractService] Error in geometric calculation:', error);
+      captureException(error, {
+        tags: { feature: 'feature-extract', operation: 'geometric-calculation' },
+        level: 'warning',
+      });
+      return null;
+    }
+  }
+
+  /**
+   * Calcule les IDs des bâtiments RNB contenus dans une parcelle
+   */
+  private calculateRnbIds(idu: string): string[] {
+    const parcelleFeatures = this.getParcelleFeatures(idu);
+
+    if (parcelleFeatures.length === 0) {
+      return [];
+    }
+
+    // Fusionne les géométries de la parcelle
+    const turfFeature =
+      parcelleFeatures.length === 1
+        ? feature(parcelleFeatures[0].geometry as Polygon | MultiPolygon)
+        : union(
+            featureCollection(
+              parcelleFeatures.map((f) => feature(f.geometry as Polygon | MultiPolygon)),
+            ),
+          );
+
+    if (!turfFeature) {
+      return [];
+    }
+
+    const parcelleBbox = bbox(turfFeature);
+
+    // Convertit le bbox géographique en coordonnées pixel pour la requête
+    const sw = this.map.project([parcelleBbox[0], parcelleBbox[1]]);
+    const ne = this.map.project([parcelleBbox[2], parcelleBbox[3]]);
+
+    // Récupère tous les bâtiments RNB dans la zone de la parcelle
+    const rnbFeatures = this.map.queryRenderedFeatures(
+      [
+        [sw.x, sw.y],
+        [ne.x, ne.y],
+      ],
+      {
+        layers: [LayerIds.RNB_FILL],
+      },
+    );
+
+    const rnbIds: string[] = [];
+
+    for (const rnbFeature of rnbFeatures) {
+      const rnbGeom = rnbFeature.geometry as Geometry;
+      const rnbBbox = bbox(rnbGeom);
+
+      // Optimisation : vérifier d'abord les bbox
+      if (!this.doBboxesIntersect(rnbBbox, parcelleBbox)) {
+        continue;
+      }
+
+      const rnbTurfFeature = feature(rnbGeom as Polygon | MultiPolygon);
+      const intersectionRatio = this.calculateIntersectionRatio(
+        rnbTurfFeature,
+        turfFeature,
+      );
+
+      if (
+        intersectionRatio &&
+        intersectionRatio >= MAP_CONFIG.RNB_INTERSECTION_THRESHOLD
+      ) {
+        const rnbId = rnbFeature.properties['rnb_id'];
+        if (rnbId && !rnbIds.includes(rnbId)) {
+          rnbIds.push(rnbId);
+        }
+      }
+    }
+
+    return rnbIds;
+  }
+}

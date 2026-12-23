@@ -1,0 +1,44 @@
+<ipper-tunnel-modal theme="pdl" [fullWidthContent]="view() !== 'repartition'">
+  <ipper-tunnel-modal-header heading="Modification de la répartition de la consommation">
+    <button
+      slot="actions"
+      acteeButton
+      (click)="quitWithoutSaving()"
+      variant="tertiary"
+      size="medium"
+    >
+      Quitter sans enregistrer
+      <actee-icon name="close" />
+    </button>
+  </ipper-tunnel-modal-header>
+
+  @if (view() === 'repartition') {
+    <ipper-pdl-edit-repartition />
+  } @else {
+    <ipper-pdl-select-site />
+  }
+
+  <div ipperFooterTunnel>
+    @if (view() === 'repartition') {
+      <ipper-pdl-repartition-validation-messages
+        [missedPercentage]="missedPercentage()"
+        [totalPercentage]="totalPercentage()"
+      />
+
+      <button acteeButton variant="tertiary" (click)="cancel()">Annuler</button>
+
+      <button acteeButton [disabled]="!isRepartitionValid()" (click)="saveRepartition()">
+        @if (repartitionType() === 'site') {
+          Valider la répartition par site
+        } @else {
+          Valider la répartition par bâtiment
+        }
+      </button>
+    } @else {
+      <button acteeButton variant="tertiary" (click)="backToRepartition()">
+        Retour à la répartition
+      </button>
+      <button acteeButton (click)="confirmSiteSelection()">Confirmer la sélection</button>
+    }
+  </div>
+</ipper-tunnel-modal>

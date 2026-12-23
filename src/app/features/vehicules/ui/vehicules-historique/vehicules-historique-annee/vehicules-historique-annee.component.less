@@ -1,0 +1,25 @@
+@import 'mixins/index.less';
+
+.consommations {
+  border-radius: var(--border-radius-medium);
+  border: 1px solid var(--stroke-standard);
+  padding: var(--spacing-16);
+
+  .consommations-head {
+    .text-lg-bold();
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h3.consommations-title {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+
+      actee-icon {
+        font-size: var(--size-20);
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+FROM node:26.15.1-alpine
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY ./ .
+
+EXPOSE 4200
+
+# ng serve with host 0.0.0.0 to allow external access in Docker
+CMD ["npx", "ng", "serve", "--host", "0.0.0.0", "--port", "4200", "-c", "local"]

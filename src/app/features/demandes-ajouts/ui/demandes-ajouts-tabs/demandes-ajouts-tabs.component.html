@@ -1,0 +1,10 @@
+<actee-tabs-bar>
+  <actee-tab [active]="isPrivesActive()" (activeChange)="goTo(tabs.PRIVES)">
+    <actee-icon name="user" aria-hidden="true" />
+    {{ privesLabel() }}
+  </actee-tab>
+  <actee-tab [active]="!isPrivesActive()" (activeChange)="goTo(tabs.PUBLICS)">
+    <actee-icon name="actee-op" aria-hidden="true" />
+    {{ publicsLabel() }}
+  </actee-tab>
+</actee-tabs-bar>

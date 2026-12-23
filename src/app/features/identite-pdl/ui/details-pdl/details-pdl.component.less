@@ -1,0 +1,212 @@
+@import 'mixins/index.less';
+
+.details-pdl-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.details-pdl-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  transition: grid-template-rows 0.4s ease;
+  width: 100%;
+
+  &.opened {
+    grid-template-rows: 1fr;
+  }
+
+  .details-pdl-inner {
+    min-height: calc(var(--size-220) - var(--size-4));
+    overflow: hidden;
+    padding: var(--spacing-24) var(--spacing-16);
+    width: 100%;
+  }
+
+  hr {
+    border-bottom: 1px solid var(--stroke-transparent-10);
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    margin: var(--spacing-24) 0;
+  }
+
+  .details-pdl-heading {
+    height: var(--size-16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: var(--spacing-24);
+
+    h3 {
+      .text-sd-medium();
+    }
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-8);
+    }
+  }
+
+  .form-info {
+    .text-sd-regular();
+    color: var(--text-tertiary);
+    margin-bottom: var(--spacing-24);
+
+    span {
+      color: var(--text-error);
+    }
+  }
+
+  .details-pdl-section {
+    display: flex;
+    gap: var(--spacing-40);
+
+    .details-pdl-col {
+      flex: 0 0 calc(50% - var(--size-20));
+
+      .pdl-field {
+        min-height: var(--size-56);
+
+        &:not(:last-child) {
+          margin-bottom: var(--spacing-20);
+        }
+
+        label {
+          .text-sd-medium();
+          display: flex;
+          align-items: center;
+          color: var(--text-tertiary);
+          margin-bottom: var(--spacing-6);
+
+          span {
+            color: var(--text-error);
+          }
+
+          actee-icon {
+            margin-left: var(--spacing-4);
+          }
+        }
+
+        actee-input .unit {
+          .text-md-medium();
+          color: var(--text-primary);
+        }
+
+        .flex-input {
+          display: flex;
+          gap: var(--spacing-4);
+        }
+
+        actee-switch-button span {
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+}
+
+.ipper-switch-button-group-custom-properties {
+  --actee-switch-button-group-width: 100%;
+}
+
+.details-pdl-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  transition: grid-template-rows 0.4s ease;
+  width: 100%;
+
+  &.opened {
+    grid-template-rows: 1fr;
+  }
+
+  .details-pdl-inner {
+    min-height: calc(var(--size-220) - var(--size-4));
+    overflow: hidden;
+    padding: var(--spacing-24) var(--spacing-16);
+    width: 100%;
+  }
+
+  hr {
+    border-bottom: 1px solid var(--stroke-transparent-10);
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    margin: var(--spacing-24) 0;
+  }
+
+  .details-pdl-heading {
+    height: var(--size-16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: var(--spacing-24);
+
+    h3 {
+      .text-sd-medium();
+    }
+
+    > div {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  .form-info {
+    .text-sd-regular();
+    color: var(--text-tertiary);
+    margin-bottom: var(--spacing-24);
+
+    span {
+      color: var(--text-error);
+    }
+  }
+
+  .details-pdl-section {
+    display: flex;
+    gap: var(--spacing-40);
+
+    .details-pdl-col {
+      flex: 0 0 calc(50% - var(--size-20));
+
+      .pdl-field {
+        min-height: var(--size-56);
+
+        &:not(:last-child) {
+          margin-bottom: var(--spacing-20);
+        }
+
+        label {
+          .text-sd-medium();
+          display: flex;
+          align-items: center;
+          color: var(--text-tertiary);
+          margin-bottom: var(--spacing-6);
+
+          span {
+            color: var(--text-error);
+          }
+
+          actee-icon {
+            margin-left: var(--spacing-4);
+          }
+        }
+
+        actee-input .unit {
+          .text-md-medium();
+          color: var(--text-primary);
+        }
+
+        .flex-input {
+          display: flex;
+          gap: var(--spacing-4);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+<div class="pending-content">
+  <img src="images/pending.svg" alt="" />
+  <actee-badge size="small" color="var(--surface-background-light-main)">
+    En cours de vérification
+  </actee-badge>
+  <h1>Merci, votre demande est bien envoyée !</h1>
+  <p>
+    Notre équipe vérifie vos informations. Vous recevrez un email sur
+    <strong>{{ user()?.email }}</strong> dès que votre compte sera activé.
+  </p>
+  <div class="pending-steps">
+    <strong>Et maintenant ?</strong>
+    <ul class="steps">
+      <li class="success">
+        <div class="step-icon">
+          <actee-icon name="checkmark" />
+        </div>
+        <div class="step-content">
+          <div class="step-title">Demande envoyée</div>
+          @if (demandeSentLabel(); as label) {
+            {{ label }}
+          }
+        </div>
+      </li>
+      <li class="en-cours">
+        <div class="step-icon">
+          <actee-icon name="hourglass" />
+        </div>
+        <div class="step-content en-cours">
+          <div class="step-title">Vérification par notre équipe</div>
+          Sous 2 jours ouvrés. Nous pourrons contacter vos référents si besoin.
+        </div>
+      </li>
+      <li>
+        <div class="step-icon">
+          <actee-icon name="email" />
+        </div>
+        <div class="step-content">
+          <div class="step-title">Activation de votre compte</div>
+          Vous recevrez un email de confirmation pour vous connecter
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="pending-footer">
+    <div>Une question?</div>
+    <a
+      acteeButton
+      href="https://ipper.zendesk.com/hc/fr/requests/new"
+      target="_blank"
+      variant="primary"
+    >
+      <actee-icon name="assist" />
+      Contacter le support
+    </a>
+  </div>
+</div>

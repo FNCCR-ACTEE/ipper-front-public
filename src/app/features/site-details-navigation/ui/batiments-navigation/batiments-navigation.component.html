@@ -1,0 +1,53 @@
+<nav
+  class="nav-site-details-and-batiments"
+  aria-label="Navigation du site et des bâtiments"
+>
+  <ul class="nav-site-details-and-batiments__items">
+    <li>
+      <button
+        type="button"
+        class="nav-site-details-and-batiments__item"
+        [class.nav-site-details-and-batiments__item--active]="isSiteShown()"
+        (click)="onSiteClick()"
+        [attr.aria-current]="isSiteShown() ? 'page' : null"
+      >
+        <actee-icon
+          [name]="isSiteShown() ? 'asset-active' : 'asset'"
+          class="nav-site-details-and-batiments__icon"
+        />
+        <span class="nav-site-details-and-batiments__label">Ensemble du site</span>
+      </button>
+    </li>
+    @for (bat of batiments(); track bat.id; let i = $index) {
+      <li>
+        <button
+          type="button"
+          class="nav-site-details-and-batiments__item"
+          [class.nav-site-details-and-batiments__item--active]="
+            selectedBatimentId() === bat.id
+          "
+          (click)="onBatimentClick(bat.id)"
+          [attr.aria-current]="selectedBatimentId() === bat.id ? 'page' : null"
+          [attr.aria-label]="'Bâtiment ' + (i + 1) + ' : ' + bat.nom"
+        >
+          <span
+            class="nav-site-details-and-batiments__num"
+            [class.nav-site-details-and-batiments__num--active]="
+              selectedBatimentId() === bat.id
+            "
+            aria-hidden="true"
+            >{{ i + 1 }}</span
+          >
+          <span
+            class="nav-site-details-and-batiments__label"
+            ipperCheckOverflow
+            #overflowBat="ipperCheckOverflow"
+            [acteeTooltip]="bat.nom"
+            [acteeTooltipDisabled]="!overflowBat.isOverflowing()"
+            >{{ bat.nom }}</span
+          >
+        </button>
+      </li>
+    }
+  </ul>
+</nav>

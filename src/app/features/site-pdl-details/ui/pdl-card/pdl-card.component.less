@@ -1,0 +1,123 @@
+@import 'mixins/index.less';
+
+.pdl-card {
+  background: var(--surface-table-row);
+  border: 1px solid var(--stroke-transparent-10);
+  border-radius: var(--border-radius-standard);
+}
+
+.pdl-card-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--spacing-12);
+  border: 0;
+  border-radius: var(--border-radius-standard);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.pdl-card-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.energy-icon-wrapper {
+  position: relative;
+  display: inline-flex;
+
+  .communicant-badge {
+    position: absolute;
+    bottom: calc(-1 * var(--size-10));
+    right: calc(-1 * var(--size-10));
+    width: var(--size-20);
+    height: var(--size-20);
+    padding: var(--spacing-2);
+    background-color: var(--surface-background-empty);
+    border-radius: 50%;
+    color: var(--text-success);
+  }
+}
+
+.pdl-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.pdl-name {
+  .text-sd-regular();
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdl-card-header--static {
+  cursor: default;
+
+  .pdl-card-fiche {
+    margin-right: 0;
+  }
+}
+
+.pdl-identifier {
+  .display-xs-bold();
+}
+
+.pdl-card-actions {
+  display: contents;
+}
+
+.pdl-card-fiche,
+.pdl-card-chevron {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.pdl-card-fiche {
+  margin-right: calc(var(--size-24) + var(--spacing-12));
+}
+
+.pdl-card:not(:hover):not(.pdl-card--expanded) .pdl-card-fiche {
+  visibility: hidden;
+}
+
+.pdl-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+  padding: 0 var(--spacing-12) var(--spacing-12);
+}
+
+.pdl-card-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-24);
+  height: var(--size-24);
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-standard);
+  background: transparent;
+  color: var(--icon-primary);
+  cursor: pointer;
+
+  actee-icon {
+    font-size: var(--size-16);
+  }
+}
+
+.pdl-card--expanded {
+  background: var(--surface-table-row-active);
+}

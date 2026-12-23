@@ -1,0 +1,62 @@
+<section class="energy-form" [attr.aria-label]="energyGroupAriaLabel()">
+  <div class="energy-head">
+    <ng-content />
+  </div>
+  <actee-form-field>
+    <actee-field-label
+      label="Nombre de véhicules"
+      required
+      [inputId]="'vehicule-energy-' + energy() + '-nombre'"
+    />
+    <actee-input
+      type="number"
+      [formField]="form().nombreVehicules"
+      [inputId]="'vehicule-energy-' + energy() + '-nombre'"
+    />
+    @if (form().nombreVehicules().dirty() || form().valeur().dirty()) {
+      @let nombreVehiculesErrors = form().nombreVehicules().errors();
+      @if (hasError(nombreVehiculesErrors, 'required')) {
+        <actee-error-message>{{ 'ER_002' | errorMessage }}</actee-error-message>
+      } @else if (hasError(nombreVehiculesErrors, 'integerRequired')) {
+        <actee-error-message>{{ 'ER_013' | errorMessage }}</actee-error-message>
+      } @else if (hasError(nombreVehiculesErrors, 'positiveNumberRequired')) {
+        <actee-error-message>{{ 'ER_010' | errorMessage }}</actee-error-message>
+      } @else if (hasError(nombreVehiculesErrors, 'min')) {
+        <actee-error-message>{{ 'ER_009' | errorMessage }}</actee-error-message>
+      }
+    }
+  </actee-form-field>
+  <actee-form-field>
+    <actee-field-label
+      required
+      [label]="'Donnée pour tous vos véhicules ' + energy()"
+      [inputId]="'vehicule-energy-' + energy() + '-valeur'"
+    >
+      <actee-icon
+        slot="actee-field-tooltip"
+        [acteeTooltip]="tooltipContent()"
+        name="info-outline"
+      />
+    </actee-field-label>
+    <div class="input-with-unit">
+      <actee-input
+        type="number"
+        [formField]="form().valeur"
+        [inputId]="'vehicule-energy-' + energy() + '-valeur'"
+      />
+      <span class="unit-label">{{ unit() }}</span>
+    </div>
+    @if (form().valeur().dirty() || form().nombreVehicules().dirty()) {
+      @let valeurErrors = form().valeur().errors();
+      @if (hasError(valeurErrors, 'required')) {
+        <actee-error-message>{{ 'ER_002' | errorMessage }}</actee-error-message>
+      } @else if (hasError(valeurErrors, 'maxDecimals')) {
+        <actee-error-message>{{ 'ER_011' | errorMessage }}</actee-error-message>
+      } @else if (hasError(valeurErrors, 'positiveNumberRequired')) {
+        <actee-error-message>{{ 'ER_010' | errorMessage }}</actee-error-message>
+      } @else if (hasError(valeurErrors, 'min')) {
+        <actee-error-message>{{ 'ER_009' | errorMessage }}</actee-error-message>
+      }
+    }
+  </actee-form-field>
+</section>

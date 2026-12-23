@@ -1,0 +1,13 @@
+<input
+  type="checkbox"
+  [indeterminate]="indeterminate()"
+  [checked]="internalChecked()"
+  [disabled]="disabled()"
+  [id]="checkboxId()"
+  (click)="handleClick()"
+  (keydown.space)="handleKeydown($event)"
+  (keydown.enter)="handleKeydown($event)"
+/>
+<div class="actee-checkbox__label-container">
+  <ng-content />
+</div>

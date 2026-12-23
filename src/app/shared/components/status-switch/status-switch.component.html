@@ -1,0 +1,42 @@
+<div class="mask" [class.active]="verified()"></div>
+<button
+  type="button"
+  class="status-switch-brouillon"
+  [disabled]="inactive() || !verified()"
+  [class.active]="!verified()"
+  (mouseleave)="changeHoverStatus(null)"
+  (mouseenter)="changeHoverStatus('brouillon')"
+  (click)="onToggleStatus()"
+>
+  <span>Brouillon</span>
+  <actee-icon name="edit" />
+</button>
+<button
+  type="button"
+  class="status-switch-verified"
+  [disabled]="inactive() || verified()"
+  [class.active]="verified()"
+  (mouseleave)="changeHoverStatus(null)"
+  (mouseenter)="changeHoverStatus('verified')"
+  (click)="onToggleStatus()"
+>
+  <span>Vérifié</span>
+  <actee-icon-status
+    size="var(--size-12)"
+    [name]="verified() ? 'verified' : 'verified-inactive'"
+  />
+</button>
+<!--
+  Réserve la largeur des deux colonnes. Sans ça, une largeur fixe de 96px
+  coupe « Vérifié » sur Safari et Firefox, et le masque ne suit plus le bouton.
+-->
+<span class="status-switch__sizer" aria-hidden="true">
+  <span class="status-switch__measure">
+    <span>Brouillon</span>
+    <span>Vérifié</span>
+  </span>
+  <span class="status-switch__measure">
+    <span>Brouillon</span>
+    <span>Vérifié</span>
+  </span>
+</span>

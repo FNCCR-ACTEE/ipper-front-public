@@ -1,0 +1,134 @@
+<div class="actee-datepicker__header">
+  <button
+    type="button"
+    class="actee-datepicker__nav-button"
+    [attr.aria-label]="navigationLabels().previous"
+    (click)="navigate(-1)"
+  >
+    <actee-icon name="chevron-left" aria-hidden="true" />
+  </button>
+  <div class="actee-datepicker__title" aria-live="polite">
+    @switch (view()) {
+      @case ('day') {
+        <button
+          type="button"
+          class="actee-datepicker__title-button"
+          [attr.aria-label]="monthLabel() + ', choisir un mois'"
+          (click)="showView('month')"
+        >
+          {{ monthLabel() }}
+        </button>
+        <button
+          type="button"
+          class="actee-datepicker__title-button"
+          [attr.aria-label]="displayedYear() + ', choisir une année'"
+          (click)="showView('year')"
+        >
+          {{ displayedYear() }}
+        </button>
+      }
+      @case ('month') {
+        <button
+          type="button"
+          class="actee-datepicker__title-button"
+          [attr.aria-label]="displayedYear() + ', choisir une année'"
+          (click)="showView('year')"
+        >
+          {{ displayedYear() }}
+        </button>
+      }
+      @case ('year') {
+        <span>{{ decadeLabel() }}</span>
+      }
+    }
+  </div>
+  <button
+    type="button"
+    class="actee-datepicker__nav-button"
+    [attr.aria-label]="navigationLabels().next"
+    (click)="navigate(1)"
+  >
+    <actee-icon name="chevron-right" aria-hidden="true" />
+  </button>
+</div>
+
+@switch (view()) {
+  @case ('day') {
+    <table
+      class="actee-datepicker__days"
+      role="grid"
+      [attr.aria-label]="monthLabel() + ' ' + displayedYear()"
+    >
+      <thead>
+        <tr>
+          @for (weekday of weekdays; track weekday) {
+            <th scope="col">{{ weekday }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (week of weeks(); track $index) {
+          <tr>
+            @for (day of week; track $index) {
+              <td role="gridcell" [attr.aria-selected]="day?.isSelected">
+                @if (day) {
+                  <button
+                    type="button"
+                    class="actee-datepicker__day"
+                    [class.actee-datepicker__day--selected]="day.isSelected"
+                    [disabled]="day.isDisabled"
+                    [attr.aria-label]="day.label"
+                    [attr.aria-current]="day.isToday ? 'date' : null"
+                    [attr.tabindex]="day.isTabbable ? 0 : -1"
+                    [attr.data-autofocus]="day.isTabbable ? '' : null"
+                    (click)="selectDate(day.date)"
+                    (keydown)="onDayKeydown($event, day.date)"
+                  >
+                    {{ day.date.getDate() }}
+                  </button>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+  @case ('month') {
+    <div class="actee-datepicker__periods actee-datepicker__periods--months">
+      @for (month of months(); track month.index) {
+        <button
+          type="button"
+          class="actee-datepicker__period"
+          [disabled]="month.isDisabled"
+          [attr.aria-label]="month.ariaLabel"
+          [attr.aria-pressed]="month.isSelected"
+          [attr.data-period-index]="month.index"
+          [attr.data-autofocus]="month.index === displayedMonth().getMonth() ? '' : null"
+          (click)="selectMonth(month.index)"
+          (keydown)="onPeriodKeydown($event, month.index, monthColumns)"
+        >
+          {{ month.label }}
+        </button>
+      }
+    </div>
+  }
+  @case ('year') {
+    <div class="actee-datepicker__periods actee-datepicker__periods--years">
+      @for (item of years(); track item.year) {
+        <button
+          type="button"
+          class="actee-datepicker__period"
+          [disabled]="item.isDisabled"
+          [attr.aria-pressed]="item.isSelected"
+          [attr.data-period-index]="$index"
+          [attr.data-autofocus]="item.year === displayedYear() ? '' : null"
+          (click)="selectYear(item.year)"
+          (keydown)="onPeriodKeydown($event, $index, yearColumns)"
+        >
+          {{ item.year }}
+        </button>
+      }
+    </div>
+  }
+}

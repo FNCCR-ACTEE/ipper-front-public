@@ -1,0 +1,36 @@
+@import 'mixins/index.less';
+
+.actee-badge {
+  --actee-badge-gap: var(--spacing-4);
+  --actee-badge-color: var(--text-primary);
+}
+
+.actee-badge {
+  .text-sd-medium();
+  border: 1px solid var(--stroke-transparent-10);
+  border-radius: var(--border-radius-small);
+  gap: var(--actee-badge-gap);
+  display: inline-flex;
+  min-height: var(--size-20);
+  align-items: center;
+  padding: var(--spacing-4) var(--spacing-6);
+  color: var(--actee-badge-color);
+
+  &.actee-badge--big {
+    height: auto;
+    padding: var(--spacing-12);
+  }
+
+  &.actee-badge--rounded {
+    border-radius: var(--size-20);
+    height: var(--size-24);
+    padding: var(--spacing-6) var(--spacing-12);
+    box-sizing: border-box;
+  }
+
+  &.actee-badge--size-big.actee-badge--rounded {
+    height: auto;
+    padding: var(--spacing-12) var(--spacing-16);
+    border-radius: var(--size-44); // ≥ moitié de la hauteur → bords entièrement arrondis
+  }
+}

@@ -1,0 +1,346 @@
+<div class="reconfiguration-recap">
+  <div class="reconfiguration-recap-heading">
+    <h1>Résumé des modifications</h1>
+    <p>
+      Consultez le détail de chaque bâtiment impacté. Aucune de ces modifications ne sera
+      enregistrée tant que vous ne les aurez pas validées.
+    </p>
+  </div>
+  <section class="site-resume" aria-labelledby="site-name">
+    <h2 id="site-name" class="site-name">Site : {{ site()?.nom }}</h2>
+    <dl class="site-info">
+      <dt>Adresse du site</dt>
+      <dd>{{ site()?.adressePrincipale | adresse }}</dd>
+      <dt>Usage principal du site</dt>
+      <dd>{{ site()?.usagePrincipal }}</dd>
+      <dt>Références cadastrales</dt>
+      <dd>
+        @for (parcelle of site()?.parcelles; track $index) {
+          {{ parcelle.referenceCadastrale }}{{ $last ? '' : ', ' }}
+        }
+      </dd>
+    </dl>
+  </section>
+  @for (recap of batimentRecaps(); let i = $index; track recap.diff.id) {
+    @let diff = recap.diff;
+    @let batiment = recap.batiment;
+    @let initial = recap.initial;
+    @let isExpanded = expandedBatimentIds().has(batiment.id);
+    <section
+      class="batiment-resume"
+      [class.deleted]="diff.isDeleted"
+      [attr.aria-labelledby]="'batiment-name-' + i"
+    >
+      <div class="batiment-heading">
+        <h2 class="batiment-name" [id]="'batiment-name-' + i">
+          @if (!diff.isDeleted) {
+            <span
+              class="batiment-occurence"
+              [style.background]="buildingColors().get(batiment.id)"
+              ><span class="sr-only">Bâtiment n°</span>{{ recap.number }}</span
+            >
+            <span class="sr-only"> : </span>
+          }
+          {{ batiment.nom }}
+        </h2>
+        @if (diff.isUpdated) {
+          <actee-badge color="var(--main-accent-alpha-20)" size="small">
+            <actee-icon name="edit" aria-hidden="true" /> Modifié
+          </actee-badge>
+        }
+        @if (diff.isNew) {
+          <actee-badge color="var(--signal-success-alpha-20)" size="small">
+            Nouveau
+          </actee-badge>
+        }
+        @if (diff.isDeleted) {
+          <actee-badge color="var(--neutral-alpha-20)" size="small">
+            <actee-icon name="delete" aria-hidden="true" /> Supprimé
+          </actee-badge>
+        }
+      </div>
+      <div class="batiment-changes">
+        <p class="changes-info">
+          @if (!diff.isDeleted) {
+            {{ batiment.rnbs.length }} RNB
+          }
+          @if (diff.addedRnbs.length > 0 || diff.removedRnbs.length > 0) {
+            {{ getUpdatedRnbLabel(diff.removedRnbs, diff.addedRnbs) }}
+          }
+          @if (diff.fields.length > 0) {
+            <span aria-hidden="true">·</span>
+            <span class="sr-only">,</span>
+            {{ diff.fields.length }} champs corrigés manuellement
+          }
+        </p>
+        @if (!diff.isDeleted) {
+          <button
+            acteeLink
+            variant="primary"
+            class="toggle-details"
+            [class.expanded]="isExpanded"
+            [attr.aria-expanded]="isExpanded"
+            [attr.aria-controls]="'changes-content-' + i"
+            (click)="toggleDetails(batiment.id)"
+          >
+            <actee-icon name="chevron-down" aria-hidden="true" />
+            {{ isExpanded ? 'Masquer les détails' : 'Voir les détails' }}
+            <span class="sr-only"> du bâtiment {{ batiment.nom }}</span>
+          </button>
+        }
+      </div>
+      @if (!diff.isDeleted) {
+        <div
+          class="changes-content-wrapper"
+          [class.expanded]="isExpanded"
+          [id]="'changes-content-' + i"
+          [inert]="!isExpanded"
+        >
+          <div class="changes-content-inner">
+            <div class="changes-content">
+              <div class="content-section">
+                <h3 class="section-heading">
+                  <actee-icon name="location" aria-hidden="true" /> RNB associés ({{
+                    batiment.rnbs.length
+                  }})
+                </h3>
+                @let rnbsModified =
+                  diff.removedRnbs.length > 0 || diff.addedRnbs.length > 0;
+                <dl class="rnb-card" [class.modified]="rnbsModified">
+                  <dt>
+                    Identifiants
+                    @if (rnbsModified) {
+                      <span class="sr-only"> (modifiés)</span>
+                    }
+                  </dt>
+                  <dd>
+                    <ul role="list">
+                      @for (rnb of batiment.rnbs; track $index) {
+                        <li>{{ rnb }}</li>
+                      }
+                      @for (removedRnb of diff.removedRnbs; track $index) {
+                        <li class="deleted">
+                          <del
+                            ><span class="sr-only">Retiré : </span
+                            >{{ removedRnb.rnbId }}</del
+                          >
+                          ({{ removedRnb.type === 'moved' ? 'déplacé' : 'dissocié' }})
+                        </li>
+                      }
+                    </ul>
+                  </dd>
+                </dl>
+              </div>
+              <div class="content-section">
+                <h3 class="section-heading">
+                  <actee-icon name="identity-general" aria-hidden="true" /> Informations
+                  générales
+                </h3>
+                <ipper-diff-field
+                  label="Nom du bâtiment"
+                  [modified]="hasModifiedField('nom', diff.fields)"
+                >
+                  <ng-container initial>{{ initial?.nom | noValue }}</ng-container>
+                  {{ batiment.nom | noValue }}
+                </ipper-diff-field>
+                <ipper-diff-field
+                  label="Adresse du bâtiment"
+                  [modified]="hasModifiedField('adressePrincipale', diff.fields)"
+                >
+                  <ng-container initial>{{
+                    recap.initialAdresse | noValue
+                  }}</ng-container>
+                  {{ recap.adresse | noValue }}
+                </ipper-diff-field>
+                <ipper-diff-field
+                  label="Usage principal du bâtiment"
+                  [modified]="hasModifiedField('usagePrincipal', diff.fields)"
+                >
+                  <ipper-usage initial [usage]="initial?.usagePrincipal ?? null" />
+                  <ipper-usage [usage]="batiment.usagePrincipal" />
+                </ipper-diff-field>
+                <ipper-diff-field
+                  label="Année de construction"
+                  [modified]="hasModifiedField('anneeConstruction', diff.fields)"
+                >
+                  <ng-container initial>{{
+                    initial?.anneeConstruction | noValue
+                  }}</ng-container>
+                  {{ batiment.anneeConstruction | noValue }}
+                </ipper-diff-field>
+              </div>
+              <div class="content-section">
+                <h3 class="section-heading">
+                  <actee-icon name="identity-surface" aria-hidden="true" /> Surfaces
+                </h3>
+                <ipper-diff-field
+                  label="Surface plancher"
+                  [modified]="hasModifiedField('surfacePlancher', diff.fields)"
+                >
+                  <ng-container initial>{{
+                    initial?.surfacePlancher | noValue
+                  }}</ng-container>
+                  {{ batiment.surfacePlancher | noValue }}
+                </ipper-diff-field>
+                <ipper-diff-field
+                  label="Chauffé et/ou refroidi"
+                  [modified]="hasModifiedField('estChauffeRefroidi', diff.fields)"
+                >
+                  <ng-container initial>{{
+                    initial?.estChauffeRefroidi ? 'Oui' : 'Non'
+                  }}</ng-container>
+                  {{ batiment.estChauffeRefroidi ? 'Oui' : 'Non' }}
+                </ipper-diff-field>
+                @if (batiment.estChauffeRefroidi) {
+                  <ipper-diff-field
+                    label="Surface chauffée"
+                    [modified]="hasModifiedField('surfaceChauffee', diff.fields)"
+                  >
+                    <ng-container initial>{{
+                      initial?.surfaceChauffee | noValue
+                    }}</ng-container>
+                    {{ batiment.surfaceChauffee | noValue }}
+                  </ipper-diff-field>
+                }
+              </div>
+              <div class="content-section">
+                <h3 class="section-heading">
+                  <actee-icon name="identity-occupation" aria-hidden="true" /> Propriété
+                  et occupation
+                </h3>
+                <ipper-diff-field
+                  label="Siren du propriétaire"
+                  [modified]="hasModifiedField('sirenProprietaire', diff.fields)"
+                >
+                  <ng-container initial>{{
+                    initial?.sirenProprietaire | noValue
+                  }}</ng-container>
+                  {{ batiment.sirenProprietaire | noValue }}
+                </ipper-diff-field>
+                <ipper-diff-field
+                  label="Siren de l'occupant principal"
+                  [modified]="hasModifiedField('sirenOccupant', diff.fields)"
+                >
+                  <ng-container initial>{{
+                    initial?.sirenOccupant | noValue
+                  }}</ng-container>
+                  {{ batiment.sirenOccupant | noValue }}
+                </ipper-diff-field>
+              </div>
+              <div class="content-section">
+                <h3 class="section-heading">
+                  <actee-icon name="hpe" aria-hidden="true" /> Performance énergétique
+                </h3>
+                <ipper-diff-field
+                  label="Niveau HPE"
+                  [modified]="hasModifiedField('niveauHpe', diff.fields)"
+                >
+                  <ng-container initial>{{
+                    (initial ? niveauHpeLabels[initial.niveauHpe] : null) | noValue
+                  }}</ng-container>
+                  {{ niveauHpeLabels[batiment.niveauHpe] }}
+                </ipper-diff-field>
+                @if (batiment.niveauHpe === 'en_cours') {
+                  <ipper-diff-field
+                    label="Référence de l'audit"
+                    [modified]="
+                      hasModifiedField('niveauHpeEnCours.referenceAudit', diff.fields)
+                    "
+                  >
+                    <ng-container initial>{{
+                      initial?.niveauHpeEnCours?.referenceAudit | noValue
+                    }}</ng-container>
+                    {{ batiment.niveauHpeEnCours.referenceAudit | noValue }}
+                  </ipper-diff-field>
+                  <ipper-diff-field
+                    label="Date de réalisation de l'audit"
+                    [modified]="
+                      hasModifiedField(
+                        'niveauHpeEnCours.dateRealisationAudit',
+                        diff.fields
+                      )
+                    "
+                  >
+                    <ng-container initial>{{
+                      initial?.niveauHpeEnCours?.dateRealisationAudit
+                        | date: 'dd/MM/yyyy'
+                        | noValue
+                    }}</ng-container>
+                    {{
+                      batiment.niveauHpeEnCours.dateRealisationAudit
+                        | date: 'dd/MM/yyyy'
+                        | noValue
+                    }}
+                  </ipper-diff-field>
+                  <ipper-diff-field
+                    label="Date prévue d'amélioration de performance"
+                    [modified]="
+                      hasModifiedField(
+                        'niveauHpeEnCours.dateEnvisageeAtteinteHpe',
+                        diff.fields
+                      )
+                    "
+                  >
+                    <ng-container initial>{{
+                      initial?.niveauHpeEnCours?.dateEnvisageeAtteinteHpe
+                        | date: 'shortDate'
+                        | noValue
+                    }}</ng-container>
+                    {{
+                      batiment.niveauHpeEnCours.dateEnvisageeAtteinteHpe
+                        | date: 'shortDate'
+                        | noValue
+                    }}
+                  </ipper-diff-field>
+                }
+                @if (batiment.niveauHpe === 'atteint') {
+                  <ipper-diff-field
+                    label="Date à laquelle le bâtiment a été performant"
+                    [modified]="
+                      hasModifiedField('niveauHpeAtteint.dateAtteinteHpe', diff.fields)
+                    "
+                  >
+                    <ng-container initial>{{
+                      initial?.niveauHpeAtteint?.dateAtteinteHpe
+                        | date: 'shortDate'
+                        | noValue
+                    }}</ng-container>
+                    {{
+                      batiment.niveauHpeAtteint.dateAtteinteHpe
+                        | date: 'shortDate'
+                        | noValue
+                    }}
+                  </ipper-diff-field>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </section>
+  }
+  @let unassigned = unassignedRnbs();
+  @if (unassigned.length > 0) {
+    <actee-infobox type="warning" class="unassigned-rnbs">
+      <actee-icon slot="actee-infobox-icon" aria-hidden="true" name="warning-round" />
+      <h2 slot="actee-infobox-title" class="unassigned-rnbs-title">
+        {{ unassigned.length }} RNB
+        {{ unassigned.length > 1 ? 'restent non réaffectés' : 'reste non réaffecté' }} à
+        un bâtiment
+      </h2>
+      <div slot="actee-infobox-content">
+        <ul role="list">
+          @for (rnb of unassigned; track rnb.rnbId) {
+            <li>
+              <span aria-hidden="true">- </span><strong>{{ rnb.rnbId }}</strong> dissocié
+              du bâtiment :
+              {{ rnb.batimentNom }}
+            </li>
+          }
+        </ul>
+        Ils resteront visibles dans la liste des RNB dissociés du site et pourront être
+        rattachés plus tard.
+      </div>
+    </actee-infobox>
+  }
+</div>

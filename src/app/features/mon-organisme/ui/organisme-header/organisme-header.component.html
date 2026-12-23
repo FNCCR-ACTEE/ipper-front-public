@@ -1,0 +1,21 @@
+<div class="organisme-header__avatar" aria-hidden="true" [style.background]="color()">
+  {{ initials() }}
+</div>
+<div class="organisme-header__identity">
+  <h3 class="organisme-header__name">{{ name() }}</h3>
+  @if (type(); as typeLabel) {
+    <p class="organisme-header__type">
+      {{ typeLabel.prefix }} <strong>{{ typeLabel.type }}</strong>
+    </p>
+  }
+</div>
+<button
+  acteeButton
+  type="button"
+  variant="secondary"
+  class="organisme-header__invite"
+  (click)="inviteColleagues()"
+>
+  <actee-icon name="user-add" aria-hidden="true" />
+  Inviter des collègues
+</button>

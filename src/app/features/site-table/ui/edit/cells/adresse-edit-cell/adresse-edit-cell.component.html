@@ -1,0 +1,14 @@
+<ipper-edit-cell [cellKey]="cellKey()" [field]="field()">
+  <ipper-adresse-suggestion-select
+    ipperEditCellControl
+    [formField]="field()"
+    [options]="options()"
+    [suggestionsEmpty]="suggestionsEmpty()"
+    [currentAdresse]="row().adresseCourante"
+    [importAdresse]="row().adresseImportLabel"
+    [appearance]="appearance()"
+    [placeholder]="placeholder()"
+    (focusin)="activate()"
+    (focusout)="leave($event)"
+  />
+</ipper-edit-cell>

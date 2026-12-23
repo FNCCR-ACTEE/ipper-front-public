@@ -1,0 +1,37 @@
+<div class="identity-provider-login">
+  @if (isProconnect()) {
+    <button class="proconnect-button" [disabled]="!canLogin()" (click)="login()">
+      <span class="proconnect-sr-only">S'identifier avec ProConnect</span>
+    </button>
+  } @else {
+    <button acteeButton [disabled]="!canLogin()" (click)="login()">
+      {{ loginLabel() }}
+    </button>
+  }
+  <div class="identity-provider-info">
+    @if (isProconnect()) {
+      <button
+        class="proconnect-link"
+        acteeLink
+        variant="secondary"
+        (click)="openProconnectWebsite()"
+      >
+        Qu’est-ce que ProConnect ?
+      </button>
+    }
+    @if (loginErrorMessage()) {
+      <div class="error-message">{{ loginErrorMessage() }}</div>
+    }
+    <p class="identity-provider-cgu">
+      En poursuivant avec {{ cguProviderName() }}, vous acceptez le traitement de vos
+      données personnelles conformément à nos
+      <a
+        href="/politique-cookies"
+        target="_blank"
+        title="Accédez à nos conditions générales d'utilisations"
+        >Conditions Générales d’Utilisation</a
+      >
+      et à notre Politique de confidentialité.
+    </p>
+  </div>
+</div>

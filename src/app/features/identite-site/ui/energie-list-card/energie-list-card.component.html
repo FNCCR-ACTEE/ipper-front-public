@@ -1,0 +1,70 @@
+<ipper-details-card role="region" [attr.aria-labelledby]="titleId()">
+  <div slot="title">
+    <h2 [id]="titleId()">
+      <actee-icon [name]="isWater() ? 'water-drop' : 'energy'" aria-hidden="true" />
+      @if (isWater()) {
+        Compteur d’eau
+      } @else {
+        Énergies du site : vue d'ensemble
+      }
+      <span class="identite-energies-count">({{ pdls().length }})</span>
+    </h2>
+  </div>
+
+  <p slot="description">
+    @if (isWater()) {
+      Le ou les compteurs d’eau du site, avec leur taux de répartition. Consommation
+      suivie en m³.
+    } @else {
+      Tous les points de livraison rattachés à ce site, groupés par énergie, avec leur
+      taux de répartition.
+    }
+  </p>
+
+  <div slot="actions">
+    @if (isAddShown()) {
+      <button
+        acteeButton
+        [disabled]="!canWritePdl()"
+        [acteeTooltip]="NO_PERMISSION_MESSAGE"
+        [acteeTooltipDisabled]="canWritePdl()"
+        variant="secondary"
+        size="small"
+        (click)="add()"
+      >
+        <actee-icon name="add" aria-hidden="true" />
+        {{ isWater() ? 'Ajouter un compteur d’eau' : 'Ajouter un PDL' }}
+      </button>
+    }
+  </div>
+
+  <div slot="content" class="identite-energies-list-container">
+    @if (groups().length > 0) {
+      <ul class="identite-energies-groups">
+        @for (group of groups(); track group.code) {
+          <li class="identite-energies-group">
+            <h3 class="identite-energies-group__title">
+              {{ group.label }}
+              <span class="identite-energies-group__count"
+                >({{ group.pdls.length }})</span
+              >
+            </h3>
+            <ul class="identite-energies-group__pdls">
+              @for (pdl of group.pdls; track pdl.id) {
+                <li>
+                  <ipper-energie-pdl-card [pdl]="pdl" [energyIconName]="group.iconName" />
+                </li>
+              }
+            </ul>
+          </li>
+        }
+      </ul>
+    } @else {
+      <ipper-site-empty-state
+        [kind]="isWater() ? 'water' : 'pdl'"
+        [canAct]="canWritePdl()"
+        (action)="add()"
+      />
+    }
+  </div>
+</ipper-details-card>

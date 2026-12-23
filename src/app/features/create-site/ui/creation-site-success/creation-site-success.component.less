@@ -1,0 +1,82 @@
+@import 'mixins/index.less';
+
+.creation-site-success-wrapper {
+  display: flex;
+  justify-content: center;
+
+  .creation-site-success-content {
+    padding: var(--spacing-48) 0;
+    text-align: center;
+
+    .success-icon {
+      display: inline-flex;
+      padding: var(--spacing-12);
+      align-items: center;
+      gap: var(--spacing-8);
+      border-radius: 50%;
+      background: var(--signal-success-alpha-25);
+      color: var(--icon-success);
+
+      actee-icon {
+        width: var(--size-16);
+        height: var(--size-16);
+      }
+    }
+
+    h1 {
+      .text-xl-bold();
+      margin: var(--spacing-24) 0;
+    }
+
+    p {
+      .text-md-regular();
+
+      span {
+        color: var(--text-link);
+      }
+    }
+
+    .success-actions {
+      margin: var(--spacing-48) 0;
+      display: flex;
+      gap: var(--spacing-16);
+      justify-content: center;
+
+      .get-pdl {
+        color: var(--text-link);
+      }
+
+      .add-pdl {
+        color: var(--text-success);
+      }
+
+      .merged-icons {
+        position: relative;
+
+        .icon-sup {
+          position: absolute;
+          font-size: var(--size-14);
+          width: var(--size-20);
+          height: var(--size-20);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: var(--text-success);
+          border: 2px solid var(--base-contrast);
+          color: var(--text-contrast);
+          border-radius: 50%;
+          top: var(--spacing-10);
+          right: var(--spacing-2);
+        }
+      }
+    }
+  }
+
+  actee-button-card {
+    width: var(--size-256);
+  }
+
+  actee-button-link {
+    display: inline-block;
+  }
+}

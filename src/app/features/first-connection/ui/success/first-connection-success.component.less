@@ -1,0 +1,71 @@
+@import 'mixins/index.less';
+
+.title {
+  .display-sm-bold();
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  h1 {
+    margin: var(--spacing-24);
+  }
+
+  .subtitle {
+    .text-md-regular();
+    color: var(--text-primary);
+  }
+}
+
+.descendants-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  align-items: center;
+
+  .descendants-cta {
+    position: relative;
+    --actee-button-card-bg: rgba(197, 171, 228, 0.2);
+    --actee-button-card-bg-hover: rgba(197, 171, 228, 0.4);
+
+    .success-redirect {
+      color: var(--text-primary);
+    }
+
+    .badge {
+      position: absolute;
+      right: var(--spacing-16);
+      top: var(--spacing-16);
+    }
+  }
+}
+
+.success-actions {
+  display: flex;
+  gap: var(--spacing-16);
+
+  actee-button-card {
+    flex: 1;
+  }
+
+  .success-redirect {
+    color: var(--brand-primary);
+  }
+
+  .success-configure {
+    color: var(--icon-success);
+  }
+}
+
+.field-row {
+  display: flex;
+  gap: var(--spacing-16);
+  align-items: flex-end;
+
+  .field-cell {
+    flex: 1;
+  }
+
+  actee-button {
+    margin-bottom: var(--spacing-10);
+  }
+}

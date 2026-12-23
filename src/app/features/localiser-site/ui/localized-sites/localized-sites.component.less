@@ -1,0 +1,120 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+:host(.localized-sites--panel) {
+  flex: 1;
+  padding: var(--spacing-24) var(--spacing-24) 0;
+
+  .localized-sites {
+    flex: 1;
+    gap: var(--spacing-24);
+    max-height: none;
+    border: none;
+    border-radius: 0;
+    background: var(--surface-background-subtle);
+  }
+
+  .localized-sites__header {
+    padding: 0;
+    border-bottom: none;
+    background: transparent;
+  }
+
+  .localized-sites__list {
+    background: transparent;
+  }
+}
+
+.localized-sites {
+  display: flex;
+  flex-direction: column;
+  max-height: 220px;
+  border: 1px solid var(--signal-success-70);
+  border-radius: var(--border-radius-medium);
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-12);
+    flex-shrink: 0;
+    padding: var(--spacing-8) var(--spacing-16);
+    border-bottom: 1px solid var(--stroke-standard);
+    background: var(--signal-success-98);
+  }
+
+  &__summary {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-12);
+    min-width: 0;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--size-24);
+    height: var(--size-24);
+    border: 1px solid var(--stroke-transparent-10);
+    border-radius: var(--size-16);
+    background: var(--signal-success-35);
+    color: var(--text-contrast);
+  }
+
+  &__label {
+    .text-md-medium();
+    color: var(--text-success);
+    white-space: nowrap;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--signal-success-98);
+    overflow-x: hidden;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    min-height: var(--size-48);
+    padding: var(--spacing-12);
+    border-bottom: 1px solid var(--stroke-standard);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__item-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: var(--spacing-4);
+    border-radius: var(--border-radius-small);
+    background: var(--signal-success-90);
+    color: var(--text-success);
+  }
+
+  &__item-name {
+    .text-md-medium();
+    overflow: hidden;
+    color: var(--text-main);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

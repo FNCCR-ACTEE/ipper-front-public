@@ -1,0 +1,120 @@
+{
+    "items": [
+        {
+            "id": "1",
+            "opId": "abcd",
+            "typeEnergie": "electricite",
+            "pdlIdentifier": "01234567891548",
+            "site": {
+                "id": "7",
+                "name": "Ateliers municipaux",
+                "distribution": []
+            },
+            "lastDataUpdate": "2025-07-30",
+            "mandatStatus": "Non applicable"
+        },
+        {
+            "id": "2",
+            "opId": "abcd",
+            "typeEnergie": "electricite",
+            "pdlIdentifier": "01234567891548",
+            "site": {
+                "id": "6",
+                "name": "Médiathèque Jean Berlioz",
+                "distribution": [
+                    {
+                        "batimentId": "1", 
+                        "batimentName": "Bâtiment 1", 
+                        "percentage": 60
+                    },
+                    {
+                        "batimentId": "1",
+                        "batimentName": "Salle des fêtes",
+                        "percentage": 40
+                    }
+                ]
+            },
+            "lastDataUpdate": null,
+            "mandatStatus": "Non applicable"
+        },
+        {
+            "id": "3",
+            "opId": "abcd",
+            "typeEnergie": "gaz_naturel",
+            "pdlIdentifier": "01234567891548",
+            "site": {
+                "id": "5",
+                "name": "Hôtel de ville",
+                "distribution": []
+            },
+            "lastDataUpdate": "2025-07-30",
+            "mandatStatus": "En attente"
+        },
+        {
+            "id": "4",
+            "opId": "abcd",
+            "typeEnergie": "fioul_domestique",
+            "site": {
+                "id": "4",
+                "name": "Maison des associations",
+                "distribution": []
+            },
+            "lastDataUpdate": "2025-07-30",
+            "mandatStatus": "Résilié"
+        },
+        {
+            "id": "5",
+            "opId": "abcd",
+            "typeEnergie": "rcu",
+            "pdlIdentifier": "01234567891548",
+            "site": {
+                "id": "3",
+                "name": "Théâtre municipal",
+                "distribution": []
+            },
+            "lastDataUpdate": null,
+            "mandatStatus": "Non applicable"
+        },
+        {
+            "id": "6",
+            "opId": "abcd",
+            "typeEnergie": "electricite",
+            "pdlIdentifier": "01234567891548",
+            "site": null,
+            "lastDataUpdate": null,
+            "mandatStatus": "Non demandé"
+        },
+        {
+            "id": "7",
+            "opId": "abcd",
+            "typeEnergie": "fioul_domestique",
+            "customIdentifier": "Cuve fioul",
+            "site": {
+                "id": "1",
+                "name": "Skatepark",
+                "distribution": [
+                    {
+                        "batimentId": "1",
+                        "batimentName": "Half pipe couvert",
+                        "percentage": 100
+                    }
+                ]
+            },
+            "lastDataUpdate": "2025-07-30",
+            "mandatStatus": "Résilié"
+        },
+        {
+            "id": "8",
+            "opId": "abcd",
+            "typeEnergie": "electricite",
+            "pdlIdentifier": "01234567891548",
+            "site": {
+                "id": "2",
+                "name": "Ateliers municipaux",
+                "distribution": []
+            },
+            "lastDataUpdate": "2025-07-30",
+            "mandatStatus": "Non applicable"
+        }
+    ]
+}

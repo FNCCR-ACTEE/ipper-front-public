@@ -1,0 +1,47 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.tunnel-modal-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  height: var(--size-56);
+  padding: 0 var(--spacing-16) 0 var(--spacing-24);
+  border-bottom: 1px solid var(--stroke-standard);
+  background-color: var(--surface-background-empty);
+}
+
+.tunnel-modal-header-title {
+  .display-sm-bold();
+  display: flex;
+  align-items: center;
+  color: var(--text-primary);
+
+  ::ng-deep img[slot='heading'] {
+    display: block;
+    width: auto;
+    height: var(--size-18);
+  }
+}
+
+.tunnel-modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.tunnel-modal-header-stepper {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-24) var(--spacing-24) 0;
+
+  &:empty {
+    display: none;
+  }
+}

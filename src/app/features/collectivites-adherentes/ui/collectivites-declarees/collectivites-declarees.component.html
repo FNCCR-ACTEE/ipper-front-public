@@ -1,0 +1,64 @@
+@if (lastUpdateDate() || lastUpdateAuthor()) {
+  <div class="collectivites-declarees__update">
+    @if (lastUpdateDate(); as date) {
+      <p>
+        Dernière mise à jour : <strong>{{ date }}</strong>
+      </p>
+    }
+    @if (lastUpdateAuthor(); as author) {
+      <p>
+        Réalisée par : <strong>{{ author }}</strong>
+      </p>
+    }
+  </div>
+}
+
+<actee-input
+  class="collectivites-declarees__search"
+  [formField]="searchField"
+  type="search"
+  placeholder="Rechercher une collectivité"
+  ariaLabel="Rechercher une collectivité par nom ou SIREN"
+>
+  <actee-icon aria-hidden="true" name="search" startIcon />
+  @if (searchField().value().length > 0) {
+    <button
+      endIcon
+      type="button"
+      class="collectivites-declarees__clear"
+      aria-label="Effacer la recherche"
+      (click)="clearSearch()"
+    >
+      <actee-icon name="close" aria-hidden="true" />
+    </button>
+  }
+</actee-input>
+
+<div class="collectivites-declarees__list-container">
+  @if (filteredCollectivites().length > 0) {
+    <ul class="collectivites-declarees__list" aria-label="Collectivités adhérentes">
+      @for (collectivite of filteredCollectivites(); track collectivite.id) {
+        <li>
+          <span class="collectivites-declarees__name">{{ collectivite.nom }}</span>
+          @if (collectivite.siren) {
+            <span class="collectivites-declarees__siren"
+              >SIREN {{ collectivite.siren | siren }}</span
+            >
+          }
+        </li>
+      }
+    </ul>
+  }
+  <div aria-live="polite">
+    @if (filteredCollectivites().length === 0) {
+      <p class="collectivites-declarees__empty">
+        Aucune collectivité ne correspond à votre recherche
+      </p>
+    }
+  </div>
+</div>
+
+<actee-infobox type="information" class="collectivites-declarees__note">
+  <actee-icon acteeInfoboxIcon name="info-outline" aria-hidden="true" />
+  <p acteeInfoboxContent>{{ note() }}</p>
+</actee-infobox>

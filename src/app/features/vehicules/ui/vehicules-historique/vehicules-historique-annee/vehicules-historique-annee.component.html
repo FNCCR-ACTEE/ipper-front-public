@@ -1,0 +1,20 @@
+<section
+  class="consommations"
+  [attr.aria-label]="'Historique véhicules année ' + consommation()?.annee"
+>
+  <div class="consommations-head">
+    <h3 class="consommations-title">
+      <actee-icon name="calendar" /> {{ consommation()?.annee }}
+    </h3>
+    <actee-button
+      [disabled]="!canWrite()"
+      [acteeTooltip]="NO_PERMISSION_MESSAGE"
+      [acteeTooltipDisabled]="canWrite()"
+      (clicked)="openEditConsoModal(consommation()?.id)"
+      color="colored"
+      variant="secondary"
+      >Modifier <actee-icon name="edit"
+    /></actee-button>
+  </div>
+  <ipper-vehicule-historique-consommation [consommation]="consommation()" />
+</section>

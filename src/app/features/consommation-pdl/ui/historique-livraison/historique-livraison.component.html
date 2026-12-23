@@ -1,0 +1,21 @@
+<section class="historique-card" role="region" aria-labelledby="historique-card-title">
+  <div class="historique-card__header">
+    <h2 class="historique-card__title" id="historique-card-title">{{ cardTitle() }}</h2>
+    <button
+      acteeButton
+      variant="primary"
+      size="small"
+      [disabled]="!canWrite()"
+      [acteeTooltip]="NO_PERMISSION_MESSAGE"
+      [acteeTooltipDisabled]="canWrite()"
+      (click)="addLivraison()"
+    >
+      <actee-icon name="add" aria-hidden="true" />
+      Ajouter une livraison
+    </button>
+  </div>
+
+  <div class="historique-card__body">
+    <ipper-historique-livraison-annuelle />
+  </div>
+</section>

@@ -1,0 +1,22 @@
+@if (anchor(); as anchor) {
+  <ng-template
+    acteePopover
+    cdkConnectedOverlay
+    [acteePopoverRestoreFocus]="false"
+    [cdkConnectedOverlayDisableClose]="true"
+    [cdkConnectedOverlayOpen]="isOpen()"
+    [cdkConnectedOverlayOrigin]="anchor"
+    [cdkConnectedOverlayPanelClass]="panelClass()"
+    [cdkConnectedOverlayPositions]="positions()"
+    (attach)="onAttach()"
+    (positionChange)="onPositionChange($event)"
+  >
+    <div
+      class="actee-anchored-popover__content"
+      [class.actee-anchored-popover__content--clipped]="clipped()"
+      [id]="id"
+    >
+      <ng-content />
+    </div>
+  </ng-template>
+}

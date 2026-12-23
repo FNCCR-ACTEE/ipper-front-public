@@ -1,0 +1,138 @@
+<div class="definition-batiment-wrapper">
+  <div class="building-list-actions">
+    <button acteeButton (click)="addBuilding()" variant="secondary" size="small">
+      <actee-icon name="add" aria-hidden="true" /> Nouveau bâtiment
+    </button>
+    <actee-button-link (clicked)="resetForm()" variant="primary">
+      <actee-icon name="refresh" aria-hidden="true" /> Réinitialiser la répartition
+    </actee-button-link>
+  </div>
+  <div cdkDropListGroup class="building-list">
+    <div class="not-affiliated-building-list rnb-list">
+      <div class="header">
+        <div class="dissociated-rnb-icon"></div>
+        <span
+          >RNB dissociés
+          <actee-icon
+            tabindex="0"
+            name="info-outline"
+            acteeTooltip="Ces RNB se trouvent sur les parcelles de votre site, mais n’appartiennent à aucun bâtiment. Glissez-les dans un bâtiment pour les y rattacher, ou laissez-les ici."
+        /></span>
+        ({{ dissociatedRnbList().length }})
+      </div>
+      <div
+        cdkDropList
+        [cdkDropListData]="{ building: dissociatedRnbList(), key: 'dissociated' }"
+        (cdkDropListDropped)="dropRnb($event)"
+        class="dissociated-rnb"
+        data-test="dissociated-rnb"
+      >
+        @if (dissociatedRnbList().length === 0) {
+          <div class="empty-state">Tous les RNB sont associés à des bâtiments</div>
+        }
+        @for (rnb of dissociatedRnbList(); track $index) {
+          <button
+            class="rnb-selector"
+            cdkDrag
+            (mouseenter)="addHoveredBuilding(rnb.properties.id)"
+            (mouseleave)="resetHoveredBuilding()"
+            (click)="toggleRnbSelection(rnb.properties.id)"
+            [class.selected]="selectedRnb() === rnb.properties.id"
+            [class.hovered]="hoveredRnb() === rnb.properties.id"
+          >
+            <div class="rnb-name">
+              <actee-icon name="sublevel"></actee-icon>
+              <div class="name">RNB: {{ rnb.properties.id }}</div>
+            </div>
+            <actee-icon aria-hidden="true" class="drag-icon" name="drag-dots" />
+          </button>
+        }
+      </div>
+    </div>
+    @for (building of rnbBuildingList(); track building.id; let i = $index) {
+      <div class="building-wrapper rnb-list" data-test="building-wrapper">
+        <div class="header">
+          <div
+            class="background"
+            [style.background]="buildingColors().get(building.id)"
+          ></div>
+          <div class="building-left">
+            <div class="building-number">{{ i + 1 }}</div>
+            <div class="building-name" data-test="building-name">
+              {{ getBatimentName(building.id) }}
+            </div>
+          </div>
+          <div class="building-right">
+            <button
+              iconOnly
+              acteeButton
+              variant="tertiary"
+              aria-label="Editer le bâtiment"
+              (click)="onEditBatimentClick(building.id)"
+            >
+              <actee-icon name="edit" aria-hidden="true" />
+            </button>
+            <button
+              acteeButton
+              iconOnly
+              variant="tertiary"
+              aria-label="Supprimer le bâtiment"
+              (click)="onDeleteBuildingClick(building.id)"
+            >
+              <actee-icon name="delete" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        <div
+          class="content"
+          cdkDropList
+          [cdkDropListData]="{ building: building.features, key: building.id }"
+          (cdkDropListDropped)="dropRnb($event)"
+        >
+          @if (building.features.length === 0) {
+            <div class="empty-state rnb">Aucun RNB associé</div>
+          }
+          @for (rnb of building.features; track $index) {
+            <button
+              class="rnb-selector"
+              cdkDrag
+              [aria-label]="'sélectionner le rnb' + rnb.properties.id"
+              (mouseenter)="addHoveredBuilding(rnb.properties.id)"
+              (mouseleave)="resetHoveredBuilding()"
+              (click)="toggleRnbSelection(rnb.properties.id)"
+              [class.selected]="selectedRnb() === rnb.properties.id"
+              [class.hovered]="hoveredRnb() === rnb.properties.id"
+            >
+              <div class="rnb-name">
+                <actee-icon name="sublevel" aria-hidden="true"></actee-icon>
+                <div class="name">RNB: {{ rnb.properties.id }}</div>
+              </div>
+              <actee-icon class="drag-icon" name="drag-dots" aria-hidden="true" />
+            </button>
+          }
+        </div>
+        @if (newBatimentIds().has(building.id)) {
+          <div class="footer" data-test="new-batiment-info">
+            <actee-infobox type="success" size="small">
+              <actee-icon slot="actee-infobox-icon" name="edit" aria-hidden="true" />
+              <div slot="actee-infobox-title">
+                Nouveau : à compléter à l’étape suivante
+              </div>
+            </actee-infobox>
+          </div>
+        } @else if (modifiedBatimentIds().has(building.id)) {
+          <div class="footer" data-test="surface-warning">
+            <actee-infobox type="warning" size="small">
+              <actee-icon
+                slot="actee-infobox-icon"
+                name="warning-triangle"
+                aria-hidden="true"
+              />
+              <div slot="actee-infobox-title">Surface à vérifier à l'étape suivante</div>
+            </actee-infobox>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

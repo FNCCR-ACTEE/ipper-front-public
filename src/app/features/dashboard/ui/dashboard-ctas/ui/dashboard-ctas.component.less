@@ -1,0 +1,37 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  gap: var(--spacing-24);
+  width: 100%;
+
+  .left-part {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-24);
+
+    .title {
+      .display-sm-medium();
+    }
+
+    .description {
+      .text-md-regular();
+      color: var(--text-secondary);
+    }
+  }
+
+  .right-part {
+    flex: 2;
+    display: flex;
+    gap: var(--spacing-16);
+
+    .building-card {
+      background-color: var(--other-sky-blue-alpha-60);
+    }
+
+    .pdl-card {
+      background-color: var(--other-sunset-alpha-60);
+    }
+  }
+}

@@ -1,0 +1,92 @@
+<form [formRoot]="addForm">
+  <ipper-details-card
+    isEditMode
+    aria-labelledby="add-collectivite-attachment-title"
+    role="region"
+  >
+    <h3 id="add-collectivite-attachment-title" slot="title">Ajouter une collectivité</h3>
+    <div slot="actions" class="add-collectivite-attachment-actions">
+      <actee-button variant="tertiary" size="small" (clicked)="onCancel()">
+        <actee-icon name="close" aria-hidden="true" />
+        Annuler
+      </actee-button>
+      <actee-button submit size="small" [disabled]="addForm().invalid()">
+        <actee-icon name="checkmark" aria-hidden="true" />
+        Confirmer l'ajout
+      </actee-button>
+    </div>
+    <div slot="content" class="add-collectivite-attachment-content">
+      <actee-form-field class="add-collectivite-attachment-content__siren-field">
+        <actee-field-label
+          required
+          inputId="add-collectivite-attachment-siren"
+          label="SIREN"
+        />
+        <ipper-siren-field
+          inputId="add-collectivite-attachment-siren"
+          [formField]="addForm.opId"
+        />
+        <div aria-live="assertive">
+          @if (addForm().dirty() && addForm.opId().errors().length > 0) {
+            <actee-error-message>
+              {{ addForm.opId().errors()[0].message }}
+            </actee-error-message>
+          }
+        </div>
+      </actee-form-field>
+
+      <actee-form-field class="add-collectivite-attachment-content__role-field">
+        <actee-field-label inputId="add-collectivite-role" label="Rôle du membre" />
+        <actee-select-input
+          inputId="add-collectivite-role"
+          [options]="roleOptions()"
+          [formField]="addForm.role"
+        >
+          <ng-template #optionTemplate let-option>
+            <actee-badge size="small" [color]="option.badgeColor">
+              <actee-icon [name]="option.iconName" aria-hidden="true" />
+              {{ option.label }}
+            </actee-badge>
+          </ng-template>
+          <ng-template #inputTemplate let-selectedOption>
+            <actee-badge size="small" [color]="selectedOption.badgeColor">
+              <actee-icon [name]="selectedOption.iconName" aria-hidden="true" />
+              {{ selectedOption.label }}
+            </actee-badge>
+          </ng-template>
+        </actee-select-input>
+      </actee-form-field>
+
+      @if (addForm().valid()) {
+        <actee-form-field class="add-collectivite-attachment-content__cascade-field">
+          <actee-radio-group
+            aria-label="Périmètre de rattachement"
+            [formField]="addForm.cascadeToDescendants"
+          >
+            <actee-radio [value]="false" name="cascade">
+              <actee-field-label
+                size="small"
+                label="J'ajoute uniquement la collectivité parent"
+              />
+            </actee-radio>
+            <actee-radio [value]="true" name="cascade">
+              <span class="add-collectivite-attachment-content__cascade-option">
+                <actee-field-label size="small" [label]="cascadeAllLabel()" />
+                @if (childrenCount() > 0) {
+                  <button
+                    type="button"
+                    class="add-collectivite-attachment-content__cascade-info"
+                    aria-label="Détail des collectivités enfants rattachées"
+                    [acteeTooltip]="childrenTooltip()"
+                  >
+                    <actee-icon name="info-outline" aria-hidden="true" />
+                  </button>
+                }
+              </span>
+            </actee-radio>
+          </actee-radio-group>
+        </actee-form-field>
+      }
+    </div>
+  </ipper-details-card>
+</form>

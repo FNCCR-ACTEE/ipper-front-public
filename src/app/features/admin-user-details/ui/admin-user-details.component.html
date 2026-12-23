@@ -1,0 +1,177 @@
+@let user = selectedUserDetail();
+
+@if (user) {
+  <div class="user-details">
+    <header class="user-details-header">
+      <div class="user-details-identity">
+        <div
+          class="user-details-avatar"
+          [class.tm-user__avatar--admin]="isAdminRole()"
+          aria-hidden="true"
+        >
+          <span class="user-details-avatar-initials">{{ userInitials() }}</span>
+        </div>
+        <div class="actee-d-flex actee-f-column actee-g-12">
+          <h1 class="user-details-name">{{ user.prenom }} {{ user.nom }}</h1>
+          <p class="tm-user__meta">
+            <span class="tm-user__meta-label"
+              >Dernière connexion :
+              <strong class="tm-user__meta-value">{{ user.lastLoginLabel }}</strong
+              >,</span
+            >
+            <span class="tm-user__meta-label"
+              >Nombre de connexions :
+              <strong class="tm-user__meta-value">{{ nombreConnexions() }}</strong></span
+            >
+          </p>
+        </div>
+      </div>
+      <div class="user-details-actions">
+        @if (isPending()) {
+          <span
+            [acteeTooltip]="activateDisabledReason() ?? ''"
+            [acteeTooltipDisabled]="canActivate()"
+          >
+            <button
+              acteeButton
+              type="button"
+              variant="secondary"
+              size="medium"
+              [disabled]="!canActivate()"
+              (click)="onActivateUserClick()"
+            >
+              <actee-icon name="checkmark" aria-hidden="true" />
+              Activer le compte
+            </button>
+          </span>
+        }
+        <button
+          acteeButton
+          type="button"
+          variant="secondary"
+          size="medium"
+          class="delete-user-cta"
+          (click)="onDeleteUserClick()"
+        >
+          <actee-icon name="delete" aria-hidden="true" />
+          Supprimer le membre
+        </button>
+      </div>
+    </header>
+
+    <div class="tm-user__layout">
+      <div class="tm-user__col tm-user__col--left">
+        <ipper-user-general-info [user]="user" />
+
+        <div class="tm-user__illustration" aria-hidden="true">
+          <ipper-team-management-card
+            class="tm-user__illustration-card tm-user__illustration-card--back"
+            [member]="dummyUsers()[0]"
+          />
+
+          <ipper-team-management-card
+            class="tm-user__illustration-card tm-user__illustration-card--front"
+            [member]="dummyUsers()[1]"
+          />
+        </div>
+      </div>
+
+      <div class="tm-user__col tm-user__col--right">
+        <ipper-details-card role="region" [isEditMode]="isEditing()">
+          <div slot="title" class="user-card-header">
+            <div>
+              <actee-icon name="folder" aria-hidden="true" />
+              <h2>Rôles et permissions</h2>
+            </div>
+
+            @if (hasCollectivites()) {
+              <actee-badge size="small" color="primary">
+                <actee-icon name="actee-op" aria-hidden="true" />
+                <span class="selected-parcelles" [ngPlural]="user.collectivites.length">
+                  <ng-template ngPluralCase="=1">1 collectivité rattachée</ng-template>
+                  <ng-template ngPluralCase="other"
+                    >{{ user.collectivites.length }} collectivités rattachées</ng-template
+                  >
+                </span>
+              </actee-badge>
+            }
+          </div>
+
+          <div slot="actions" class="user-card-actions">
+            @if (isEditing()) {
+              <button
+                acteeButton
+                variant="tertiary"
+                size="small"
+                (click)="onCancelRolesClick()"
+              >
+                <actee-icon name="close" aria-hidden="true" />
+                Annuler
+              </button>
+              <button
+                acteeButton
+                [disabled]="!canSaveRoles()"
+                size="small"
+                (click)="onSaveRolesClick()"
+              >
+                <actee-icon name="checkmark" aria-hidden="true" />
+                Sauvegarder
+              </button>
+            } @else {
+              <button
+                acteeButton
+                variant="tertiary"
+                size="small"
+                (click)="onAddRoleClick()"
+              >
+                <actee-icon name="add" aria-hidden="true" />
+                Ajouter une collectivité
+              </button>
+              @if (hasCollectivites()) {
+                <button
+                  acteeButton
+                  variant="secondary"
+                  color="colored"
+                  size="small"
+                  [disabled]="!canEditUserRoles()"
+                  (click)="onEditRolesClick()"
+                >
+                  <actee-icon name="edit" aria-hidden="true" />
+                  Modifier
+                </button>
+              }
+            }
+          </div>
+
+          <div slot="content" class="user-roles-and-rights-cards">
+            @if (isAdding()) {
+              <ipper-add-collectivite-attachment />
+            }
+            @if (hasCollectivites()) {
+              @for (collectivite of user.collectivites; track collectivite.id) {
+                <div class="user-roles-and-rights-card">
+                  <ipper-user-roles-and-rights
+                    [userData]="user"
+                    [collectivite]="collectivite"
+                    [permissionRows]="getPermissionRows(collectivite.id)"
+                    [isRoleEditMode]="isEditing()"
+                    [roleOptions]="roleOptions()"
+                    [selectedRole]="draftRolesByOpId()[collectivite.id]"
+                    [canToggleTable]="user.collectivites.length > 1"
+                    [canDeleteUserRole]="canDeleteUserRoles()"
+                    (selectedRoleChange)="
+                      onRoleChangeForCollectivite(collectivite.id, $event)
+                    "
+                    (deleteUserRole)="onDeleteUserRole(collectivite.id, $event)"
+                  />
+                </div>
+              }
+            } @else if (!hasCollectivites() && !isAdding()) {
+              <div class="no-op">Aucun organisme public rattaché</div>
+            }
+          </div>
+        </ipper-details-card>
+      </div>
+    </div>
+  </div>
+}

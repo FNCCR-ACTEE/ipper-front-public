@@ -1,0 +1,168 @@
+<form [formRoot]="form" (submit)="save()">
+  <div class="modal-content">
+    <p class="saisie-eau__intro">
+      Saisissez le volume annuel tel qu’il figure sur vos relevés ou factures.
+      @if (isReady() && isFirstEntry()) {
+        Laissez vide une année que vous ne connaissez pas.
+      }
+    </p>
+
+    @if (hasHistoryError()) {
+      <actee-error-message>{{ loadingErrorMessage }}</actee-error-message>
+    } @else if (!isReady()) {
+      <div class="saisie-eau__loading">
+        <actee-spinner size="medium" />
+      </div>
+    } @else if (allYearsEntered()) {
+      <p class="saisie-eau__help">
+        Toutes les années sont déjà saisies. Pour corriger une valeur, passez par l’onglet
+        Historique.
+      </p>
+    } @else if (isFirstEntry()) {
+      <div class="saisie-eau__table" role="table" aria-label="Consommation par année">
+        <div role="rowgroup">
+          <div class="saisie-eau__table-head" role="row">
+            <span role="columnheader">Année</span>
+            <span role="columnheader">Consommation (m³)</span>
+          </div>
+        </div>
+        <div class="saisie-eau__rows" role="rowgroup" data-test="saisie-eau-rows">
+          @for (row of form.rows; track $index) {
+            @let volume = row.volume();
+            @let year = row.annee().value();
+            <div class="saisie-eau__first-row" role="row" data-test="saisie-eau-row">
+              <span class="saisie-eau__year" role="cell">{{ year }}</span>
+              <div role="cell" class="saisie-eau__volume">
+                <actee-input
+                  type="number"
+                  placeholder="Volume"
+                  [ariaLabel]="'Consommation ' + year + ' en m³'"
+                  [formField]="row.volume"
+                  [state]="
+                    volume.touched() && volume.errors().length ? 'error' : 'default'
+                  "
+                >
+                  <span endIcon class="saisie-eau__unit">m³</span>
+                </actee-input>
+                @if (volume.touched() && volume.errors().length) {
+                  <actee-error-message>{{
+                    volume.errors()[0].message
+                  }}</actee-error-message>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+      @if (canAddRow()) {
+        <button
+          acteeButton
+          variant="tertiary"
+          color="colored"
+          size="small"
+          class="saisie-eau__add"
+          (click)="addRow()"
+        >
+          <actee-icon name="add" />
+          Ajouter une année
+        </button>
+      }
+    } @else {
+      <p class="saisie-eau__disclaimer">
+        Les champs marqués d’un <span>*</span> sont requis.
+      </p>
+      <div class="saisie-eau__history-head">
+        <actee-field-label label="Année" required />
+        <actee-field-label label="Consommation (m³)" required />
+      </div>
+      <div class="saisie-eau__rows" data-test="saisie-eau-rows">
+        @for (row of form.rows; track $index; let index = $index) {
+          @let annee = row.annee();
+          @let volume = row.volume();
+          <div class="saisie-eau__history-row" data-test="saisie-eau-row">
+            <div class="saisie-eau__volume">
+              <actee-select-input
+                placeholder="Choisir"
+                [inputId]="'saisie-eau-annee-' + index"
+                [options]="yearOptions()[index]"
+                [formField]="row.annee"
+                [state]="annee.touched() && annee.errors().length ? 'error' : 'default'"
+              >
+                <ng-template #optionTemplate let-option>
+                  <span class="saisie-eau__option">
+                    {{ option.label }}
+                    @if (option.alreadyEntered) {
+                      <span class="saisie-eau__option-hint">Déjà saisie</span>
+                    }
+                  </span>
+                </ng-template>
+              </actee-select-input>
+              @if (annee.touched() && annee.errors().length) {
+                <actee-error-message>{{ annee.errors()[0].message }}</actee-error-message>
+              }
+            </div>
+            <div class="saisie-eau__volume">
+              <actee-input
+                type="number"
+                placeholder="Volume"
+                [ariaLabel]="'Consommation en m³, ligne ' + (index + 1)"
+                [formField]="row.volume"
+                [state]="volume.touched() && volume.errors().length ? 'error' : 'default'"
+              />
+              @if (volume.touched() && volume.errors().length) {
+                <actee-error-message>{{
+                  volume.errors()[0].message
+                }}</actee-error-message>
+              }
+            </div>
+            <button
+              acteeButton
+              variant="secondary"
+              size="medium"
+              iconOnly
+              class="saisie-eau__remove"
+              [disabled]="!canRemoveRow()"
+              [attr.aria-label]="'Retirer la ligne ' + (index + 1)"
+              (click)="removeRow(index)"
+            >
+              <actee-icon name="delete" />
+            </button>
+          </div>
+        }
+      </div>
+      @if (canAddRow()) {
+        <button
+          acteeButton
+          variant="tertiary"
+          color="colored"
+          size="small"
+          class="saisie-eau__add"
+          (click)="addRow()"
+        >
+          <actee-icon name="add" />
+          Ajouter une autre année
+        </button>
+      }
+      <p class="saisie-eau__help">
+        Les années déjà saisies sont grisées dans la liste. Pour corriger une valeur,
+        passez par l’onglet Historique.
+      </p>
+    }
+  </div>
+
+  <div class="modal-footer saisie-eau__footer">
+    <button acteeButton variant="secondary" size="medium" (click)="cancel()">
+      Annuler
+    </button>
+    <button
+      acteeButton
+      type="submit"
+      variant="primary"
+      size="medium"
+      [loading]="isSaving()"
+      [disabled]="!isReady() || hasHistoryError() || form().invalid()"
+    >
+      Valider
+    </button>
+  </div>
+</form>

@@ -1,0 +1,32 @@
+<ipper-page-header>
+  <div class="header-content-inner">
+    <!-- TODO a11y: supprimer data-testid, utiliser getByRole('heading', { name: 'Accueil' }) dans les tests -->
+    <h2 data-testid="page-heading-accueil">Accueil</h2>
+  </div>
+  <ipper-welcome-tutorial-button />
+</ipper-page-header>
+<div class="dashboard-wrapper">
+  <div class="header">
+    <div class="titles">
+      <div class="title">
+        Bienvenue dans votre plateforme pour suivre, diagnostiquer et agir.
+      </div>
+      <div class="subtitle">
+        IPPER est la plateforme nationale de référence pour le suivi énergétique et la
+        rénovation du patrimoine immobilier public.
+      </div>
+    </div>
+
+    <ipper-need-help-card />
+  </div>
+
+  <div class="dashboard-sections">
+    <ipper-encart-collectivites-adherentes />
+    <ipper-bandeau-consentement />
+    <ipper-dashboard-kpis />
+    @if (hasTodo()) {
+      <ipper-dashboard-todo />
+    }
+    <ipper-dashboard-ctas />
+  </div>
+</div>

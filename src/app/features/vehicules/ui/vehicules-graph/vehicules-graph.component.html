@@ -1,0 +1,29 @@
+<div class="vehicules-graph-wrapper">
+  <h2 class="vehicules-graph-head">
+    <actee-icon name="consumption" aria-hidden="true" /> {{ title() }}
+  </h2>
+
+  <div class="chart-wrapper">
+    @if (!hasData()) {
+      <div class="empty-state-wrapper">
+        <h3>Aucune donnée disponible</h3>
+        <p>
+          Ajoutez vos données de consommation et le nombre de véhicules pour afficher
+          l’évolution depuis 2021.
+        </p>
+      </div>
+    } @else {
+      <ipper-combo-chart
+        [barColor]="chartBarColor()"
+        [data]="consumptionSeries()"
+        barYAxisLabel="Nombre de véhicules"
+        [lineYAxisLabel]="
+          selectedEnergy() !== 'electrique' ? 'Consommation en L' : 'Consommation en kWh'
+        "
+        [lineSeriesUnit]="selectedEnergy() !== 'electrique' ? 'L' : 'kWh'"
+        barSeriesUnit="véhicules"
+      />
+    }
+    <ipper-vehicules-graph-interactions />
+  </div>
+</div>

@@ -1,0 +1,110 @@
+<ipper-details-card
+  role="region"
+  class="fiche-identite-batiment-hpe"
+  aria-labelledby="fiche-identite-batiment-hpe-title"
+>
+  <div slot="title">
+    <h2 id="fiche-identite-batiment-hpe-title" class="fiche-identite-batiment-hpe__title">
+      <actee-icon name="hpe" aria-hidden="true" />
+      Performance énergétique
+    </h2>
+  </div>
+
+  <div slot="actions" class="fiche-identite-batiment-hpe__actions">
+    <button
+      acteeLink
+      (click)="openHpeModal()"
+      variant="tertiary"
+      size="small"
+      [disabled]="editDisabled()"
+      acteeTooltip="Veuillez sauvegarder vos modifications en cours"
+      [acteeTooltipDisabled]="!editDisabled()"
+    >
+      <actee-icon name="edit" aria-hidden="true" />
+      {{ hpeData().niveauHpe === NiveauHpe.NonRenseigne ? 'Renseigner' : 'Modifier' }}
+    </button>
+  </div>
+
+  <div slot="content" class="fiche-identite-batiment-hpe__content-container">
+    @let hpeDataTyped = hpeData();
+    @switch (hpeDataTyped.niveauHpe) {
+      @case (NiveauHpe.NonRenseigne) {
+        <div
+          class="fiche-identite-batiment-hpe__content fiche-identite-batiment-hpe__content--status-non-renseigne"
+        >
+          <span class="fiche-identite-batiment-hpe__description"
+            >Indiquez si ce bâtiment a déjà été rénové pour atteindre un bon niveau de
+            performance. Cette information facultative aide à planifier les futures
+            obligations de rénovation énergétique.</span
+          >
+        </div>
+      }
+      @case (NiveauHpe.NonAtteint) {
+        <div
+          class="fiche-identite-batiment-hpe__content fiche-identite-batiment-hpe__content--status-non-atteint"
+        >
+          <ipper-batiment-hpe-icon niveau="non_atteint" aria-hidden="true" />
+          <span class="fiche-identite-batiment-hpe__description"
+            >Bâtiment non-performant.</span
+          >
+          <actee-badge color="transparent">
+            <actee-icon name="no-site" aria-hidden="true" />
+            Pas d'audit ou rénovation prévus
+          </actee-badge>
+        </div>
+      }
+      @case (NiveauHpe.EnCours) {
+        <div
+          class="fiche-identite-batiment-hpe__content fiche-identite-batiment-hpe__content--status-en-cours"
+        >
+          <ipper-batiment-hpe-icon niveau="en_cours" aria-hidden="true" />
+          <span class="fiche-identite-batiment-hpe__description"
+            >Bâtiment non-performant mais démarche en cours.</span
+          >
+          @let referenceAudit = hpeEnCoursData()?.referenceAudit;
+          @if (referenceAudit) {
+            <actee-badge color="transparent" acteeTooltip="Référence de l'audit">
+              <actee-icon name="cdm" aria-hidden="true" />
+              {{ referenceAudit }}
+            </actee-badge>
+          }
+          @let dateEnvisagee =
+            hpeEnCoursData()?.dateEnvisageeAtteinteHpe | date: 'shortDate';
+          @if (dateEnvisagee) {
+            <actee-badge
+              color="transparent"
+              [acteeTooltip]="
+                'Date prévue d\'amélioration de performance : ' + dateEnvisagee
+              "
+            >
+              <actee-icon name="calendar" aria-hidden="true" />
+              {{ dateEnvisagee }}
+            </actee-badge>
+          }
+        </div>
+      }
+      @case (NiveauHpe.Atteint) {
+        <div
+          class="fiche-identite-batiment-hpe__content fiche-identite-batiment-hpe__content--status-atteint"
+        >
+          <ipper-batiment-hpe-icon niveau="atteint" aria-hidden="true" />
+          <span class="fiche-identite-batiment-hpe__description"
+            >Bâtiment performant.</span
+          >
+          @let dateAtteinteHpe = hpeAtteintData()?.dateAtteinteHpe | date: 'shortDate';
+          @if (dateAtteinteHpe) {
+            <actee-badge
+              color="transparent"
+              [acteeTooltip]="
+                'Date à laquelle le bâtiment a été performant : ' + dateAtteinteHpe
+              "
+            >
+              <actee-icon name="calendar" aria-hidden="true" />
+              {{ dateAtteinteHpe }}
+            </actee-badge>
+          }
+        </div>
+      }
+    }
+  </div>
+</ipper-details-card>

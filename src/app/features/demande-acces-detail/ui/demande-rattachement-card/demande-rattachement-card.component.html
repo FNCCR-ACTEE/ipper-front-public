@@ -1,0 +1,118 @@
+@let view = demande();
+
+<article class="demande-card" [attr.aria-labelledby]="'demande-' + view.id + '-title'">
+  <header class="demande-card__header">
+    <div class="demande-card__heading">
+      <h3 class="demande-card__title" [id]="'demande-' + view.id + '-title'">
+        Demande de rattachement
+      </h3>
+      <p class="demande-card__date">Date de la demande : {{ view.dateDemandeLabel }}</p>
+    </div>
+    <div class="demande-card__actions">
+      <button
+        acteeButton
+        type="button"
+        variant="tertiary"
+        size="small"
+        [attr.aria-label]="'Refuser la demande de rattachement à ' + view.collectivite"
+        (click)="refuse.emit()"
+      >
+        <actee-icon name="close" aria-hidden="true" />
+        Refuser
+      </button>
+      <button
+        acteeButton
+        type="button"
+        variant="primary"
+        size="small"
+        [attr.aria-label]="'Valider la demande de rattachement à ' + view.collectivite"
+        (click)="validate.emit()"
+      >
+        <actee-icon name="checkmark" aria-hidden="true" />
+        Valider
+      </button>
+    </div>
+  </header>
+
+  <div class="demande-card__body">
+    <div class="demande-card__fields">
+      <div class="demande-card__row">
+        <dl class="demande-card__list">
+          <div class="demande-card__field">
+            <dt>Collectivité de rattachement</dt>
+            <dd class="demande-card__ellipsis" [title]="view.collectivite">
+              {{ view.collectivite }}
+            </dd>
+          </div>
+          <div class="demande-card__field">
+            <dt>SIREN</dt>
+            <dd>{{ view.siren | siren }}</dd>
+          </div>
+        </dl>
+
+        <div class="demande-card__field demande-card__field--grow">
+          <label class="demande-card__label" [for]="roleInputId()">Rôle du membre</label>
+          <actee-select-input
+            [inputId]="roleInputId()"
+            [options]="roleOptions()"
+            [value]="view.selectedRole"
+            (valueChange)="onRoleChange($event)"
+          >
+            <ng-template #optionTemplate let-option>
+              <actee-badge size="small" [color]="option.badgeColor">
+                <actee-icon [name]="option.iconName" aria-hidden="true" />
+                {{ option.label }}
+              </actee-badge>
+            </ng-template>
+            <ng-template #inputTemplate>
+              @let selectedOption = selectedRoleOption();
+              @if (selectedOption) {
+                <actee-badge size="small" [color]="selectedOption.badgeColor">
+                  <actee-icon [name]="selectedOption.iconName" aria-hidden="true" />
+                  {{ selectedOption.label }}
+                </actee-badge>
+              } @else {
+                -
+              }
+            </ng-template>
+          </actee-select-input>
+        </div>
+      </div>
+
+      <dl class="demande-card__list demande-card__list--grid">
+        <div class="demande-card__field">
+          <dt>Prénom du responsable</dt>
+          <dd>{{ view.responsablePrenom ?? '-' }}</dd>
+        </div>
+        <div class="demande-card__field">
+          <dt>Nom du responsable</dt>
+          <dd>{{ view.responsableNom ?? '-' }}</dd>
+        </div>
+        <div class="demande-card__field">
+          <dt>Email pro du responsable</dt>
+          <dd>
+            @if (view.responsableEmail; as email) {
+              <a
+                acteeLink
+                variant="tertiary"
+                class="demande-card__email"
+                [href]="'mailto:' + email"
+              >
+                <actee-icon name="email" leftIcon aria-hidden="true" />
+                {{ email }}
+              </a>
+            } @else {
+              -
+            }
+          </dd>
+        </div>
+        <div class="demande-card__field demande-card__field--full">
+          <dt>Contexte de la mission</dt>
+          <dd class="demande-card__context">{{ view.contexteMission ?? '-' }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <ipper-user-rights-table [permissionRows]="view.permissionRows" canToggleTable />
+  </div>
+</article>

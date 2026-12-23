@@ -1,0 +1,32 @@
+<div class="revoke">
+  <p class="revoke__message">
+    Vous êtes sur le point de révoquer l’accès à la clé
+    <strong>{{ name() }}</strong>. Cette action est irréversible.
+  </p>
+  @if (error()) {
+    <p class="revoke__error" role="alert">{{ error() }}</p>
+  }
+</div>
+
+<div class="revoke__footer">
+  <button
+    acteeButton
+    type="button"
+    variant="tertiary"
+    [disabled]="pending()"
+    (click)="cancel()"
+  >
+    Annuler
+  </button>
+  <button
+    acteeButton
+    type="button"
+    class="revoke__confirm"
+    variant="primary"
+    [loading]="pending()"
+    (click)="confirm()"
+  >
+    <actee-icon name="close" aria-hidden="true" />
+    Révoquer l’accès
+  </button>
+</div>

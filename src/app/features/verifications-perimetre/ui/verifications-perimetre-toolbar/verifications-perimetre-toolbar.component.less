@@ -1,0 +1,41 @@
+@import 'mixins/index.less';
+
+.toolbar-content {
+  height: calc(var(--size-64) - var(--size-4));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  padding: 0 var(--spacing-16);
+}
+
+.toolbar-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
+.statut-filter,
+.order-filter {
+  flex: 0 0 var(--size-224);
+
+  actee-select-input {
+    min-height: 0;
+  }
+
+  actee-badge actee-icon {
+    font-size: var(--size-16);
+  }
+}
+
+.statut-filter-placeholder {
+  color: var(--text-primary);
+}
+
+.toolbar-results {
+  .text-md-regular();
+  color: var(--text-tertiary);
+  margin: 0;
+  white-space: nowrap;
+}

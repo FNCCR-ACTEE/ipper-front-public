@@ -1,0 +1,127 @@
+@import 'mixins/index.less';
+
+.button-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12); // 12px
+  min-height: var(--spacing-56);
+  padding: var(--spacing-16) var(--spacing-20);
+  width: 100%;
+  background-color: var(--actee-button-card-bg, var(--surface-button-secondary));
+  border: 1px solid var(--stroke-transparent-10);
+  border-radius: var(--border-radius-standard);
+  box-shadow: var(--shadow-neutral);
+  .text-md-medium();
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+
+  &.big {
+    align-items: start;
+    justify-content: space-between;
+    padding: var(--spacing-32);
+    height: 100%;
+  }
+
+  &.top-aligned {
+    height: 100%;
+    gap: var(--spacing-20);
+    padding: var(--spacing-20);
+
+    .header {
+      align-items: flex-start;
+    }
+
+    .text-content {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+    }
+  }
+
+  &:focus-visible:not(:disabled) {
+    box-shadow: var(--shadow-focus);
+  }
+
+  &:hover:not(:disabled) {
+    background-color: var(
+      --actee-button-card-bg-hover,
+      var(--actee-button-card-bg, var(--surface-button-secondary))
+    );
+    box-shadow: var(--button-secondary-hover);
+  }
+
+  &:active:not(:disabled),
+  &.active:not(:disabled) {
+    background-color: var(--actee-button-card-bg-active, var(--surface-active));
+    border: 1px solid var(--stroke-brand);
+  }
+
+  &:disabled {
+    background-color: var(
+      --actee-button-card-bg-disabled,
+      var(--surface-button-secondary-disabled)
+    );
+    color: var(--text-disabled);
+    cursor: not-allowed;
+    box-shadow: none;
+    border-color: var(--stroke-transparent-10);
+    transform: none;
+
+    .icon-slot {
+      opacity: 0.4;
+    }
+  }
+}
+
+.icon-slot {
+  flex-shrink: 0;
+  width: var(--size-24);
+  height: var(--size-24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.big {
+    font-size: var(--size-48);
+    width: var(--size-48);
+    height: var(--size-48);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  width: 100%;
+
+  .button-card.big & {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.text-content {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &.big {
+    .text-lg-bold();
+    white-space: wrap;
+  }
+}
+
+.description-slot {
+  .text-sd-regular();
+  color: var(--text-secondary);
+
+  &:empty {
+    display: none;
+  }
+}

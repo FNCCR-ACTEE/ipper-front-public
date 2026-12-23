@@ -1,0 +1,168 @@
+<form [formRoot]="form" novalidate>
+  @if (variant() === 'accordion') {
+    <div class="localiser-site-form__panel">
+      <div class="localiser-site-form__panel-header">
+        <span class="localiser-site-form__panel-title">Localisation en cours</span>
+        <actee-icon name="location-target" aria-hidden="true" />
+      </div>
+
+      @if (form.parcelles().value().length === 0) {
+        <actee-infobox type="information">
+          <actee-icon slot="actee-infobox-icon" aria-hidden="true" name="info-outline" />
+          <div slot="actee-infobox-content">
+            Ajoutez une ou des parcelles à ce site afin d’y associer une adresse
+            principale.
+          </div>
+        </actee-infobox>
+      }
+
+      <actee-form-field>
+        <actee-field-label label="Parcelle(s) du site" size="small" required>
+          <actee-icon
+            slot="actee-field-tooltip"
+            name="info"
+            tabindex="0"
+            acteeTooltip="Références cadastrales ajoutées depuis la carte."
+          />
+        </actee-field-label>
+        <div class="localiser-site-form__parcelles-zone">
+          @if (form.parcelles().value().length === 0) {
+            <span class="localiser-site-form__empty-label">Aucune parcelle ajoutée</span>
+          } @else {
+            <ul class="localiser-site-form__parcelle-list">
+              @for (parcelle of form.parcelles().value(); track $index; let i = $index) {
+                <li class="localiser-site-form__parcelle-item">
+                  <div class="localiser-site-form__parcelle-id">
+                    <actee-icon aria-hidden="true" name="checkmark" />
+                    {{ parcelle }}
+                  </div>
+                  <button acteeLink (click)="removeParcelle(i)">
+                    <actee-icon leftIcon aria-hidden="true" name="delete" /> Supprimer
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </actee-form-field>
+
+      @if (form.parcelles().value().length > 0 && !form.adressePrincipale().value()) {
+        <actee-infobox type="information">
+          <actee-icon slot="actee-infobox-icon" aria-hidden="true" name="info-outline" />
+          <div slot="actee-infobox-content">
+            Sélectionnez une adresse principale parmi les suggestions, ou saisissez-la
+            manuellement. Cela pourra être modifié ultérieurement dans la fiche site.
+          </div>
+        </actee-infobox>
+      }
+
+      <actee-form-field>
+        <actee-field-label label="Adresse principale du site" size="small" required>
+          <actee-icon
+            slot="actee-field-tooltip"
+            name="info"
+            tabindex="0"
+            acteeTooltip="Adresse principale associée à la localisation du site."
+          />
+        </actee-field-label>
+        <ipper-adresse-suggestion-select
+          [formField]="form.adressePrincipale"
+          placeholder="Sélectionner une adresse principale"
+          [options]="adresseOptions()"
+          [suggestionsEmpty]="adresseSuggestionsEmpty()"
+          [importAdresse]="importAdresse()"
+          [currentAdresse]="currentAdresse()"
+        />
+      </actee-form-field>
+
+      <div class="localiser-site-form__actions">
+        <span class="localiser-site-form__legend"
+          ><span class="localiser-site-form__required">*</span> Champs requis</span
+        >
+        <button
+          acteeButton
+          type="button"
+          size="small"
+          [disabled]="!form().valid()"
+          (click)="validate()"
+        >
+          Valider ce site
+        </button>
+      </div>
+    </div>
+  } @else {
+    @if (form.parcelles().value().length === 0) {
+      <actee-infobox type="information">
+        <actee-icon slot="actee-infobox-icon" aria-hidden="true" name="info-outline" />
+        <div slot="actee-infobox-content">
+          Veuillez localiser la ou les parcelles de votre site sur la carte et les ajouter
+          une à une afin d'y associer une adresse.
+        </div>
+      </actee-infobox>
+    }
+    <actee-form-field>
+      <actee-field-label label="Parcelle(s) du site" size="small" required>
+        <actee-icon
+          slot="actee-field-tooltip"
+          name="info"
+          tabindex="0"
+          acteeTooltip="Références cadastrales ajoutées depuis la carte."
+        />
+      </actee-field-label>
+      <div class="localiser-site-form__parcelles-zone">
+        @if (form.parcelles().value().length === 0) {
+          <span class="localiser-site-form__empty-label">Aucune parcelle ajoutée</span>
+        } @else {
+          <ul class="localiser-site-form__parcelle-list">
+            @for (parcelle of form.parcelles().value(); track $index; let i = $index) {
+              <li class="localiser-site-form__parcelle-item">
+                <div class="localiser-site-form__parcelle-id">
+                  <actee-icon aria-hidden="true" name="checkmark" />
+                  {{ parcelle }}
+                </div>
+                <button acteeLink (click)="removeParcelle(i)">
+                  <actee-icon leftIcon aria-hidden="true" name="delete" /> Supprimer
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </actee-form-field>
+    @if (!form.adressePrincipale().value() && form.parcelles().value().length > 0) {
+      <actee-infobox type="information">
+        <actee-icon slot="actee-infobox-icon" aria-hidden="true" name="info-outline" />
+        <div slot="actee-infobox-content">
+          Sélectionnez une adresse principale parmi les suggestions, ou saisissez-la
+          manuellement. Cela pourra être modifié ultérieurement dans la fiche site.
+        </div>
+      </actee-infobox>
+    }
+    <actee-form-field>
+      <actee-field-label label="Adresse principale du site" size="small" required>
+        <actee-icon
+          slot="actee-field-tooltip"
+          name="info"
+          tabindex="0"
+          acteeTooltip="Adresse principale associée à la localisation du site."
+        />
+      </actee-field-label>
+      <ipper-adresse-suggestion-select
+        [formField]="form.adressePrincipale"
+        placeholder="Sélectionner une adresse principale"
+        [options]="adresseOptions()"
+        [suggestionsEmpty]="adresseSuggestionsEmpty()"
+        [importAdresse]="importAdresse()"
+        [currentAdresse]="currentAdresse()"
+      />
+    </actee-form-field>
+    <div class="localiser-site-form__actions">
+      <span class="localiser-site-form__legend"
+        ><span class="localiser-site-form__required">*</span> Champs requis</span
+      >
+      <button acteeButton type="button" [disabled]="!form().valid()" (click)="validate()">
+        Valider ce site
+      </button>
+    </div>
+  }
+</form>

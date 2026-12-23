@@ -1,0 +1,61 @@
+@import 'mixins/index.less';
+
+/* Field Label Component */
+.actee-field-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+/* Label (bold, primary) */
+.actee-field-label__label {
+  .text-md-bold();
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+/* Description (regular, secondary) */
+.actee-field-label__description {
+  .text-sd-regular();
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.actee-field-label--small {
+  .actee-field-label__label {
+    .text-sd-medium();
+    color: var(--text-tertiary);
+  }
+}
+
+.actee-field-label--center {
+  align-items: center;
+  text-align: center;
+}
+
+.actee-field-label--left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.actee-field-label--right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.actee-field-label--success {
+  .actee-field-label__label {
+    color: var(--text-success);
+  }
+}
+
+.actee-field-label--error {
+  color: var(--text-error);
+}
+
+.actee-field-label__label--required .actee-field-label__label-text::after {
+  content: ' *';
+  color: var(--text-error);
+}

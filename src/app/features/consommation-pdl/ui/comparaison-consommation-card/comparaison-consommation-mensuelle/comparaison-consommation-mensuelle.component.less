@@ -1,0 +1,19 @@
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+.comparaison-mensuelle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+
+  &__chart {
+    height: var(--size-240);
+
+    ipper-line-chart {
+      display: flex;
+      height: 100%;
+    }
+  }
+}

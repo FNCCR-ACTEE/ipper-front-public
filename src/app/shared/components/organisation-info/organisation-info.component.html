@@ -1,0 +1,29 @@
+@let org = organisation();
+
+<ipper-details-card role="region" aria-labelledby="organisation-info-title">
+  <div slot="title" class="organisation-card-header">
+    <actee-icon name="tag" aria-hidden="true" />
+    <h2 id="organisation-info-title">Informations de l'organisation</h2>
+  </div>
+  <dl slot="content" class="organisation-card-content">
+    <div>
+      <dt>Organisation</dt>
+      <dd>{{ org.nom ?? '-' }}</dd>
+    </div>
+    <div>
+      <dt>SIRET</dt>
+      <dd>{{ org.siret | siret }}</dd>
+    </div>
+    @if (org.isPrivate) {
+      <div>
+        <dt>Type</dt>
+        <dd>
+          <actee-badge>
+            <actee-icon name="locked" aria-hidden="true" />
+            Organisme privé
+          </actee-badge>
+        </dd>
+      </div>
+    }
+  </dl>
+</ipper-details-card>

@@ -1,0 +1,28 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  padding: 0 var(--spacing-24);
+}
+
+.saisie-adresse-manuelle__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-8);
+}
+
+actee-infobox p {
+  margin: 0;
+}
+
+[acteeInfoboxTitle] {
+  .text-md-bold();
+  color: var(--text-primary);
+}
+
+[acteeInfoboxContent] {
+  .text-sd-regular();
+  color: var(--text-primary);
+}

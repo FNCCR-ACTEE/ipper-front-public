@@ -1,0 +1,28 @@
+<fieldset acteeSwitch class="period-switch">
+  <legend class="actee-sr-only">Période d'affichage</legend>
+  <label>
+    <input
+      type="radio"
+      [name]="name"
+      [value]="PERIOD_VIEW.ANNUELLE"
+      [checked]="view() === PERIOD_VIEW.ANNUELLE"
+      (change)="select(PERIOD_VIEW.ANNUELLE)"
+    />
+    Annuelle
+  </label>
+  <label>
+    <input
+      type="radio"
+      [name]="name"
+      [value]="PERIOD_VIEW.MENSUELLE"
+      [checked]="view() === PERIOD_VIEW.MENSUELLE"
+      [disabled]="monthlyDisabled()"
+      [attr.aria-describedby]="showHint() ? hintId : null"
+      (change)="select(PERIOD_VIEW.MENSUELLE)"
+    />
+    Mensuelle
+  </label>
+</fieldset>
+@if (showHint()) {
+  <p class="period-switch__hint" [id]="hintId">{{ monthlyDisabledHint() }}</p>
+}

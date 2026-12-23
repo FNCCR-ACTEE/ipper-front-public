@@ -1,0 +1,40 @@
+@import './listbox.tokens.less';
+
+.actee-listbox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--actee-listbox-gap);
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--actee-listbox__items-gap);
+  }
+  ul&__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  &-separator {
+    height: 1px;
+    width: 100%;
+    position: relative;
+    border-color: var(--stroke-standard);
+    border-style: solid;
+    border-width: 1px 0 0 0;
+    margin-block: var(--spacing-3) var(--spacing-4);
+  }
+  /** Hide before separator if no acteeListboxBefore is just before it */
+  &-before-separator:not(
+      :is([acteeListboxBefore], [slot='acteeListboxBefore']):not(:empty)
+        + &-before-separator
+    ) {
+    display: none;
+  }
+  /** Hide after separator if no acteeListboxAfter is just after it */
+  &-after-separator:not(
+      :has(+ :is([acteeListboxAfter], [slot='acteeListboxAfter']):not(:empty))
+    ) {
+    display: none;
+  }
+}

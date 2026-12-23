@@ -1,0 +1,135 @@
+<div class="toolbar-content">
+  <div class="toolbar-filters">
+    <div class="toolbar-search">
+      <actee-input
+        type="search"
+        [ariaLabel]="searchAriaLabel()"
+        [placeholder]="searchPlaceholder()"
+        [value]="searchQuery()"
+        (valueChange)="onSearchQueryChange($event)"
+      >
+        <actee-icon aria-hidden="true" name="search" startIcon />
+        @if (searchQuery().length > 0) {
+          <button
+            endIcon
+            type="button"
+            class="clear-search"
+            aria-label="Effacer la recherche"
+            (click)="clearSearchQuery()"
+          >
+            <actee-icon name="close" aria-hidden="true" />
+          </button>
+        }
+      </actee-input>
+    </div>
+
+    <button
+      acteeButton
+      type="button"
+      variant="secondary"
+      size="medium"
+      cdkOverlayOrigin
+      #filterOrigin="cdkOverlayOrigin"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="filterPopover.isOpen()"
+      [active]="filterPopover.isOpen() || filterCount() > 0"
+      (click)="toggle(filterPopover)"
+    >
+      <actee-icon name="filter" aria-hidden="true" />
+      Filtrer
+      @if (filterCount() > 0) {
+        <actee-badge size="small" color="orange">
+          {{ filterCount() }}<span class="sr-only"> filtre actif</span>
+        </actee-badge>
+      }
+    </button>
+
+    <button
+      acteeButton
+      type="button"
+      variant="secondary"
+      size="medium"
+      cdkOverlayOrigin
+      #sortOrigin="cdkOverlayOrigin"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="sortPopover.isOpen()"
+      [active]="sortPopover.isOpen()"
+      (click)="toggle(sortPopover)"
+    >
+      <actee-icon name="sort" aria-hidden="true" />
+      Trier
+      @if (sortCount() > 0) {
+        <actee-badge size="small" color="orange">
+          {{ sortCount() }}<span class="sr-only"> critère de tri</span>
+        </actee-badge>
+      }
+    </button>
+  </div>
+
+  <p class="toolbar-results" role="status">
+    {{ resultsCount() }} résultat{{ resultsCount() > 1 ? 's' : '' }}
+  </p>
+</div>
+
+<ng-template
+  acteePopover
+  #filterPopover="acteePopover"
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="filterOrigin"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  (backdropClick)="filterPopover.close()"
+>
+  <div class="cles-api-popover" role="dialog" aria-label="Filtrer les clés">
+    <actee-checkbox
+      checkboxId="cles-api-actives-uniquement"
+      [checked]="activeOnly()"
+      (checkedChange)="onActiveOnlyChange($event)"
+    >
+      Actives uniquement
+    </actee-checkbox>
+  </div>
+</ng-template>
+
+<ng-template
+  acteePopover
+  #sortPopover="acteePopover"
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="sortOrigin"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  (backdropClick)="sortPopover.close()"
+>
+  <div class="cles-api-popover" role="dialog" aria-label="Trier les clés">
+    <ul class="sort-list">
+      @for (column of sortableColumns(); track column) {
+        <li>
+          <button
+            type="button"
+            class="sort-option"
+            [attr.aria-current]="sortValue().active === column ? 'true' : null"
+            (click)="sortBy(column)"
+          >
+            <span>{{ column }}</span>
+            @if (sortValue().active === column) {
+              <actee-icon
+                [name]="sortValue().direction === 'asc' ? 'arrow-up' : 'arrow-down'"
+                aria-hidden="true"
+              />
+              <span class="sr-only">
+                {{ sortValue().direction === 'asc' ? 'croissant' : 'décroissant' }}
+              </span>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+    @if (sortCount() > 0) {
+      <button type="button" class="sort-clear" (click)="clearSorting()">
+        Effacer le tri
+      </button>
+    }
+  </div>
+</ng-template>

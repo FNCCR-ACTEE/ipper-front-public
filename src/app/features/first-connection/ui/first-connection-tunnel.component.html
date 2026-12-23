@@ -1,0 +1,91 @@
+<ipper-tunnel-modal theme="account">
+  <ipper-tunnel-modal-header>
+    <img slot="heading" ngSrc="images/logo.svg" width="120" height="18" alt="IPPER" />
+    <div slot="actions" class="first-connection-actions">
+      @if (hasStepFlow() && isLastStep()) {
+        <button acteeButton (click)="selectOp()" variant="tertiary" size="medium">
+          Terminer
+          <actee-icon name="close" />
+        </button>
+      } @else {
+        <span class="first-connection-actions__email">{{ user()?.email }}</span>
+        <actee-button-link (clicked)="logout()">Se déconnecter</actee-button-link>
+      }
+    </div>
+    @if (isStepperShown()) {
+      <ipper-tunnel-stepper
+        slot="stepper"
+        [steps]="steps()"
+        [currentStep]="step()"
+        (stepSelected)="goToStep($event)"
+      />
+    }
+  </ipper-tunnel-modal-header>
+
+  <div class="first-connection-content">
+    @switch (journeyType()) {
+      @case ('public_op_external') {
+        <ipper-unknown-public-op />
+      }
+      @case ('private_entity') {
+        <ipper-private-entity-journey />
+      }
+      @case ('known_op') {
+        <ipper-known-op-journey />
+      }
+    }
+  </div>
+
+  @if (hasStepFlow() && !isLastStep()) {
+    <div ipperFooterTunnel>
+      @if (canGoBack()) {
+        <button
+          class="tunnel-previous-button"
+          acteeButton
+          (click)="goToPrevious()"
+          variant="tertiary"
+          size="medium"
+          [disabled]="isSubmitting()"
+        >
+          Précédent
+        </button>
+      }
+      @if (isLastActionableStep()) {
+        <span
+          class="tunnel-action-tooltip"
+          [class.tunnel-action-tooltip--disabled]="!canValidate()"
+          [acteeTooltip]="validateTooltip() ?? ''"
+          [acteeTooltipDisabled]="!validateTooltip()"
+        >
+          <button
+            acteeButton
+            (click)="onValidate()"
+            variant="primary"
+            size="medium"
+            [disabled]="!canValidate()"
+            [loading]="isSubmitting()"
+          >
+            {{ validateLabel() }}
+          </button>
+        </span>
+      } @else {
+        <span
+          class="tunnel-action-tooltip"
+          [class.tunnel-action-tooltip--disabled]="!canProceed()"
+          [acteeTooltip]="proceedTooltip() ?? ''"
+          [acteeTooltipDisabled]="!proceedTooltip()"
+        >
+          <button
+            acteeButton
+            (click)="goToNext()"
+            variant="primary"
+            size="medium"
+            [disabled]="!canProceed()"
+          >
+            {{ proceedLabel() }}
+          </button>
+        </span>
+      }
+    </div>
+  }
+</ipper-tunnel-modal>

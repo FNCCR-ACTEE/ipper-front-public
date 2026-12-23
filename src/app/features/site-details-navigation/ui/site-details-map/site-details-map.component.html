@@ -1,0 +1,35 @@
+<div class="identite-sidebar-map">
+  @if (!isRnbDataReady()) {
+    <div class="identite-sidebar-map__placeholder"></div>
+  } @else if (show3DMap()) {
+    @defer (when !!selectedSite()) {
+      @let batimentId = selectedBatimentId();
+      <ipper-map
+        [batiments]="batimentShapes()"
+        [sites]="siteShape()"
+        [selection]="batimentId ? [batimentId] : batimentListId()"
+        [pitched]="true"
+        [interactive]="true"
+        (clicked)="selectBatiment($event)"
+      ></ipper-map>
+    }
+  } @else {
+    <div class="identite-sidebar-map__empty" aria-hidden="true">
+      <div class="identite-sidebar-map__empty-illu">
+        <img
+          src="/images/empty-state-rnb.svg"
+          alt=""
+          aria-hidden="true"
+          width="193"
+          height="110"
+        />
+        <actee-icon class="identite-sidebar-map__empty-mark" name="help-fill" />
+      </div>
+    </div>
+  }
+  <div class="map-actions">
+    <button (click)="goToReconfiguration()" acteeButton variant="secondary" size="small">
+      <actee-icon name="settings" /> Reconfigurer mon site
+    </button>
+  </div>
+</div>

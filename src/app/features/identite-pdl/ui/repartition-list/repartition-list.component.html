@@ -1,0 +1,103 @@
+<div class="repartition-list-wrapper">
+  @for (repartition of sitesRepartition(); track $index) {
+    <div
+      class="repartition-wrapper"
+      (mouseenter)="hoverSite(repartition.siteId)"
+      (mouseleave)="hoverSite(null)"
+      [class.opened]="selectedSiteId() === repartition.siteId"
+      [class.hovered]="hoveredSiteId() === repartition.siteId"
+    >
+      <button
+        class="repartition"
+        [disabled]="repartition.isPerSite"
+        (click)="selectSite(repartition.siteId)"
+      >
+        <div class="repartition-identite">
+          @if (repartition.siteUsage; as siteUsage) {
+            <actee-badge [color]="getUsageColor(siteUsage)">
+              <actee-icon
+                class="usage-icon"
+                aria-hidden="true"
+                [name]="getUsageIcon(siteUsage)"
+              />
+              {{ getUsageLabel(siteUsage) }}
+            </actee-badge>
+          } @else {
+            <actee-badge class="usage-missing" color="var(--signal-error-95)">
+              <actee-icon class="usage-icon" aria-hidden="true" name="help" />
+              Usage manquant
+            </actee-badge>
+          }
+          <a
+            tabindex="0"
+            (keypress.enter)="goToSite(repartition.siteId)"
+            (click)="goToSite(repartition.siteId)"
+            aria-label="Voir les détails du site {{ repartition.siteName }}"
+            >{{ repartition.siteName }}</a
+          >
+        </div>
+        <div class="repartition-info">
+          <ipper-batiment-hpe-icon
+            [niveau]="repartition.hpe"
+            [tooltipText]="getHpeTooltip(repartition.hpe)"
+            [tooltipTitle]="getHpeTooltipTitle(repartition.hpe)"
+          />
+          <div class="repartition-surface">
+            <actee-icon name="identity-surface" aria-hidden="true" />
+            <span>{{ repartition.surfacePlancher }}m<sup>2</sup></span>
+          </div>
+          <div class="repartition-percent">
+            {{ repartition.totalPercentage }}%
+            <actee-icon
+              [class.ipper-hidden]="repartition.isPerSite"
+              aria-hidden="true"
+              [name]="!selectedSiteId() ? 'chevron-down' : 'chevron-up'"
+            />
+          </div>
+        </div>
+      </button>
+      @if (!repartition.isPerSite) {
+        <ul class="batiment-list">
+          @for (batiment of repartition.batiments; track $index; let i = $index) {
+            <li class="repartition-batiment">
+              <div class="batiment-occurence">{{ i + 1 }}</div>
+              <div class="batiment-repartition">
+                {{ batiment.batimentName }}
+                <div class="batiment-percent">
+                  <div class="batiment-bar">
+                    <div class="percent" [style.width]="`${batiment.percentage}%`"></div>
+                  </div>
+                  {{ batiment.percentage }}%
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  }
+  @let remaining = remainingPercent();
+  @if (remaining && remaining > 0) {
+    <div class="repartition-wrapper remaining">
+      <div class="repartition">
+        <div class="repartition-identite">
+          <actee-badge color="var(--neutral-alpha-10)">
+            <actee-icon aria-hidden="true" name="unplugged" /> Non attribué
+          </actee-badge>
+          Non attribué
+        </div>
+        <div class="repartition-info">
+          <div class="repartition-percent">
+            {{ remaining }}%
+            <actee-icon
+              class="info"
+              name="info-outline"
+              tabindex="0"
+              acteeTooltip="Une partie de la consommation n'est pas attribuée. Cette part peut correspondre à un usage hors périmètre ou à des données manquantes. Pour l'attribuer ou la corriger, cliquez sur « Modifier la répartition »."
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

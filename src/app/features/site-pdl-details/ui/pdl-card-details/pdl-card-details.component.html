@@ -1,0 +1,150 @@
+<!-- TODO a11y: convertir div.attribute-row → dl, div.attribute-label → dt, span.attribute-value → dd (cf. identite-site.component.html) -->
+<div class="pdl-card-body">
+  <section class="info-card" aria-labelledby="info-generales-title">
+    <div class="card-header">
+      <actee-icon name="compliance" />
+      <span id="info-generales-title" class="card-title">Informations générales</span>
+    </div>
+    <div class="card-content" [class.card-content--water]="isWaterMeter()">
+      @if (!isWaterMeter()) {
+        <div class="attribute-row attribute-row--compteur">
+          <div class="attribute-label">
+            <span>Type de compteur</span>
+            <actee-icon
+              name="info"
+              acteeTooltip="Indique si le compteur transmet automatiquement les données (communicant) ou non."
+            />
+          </div>
+          @if (typeEnergieInfo()?.canBeCommunicating && pdl().estCommunicant) {
+            <actee-badge color="light-green">
+              <actee-icon name="remote" />
+              <span>Communicant</span>
+            </actee-badge>
+          } @else if (typeEnergieInfo()?.canBeCommunicating) {
+            <actee-badge color="light-grey">
+              <actee-icon name="keyboard" />
+              <span>Non-communicant</span>
+            </actee-badge>
+          } @else {
+            <actee-badge color="light-grey">
+              <actee-icon name="keyboard" />
+              <span>Manuel</span>
+            </actee-badge>
+          }
+        </div>
+      }
+
+      <div class="attribute-row attribute-row--pdl">
+        <div class="attribute-label">
+          <span>Identifiant PDL</span>
+          <actee-icon
+            name="info"
+            acteeTooltip="Identifiant associé à ce point de livraison (numéro PDL/PRM, identifiant de réseau, identifiant fournisseur ou identifiant interne le cas échéant)"
+          />
+        </div>
+        <span class="attribute-value">{{ pdl().pdlIdentifier }}</span>
+      </div>
+
+      <div class="attribute-row attribute-row--interne">
+        <div class="attribute-label">
+          <span>Identifiant interne</span>
+        </div>
+        <span class="attribute-value">{{ pdl().customIdentifier || '—' }}</span>
+      </div>
+
+      @if (isWaterMeter()) {
+        <div class="attribute-row attribute-row--distributeur-eau">
+          <div class="attribute-label">
+            <span>Distributeur d’eau</span>
+            <actee-icon
+              name="info"
+              acteeTooltip="Organisme qui facture l’eau de ce compteur."
+            />
+          </div>
+          <span class="attribute-value">{{ pdl().distributeurEau || '—' }}</span>
+        </div>
+
+        <div class="attribute-row attribute-row--description">
+          <div class="attribute-label">
+            <span>Description</span>
+            <actee-icon
+              name="info"
+              acteeTooltip="Informations complémentaires sur ce point d'énergie (localisation, accès, remarques)"
+            />
+          </div>
+          <span class="attribute-value">{{ pdl().description || '—' }}</span>
+        </div>
+      } @else {
+        <div class="attribute-row attribute-row--unite">
+          <div class="attribute-label">
+            <span>Unité</span>
+            <actee-icon
+              name="info"
+              acteeTooltip="Unité dans laquelle la consommation de ce point de livraison est exprimée."
+            />
+          </div>
+          <span class="attribute-value">{{ unitLabel() }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="repartition-card" aria-labelledby="repartition-title">
+    <div class="card-header">
+      <actee-icon name="actee-op" />
+      <span id="repartition-title" class="card-title">Répartition</span>
+    </div>
+    <div class="card-content">
+      @if (distribution().length === 0) {
+        <div class="repartition-row">
+          <span>Ensemble du site</span>
+          <span>{{ sitePercentage() }}%</span>
+        </div>
+      } @else {
+        <div class="repartition-row repartition-ensemble-site">
+          <span>Ensemble du site</span>
+          <span>{{ sitePercentage() }}%</span>
+        </div>
+        @for (dist of distribution(); track dist.batimentId) {
+          <div class="repartition-row">
+            <span class="distribution-sub-level">
+              <img
+                src="images/icons/icon-sublevel.svg"
+                class="distribution-icon"
+                alt="Icône sous-niveau"
+                aria-hidden="true"
+              />
+              <span
+                class="batiment-name"
+                ipperCheckOverflow
+                #overflow="ipperCheckOverflow"
+                [acteeTooltip]="dist.batimentName"
+                [acteeTooltipDisabled]="!overflow.isOverflowing()"
+                >{{ dist.batimentName }}</span
+              >
+            </span>
+            <span>{{ dist.percentage }}%</span>
+          </div>
+        }
+      }
+      @if (distributionLength() > 1) {
+        <p class="multi-site-info">
+          Ce PDL alimente également
+          <ng-container [ngPlural]="distributionLength() - 1">
+            <ng-template ngPluralCase="=1">1 autre site</ng-template>
+            <ng-template ngPluralCase="other"
+              >{{ distributionLength() - 1 }} autres sites</ng-template
+            > </ng-container
+          >. <br /><a
+            tabindex="0"
+            (keyup.enter)="goToDetail(pdl().id)"
+            (click)="goToDetail(pdl().id)"
+            title="Aller au détails du PDL"
+            >Voir en détail</a
+          >
+          pour la répartition complète.
+        </p>
+      }
+    </div>
+  </section>
+</div>

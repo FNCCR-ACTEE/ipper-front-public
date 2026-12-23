@@ -1,0 +1,125 @@
+@let user = selectedUserDetail();
+
+@if (user) {
+  <div class="user-details">
+    <header class="user-details-header">
+      <div class="user-details-identity">
+        <div
+          class="user-details-avatar"
+          [class.user-details-avatar-admin]="isAdminRole()"
+          aria-hidden="true"
+        >
+          <span class="user-details-avatar-initials">{{ userInitials() }}</span>
+        </div>
+        <div class="actee-d-flex actee-f-column actee-g-12">
+          <h1 class="user-details-name">{{ user.prenom }} {{ user.nom }}</h1>
+          <p class="tm-user__meta">
+            <span class="tm-user__meta-label">Dernière connexion :</span>
+            <strong class="tm-user__meta-value">{{ user.lastLoginLabel }}</strong>
+          </p>
+        </div>
+      </div>
+      <span
+        class="revoke-cta"
+        [acteeTooltip]="isCurrentUser() ? SELF_ACTION_MESSAGE : NO_PERMISSION_MESSAGE"
+        [acteeTooltipDisabled]="canRevoke()"
+      >
+        <button
+          acteeButton
+          variant="secondary"
+          [class.revoke-cta--disabled]="!canRevoke()"
+          [disabled]="!canRevoke()"
+          (click)="revokeUser()"
+        >
+          <actee-icon name="restrict" aria-hidden="true" />
+          Révoquer l'accès
+        </button>
+      </span>
+    </header>
+
+    <div class="tm-user__layout">
+      <div class="tm-user__col tm-user__col--left">
+        <ipper-user-general-info [user]="user" />
+
+        <div class="tm-user__illustration" aria-hidden="true">
+          <ipper-team-management-card
+            class="tm-user__illustration-card tm-user__illustration-card--back"
+            [member]="dummyUsers()[0]"
+            [isDummyUser]="true"
+          />
+
+          <ipper-team-management-card
+            class="tm-user__illustration-card tm-user__illustration-card--front"
+            [member]="dummyUsers()[1]"
+            [isDummyUser]="true"
+          />
+        </div>
+      </div>
+
+      <div class="tm-user__col tm-user__col--right">
+        <ipper-details-card role="region" [isEditMode]="isRoleEditMode()">
+          <div slot="title" class="user-card-header">
+            <actee-icon name="folder" aria-hidden="true" />
+            <h2>Rôles et permissions</h2>
+          </div>
+
+          <div slot="actions" class="user-card-actions">
+            @if (isRoleEditMode()) {
+              <button
+                acteeButton
+                variant="tertiary"
+                size="small"
+                (click)="onCancelRolesClick()"
+              >
+                <actee-icon name="close" aria-hidden="true" />
+                Annuler
+              </button>
+              <button
+                acteeButton
+                size="small"
+                [disabled]="!selectedRole()"
+                (click)="onSaveRolesClick()"
+              >
+                <actee-icon name="checkmark" aria-hidden="true" />
+                Sauvegarder
+              </button>
+            } @else {
+              <span
+                [acteeTooltip]="
+                  isCurrentUser() ? SELF_ACTION_MESSAGE : NO_PERMISSION_MESSAGE
+                "
+                [acteeTooltipDisabled]="canEditRoles()"
+              >
+                <button
+                  acteeButton
+                  variant="secondary"
+                  color="colored"
+                  size="small"
+                  [disabled]="!canEditRoles()"
+                  (click)="onEditRolesClick()"
+                >
+                  <actee-icon name="edit" aria-hidden="true" />
+                  Modifier
+                </button>
+              </span>
+            }
+          </div>
+
+          @let collectivite = selectedCollectivite();
+          @if (collectivite) {
+            <ipper-user-roles-and-rights
+              [userData]="user"
+              [collectivite]="collectivite"
+              [permissionRows]="permissionRows()"
+              [isRoleEditMode]="isRoleEditMode()"
+              [roleOptions]="roleOptions()"
+              [selectedRole]="selectedRole()"
+              (selectedRoleChange)="onRoleChange($event)"
+              slot="content"
+            />
+          }
+        </ipper-details-card>
+      </div>
+    </div>
+  </div>
+}

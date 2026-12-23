@@ -1,0 +1,81 @@
+@import 'mixins/index.less';
+
+:host {
+  --empty-state-width: var(--size-1024);
+  .halo-background-vars();
+
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: var(--spacing-40) var(--spacing-24);
+  overflow: hidden;
+  background-color: var(--surface-background-subtle);
+}
+
+.halo-background-themes(empty-state);
+
+.empty-state-stage {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: var(--empty-state-width);
+}
+
+.empty-state-halo {
+  .halo-background-shapes();
+}
+
+.empty-state-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-48);
+  width: 100%;
+  min-height: var(--size-400);
+  padding: var(--spacing-80) var(--spacing-24);
+  border-radius: var(--border-radius-large);
+  background-color: var(--surface-background-empty);
+  box-shadow: var(--shadow-modal);
+  text-align: center;
+}
+
+.empty-state-image {
+  position: relative;
+  width: 100%;
+  height: var(--size-240);
+
+  img {
+    object-fit: contain;
+  }
+}
+
+.empty-state-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.empty-state-title {
+  .display-sm-medium();
+  color: var(--text-primary);
+}
+
+.empty-state-description {
+  .text-md-regular();
+  color: var(--text-tertiary);
+}
+
+// Les styles typographiques sont portés par les conteneurs : on neutralise
+// ceux des balises projetées (h2, p…).
+.empty-state-title ::ng-deep > *,
+.empty-state-description ::ng-deep > * {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}

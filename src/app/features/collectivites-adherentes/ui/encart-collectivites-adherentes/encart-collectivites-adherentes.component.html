@@ -1,0 +1,83 @@
+@if (content(); as content) {
+  <section class="encart" aria-label="Collectivités adhérentes">
+    <img
+      class="encart__illustration"
+      [ngSrc]="illustration()"
+      alt=""
+      [width]="illustrationSize()"
+      [height]="illustrationSize()"
+    />
+
+    <div class="encart__body">
+      <div class="encart__copy">
+        <h3>{{ content.title }}</h3>
+        <p>{{ content.text }}</p>
+      </div>
+
+      <div class="encart__buttons">
+        @switch (scenario()) {
+          @case (Scenario.UNDECLARED_ADMIN) {
+            <button
+              acteeButton
+              type="button"
+              variant="primary"
+              [size]="buttonSize()"
+              (click)="openDeclaration()"
+            >
+              {{ declareLabel() }}
+            </button>
+          }
+          @case (Scenario.UNDECLARED_USER_WITH_ADMIN) {
+            <button
+              acteeButton
+              type="button"
+              variant="primary"
+              [size]="buttonSize()"
+              [loading]="isNotifying()"
+              (click)="notifyAdmins()"
+            >
+              <actee-icon name="notification" aria-hidden="true" />
+              {{ notifyLabel() }}
+            </button>
+            <button
+              acteeButton
+              type="button"
+              variant="secondary"
+              [size]="buttonSize()"
+              (click)="contactSupport()"
+            >
+              <actee-icon name="assist" aria-hidden="true" />
+              Contacter le support
+            </button>
+          }
+          @case (Scenario.UNDECLARED_USER_WITHOUT_ADMIN) {
+            <button
+              acteeButton
+              type="button"
+              variant="primary"
+              [size]="buttonSize()"
+              (click)="proposeAdmin()"
+            >
+              <actee-icon name="user" aria-hidden="true" />
+              Proposer un administrateur
+            </button>
+            <button
+              acteeButton
+              type="button"
+              variant="secondary"
+              [size]="buttonSize()"
+              (click)="contactSupport()"
+            >
+              <actee-icon name="assist" aria-hidden="true" />
+              Contacter le support
+            </button>
+          }
+        }
+      </div>
+
+      @if (showsInvitations()) {
+        <ipper-invitations-envoyees />
+      }
+    </div>
+  </section>
+}

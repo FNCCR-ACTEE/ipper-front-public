@@ -1,0 +1,53 @@
+<form [formRoot]="form">
+  <actee-form-field>
+    <actee-field-label [inputId]="inputId()" [label]="label()" required>
+      @if (description(); as text) {
+        <span acteeFieldDescription>{{ text }}</span>
+      }
+    </actee-field-label>
+    <actee-chips-input
+      [inputId]="inputId()"
+      type="email"
+      [placeholder]="placeholder()"
+      [emailValidator]="emailValidator"
+      keepInvalidPaste
+      [formField]="form"
+      (invalidInputChange)="isEmailInputInvalid.set($event)"
+    />
+    @if (fieldError(); as message) {
+      <actee-error-message role="alert">{{ message }}</actee-error-message>
+    }
+  </actee-form-field>
+
+  <p class="invitation-emails-form__required">
+    Le champ marqué d’un <span class="invitation-emails-form__star">*</span> est requis.
+  </p>
+
+  @if (submitError(); as message) {
+    <actee-infobox type="alert" role="alert">
+      <actee-icon slot="actee-infobox-icon" aria-hidden="true" name="warning-round" />
+      <p acteeInfoboxContent class="invitation-emails-form__error">{{ message }}</p>
+    </actee-infobox>
+  }
+
+  <div class="modal-footer" role="group" aria-label="Envoi des invitations">
+    <button
+      acteeButton
+      type="button"
+      variant="secondary"
+      [disabled]="submitting()"
+      (click)="cancelled.emit()"
+    >
+      Annuler
+    </button>
+    <button
+      acteeButton
+      type="submit"
+      variant="primary"
+      [disabled]="!canSubmit() || submitting()"
+      [loading]="submitting()"
+    >
+      {{ submitLabel() }}
+    </button>
+  </div>
+</form>

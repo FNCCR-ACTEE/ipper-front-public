@@ -1,0 +1,34 @@
+<div class="rattachement-card">
+  <h2 class="rattachement-card__head">
+    <actee-icon name="actee-delivery-point" aria-hidden="true" /> Rattachement
+  </h2>
+  <div class="rattachement-card__content">
+    <img
+      ngSrc="images/create-pdl/rattachement-eclairage-public.svg"
+      width="121"
+      height="99"
+      alt=""
+    />
+    <div class="rattachement-card__text">
+      <h3>
+        @if (metersCount() === 1) {
+          1 compteur rattaché à l'éclairage public
+        } @else {
+          {{ metersCount() }} compteurs rattachés à l'éclairage public
+        }
+      </h3>
+      <p>
+        @if (metersCount() === 1) {
+          Sa consommation se suit dans la fiche du PDL.
+        } @else {
+          Leur consommation se suit dans la fiche de chaque PDL.
+        }
+        Votre déclaration annuelle ci-dessous reste indépendante.
+      </p>
+    </div>
+    <button acteeButton type="button" variant="secondary" (click)="goToMeters()">
+      Voir mes compteurs d'éclairage public
+      <actee-icon name="arrow-right" aria-hidden="true" />
+    </button>
+  </div>
+</div>

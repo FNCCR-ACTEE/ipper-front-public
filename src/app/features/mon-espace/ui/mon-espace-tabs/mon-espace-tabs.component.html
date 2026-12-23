@@ -1,0 +1,10 @@
+<actee-tabs-bar>
+  <actee-tab [active]="isProfilActive()" (activeChange)="goTo(tabs.PROFIL)">
+    <actee-icon name="account" aria-hidden="true" />
+    Mon profil
+  </actee-tab>
+  <actee-tab [active]="!isProfilActive()" (activeChange)="goTo(tabs.ORGANISME)">
+    <actee-icon name="actee-op" aria-hidden="true" />
+    Mon organisme
+  </actee-tab>
+</actee-tabs-bar>

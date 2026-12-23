@@ -1,0 +1,51 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  width: 100%;
+  background: var(--surface-background-empty);
+}
+
+.header-content-inner {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  height: var(--size-56);
+
+  h2 {
+    .text-xl-bold();
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0 var(--spacing-20);
+  }
+}
+
+.header-count {
+  .text-md-regular();
+  color: var(--text-tertiary);
+}
+
+.vertical-separator {
+  background: var(--stroke-medium, #d1cdc7);
+  height: var(--size-20);
+  width: 1px;
+  flex-shrink: 0;
+}
+
+.inner-nav {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+
+  actee-icon {
+    font-size: var(--size-24);
+  }
+}
+
+.demandes-ajouts {
+  min-height: calc(100vh - var(--size-56));
+}

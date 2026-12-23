@@ -1,0 +1,125 @@
+@import 'mixins/index.less';
+
+// The host is the size container: the textarea defaults to its full width (100cqw) while
+// the container shrink-wraps it, so the counter follows a manual resize of the textarea.
+:host {
+  display: block;
+  container-type: inline-size;
+  // Containment ignores content: without this, a shrink-to-fit parent collapses the field to 0.
+  contain-intrinsic-inline-size: var(--size-320);
+}
+
+.actee-input-base-container {
+  position: relative;
+  min-height: var(--size-36);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--spacing-6);
+  box-sizing: border-box;
+}
+
+.actee-textarea-input {
+  width: 100%;
+
+  &__container {
+    position: relative;
+    width: max-content;
+  }
+
+  &__textarea {
+    display: block;
+    .text-md-regular();
+    box-sizing: border-box;
+    width: 100cqw;
+    padding: var(--spacing-8);
+    background-color: var(--field-bg-color);
+    border: 1px solid var(--field-border-color);
+    border-radius: var(--border-radius-standard);
+    color: var(--field-color);
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+    resize: vertical;
+
+    &::placeholder {
+      color: var(--field-placeholder-color);
+    }
+
+    &:hover:not(:disabled):not(:invalid):not(.actee-textarea-input__textarea--error) {
+      border-color: var(--field-border-color-hover);
+    }
+
+    &:focus,
+    &--focused {
+      border-color: var(--field-border-color-focus);
+      outline: 1px solid var(--field-border-color-focus);
+      outline-offset: 0;
+      box-shadow: none;
+    }
+
+    &--error,
+    &:invalid {
+      &:not(:disabled) {
+        border-color: var(--field-border-color-error);
+      }
+
+      &:focus {
+        outline-color: var(--field-border-color-error);
+      }
+
+      &:hover {
+        border-color: var(--field-border-color-error-hover);
+        outline-color: var(--field-border-color-error-hover);
+      }
+    }
+
+    &--disabled {
+      background-color: var(--surface-background-light);
+      border-color: var(--stroke-standard);
+      color: var(--text-disabled);
+      cursor: not-allowed;
+
+      &::placeholder {
+        color: var(--text-disabled);
+      }
+
+      &:hover {
+        border-color: var(--stroke-standard);
+      }
+    }
+
+    &--resizable {
+      resize: both;
+    }
+
+    &--no-resize {
+      resize: none;
+    }
+  }
+
+  &__readonly-value {
+    .text-md-regular();
+    display: block;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  &__counter {
+    .text-sd-regular();
+    position: absolute;
+    right: var(--spacing-16);
+    bottom: var(--spacing-4);
+    color: var(--text-secondary);
+    pointer-events: none;
+    user-select: none;
+
+    &--over-limit {
+      .text-sd-bold();
+      color: var(--text-error);
+    }
+  }
+}

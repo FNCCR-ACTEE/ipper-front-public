@@ -1,0 +1,112 @@
+<div class="user-card-content user-card-content-roles">
+  <div>
+    <div class="user-card-content__identity">
+      <dl>
+        <dt>Collectivité de rattachement</dt>
+        <dd>{{ collectivite().nom }}</dd>
+      </dl>
+      <dl>
+        <dt>SIREN</dt>
+        <dd>{{ collectivite().siren | siren }}</dd>
+      </dl>
+    </div>
+    <dl class="user-card-content__role">
+      <dt>Rôle {{ subjectLabel() }}</dt>
+      <dd class="tm-role-badge-wrap">
+        @if (isRoleEditMode()) {
+          <actee-select-input
+            [options]="roleOptions()"
+            [value]="selectedRole()"
+            (valueChange)="onRoleChange($event)"
+          >
+            <ng-template #optionTemplate let-option>
+              <actee-badge size="small" [color]="option.badgeColor">
+                <actee-icon [name]="option.iconName" aria-hidden="true" />
+                {{ option.label }}
+              </actee-badge>
+            </ng-template>
+            <ng-template #inputTemplate>
+              @let selectedOption = selectedRoleOption();
+              @if (selectedOption) {
+                <actee-badge size="small" [color]="selectedOption.badgeColor">
+                  <actee-icon [name]="selectedOption.iconName" aria-hidden="true" />
+                  {{ selectedOption.label }}
+                </actee-badge>
+              } @else {
+                -
+              }
+            </ng-template>
+          </actee-select-input>
+        } @else {
+          <div class="user-card-content__role--delete-action">
+            <actee-badge size="small" [color]="roleBadgeColor(collectivite())">
+              <actee-icon [name]="roleIconName(collectivite())" aria-hidden="true" />
+              {{ collectivite().displayRoleLabel }}
+            </actee-badge>
+            @if (canDeleteUserRole()) {
+              <button
+                acteeButton
+                variant="secondary"
+                size="small"
+                acteeTooltip="Retirer les accès à cette collectivité."
+                (click)="onDeleteUserRole(collectivite().currentRole)"
+              >
+                <actee-icon name="delete" aria-hidden="true" />
+                <span class="sr-only"
+                  >Retirer les accès à la collectivité {{ collectivite().nom }}</span
+                >
+              </button>
+            }
+          </div>
+        }
+      </dd>
+    </dl>
+  </div>
+
+  <ng-content select="[roleNote]" />
+
+  @if (hasCollectivitesEnfantsRattachees()) {
+    @let parent = collectivite();
+    @let enfants = parent.collectivitesEnfant ?? [];
+    <div class="collectivites-enfant">
+      <table class="collectivites-enfant__table">
+        <caption class="collectivites-enfant__caption">
+          <span class="collectivites-enfant__caption-inner">
+            <actee-icon name="actee-op" aria-hidden="true" />
+            <span [ngPlural]="enfants.length">
+              <ng-template ngPluralCase="=1"
+                >1 collectivité enfant rattachée à {{ parent.nom }}</ng-template
+              >
+              <ng-template ngPluralCase="other"
+                >{{ enfants.length }} collectivités enfants rattachées à
+                {{ parent.nom }}</ng-template
+              >
+            </span>
+          </span>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Collectivité enfant rattachée</th>
+            <th scope="col">SIREN</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (enfant of enfants; track $index) {
+            <tr>
+              <td>{{ enfant.name }}</td>
+              <td>{{ enfant.siren | siren }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <hr />
+  }
+
+  <ipper-user-rights-table
+    [permissionRows]="permissionRows()"
+    [canToggleTable]="canToggleTable()"
+    [subjectLabel]="subjectLabel()"
+  />
+</div>

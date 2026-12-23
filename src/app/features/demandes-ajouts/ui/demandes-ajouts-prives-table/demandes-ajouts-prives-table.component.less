@@ -1,0 +1,56 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+actee-data-table {
+  height: calc(100vh - var(--size-56) - var(--size-64));
+
+  td {
+    vertical-align: middle;
+  }
+
+  td.full-name {
+    .text-md-medium();
+    max-width: var(--size-192);
+  }
+
+  td.role-cell {
+    max-width: var(--size-192);
+  }
+
+  td.collectivite-cell,
+  td.email-cell {
+    max-width: var(--size-240);
+  }
+
+  td.email-cell,
+  td.email-cell span {
+    &::first-letter {
+      text-transform: none;
+    }
+  }
+
+  td.statut-cell,
+  td.action-cell {
+    white-space: nowrap;
+  }
+
+  td.statut-cell actee-badge actee-icon {
+    font-size: var(--size-16);
+  }
+
+  td.action-cell actee-icon {
+    font-size: var(--size-16);
+  }
+}
+
+.cell-truncate {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}

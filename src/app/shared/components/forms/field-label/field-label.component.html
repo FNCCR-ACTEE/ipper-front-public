@@ -1,0 +1,33 @@
+<div
+  class="actee-field-label"
+  [class.actee-field-label--center]="align() === 'center'"
+  [class.actee-field-label--left]="align() === 'left'"
+  [class.actee-field-label--right]="align() === 'right'"
+  [class.actee-field-label--small]="size() === 'small'"
+  [class.actee-field-label--success]="state() === 'success'"
+  [class.actee-field-label--error]="state() === 'error'"
+>
+  <label
+    class="actee-field-label__label"
+    [id]="labelId()"
+    [for]="inputId()"
+    [class.actee-field-label__label--required]="required()"
+  >
+    <span class="actee-field-label__label-text">{{ label() }}</span>
+    <ng-content
+      select="actee-field-tooltip, [acteeFieldTooltip], [slot='actee-field-tooltip']"
+    />
+  </label>
+
+  <ng-template #descriptionTpl>
+    <div class="actee-field-label__description">
+      <ng-content
+        select="actee-field-description, [acteeFieldDescription], [slot='actee-field-description']"
+      />
+    </div>
+  </ng-template>
+
+  @if (hasDescription()) {
+    <ng-container [ngTemplateOutlet]="descriptionTpl" />
+  }
+</div>

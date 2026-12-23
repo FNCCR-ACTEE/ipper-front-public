@@ -1,0 +1,23 @@
+@if (missedPercentage() > 0 || totalPercentage() > 100) {
+  <div class="validation-messages">
+    @if (missedPercentage() > 0) {
+      <span class="percent-error">
+        <actee-icon name="warning-round" />
+        <ng-container [ngPlural]="missedPercentage()">
+          <ng-template ngPluralCase="=1"
+            >{{ missedPercentage() }} site n’a pas de répartition.</ng-template
+          >
+          <ng-template ngPluralCase="other"
+            >{{ missedPercentage() }} sites n’ont pas de répartition.</ng-template
+          >
+        </ng-container>
+      </span>
+    }
+    @if (totalPercentage() > 100) {
+      <span class="percent-error">
+        <actee-icon name="warning-round" /> Vos affectations atteignent un total de
+        {{ totalPercentage() }}%, veuillez réajuster vos saisies.
+      </span>
+    }
+  </div>
+}

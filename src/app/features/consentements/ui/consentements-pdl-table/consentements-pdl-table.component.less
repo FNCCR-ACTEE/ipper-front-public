@@ -1,0 +1,93 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  flex: 1;
+  min-height: 0;
+}
+
+.tableau-curtain {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--surface-background-empty);
+  opacity: 1;
+  transition: all ease-out 0.2s;
+  transition-delay: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.closed {
+    z-index: -1;
+    opacity: 0;
+  }
+
+  .tableau-loader {
+    width: 85px;
+  }
+}
+
+actee-data-table {
+  display: block;
+  height: 100%;
+
+  td {
+    max-width: 200px;
+  }
+
+  td.site-distribution-column {
+    max-width: 280px;
+  }
+}
+
+.energy-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+
+  actee-icon-energy {
+    flex-shrink: 0;
+  }
+}
+
+.identifier {
+  .text-md-medium();
+}
+
+.missing {
+  color: var(--signal-signal-error-error-40, #b62125);
+  .text-md-medium();
+}
+
+.empty-state,
+.empty-filter-container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  flex: 1;
+
+  img {
+    height: 195px;
+    margin-bottom: var(--spacing-64);
+  }
+
+  .empty-state-icon {
+    margin: var(--spacing-40);
+  }
+
+  h2 {
+    .text-xl-bold();
+    color: var(--text-primary);
+  }
+
+  p {
+    .text-md-regular();
+    margin: var(--spacing-24);
+    text-align: center;
+  }
+
+  &-detail-info {
+    .text-md-regular();
+  }
+}

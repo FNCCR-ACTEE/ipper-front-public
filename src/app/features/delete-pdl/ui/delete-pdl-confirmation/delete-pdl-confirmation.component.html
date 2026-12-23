@@ -1,0 +1,90 @@
+<div class="step-description">
+  <h3>Récapitulatif avant suppression définitive</h3>
+  <p>Confirmer la suppression définitive après avoir vérifié le récapitulatif.</p>
+</div>
+<div class="deletion-resume">
+  <div class="deletion-resume-heading">
+    <div class="pdl-title">
+      <span class="pdl-id">PDL : {{ pdlName() }}</span>
+      @if (isMultiSite()) {
+        <actee-badge rounded color="light-yellow">
+          <actee-icon name="warning-round" aria-hidden="true" /> Multi-sites
+        </actee-badge>
+      }
+    </div>
+    <p class="reason">
+      Motif :
+      @switch (reason()) {
+        @case ('error') {
+          <span>PDL créé par erreur</span>
+        }
+      }
+    </p>
+    <img src="images/delete-persona.svg" alt="" />
+  </div>
+
+  <ul class="deletion-resume-content">
+    @for (site of sites(); track site.siteId) {
+      <li class="resume-row">
+        <div class="resume-row-info">
+          <actee-icon name="site" aria-hidden="true" />
+          <dl class="resume-row-text">
+            <dt>Site rattaché</dt>
+            <dd class="value">{{ site.siteName }}</dd>
+          </dl>
+        </div>
+        <actee-badge
+          color="var(--neutral-alpha-10)"
+          acteeTooltip="Le site sera dissocié à la suppression du PDL"
+        >
+          <actee-icon name="attach-file-off" aria-hidden="true" /> Dissocié
+        </actee-badge>
+      </li>
+    } @empty {
+      <li class="resume-row">
+        <div class="resume-row-info">
+          <actee-icon name="site" aria-hidden="true" />
+          <dl class="resume-row-text">
+            <dt>Site rattaché</dt>
+            <dd class="value">Aucun</dd>
+          </dl>
+        </div>
+      </li>
+    }
+
+    <li class="resume-row">
+      <div class="resume-row-info">
+        <actee-icon name="consumption" aria-hidden="true" />
+        <dl class="resume-row-text">
+          <dt>Données renseignées</dt>
+          <dd class="value" [ngPlural]="dataCount()">
+            <ng-template ngPluralCase="=0">Aucune donnée de consommation</ng-template>
+            <ng-template ngPluralCase="=1"
+              >{{ dataCount() }} donnée de consommation</ng-template
+            >
+            <ng-template ngPluralCase="other"
+              >{{ dataCount() }} données de consommation</ng-template
+            >
+          </dd>
+        </dl>
+      </div>
+      @if (dataCount() > 0) {
+        <actee-badge color="var(--signal-error-85)">
+          <actee-icon name="delete" aria-hidden="true" /> Supprimé
+        </actee-badge>
+      }
+    </li>
+  </ul>
+
+  <actee-infobox type="alert">
+    <actee-icon slot="actee-infobox-icon" aria-hidden="true" name="warning-round" />
+    <p acteeInfoboxContent>
+      Cette suppression sera <strong>définitive et irréversible</strong>.
+      @if (dataCount() > 0) {
+        Le PDL et les données marquées "Supprimé" ne pourront pas être récupérés.
+      } @else {
+        Le PDL ne pourra pas être récupéré.
+      }
+    </p>
+  </actee-infobox>
+</div>

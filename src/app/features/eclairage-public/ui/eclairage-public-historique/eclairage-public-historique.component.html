@@ -1,0 +1,29 @@
+<div class="eclairage-public-historique-wrapper">
+  <h2 class="eclairage-public-historique-head">
+    <actee-icon name="history" /> Historique de mes données
+  </h2>
+  @if (!hasNoConsommations()) {
+    <div class="historique-list">
+      @for (
+        yearOfConsommation of consommationsPerYearList();
+        track yearOfConsommation.id
+      ) {
+        <ipper-eclairage-public-historique-annee [id]="yearOfConsommation.id" />
+      }
+    </div>
+  } @else {
+    <div class="empty-state-wrapper">
+      <div class="empty-state-content">
+        <img
+          src="/images/empty-state/empty-eclairage-public-icon.svg"
+          alt="Aucune donnée disponible"
+        />
+        <h3>Aucune donnée enregistrée</h3>
+        <p>
+          Renseignez les informations de consommation et le nombre de points lumineux pour
+          cette année.
+        </p>
+      </div>
+    </div>
+  }
+</div>

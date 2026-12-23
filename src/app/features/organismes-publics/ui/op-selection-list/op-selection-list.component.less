@@ -1,0 +1,92 @@
+@import 'mixins/index.less';
+
+.op-container {
+  background-color: #f9f9f9;
+  display: flex;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+
+  .op-content {
+    width: 482px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: white;
+    box-shadow: 0px 45px 29px 0px rgba(0, 0, 0, 0.05);
+
+    .op-header,
+    .op-search,
+    .op-list {
+      width: 100%;
+    }
+
+    .op-header {
+      padding: var(--spacing-32);
+
+      .op-tagline {
+        .text-md-bold();
+        display: flex;
+        text-transform: uppercase;
+        width: 100%;
+        justify-content: space-evenly;
+        margin-bottom: var(--spacing-48);
+
+        img {
+          width: calc(var(--size-220) - var(--size-6));
+        }
+
+        .tagline {
+          // to replace with new branding identity when added to the design system
+          color: #084d3b;
+        }
+      }
+
+      .op-info {
+        .text-md-regular();
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: var(--text-primary);
+
+        span {
+          margin: var(--spacing-8) 0;
+          color: var(--text-primary);
+        }
+      }
+    }
+
+    .op-search {
+      border-top: 1px solid var(--stroke-medium);
+      padding: var(--spacing-32) var(--spacing-12) 0;
+
+      actee-input {
+        display: block;
+        margin: var(--spacing-16) 0;
+      }
+
+      p {
+        .text-xl-regular();
+        padding: 0 var(--spacing-12);
+        color: var(--text-primary);
+      }
+
+      input {
+        margin: var(--spacing-8) 0;
+      }
+    }
+
+    .op-list {
+      border-top: 1px solid var(--stroke-medium);
+      padding: var(--spacing-16) var(--spacing-12);
+      max-height: var(--size-256);
+      overflow-y: auto;
+    }
+
+    .no-result {
+      .text-md-regular();
+      padding-bottom: var(--spacing-32);
+      color: var(--text-tertiary);
+    }
+  }
+}

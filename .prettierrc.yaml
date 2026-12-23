@@ -1,0 +1,14 @@
+useTabs: false
+tabWidth: 2
+arrowParens: 'always'
+bracketSpacing: true
+printWidth: 90
+proseWrap: 'always'
+quoteProps: 'as-needed'
+semi: true
+singleQuote: true
+trailingComma: 'all'
+overrides:
+  - files: '*.html'
+    options:
+      parser: 'angular'

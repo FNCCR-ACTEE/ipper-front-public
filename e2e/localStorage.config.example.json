@@ -1,0 +1,7 @@
+{
+  "app_refresh_token": "YOUR_REFRESH_TOKEN",
+  "app_token": "YOUR_JWT_TOKEN",
+  "app_token_expires_at": "1770649050235",
+  "nonce": "2bfa32f8-628b-4033-a702-48808504a0b3",
+  "preferredOp": "219400801"
+}

@@ -1,0 +1,7 @@
+@if (!isWithPDLNumberVerification()) {
+  <ipper-pdl-creation-form />
+} @else if (!pdlIdentifierVerified()) {
+  <ipper-pdl-identifier-check-form />
+} @else {
+  <ipper-pdl-creation-form />
+}

@@ -1,0 +1,42 @@
+<div class="refus-demande__content">
+  <div class="refus-demande__summary">
+    <p class="refus-demande__collectivite">{{ data.collectivite }}</p>
+    <p class="refus-demande__siren">SIREN {{ data.siren | siren }}</p>
+  </div>
+
+  <actee-form-field>
+    <actee-field-label label="Motif du refus" inputId="refus-demande-motif" required>
+      @if (data.email; as email) {
+        <actee-field-description>
+          Un email sera envoyé à {{ email }} pour l'informer du refus.
+        </actee-field-description>
+      }
+    </actee-field-label>
+    <actee-textarea-input
+      inputId="refus-demande-motif"
+      placeholder="Expliquez la raison du refus au membre"
+      [(value)]="motif"
+    />
+  </actee-form-field>
+</div>
+
+<div class="refus-demande__footer">
+  <span class="refus-demande__legend"
+    ><span class="refus-demande__required">*</span> Champs requis</span
+  >
+  <div class="refus-demande__actions">
+    <button acteeButton type="button" variant="secondary" size="medium" (click)="close()">
+      Annuler
+    </button>
+    <button
+      acteeButton
+      type="button"
+      variant="primary"
+      size="medium"
+      [disabled]="!canConfirm()"
+      (click)="confirm()"
+    >
+      Confirmer le refus
+    </button>
+  </div>
+</div>

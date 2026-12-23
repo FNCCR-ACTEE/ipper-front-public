@@ -1,0 +1,12 @@
+<div class="favorite-op-selection-search-bar">
+  <actee-input
+    [ngModel]="searchQuery()"
+    (ngModelChange)="setSearchQuery($event)"
+    type="search"
+  >
+    <actee-icon name="search" startIcon />
+    @if (searchQuery.length > 0) {
+      <actee-icon class="clear-search" (click)="clearSearch()" name="close" endIcon />
+    }
+  </actee-input>
+</div>

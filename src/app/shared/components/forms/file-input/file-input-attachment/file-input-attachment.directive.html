@@ -1,0 +1,27 @@
+<actee-icon
+  class="actee-file-input-attachment__default-icon"
+  aria-hidden
+  name="documents"
+/>
+<ng-content
+  select="[slot=actee-file-input-attachment-picto], actee-file-input-attachment-picto, [acteeFileInputAttachmentPicto]"
+/>
+{{ file().name }}
+
+@if (progress() === 100 && !unavailable()) {
+  <actee-button
+    class="actee-file-input-attachment__cta"
+    variant="tertiary"
+    size="small"
+    [ariaLabel]="ariaLabel()"
+    (clicked)="onCtaClicked()"
+  >
+    <actee-icon aria-hidden [name]="readonly() ? 'download' : 'delete'" />
+  </actee-button>
+} @else if (progress() < 100) {
+  <progress max="100" [value]="progress()">progress()%</progress>
+} @else {
+  <ng-content
+    select="[slot=actee-file-input-attachment-unavailable], actee-file-input-attachment-unavailable, [acteeFileInputAttachmentUnavailable]"
+  />
+}

@@ -1,0 +1,17 @@
+<h2 class="inviter-collegues__title">Inviter des collègues</h2>
+<p class="inviter-collegues__body">
+  Invitez les personnes de {{ organisme() }} qui travaillent sur le patrimoine. Elles
+  recevront un e-mail pour rejoindre IPPER.
+</p>
+
+<ipper-invitation-emails-form
+  inputId="inviter-collegues-emails"
+  label="Adresses e-mail"
+  description="Séparez les adresses par une virgule."
+  placeholder="Saisissez une adresse e-mail..."
+  [submitError]="submitError()"
+  [emails]="emails()"
+  [submitting]="isSending()"
+  (submitted)="send($event)"
+  (cancelled)="cancel()"
+/>

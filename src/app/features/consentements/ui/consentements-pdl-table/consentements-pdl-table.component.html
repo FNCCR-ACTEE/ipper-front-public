@@ -1,0 +1,69 @@
+<div
+  class="tableau-curtain"
+  [class.closed]="!pdlIsLoading()"
+  role="progressbar"
+  aria-label="Chargement des données"
+>
+  <div class="tableau-loader">
+    <img src="/images/loader.svg" alt="Chargement en cours" />
+  </div>
+</div>
+@if (inventoryLength() > 0) {
+  <actee-data-table
+    (sortValueChange)="onUpdateSorting($event)"
+    [sortable]="sortTogglesActive()"
+    [sortValue]="sortValue()"
+    [displaySortable]="true"
+    [data]="tableData()"
+    [headersConfig]="displayedColumns"
+    role="table"
+    aria-label="Tableau des points de livraison concernés"
+  >
+    <ng-template #row let-pdl="row">
+      @let pdlData = pdl.data;
+      <td>
+        <div class="energy-cell">
+          @if (pdlData.iconTypeEnergieName) {
+            <actee-icon-energy aria-hidden="true" [name]="pdlData.iconTypeEnergieName" />
+          }
+          <span>{{ pdlData.energieLabel }}</span>
+        </div>
+      </td>
+      <td
+        class="identifier"
+        [class.missing]="pdlData.pdlIdentifierStatus === PdlDataStatus.MISSING_MANDATORY"
+      >
+        {{
+          pdlData.pdlIdentifierStatus === PdlDataStatus.MISSING_MANDATORY
+            ? 'Manquant'
+            : pdlData.pdlIdentifier
+        }}
+      </td>
+      <td class="site-distribution-column">
+        @if (pdlData.distribution.items.length > 0) {
+          <ipper-pdl-cell-repartition [sites]="pdlData.distribution.items" />
+        }
+      </td>
+    </ng-template>
+    <ng-template #emptyTemplate>
+      <div class="empty-filter-container">
+        <img src="images/empty-state.png" alt="" />
+        <h2>Aucun PDL trouvé</h2>
+        <p>
+          Vous n'avez actuellement aucun PDL répondant à cette recherche. Veuillez
+          vérifier les données.
+        </p>
+      </div>
+    </ng-template>
+  </actee-data-table>
+} @else {
+  <div class="empty-state" role="status" aria-live="polite">
+    <ipper-empty-container-icon aria-hidden="true" class="empty-state-icon">
+      <actee-icon name="site" />
+    </ipper-empty-container-icon>
+    <h2>Aucun PDL à l'inventaire</h2>
+    <p class="empty-state-detail-info">
+      Vous n'avez actuellement aucun PDL rattaché à l'organisme
+    </p>
+  </div>
+}

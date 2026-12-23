@@ -1,0 +1,44 @@
+<div class="site-history-row">
+  <time class="site-history-row__time" [attr.datetime]="activity().createdAt">
+    {{ activity().createdAt | date: 'HH:mm' }}
+  </time>
+
+  <div class="site-history-row__actor">
+    <actee-icon [name]="isImport() ? 'upload' : 'account'" aria-hidden="true" />
+    <span>{{ actorLabel() }}</span>
+  </div>
+
+  @if (showEntityName()) {
+    <div class="site-history-row__entity">{{ entityName() }}</div>
+  } @else {
+    <div
+      class="site-history-row__entity site-history-row__entity--empty"
+      aria-hidden="true"
+    ></div>
+  }
+
+  <div
+    class="site-history-row__changes"
+    [class.site-history-row__changes--creation]="isCreation()"
+  >
+    @for (fieldChange of fieldChanges(); track $index) {
+      <div class="site-history-row__change-line">
+        <div class="site-history-row__field">{{ fieldChange.label }}</div>
+
+        @if (fieldChange.removed || fieldChange.added) {
+          <div class="site-history-row__values">
+            @if (fieldChange.removed) {
+              <ipper-site-history-value-badge
+                type="removed"
+                [value]="fieldChange.removed"
+              />
+            }
+            @if (fieldChange.added) {
+              <ipper-site-history-value-badge type="added" [value]="fieldChange.added" />
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,27 @@
+@base-z-index: 9000;
+
+:root {
+  // App shell layers, lowest to highest
+  --map-mini-fiche-z-index: 3;
+  --map-hover-label-z-index: 4;
+  --map-filter-bar-z-index: 5;
+  --map-toolbar-z-index: 6;
+  --op-selector-z-index: 9;
+  --favorite-op-selection-z-index: 10;
+  --sidebar-z-index: 11;
+
+  // Drawers : range 9000-9010 (10 niveaux = 5 drawers max empilés)
+  --backdrop-drawer-z-index: @base-z-index; // 9000
+  --drawer-z-index: calc(@base-z-index + 1); // 9001 (backward compat)
+  --drawer-z-index-base: calc(@base-z-index + 1); // 9001 (base pour stack dynamique)
+
+  // Popins : à partir de 9020
+  --backdrop-popin-z-index: calc(@base-z-index + 20); // 9020
+  --popin-z-index: calc(@base-z-index + 21); // 9021
+
+  // Overlays et notifications : au-dessus
+  --overlay-z-index: calc(@base-z-index + 30); // 9030
+  --notification-z-index: calc(@base-z-index + 40); // 9040
+  --context-menu-z-index: calc(@base-z-index + 45); // 9045
+  --tooltip-z-index: calc(@base-z-index + 50); // 9050
+}

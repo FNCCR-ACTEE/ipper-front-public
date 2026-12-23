@@ -1,0 +1,31 @@
+@if (selectedSitesCount() > 0) {
+  <section class="sites-delete-ribbon" aria-label="Suppression des sites sélectionnés">
+    <p
+      class="sites-delete-ribbon__count"
+      aria-live="polite"
+      [ngPlural]="selectedSitesCount()"
+    >
+      <ng-template ngPluralCase="=1">1 site à supprimer</ng-template>
+      <ng-template ngPluralCase="other"
+        >{{ selectedSitesCount() }} sites à supprimer</ng-template
+      >
+    </p>
+    <span
+      [acteeTooltip]="tooManySitesTooltip"
+      [acteeTooltipDisabled]="!tooManySelectedSites()"
+    >
+      <button
+        acteeButton
+        type="button"
+        class="ipper-delete-button"
+        variant="primary"
+        size="medium"
+        [disabled]="tooManySelectedSites()"
+        (click)="deleteSelectedSites()"
+      >
+        <actee-icon name="delete" aria-hidden="true" />
+        Confirmer la suppression
+      </button>
+    </span>
+  </section>
+}

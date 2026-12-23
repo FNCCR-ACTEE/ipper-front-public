@@ -1,0 +1,20 @@
+<h2 class="proposer-administrateur__title">
+  Proposer un administrateur pour {{ organisme() }}
+</h2>
+<p class="proposer-administrateur__body">
+  Indiquez l’adresse e-mail d’une personne habilitée à représenter {{ organisme() }}
+  (direction générale, responsable du patrimoine…). Elle recevra une invitation à devenir
+  administrateur.
+</p>
+
+<ipper-invitation-emails-form
+  inputId="proposer-administrateur-emails"
+  label="Adresse e-mail professionnelle"
+  placeholder="Saisissez une ou plusieurs adresses e-mail"
+  [maxEmails]="maxEmails"
+  [submitError]="submitError()"
+  [emails]="emails()"
+  [submitting]="isSending()"
+  (submitted)="send($event)"
+  (cancelled)="cancel()"
+/>

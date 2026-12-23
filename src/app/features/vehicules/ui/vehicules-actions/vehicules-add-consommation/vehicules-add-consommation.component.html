@@ -1,0 +1,21 @@
+<div class="vehicules-action-cta">
+  <div>
+    <div class="vehicules-action-cta--title">
+      <actee-icon name="vehicles" /> Je renseigne une donnée
+    </div>
+    <p>
+      Pour répondre à l’article 5 de la directive, le minimum obligatoire à renseigner est
+      la consommation annuelle de votre flotte de véhicules par année par type d’énergie
+      (thermique/électrique), ainsi que votre inventaire de véhicules.
+    </p>
+  </div>
+  <actee-button
+    [disabled]="!canWrite()"
+    [acteeTooltip]="NO_PERMISSION_MESSAGE"
+    [acteeTooltipDisabled]="canWrite()"
+    (clicked)="openAddConsommation()"
+    variant="primary"
+  >
+    <actee-icon name="add" /> Renseigner des données
+  </actee-button>
+</div>

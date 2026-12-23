@@ -1,0 +1,25 @@
+<ipper-page-header>
+  <div class="header-content-inner">
+    <h2>Clés API</h2>
+  </div>
+  @if (showCreateButton()) {
+    <div class="header-actions">
+      <button
+        acteeButton
+        variant="primary"
+        size="medium"
+        type="button"
+        (click)="createKey()"
+      >
+        <actee-icon name="add" aria-hidden="true" />
+        Créer une clé
+      </button>
+    </div>
+  }
+</ipper-page-header>
+
+<ipper-cles-api-tabs />
+
+<main class="cles-api" id="cles-api-panel">
+  <router-outlet />
+</main>

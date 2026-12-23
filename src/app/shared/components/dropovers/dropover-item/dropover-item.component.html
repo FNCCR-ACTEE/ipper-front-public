@@ -1,0 +1,22 @@
+<button
+  type="button"
+  class="actee-dropover-item__button"
+  [class.selected]="selected()"
+  [class.danger]="danger()"
+  [class.favorite]="variant() === 'favorite'"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-disabled]="disabled()"
+  [disabled]="disabled()"
+  (keydown.enter)="handleClick()"
+  (keydown.space)="handleClick()"
+  (click)="handleClick()"
+>
+  <ng-content />
+  @if (variant() === 'favorite') {
+    <actee-icon [name]="selected() ? 'star-active' : 'star'" />
+  }
+</button>
+
+@if (separator()) {
+  <div class="actee-dropover-item__separator"></div>
+}

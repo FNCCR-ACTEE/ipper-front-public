@@ -1,0 +1,99 @@
+@import 'mixins/index.less';
+
+.actee-link {
+  .text-md-medium();
+  display: inline-flex;
+  gap: var(--spacing-6);
+  align-items: center;
+  max-width: 100%;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  outline: none;
+  background-color: transparent;
+  border: none;
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--border-radius-standard);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  &__label {
+    min-width: 0;
+    flex: 1 1 0%;
+  }
+
+  actee-icon {
+    flex-shrink: 0;
+  }
+
+  &[aria-disabled='true'],
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  // Shared interactive states across all variants
+  &--primary,
+  &--secondary,
+  &--tertiary {
+    &[aria-disabled='true'],
+    &:disabled {
+      color: var(--text-disabled);
+    }
+
+    &:focus-visible:not([aria-disabled='true']):not(:disabled) {
+      text-decoration: none;
+    }
+
+    &:hover:not([aria-disabled='true']):not(:disabled),
+    &:active:not([aria-disabled='true']):not(:disabled) {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  // Primary & Tertiary — same color tokens
+  &--primary,
+  &--tertiary {
+    color: var(--text-link);
+
+    &:hover:not([aria-disabled='true']):not(:disabled) {
+      color: var(--text-link-hover);
+    }
+
+    &:active:not([aria-disabled='true']):not(:disabled) {
+      color: var(--surface-button-primary-active);
+    }
+
+    &:focus-visible:not([aria-disabled='true']):not(:disabled) {
+      color: var(--text-link-hover);
+      background-color: var(--main-accent-alpha-10);
+      box-shadow: var(--shadow-focus-primary);
+    }
+  }
+
+  // Secondary
+  &--secondary {
+    color: var(--text-secondary);
+
+    &:hover:not([aria-disabled='true']):not(:disabled) {
+      color: var(--text-primary);
+    }
+
+    &:active:not([aria-disabled='true']):not(:disabled) {
+      color: var(--neutral-0);
+    }
+
+    &:focus-visible:not([aria-disabled='true']):not(:disabled) {
+      color: var(--text-primary);
+      background-color: var(--main-accent-alpha-10);
+      box-shadow: var(--shadow-focus-primary);
+    }
+  }
+
+  // Tertiary removes underline
+  &--tertiary {
+    text-decoration: none;
+  }
+}

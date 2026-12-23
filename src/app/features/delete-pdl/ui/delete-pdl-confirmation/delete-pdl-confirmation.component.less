@@ -1,0 +1,102 @@
+@import 'mixins/index.less';
+
+.deletion-resume {
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+
+  .deletion-resume-heading {
+    position: relative;
+    padding: var(--spacing-12) var(--spacing-16);
+    // Réserve l'espace de l'illustration à droite pour éviter tout chevauchement
+    padding-right: 180px;
+    min-height: 69px;
+    background: var(--surface-background-slight);
+    border: 1px solid var(--stroke-standard);
+    border-top-left-radius: var(--border-radius-large);
+    border-top-right-radius: var(--border-radius-large);
+
+    // L'illustration est calée en bas à droite et déborde vers le haut de la carte
+    img {
+      position: absolute;
+      bottom: 0;
+      right: var(--spacing-24);
+      height: 106px;
+      pointer-events: none;
+    }
+
+    .pdl-title {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-8);
+      .text-md-bold();
+      color: var(--text-primary);
+    }
+
+    .reason {
+      .text-sd-bold();
+      margin: var(--spacing-16) 0 0;
+      color: var(--text-secondary);
+
+      span {
+        .text-sd-regular();
+      }
+    }
+  }
+
+  .deletion-resume-content {
+    padding: var(--spacing-16);
+    background: var(--surface-background-empty);
+    border: 1px solid var(--stroke-standard);
+    border-top: none;
+    border-bottom-left-radius: var(--border-radius-large);
+    border-bottom-right-radius: var(--border-radius-large);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-12);
+    margin: 0;
+    list-style-type: '';
+
+    .resume-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-8);
+      padding: var(--spacing-16);
+      border: 1px solid var(--stroke-standard);
+      border-radius: var(--border-radius-standard);
+
+      .resume-row-info {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-12);
+        min-width: 0;
+
+        actee-icon {
+          font-size: var(--size-24);
+          color: var(--text-secondary);
+          flex-shrink: 0;
+        }
+
+        .resume-row-text {
+          .text-sd-regular();
+          color: var(--text-secondary);
+          min-width: 0;
+          margin: 0;
+
+          .value {
+            .text-md-medium();
+            color: var(--text-primary);
+            margin: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+        }
+      }
+
+      actee-badge actee-icon {
+        font-size: var(--size-16);
+      }
+    }
+  }
+}

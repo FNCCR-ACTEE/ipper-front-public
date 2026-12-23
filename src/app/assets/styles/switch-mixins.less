@@ -1,0 +1,32 @@
+.ipper-switch-period() {
+  --actee-switch-width: var(--size-256);
+  --actee-switch-radius: var(--border-radius-standard);
+  --actee-switch-bg: var(--surface-background-slight);
+  --actee-switch-option-color: var(--text-secondary);
+  --actee-switch-first-border-color: transparent;
+  --actee-switch-second-border-color: transparent;
+  --actee-switch-first-bg-hover: var(--neutral-90);
+  --actee-switch-second-bg-hover: var(--neutral-90);
+  --actee-switch-first-color-hover: var(--text-secondary);
+  --actee-switch-second-color-hover: var(--text-secondary);
+  --actee-switch-first-bg-checked: var(--surface-background-empty);
+  --actee-switch-second-bg-checked: var(--surface-background-empty);
+  --actee-switch-first-color-checked: var(--brand-primary);
+  --actee-switch-second-color-checked: var(--brand-primary);
+
+  // Le DS fixe la hauteur et la typo des options en dur (gras si cochée) : on reprend celles de l'ancien actee-switch-button-group
+  > label,
+  > label:has(> input:checked) {
+    .text-sd-medium();
+    height: var(--size-30);
+    margin-block: var(--spacing-2);
+  }
+
+  > label:first-of-type {
+    margin-inline-start: var(--spacing-2);
+  }
+
+  > label:last-of-type {
+    margin-inline-end: var(--spacing-2);
+  }
+}

@@ -1,0 +1,26 @@
+<p class="modal-content">
+  Êtes-vous sûr de vouloir supprimer la saisie du mois de
+  <strong>{{ periodeLabel() }}</strong> ? Cette action est irréversible et les données de
+  consommation seront définitivement perdues.
+</p>
+<div class="modal-footer">
+  <button
+    acteeButton
+    type="button"
+    variant="secondary"
+    size="medium"
+    (click)="close(false)"
+  >
+    Annuler
+  </button>
+  <button
+    acteeButton
+    type="button"
+    variant="primary"
+    size="medium"
+    class="ipper-delete-button"
+    (click)="close(true)"
+  >
+    Supprimer la saisie
+  </button>
+</div>

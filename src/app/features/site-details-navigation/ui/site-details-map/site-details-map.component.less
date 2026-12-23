@@ -1,0 +1,57 @@
+.identite-sidebar-map {
+  border-radius: var(--border-radius-medium);
+  overflow: hidden;
+  border: 1px solid var(--stroke-medium-main);
+  position: relative;
+
+  .map-actions {
+    position: absolute;
+    width: 100%;
+    bottom: var(--spacing-16);
+
+    button {
+      margin: 0 auto;
+      display: flex;
+    }
+  }
+
+  ipper-map {
+    display: block;
+    height: 240px;
+  }
+
+  &__placeholder {
+    height: 240px;
+    border: 1px solid var(--stroke-medium);
+    border-radius: var(--border-radius-standard);
+    background: linear-gradient(
+      90deg,
+      rgb(237, 232, 225) 25%,
+      var(--surface-background-empty) 50%,
+      rgb(237, 232, 225) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  }
+
+  &__empty {
+    height: 256px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--signal-error-98);
+  }
+
+  &__empty-illu {
+    position: relative;
+    display: inline-block;
+  }
+
+  &__empty-mark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--neutral-45);
+  }
+}

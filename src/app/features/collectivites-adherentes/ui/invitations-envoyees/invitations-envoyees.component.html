@@ -1,0 +1,18 @@
+@if (rows().length) {
+  <ul class="invitations-envoyees">
+    @for (row of rows(); track row.key) {
+      <li>{{ row.label }}</li>
+    }
+  </ul>
+  @if (canToggle()) {
+    <button
+      acteeLink
+      type="button"
+      variant="primary"
+      [attr.aria-expanded]="isExpanded()"
+      (click)="toggle()"
+    >
+      {{ isExpanded() ? 'Voir moins' : 'Voir plus' }}
+    </button>
+  }
+}

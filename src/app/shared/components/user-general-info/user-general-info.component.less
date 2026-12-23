@@ -1,0 +1,19 @@
+@import 'details-info-list.less';
+
+.user-card-header {
+  .details-info-header();
+}
+
+.user-card-content {
+  .details-info-list();
+}
+
+@media (max-width: 1399px) {
+  .user-card-content {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    column-gap: var(--spacing-32);
+  }
+}

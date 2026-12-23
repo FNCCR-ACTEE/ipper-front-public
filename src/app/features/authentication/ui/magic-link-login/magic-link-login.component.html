@@ -1,0 +1,65 @@
+<div class="magic-link-login">
+  <hr class="magic-link-separator" />
+  @if (featureUnavailable()) {
+    <p class="magic-link-error">
+      La connexion par lien magique n'est pas activée sur cet environnement.
+    </p>
+  } @else if (requestSent()) {
+    <p class="magic-link-confirmation">
+      Si un compte existe pour cette adresse, un lien de connexion vient d'être envoyé.
+      Pensez à vérifier vos courriers indésirables.
+    </p>
+    <button
+      class="magic-link-new-address"
+      acteeLink
+      type="button"
+      (click)="resetRequest()"
+    >
+      <actee-icon leftIcon aria-hidden="true" name="arrow-left" />
+      Saisir une nouvelle adresse
+    </button>
+  } @else {
+    <p class="magic-link-intro">
+      Ou recevez un lien de connexion par email (environnement de test)
+    </p>
+    <form [formRoot]="form">
+      <actee-form-field>
+        <actee-field-label
+          label="Email professionnel"
+          inputId="magic-link-email"
+          align="center"
+        >
+          <span acteeFieldDescription>Format attendu : nom&#64;domaine.fr</span>
+        </actee-field-label>
+        <actee-input
+          type="email"
+          [formField]="form.email"
+          placeholder="prenom.nom&#64;exemple.fr"
+          inputId="magic-link-email"
+          autocomplete="email"
+        />
+        @let emailField = form.email();
+        @if ((emailField.dirty() || emailField.touched()) && emailField.errors().length) {
+          <actee-error-message>
+            {{ emailField.errors()[0].message }}
+          </actee-error-message>
+        }
+      </actee-form-field>
+      <actee-checkbox
+        class="magic-link-remember"
+        [formField]="form.rememberEmail"
+        checkboxId="magic-link-remember"
+      >
+        <label for="magic-link-remember">Mémoriser mon adresse sur cet appareil</label>
+      </actee-checkbox>
+      <actee-button
+        variant="primary"
+        size="medium"
+        (clicked)="sendMagicLink()"
+        [disabled]="form.email().invalid()"
+      >
+        Recevoir le lien
+      </actee-button>
+    </form>
+  }
+</div>

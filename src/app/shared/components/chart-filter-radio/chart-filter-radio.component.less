@@ -1,0 +1,63 @@
+@import 'mixins/index.less';
+
+button {
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--size-32);
+  padding: 0 var(--spacing-8) 0 var(--spacing-12);
+  background: transparent;
+  transition: all linear 0.2s;
+  border-radius: var(--border-radius-standard);
+  width: 100%;
+  cursor: pointer;
+
+  &:focus-visible {
+    box-shadow: var(--shadow-focus);
+  }
+
+  &:hover:not(.selected) {
+    background: var(--surface-hover-standard);
+  }
+
+  &.selected {
+    background: var(--surface-active);
+
+    .chart-radio-label {
+      .text-md-bold();
+      color: var(--text-link);
+    }
+  }
+
+  .chart-radio-label {
+    .text-md-regular();
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+
+    .radio-color {
+      width: var(--size-12);
+      height: var(--size-12);
+      border-radius: 50%;
+      border: 1px solid var(--stroke-transparent-10);
+    }
+  }
+
+  .chart-radio {
+    font-size: var(--size-12);
+    border: 2px solid var(--stroke-strong);
+    width: var(--size-20);
+    height: var(--size-20);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+
+    &.selected {
+      border-color: var(--brand-primary);
+      background: var(--brand-primary);
+    }
+  }
+}

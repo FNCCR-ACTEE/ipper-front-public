@@ -1,0 +1,43 @@
+@if (shouldShow()) {
+  <nav class="actee-paginator" aria-label="Pagination">
+    <!-- Flèche gauche -->
+    <actee-button
+      size="small"
+      variant="secondary"
+      aria-label="Page précédente"
+      [disabled]="!hasPreviousPage()"
+      (clicked)="previousPage()"
+    >
+      <actee-icon name="arrow-left" />
+    </actee-button>
+
+    <div class="page-button-wrapper">
+      <!-- Numéros de page -->
+      @for (page of visiblePages(); track $index) {
+        @if (page === '...') {
+          <span class="ellipsis">...</span>
+        } @else {
+          <actee-button
+            class="page-button"
+            variant="tertiary"
+            [active]="pageIndex() === page - 1"
+            [attr.aria-current]="pageIndex() === page - 1 ? 'page' : null"
+            (click)="goToPage(page - 1)"
+          >
+            {{ page }}
+          </actee-button>
+        }
+      }
+    </div>
+    <!-- Flèche droite -->
+    <actee-button
+      size="small"
+      variant="secondary"
+      aria-label="Page suivante"
+      [disabled]="!hasNextPage()"
+      (clicked)="nextPage()"
+    >
+      <actee-icon name="arrow-right" />
+    </actee-button>
+  </nav>
+}

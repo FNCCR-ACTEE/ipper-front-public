@@ -1,0 +1,148 @@
+<div class="filter-container" cdkDropList (cdkDropListDropped)="drop($event)">
+  @for (condition of conditions(); track condition.id; let index = $index) {
+    <div class="filter-row" cdkDrag>
+      @if (index === 0) {
+        <span class="when-label">Lorsque</span>
+      } @else {
+        <actee-select-input
+          [options]="logicalOperatorOptions"
+          placeholder="Opérateur"
+          [value]="condition.logicalOperator ?? null"
+          (valueChange)="updateLogicalOperator(condition.id, $event)"
+          size="m"
+          class="logical-operator"
+        />
+      }
+
+      <actee-select-input
+        [options]="categoryOptions()"
+        placeholder="Catégorie"
+        [value]="condition.category"
+        (valueChange)="updateCategory(condition.id, $event)"
+        size="m"
+      />
+
+      @if (!isCheckboxDropoverColumn(condition.category)) {
+        <actee-select-input
+          [options]="getRelationOptions(condition.category)"
+          placeholder="Relation"
+          [value]="condition.category ? condition.relation : null"
+          (valueChange)="updateRelation(condition.id, $event)"
+          size="m"
+        />
+      }
+
+      @if (isCheckboxDropoverColumn(condition.category)) {
+        <actee-select-input
+          multiple
+          [maxHeight]="280"
+          [options]="getCheckboxDropoverOptions(condition.category)"
+          placeholder="Sélectionner des types d'énergie"
+          [value]="getValueStringArray(condition)"
+          (valueChange)="updateValue(condition.id, $event)"
+          size="m"
+          class="energy-types-select"
+        >
+          <ng-template #optionTemplate let-option>
+            <div class="energy-types-select__option">
+              <span>{{ option.label }}</span>
+              <actee-icon-energy [name]="option.iconName ?? 'fuel-others'" />
+            </div>
+          </ng-template>
+        </actee-select-input>
+      } @else if (isValueInputVisible(condition.relation)) {
+        @if (isMultiSelect(condition.relation)) {
+          <div class="multi-select-container">
+            @if (columnByCategory()[condition.category]?.options) {
+              <actee-select-input
+                [options]="columnByCategory()[condition.category]!.options!"
+                placeholder="Sélectionner"
+                [value]="null"
+                (valueChange)="handleMultiSelectChange(condition.id, $event)"
+                size="m"
+              />
+
+              @if (getValueArray(condition).length > 0) {
+                <div class="selected-values">
+                  @for (val of getValueArray(condition); track val) {
+                    <actee-badge color="blue" size="small">
+                      {{ val }}
+                      <actee-button-link
+                        variant="secondary"
+                        ariaLabel="Supprimer"
+                        (clicked)="handleMultiSelectChange(condition.id, val)"
+                        class="badge-remove"
+                      >
+                        <actee-icon name="close" />
+                      </actee-button-link>
+                    </actee-badge>
+                  }
+                </div>
+              }
+            }
+          </div>
+        } @else if (columnByCategory()[condition.category]?.type === 'status') {
+          <actee-select-input
+            [options]="columnByCategory()[condition.category]!.options || []"
+            placeholder="Sélectionner"
+            [value]="$any(condition.value)"
+            (valueChange)="updateValue(condition.id, $event)"
+            size="m"
+          />
+        } @else if (columnByCategory()[condition.category]?.type === 'select') {
+          <actee-select-input
+            [options]="columnByCategory()[condition.category]!.options || []"
+            placeholder="Sélectionner"
+            [value]="$any(condition.value)"
+            (valueChange)="updateValue(condition.id, $event)"
+            size="m"
+          />
+        } @else if (columnByCategory()[condition.category]?.type === 'number') {
+          <actee-input
+            type="number"
+            placeholder="Valeur"
+            [value]="$any(condition.value) ?? ''"
+            (valueChange)="updateValue(condition.id, $event)"
+            size="m"
+          />
+        } @else if (columnByCategory()[condition.category]?.type === 'date') {
+          <actee-input
+            type="date"
+            placeholder="Date"
+            [value]="$any(condition.value) ?? ''"
+            (valueChange)="updateValue(condition.id, $event)"
+            size="m"
+          />
+        } @else {
+          <actee-input
+            type="text"
+            placeholder="Valeur"
+            [value]="$any(condition.value) ?? ''"
+            (valueChange)="updateValue(condition.id, $event)"
+            size="m"
+          />
+        }
+      }
+
+      <actee-button
+        variant="secondary"
+        size="medium"
+        ariaLabel="Supprimer le filtre"
+        (clicked)="removeCondition(condition.id)"
+        class="delete-button"
+      >
+        <actee-icon name="delete" />
+      </actee-button>
+
+      <actee-button
+        cdkDragHandle
+        variant="secondary"
+        size="medium"
+        ariaLabel="Réorganiser"
+        class="drag-button"
+      >
+        <actee-icon name="drag-dots" />
+      </actee-button>
+    </div>
+  }
+</div>

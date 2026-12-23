@@ -1,0 +1,28 @@
+<div class="site-empty-state" [class]="'site-empty-state--' + kind()">
+  <div class="site-empty-state__text">
+    <h3 class="site-empty-state__title">{{ content().title }}</h3>
+    <p class="site-empty-state__description">{{ content().description }}</p>
+    @if (content().action; as contentAction) {
+      <span [acteeTooltip]="NO_PERMISSION_MESSAGE" [acteeTooltipDisabled]="canAct()">
+        <button
+          acteeButton
+          type="button"
+          variant="secondary"
+          size="medium"
+          [disabled]="!canAct()"
+          (click)="action.emit()"
+        >
+          <actee-icon [name]="contentAction.icon" aria-hidden="true" />
+          {{ contentAction.label }}
+        </button>
+      </span>
+    }
+  </div>
+  <img
+    class="site-empty-state__illustration"
+    [ngSrc]="content().illustration"
+    width="176"
+    height="120"
+    alt=""
+  />
+</div>

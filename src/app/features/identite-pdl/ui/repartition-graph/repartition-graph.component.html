@@ -1,0 +1,41 @@
+<div class="repartition-graph-wrapper">
+  <div class="repartition-graph">
+    @for (repartition of sitesRepartition(); track $index) {
+      <div class="repartition" [style.flex]="`0 0 ${repartition.totalPercentage}%`">
+        <button
+          [disabled]="repartition.isPerSite"
+          (click)="selectSite(repartition.siteId)"
+          (mouseenter)="hoverSite(repartition.siteId)"
+          (mouseleave)="hoverSite(null)"
+          class="repartition-bar"
+          [style.background]="
+            repartition.siteUsage ? getUsageColor(repartition.siteUsage) : null
+          "
+          [class.hovered]="hoveredSite() === repartition.siteId"
+          [class.selected]="selectedSite() === repartition.siteId"
+        >
+          <span class="sr-only"
+            >Répartition du site {{ repartition.siteName }}:
+            {{ repartition.totalPercentage }}</span
+          >
+        </button>
+        <div class="repartition-percent">{{ repartition.totalPercentage }}%</div>
+      </div>
+    }
+    @let remainingPercent = remainingPercentage();
+    @if (remainingPercent && remainingPercent > 0) {
+      <div class="repartition empty" [style.flex]="`0 0 ${remainingPercent}%`">
+        <div class="repartition-bar"></div>
+        <div class="repartition-percent">{{ remainingPercent }}%</div>
+      </div>
+    }
+  </div>
+  <div class="repartition-percent">
+    <span>{{ totalPercentage() }}%</span>
+    <actee-icon
+      tabindex="0"
+      name="info-outline"
+      acteeTooltip="Affectation totale du PDL (Point de livraison)"
+    />
+  </div>
+</div>

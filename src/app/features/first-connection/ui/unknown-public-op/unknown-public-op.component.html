@@ -1,0 +1,106 @@
+<div class="pending-content">
+  <div class="unknown-op-wrapper">
+    @switch (demandeStatus()) {
+      @case ('pending') {
+        <img ngSrc="images/pending.svg" width="123" height="123" alt="" />
+        <actee-badge color="var(--surface-background-light-main)" size="small">
+          En cours de traitement
+        </actee-badge>
+      }
+      @case ('refused') {
+        <img ngSrc="images/pending_refused.svg" width="123" height="123" alt="" />
+        <actee-badge color="var(--status-invalid)" size="small">
+          Demande refusée
+        </actee-badge>
+      }
+      @default {
+        <img ngSrc="images/signup-unreferenced.svg" width="123" height="123" alt="" />
+        <actee-badge color="var(--icon-modify)" size="small">
+          Action requise
+        </actee-badge>
+      }
+    }
+    <h1>Votre organisme n’est pas encore référencé</h1>
+    <p>
+      @switch (demandeStatus()) {
+        @case ('pending') {
+          Notre équipe vérifie vos informations. Vous recevrez un email sur
+          {{ user()?.email }} dès que votre compte sera activé.
+        }
+        @case ('refused') {
+          Notre équipe n’a pas pu confirmer votre mission. Pas de panique : vous pouvez
+          corriger vos informations et envoyer une nouvelle demande.
+        }
+        @default {
+          Nous avons bien identifié votre organisme comme une structure publique, mais il
+          ne fait pas encore partie des organismes référencés dans IPPER. Pas d’inquiétude
+          : notre équipe peut l’ajouter pour vous.
+        }
+      }
+    </p>
+    <div class="op-content">
+      <div class="op-title">Organisme détecté</div>
+      <div class="op-description">
+        <div class="op-field">Organisation</div>
+        <div class="op-value">{{ organisme().nom }}</div>
+      </div>
+      <div class="op-description">
+        <div class="op-field">SIRET</div>
+        <div class="op-value">{{ user()?.proconnectSiret }}</div>
+      </div>
+      @if (demandeStatus() !== 'none' && demandeSentLabel(); as label) {
+        <div class="op-description">
+          <div class="op-field">Demande envoyée</div>
+          <div class="op-value">{{ label }}</div>
+        </div>
+      }
+    </div>
+    @switch (demandeStatus()) {
+      @case ('pending') {
+        <actee-infobox type="warning">
+          <actee-icon slot="actee-infobox-icon" name="hourglass" aria-hidden="true" />
+          <p slot="actee-infobox-content">
+            Votre demande a été envoyée au support, nous vous répondrons par mail dès
+            qu'elle aura été traitée.
+          </p>
+        </actee-infobox>
+      }
+      @case ('refused') {
+        <actee-infobox type="alert">
+          <actee-icon
+            slot="actee-infobox-icon"
+            name="warning-triangle"
+            aria-hidden="true"
+          />
+          <p slot="actee-infobox-content" class="actee-infobox-alert-content">
+            <span class="card-header__text">
+              Votre demande a été refusée par notre équipe support. Vous pouvez renvoyer
+              une demande ou vérifier le compte utilisé.
+            </span>
+            <button
+              acteeButton
+              type="button"
+              variant="primary"
+              size="small"
+              [loading]="isSendingRequest()"
+              (click)="sendRequest()"
+            >
+              <actee-icon name="assist" aria-hidden="true" />
+              Renvoyer une demande
+            </button>
+          </p>
+        </actee-infobox>
+      }
+      @default {
+        <button
+          [loading]="isSendingRequest()"
+          (click)="sendRequest()"
+          acteeButton
+          variant="primary"
+        >
+          <actee-icon name="assist" /> Envoyer une demande
+        </button>
+      }
+    }
+  </div>
+</div>

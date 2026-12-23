@@ -1,0 +1,26 @@
+<span class="energy-badge" aria-hidden="true">
+  @if (typeEnergie()?.iconName) {
+    <actee-icon-energy [name]="typeEnergie()!.iconName" />
+  }
+</span>
+@if (mode() === 'energy') {
+  <span class="energy-label">{{ typeEnergie()?.label }}</span>
+} @else {
+  <span class="energy-label pdl-identifier">{{ pdlIdentifier() }}</span>
+  @if (pdlName()) {
+    <span
+      class="pdl-name"
+      ipperCheckOverflow
+      #nameOverflow="ipperCheckOverflow"
+      [acteeTooltip]="pdlName()"
+      [acteeTooltipDisabled]="!nameOverflow.isOverflowing()"
+    >
+      {{ pdlName() }}
+    </span>
+  }
+}
+@if (isEclairagePublic()) {
+  <actee-badge color="var(--signal-warning-90)" data-test="badge-eclairage-public">
+    <actee-icon name="streetlighting" aria-hidden="true" /> Éclairage public
+  </actee-badge>
+}

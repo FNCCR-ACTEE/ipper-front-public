@@ -1,0 +1,22 @@
+<div class="site-history">
+  @if (isLoading() && !hasActivities()) {
+    <div
+      class="site-history__loading"
+      role="status"
+      aria-label="Chargement de l'historique"
+    >
+      <actee-spinner size="large" />
+    </div>
+  } @else if (!hasActivities()) {
+    <div class="site-history__empty" role="status">
+      <actee-icon name="history" aria-hidden="true" />
+      <p>Aucune modification enregistrée pour ce site.</p>
+    </div>
+  } @else {
+    <div class="site-history__timeline">
+      @for (dayGroup of groupedActivities(); track dayGroup.dateKey) {
+        <ipper-site-history-day-group [dayGroup]="dayGroup" />
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,34 @@
+<div class="step-description">
+  <h3>Choisissez le motif de la suppression</h3>
+  <p>Veuillez indiquer la raison pour laquelle vous souhaitez supprimer ce PDL.</p>
+</div>
+<div class="step-content">
+  <div class="reasons">
+    <actee-button-card [active]="reason() === 'error'">
+      <actee-icon aria-hidden="true" name="pdl-error" />
+      PDL créé par erreur
+      <p slot="acteeDescription">
+        Doublon, mauvais numéro, ou PDL hors périmètre de votre collectivité.
+      </p>
+    </actee-button-card>
+    <actee-button-card [disabled]="true" acteeTooltip="Fonctionnalité bientôt disponible">
+      <actee-icon aria-hidden="true" name="contract-edit" />
+      Compteur déposé ou résilié
+      <p slot="acteeDescription">Compteur retiré ou contrat clôturé</p>
+    </actee-button-card>
+    <actee-button-card [disabled]="true" acteeTooltip="Fonctionnalité bientôt disponible">
+      <actee-icon aria-hidden="true" name="home" />
+      Bâtiment vendu ou démoli
+      <p slot="acteeDescription">Le bâtiment alimenté a été cédé ou détruit.</p>
+    </actee-button-card>
+  </div>
+  @if (reason() === 'error') {
+    <actee-infobox type="alert">
+      <actee-icon slot="actee-infobox-icon" aria-hidden="true" name="warning-round" />
+      <p acteeInfoboxContent>
+        Cette suppression sera <strong>définitive et irréversible</strong>. Toutes les
+        données associées à ce PDL seront perdues.
+      </p>
+    </actee-infobox>
+  }
+</div>

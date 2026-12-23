@@ -1,0 +1,37 @@
+<div class="kpis-title">Votre inventaire pour {{ selectedOp()?.nom }}</div>
+<!-- TODO a11y: ajouter role="region" aria-label="Indicateurs clés" sur kpis-list -->
+<div class="kpis-list">
+  <!-- TODO a11y: ajouter role="group" aria-label="Surface totale" -->
+  <div class="kpi-card kpi-card--lavender" data-test="kpi-card">
+    <div class="kpi-value" data-test="kpi-value">
+      {{ kpis().surfacePlancherTotale || 0 }} m²
+    </div>
+    <div class="kpi-label" data-test="kpi-label">
+      <span>Surface totale</span>
+      <actee-icon
+        name="info"
+        acteeTooltip="Calculée à partir des données actuellement renseignées."
+      />
+    </div>
+  </div>
+
+  <!-- TODO a11y: ajouter role="group" aria-label="Sites au total" -->
+  <div class="kpi-card kpi-card--dark-green" data-test="kpi-card">
+    <div class="kpi-value" data-test="kpi-value">{{ kpis().nombreSites || 0 }}</div>
+    <div class="kpi-label" data-test="kpi-label">
+      <span>Sites au total</span>
+    </div>
+  </div>
+
+  <!-- TODO a11y: ajouter role="group" aria-label="Points de livraison" -->
+  <div class="kpi-card kpi-card--sunset" data-test="kpi-card">
+    <div class="kpi-value" data-test="kpi-value">{{ kpis().nombrePdl || 0 }}</div>
+    <div class="kpi-label" data-test="kpi-label">
+      <span>Points de livraison</span>
+      <actee-icon
+        name="info"
+        acteeTooltip="Correspond à toute source d’énergie permettant d’alimenter un site : compteur électrique ou gaz, raccordement à un réseau de chaleur ou de froid, ou stockage de combustibles (bois, fioul, gaz hors réseau, etc.)"
+      />
+    </div>
+  </div>
+</div>

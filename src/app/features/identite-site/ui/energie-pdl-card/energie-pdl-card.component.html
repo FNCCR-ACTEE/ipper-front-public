@@ -1,0 +1,125 @@
+<div
+  class="identite-energie-pdl-card"
+  [class.identite-energie-pdl-card--expanded]="expanded()"
+>
+  <button
+    class="identite-energie-pdl-card__header"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-label]="
+      expanded() ? 'Replier le point de livraison' : 'Déplier le point de livraison'
+    "
+    (click)="onHeaderClick()"
+  >
+    <div class="identite-energie-pdl-card__infos">
+      <div class="identite-energie-pdl-card__identity">
+        <div class="identite-energie-pdl-card__icon-wrapper">
+          <actee-icon-energy [name]="energyIconName()" size="var(--size-24)" />
+          @if (pdl().estCommunicant) {
+            <actee-icon
+              name="remote"
+              class="identite-energie-pdl-card__remote"
+              aria-hidden="true"
+              aria-label="Compteur communicant"
+            />
+          }
+        </div>
+        <div class="identite-energie-pdl-card__text">
+          @if (pdl().customIdentifier) {
+            <span class="identite-energie-pdl-card__name">{{
+              pdl().customIdentifier
+            }}</span>
+          }
+          <span class="identite-energie-pdl-card__identifier">{{
+            pdl().pdlIdentifier
+          }}</span>
+        </div>
+      </div>
+      @if (isMultiSite()) {
+        <actee-badge
+          [acteeTooltip]="multiSiteTooltip()"
+          color="var(--surface-background-empty)"
+        >
+          <actee-icon aria-hidden="true" name="connect-path" />
+          Multi-sites ({{ multiSiteCount() }})
+        </actee-badge>
+      } @else {
+        <actee-badge color="var(--signal-success-alpha-20)">
+          <actee-icon name="attachement" aria-hidden="true" />
+          Dédié
+        </actee-badge>
+      }
+    </div>
+    <div class="identite-energie-pdl-card__fiche">
+      <button
+        type="button"
+        acteeButton
+        [disabled]="!canReadPdl()"
+        [acteeTooltip]="NO_PERMISSION_MESSAGE"
+        [acteeTooltipDisabled]="canReadPdl()"
+        variant="secondary"
+        size="small"
+        (click)="goToPdl($event)"
+      >
+        <actee-icon name="lookup" aria-hidden="true" />
+        Voir la fiche PDL
+      </button>
+    </div>
+    <span class="identite-energie-pdl-card__toggle" aria-hidden="true">
+      <actee-icon
+        [name]="expanded() ? 'chevron-up' : 'chevron-down'"
+        class="identite-energie-pdl-card__chevron"
+      />
+    </span>
+  </button>
+
+  @if (expanded()) {
+    <div class="identite-energie-pdl-card__body">
+      @if (allocation().isVentileParBatiment) {
+        <ul class="identite-energie-pdl-card__batiments">
+          @for (
+            batiment of allocation().batiments;
+            track batiment.batimentId;
+            let i = $index
+          ) {
+            <li class="identite-energie-pdl-card__batiment">
+              <span class="identite-energie-pdl-card__batiment-num">{{ i + 1 }}</span>
+              <div class="identite-energie-pdl-card__batiment-row">
+                <span class="identite-energie-pdl-card__batiment-name">{{
+                  batiment.batimentName
+                }}</span>
+                <div class="identite-energie-pdl-card__batiment-percent">
+                  <div class="identite-energie-pdl-card__bar" aria-hidden="true">
+                    <div
+                      class="identite-energie-pdl-card__bar-fill"
+                      [style.width.%]="batiment.percentage"
+                    ></div>
+                  </div>
+                  <span>{{ batiment.percentage }}%</span>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+      <div class="identite-energie-pdl-card__info">
+        @if (isMultiSite()) {
+          <actee-icon
+            aria-hidden="true"
+            name="connect-path"
+            class="identite-energie-pdl-card__info-icon"
+          />
+        } @else {
+          <actee-icon name="attachement" aria-hidden="true" />
+        }
+        <div class="identite-energie-pdl-card__info-text">
+          <p class="identite-energie-pdl-card__info-title">
+            {{ allocationCopy().title }}
+          </p>
+          <p class="identite-energie-pdl-card__info-description">
+            {{ allocationCopy().description }}
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,122 @@
+@import 'mixins/index.less';
+
+.select-type-energie {
+  background-color: var(--surface-background-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-48);
+  padding: 0 var(--spacing-24) var(--spacing-48);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.title {
+  .display-sm-bold();
+  line-height: 1.2;
+  color: var(--text-primary);
+  text-align: center;
+  margin: 0;
+}
+
+.families {
+  display: flex;
+  align-items: stretch;
+  gap: var(--spacing-16);
+  width: 100%;
+}
+
+.family-card {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-20);
+  background-color: var(--surface-background-empty);
+  border: 1px solid var(--stroke-standard);
+  border-radius: var(--border-radius-large);
+  box-sizing: border-box;
+}
+
+.family-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.family-visual {
+  flex-shrink: 0;
+  border-radius: var(--border-radius-medium);
+}
+
+.family-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.family-title {
+  .text-md-bold();
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.family-description {
+  .text-sd-regular();
+  line-height: 1.4;
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+.family-energies {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.energy-label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.energy-types-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+  width: 660px;
+}
+
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: var(--spacing-16);
+
+  > actee-button-card {
+    width: calc(50% - var(--spacing-16));
+  }
+}
+
+@media (max-width: 768px) {
+  .families {
+    flex-direction: column;
+  }
+
+  .energy-types-container {
+    width: 100%;
+    max-width: 660px;
+  }
+
+  .cards-grid {
+    > actee-button-card {
+      width: 100%;
+    }
+  }
+}

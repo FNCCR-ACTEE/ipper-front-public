@@ -1,0 +1,35 @@
+<div class="content">
+  @if (isEclairagePublic()) {
+    <actee-infobox class="eclairage-public-banner" data-test="eclairage-public-banner">
+      <actee-icon slot="actee-infobox-icon" name="info" aria-hidden="true" />
+      <p acteeInfoboxTitle>
+        La déclaration annuelle de l’éclairage public se fait dans la page Éclairage
+        public
+      </p>
+      <p acteeInfoboxContent>
+        Ce compteur alimente l’éclairage public. Vous pouvez suivre sa consommation ici,
+        mais la déclaration annuelle (consommation totale de votre parc et nombre de
+        points lumineux) se fait dans la page Éclairage public.
+      </p>
+      <button
+        acteeInfoboxAction
+        acteeButton
+        type="button"
+        variant="secondary"
+        size="small"
+        data-test="go-to-eclairage-public"
+        (click)="goToEclairagePublic()"
+      >
+        Aller à Éclairage public
+        <actee-icon name="arrow-right" aria-hidden="true" />
+      </button>
+    </actee-infobox>
+  }
+  <ipper-pdl-kpis />
+  @if (isEclairagePublic()) {
+    <ipper-rattachement-eclairage-pdl />
+  } @else {
+    <ipper-repartition-pdl />
+  }
+  <ipper-details-pdl />
+</div>

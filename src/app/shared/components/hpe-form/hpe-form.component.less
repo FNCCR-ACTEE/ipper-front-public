@@ -1,0 +1,81 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+}
+
+.hpe-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+
+  .hpe-instruction {
+    .text-md-regular();
+    color: var(--text-secondary);
+  }
+
+  .hpe-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-16);
+    padding: var(--spacing-4);
+
+    actee-button-card {
+      display: flex;
+      flex: 1 1 calc(33% - 10px);
+      min-width: 0;
+
+      .card-title {
+        overflow: visible;
+        text-overflow: initial;
+        white-space: pre-wrap;
+      }
+    }
+
+    &--stacked {
+      flex-direction: column;
+
+      actee-button-card {
+        flex: 1 1 auto;
+      }
+    }
+  }
+
+  .hpe-fields-container {
+    display: grid;
+    margin: var(--spacing-4);
+
+    > .hpe-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-16);
+
+      > * {
+        flex: 1 1 var(--size-240);
+        min-width: 0;
+      }
+
+      &.hpe-fields--en-cours {
+        > :first-child {
+          flex: 1 1 0;
+          min-width: var(--size-160);
+        }
+
+        > :not(:first-child) {
+          flex: 1.5 1 0;
+          min-width: var(--size-240);
+        }
+      }
+
+      &.hpe-fields--atteint > * {
+        max-width: var(--size-384);
+      }
+    }
+  }
+
+  .field-label-with-tooltip {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+}

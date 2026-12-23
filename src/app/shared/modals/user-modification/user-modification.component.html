@@ -1,0 +1,72 @@
+@let user = selectedUser();
+<div class="modal-content">
+  <dl class="user-info">
+    <dt>Nom</dt>
+    <dd>{{ user?.nom }}</dd>
+    <dt>Prénom</dt>
+    <dd>{{ user?.prenom }}</dd>
+    <dt>Email</dt>
+    <dd>{{ user?.email }}</dd>
+  </dl>
+  @if (!user?.isActive) {
+    <div class="user-preform">
+      <i class="ipper-i-information-line"></i> Veuillez compléter les informations
+      manquantes.
+    </div>
+  }
+  <form [formGroup]="opForm" class="op-form">
+    <div class="field">
+      <actee-checkbox formControlName="admin">
+        <actee-field-label label="Administrateur"> </actee-field-label>
+      </actee-checkbox>
+    </div>
+    <div formArrayName="roles">
+      @for (op of rolesFormArray.controls; track op.get('name'); let i = $index) {
+        <div class="op-item">
+          <div class="field field-inline" [formGroupName]="i">
+            <actee-input type="text" formControlName="name" [disabled]="true" />
+            <div class="select c1">
+              <select formControlName="role">
+                <option value="admin">Administrateur</option>
+                <option value="editor">Membre</option>
+              </select>
+            </div>
+          </div>
+          <button (click)="deleteOp(i)" class="button button-icon">
+            <i class="ipper-i-delete-bin-line"></i>
+          </button>
+        </div>
+      }
+    </div>
+    @if (rolesFormArray.controls.length > 0 && !addOp) {
+      <actee-button (clicked)="showSearch()" variant="tertiary" size="medium">
+        <actee-icon name="add" /> Ajouter un organisme public
+      </actee-button>
+    }
+  </form>
+  @if (rolesFormArray.controls.length === 0 || addOp) {
+    <div class="add-op">
+      <div class="op-help">
+        Veuillez entrer le SIREN de l'organisme public auquel vous souhaitez être
+        rattaché.
+      </div>
+      <div class="field field-inline">
+        <actee-input type="text" [formControl]="siren"></actee-input>
+        <actee-button class="c1" (clicked)="setOp()" variant="tertiary" size="medium">
+          Rechercher
+        </actee-button>
+        @if (siren.touched && siren.hasError('invalidSiren')) {
+          <div class="field-error">Le SIREN n'est pas valide.</div>
+        }
+      </div>
+    </div>
+  }
+</div>
+<div class="modal-footer">
+  <actee-button (clicked)="close()" variant="secondary" size="medium">
+    Annuler
+  </actee-button>
+  <actee-button (clicked)="validateUser()" variant="primary" size="medium">
+    Confirmer
+  </actee-button>
+</div>

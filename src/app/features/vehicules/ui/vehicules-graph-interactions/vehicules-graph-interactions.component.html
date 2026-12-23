@@ -1,0 +1,27 @@
+<ipper-tab-switch [actions]="actions" />
+@if (selectedEnergy() !== 'electrique') {
+  <ipper-chart-filter-radio
+    (clicked)="selectEnergy(energySelection.ALL)"
+    [selected]="selectedEnergy() === energySelection.ALL"
+    color="var(--other-sky-blue)"
+    >Tous</ipper-chart-filter-radio
+  >
+  <ipper-chart-filter-radio
+    (clicked)="selectEnergy(energySelection.ESSENCE)"
+    [selected]="selectedEnergy() === energySelection.ESSENCE"
+    color="var(--other-yellow-green)"
+    >Essence</ipper-chart-filter-radio
+  >
+  <ipper-chart-filter-radio
+    (clicked)="selectEnergy(energySelection.DIESEL)"
+    [selected]="selectedEnergy() === energySelection.DIESEL"
+    color="var(--other-lavender)"
+    >Diesel</ipper-chart-filter-radio
+  >
+  <ipper-chart-filter-radio
+    (clicked)="selectEnergy(energySelection.GNR)"
+    [selected]="selectedEnergy() === energySelection.GNR"
+    color="var(--other-sage-green)"
+    >GNR</ipper-chart-filter-radio
+  >
+}

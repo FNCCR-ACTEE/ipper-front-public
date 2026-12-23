@@ -1,0 +1,17 @@
+<ipper-tunnel-modal theme="delete">
+  <ipper-tunnel-modal-header heading="Supprimer ce site">
+    <button slot="actions" acteeButton variant="tertiary" (click)="leaveTunnel()">
+      Quitter sans enregistrer <actee-icon name="close" />
+    </button>
+    <ipper-tunnel-stepper
+      slot="stepper"
+      [steps]="steps()"
+      [currentStep]="currentStep()"
+      (stepSelected)="goToStep($event)"
+    />
+  </ipper-tunnel-modal-header>
+
+  <ipper-delete-site />
+
+  <ipper-delete-site-footer ipperFooterTunnel />
+</ipper-tunnel-modal>

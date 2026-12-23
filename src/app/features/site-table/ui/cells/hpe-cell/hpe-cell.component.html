@@ -1,0 +1,18 @@
+@let title = tooltipTitle() | capitalize;
+<ipper-batiment-hpe-icon
+  [niveau]="niveau()"
+  [tooltipText]="tooltipText()"
+  [tooltipTitle]="tooltipTitle()"
+/>
+@if (title) {
+  <span
+    class="hpe-text"
+    ipperCheckOverflow
+    #hpeOverflow="ipperCheckOverflow"
+    [acteeTooltip]="title"
+    [acteeTooltipDisabled]="!hpeOverflow.isOverflowing()"
+    >{{ title }}</span
+  >
+} @else {
+  <span class="hpe-text hpe-text--empty">À renseigner</span>
+}

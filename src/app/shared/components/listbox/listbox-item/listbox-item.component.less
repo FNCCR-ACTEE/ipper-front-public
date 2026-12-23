@@ -1,0 +1,88 @@
+@import 'mixins/index.less';
+
+.actee-listbox-item {
+  .text-md-regular();
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  width: 100%;
+  padding: var(--spacing-12);
+  background: transparent;
+  border: none;
+  border-radius: var(--border-radius-standard);
+  cursor: pointer;
+  color: var(--text-primary);
+  text-align: left;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+
+  label {
+    flex-grow: 1;
+  }
+
+  actee-icon {
+    flex-shrink: 0;
+  }
+
+  // Workaround, see `.icon-optical-align()`: not this component's concern, to be removed once the icon or the
+  // font handles the offset. An icon inside a badge is aligned by the badge.
+  actee-icon:not(actee-badge actee-icon) {
+    .icon-optical-align();
+  }
+
+  &.actee-listbox-item--selected {
+    background: var(--surface-button-secondary-active);
+  }
+
+  &:not(:disabled):not(.actee-listbox-item--readonly) {
+    label,
+    input {
+      cursor: pointer;
+    }
+  }
+
+  &.actee-listbox-item--readonly {
+    cursor: auto;
+
+    /* Ensure children elements can shrink to show ellipses */
+    > * {
+      min-width: 0;
+    }
+
+    :focus-visible {
+      outline: none;
+    }
+  }
+
+  &:focus-visible,
+  &:has(input[type='checkbox']:focus-visible),
+  &.actee-listbox-item--readonly:has(:focus-visible) {
+    box-shadow: 0 0 0 4px var(--main-alpha-accent-alpha-40);
+    background-color: var(--main-accent-alpha-10);
+    outline: none;
+
+    input[type='checkbox']:focus-visible {
+      outline: none;
+    }
+  }
+
+  &:hover:not(:disabled):not(.actee-listbox-item--readonly) {
+    background-color: var(--surface-hover-standard);
+  }
+
+  &:disabled {
+    color: var(--text-disabled);
+    opacity: 0.6;
+    &,
+    label,
+    input {
+      cursor: not-allowed;
+    }
+
+    &:hover {
+      background-color: transparent;
+    }
+  }
+}

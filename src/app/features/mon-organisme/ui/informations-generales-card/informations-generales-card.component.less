@@ -1,0 +1,22 @@
+@import 'details-info-list.less';
+
+:host {
+  display: block;
+}
+
+.infos-card__header {
+  .details-info-header();
+}
+
+.infos-card__content {
+  .details-info-list();
+}
+
+.infos-card__no-admin {
+  justify-content: space-between;
+  gap: var(--spacing-16);
+}
+
+.infos-card__no-admin-label {
+  color: var(--text-error);
+}

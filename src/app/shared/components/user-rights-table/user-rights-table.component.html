@@ -1,0 +1,98 @@
+@if (canToggleTable()) {
+  <hr />
+
+  <actee-button-link
+    variant="tertiary"
+    color="colored"
+    size="small"
+    (clicked)="toggleTable()"
+  >
+    <actee-icon
+      [name]="isTableVisible() ? 'chevron-up' : 'chevron-down'"
+      aria-hidden="true"
+    />
+    {{ isTableVisible() ? 'Cacher les permissions' : 'Afficher les permissions' }}
+  </actee-button-link>
+}
+
+@if (isTableVisible() || !canToggleTable()) {
+  <p class="tm-perms-hint">
+    Les permissions affichées ci-dessous sont déterminées par le rôle
+    {{ subjectLabel() }}.
+  </p>
+
+  <div class="tm-perms-table">
+    <table class="tm-perms-table__grid">
+      <colgroup>
+        <col class="tm-perms-table__col-module" />
+        <col class="tm-perms-table__col-action" />
+        <col class="tm-perms-table__col-action" />
+        <col class="tm-perms-table__col-action" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col" class="tm-perms-table__th tm-perms-table__th--module">
+            Module
+          </th>
+          <th scope="col" class="tm-perms-table__th tm-perms-table__th--action">
+            Consulter
+          </th>
+          <th scope="col" class="tm-perms-table__th tm-perms-table__th--action">
+            Modifier
+          </th>
+          <th scope="col" class="tm-perms-table__th tm-perms-table__th--action">
+            Suppression
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of permissionRows(); track row.moduleLabel) {
+          <tr class="tm-perms-table__row">
+            <th scope="row" class="tm-perms-table__cell tm-perms-table__cell--module">
+              {{ row.moduleLabel }}
+            </th>
+            <td class="tm-perms-table__cell tm-perms-table__cell--action">
+              <span
+                class="tm-perms-flag"
+                [class.tm-perms-flag--yes]="row.canView"
+                [class.tm-perms-flag--no]="!row.canView"
+              >
+                <span class="tm-perms-flag__icon" aria-hidden="true">
+                  <actee-icon [name]="row.canView ? 'checkmark' : 'close'" />
+                </span>
+              </span>
+            </td>
+            <td class="tm-perms-table__cell tm-perms-table__cell--action">
+              <span
+                class="tm-perms-flag"
+                [class.tm-perms-flag--yes]="row.canEdit"
+                [class.tm-perms-flag--no]="!row.canEdit"
+              >
+                <span
+                  class="tm-perms-flag__icon"
+                  [aria-label]="row.canEdit ? 'droit validé' : 'droit refusé'"
+                >
+                  <actee-icon
+                    aria-hidden="true"
+                    [name]="row.canEdit ? 'checkmark' : 'close'"
+                  />
+                </span>
+              </span>
+            </td>
+            <td class="tm-perms-table__cell tm-perms-table__cell--action">
+              <span
+                class="tm-perms-flag"
+                [class.tm-perms-flag--yes]="row.canDelete"
+                [class.tm-perms-flag--no]="!row.canDelete"
+              >
+                <span class="tm-perms-flag__icon" aria-hidden="true">
+                  <actee-icon [name]="row.canDelete ? 'checkmark' : 'close'" />
+                </span>
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

@@ -1,0 +1,16 @@
+<div class="actee-details-card" [class.actee-details-card--edit-mode]="isEditMode()">
+  <div class="details-card-header">
+    <div class="details-card-title">
+      <ng-content select="[slot=title]" />
+      <ng-content select="[slot=description]" />
+    </div>
+
+    <div class="details-card-actions">
+      <ng-content select="[slot=actions]" />
+    </div>
+  </div>
+
+  <div class="details-card-content">
+    <ng-content select="[slot=content]" />
+  </div>
+</div>

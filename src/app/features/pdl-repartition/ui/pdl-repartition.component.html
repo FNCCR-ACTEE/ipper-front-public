@@ -1,0 +1,28 @@
+<div class="pdl-repartition-wrapper">
+  <div class="repartition-heading">
+    <ng-content />
+    <div class="repartition-heading-text">
+      <h2>
+        {{ headingTitle() }}
+        <actee-icon tabindex="0" name="info-outline" acteeTooltip="Point de livraison" />
+      </h2>
+      <p>
+        La répartition de la consommation de ce PDL peut s'effectuer au niveau des sites
+        <strong>ou</strong> être affinée par bâtiment afin d'obtenir un suivi plus précis.
+      </p>
+    </div>
+  </div>
+  <ipper-repartition-site-list (modifySelection)="onModifySelection()" />
+  <div class="repartition-form-wrapper">
+    <ipper-tab-switch
+      [actions]="actions"
+      [selectedIndex]="selectedTabIndex()"
+      variant="secondary"
+    />
+    @if (repartitionType() === 'site') {
+      <ipper-repartition-by-site />
+    } @else {
+      <ipper-repartition-by-batiment />
+    }
+  </div>
+</div>

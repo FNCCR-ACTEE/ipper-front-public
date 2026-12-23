@@ -1,0 +1,28 @@
+<ipper-vehicules-consommation-energy
+  sectionLabel="Essence"
+  [consommationEnergy]="consommation()?.essence"
+>
+  Essence
+  <actee-icon-energy name="vehicle-gas" />
+</ipper-vehicules-consommation-energy>
+<ipper-vehicules-consommation-energy
+  sectionLabel="Diesel"
+  [consommationEnergy]="consommation()?.diesel"
+>
+  Diesel
+  <actee-icon-energy name="vehicle-diesel" />
+</ipper-vehicules-consommation-energy>
+<ipper-vehicules-consommation-energy
+  sectionLabel="Électrique"
+  [consommationEnergy]="consommation()?.electrique"
+>
+  Électrique
+  <actee-icon-energy name="vehicle-electric" />
+</ipper-vehicules-consommation-energy>
+<ipper-vehicules-consommation-energy
+  sectionLabel="GNR"
+  [consommationEnergy]="consommation()?.gaz"
+>
+  GNR
+  <actee-icon-energy name="vehicle-gnr" />
+</ipper-vehicules-consommation-energy>

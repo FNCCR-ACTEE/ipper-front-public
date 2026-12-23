@@ -1,0 +1,42 @@
+/**
+ * Table Component Tokens
+ * Maps global Figma design tokens to table-specific semantic names
+ * IMPORTANT: This file should ONLY contain component-specific semantic mappings
+ * and truly unique table values. Always prefer global tokens from design-tokens.css
+ */
+
+:root {
+  /* Table-specific dimensions (unique to table component) */
+  --table-header-height: 40px;
+  --table-row-height: 56px;
+  --table-cell-padding: var(--spacing-md) var(--spacing-base);
+
+  /* Table row interaction states (unique behavior for table) */
+  --table-row-hover: var(--surface-hover-standard);
+  --table-row-selected: var(--surface-active);
+
+  /* Semantic mappings to global tokens */
+  /* Background - maps to global surface tokens */
+  --table-background: var(--surface-background-empty);
+  --table-header-background: var(--surface-background-empty);
+
+  /* Borders - maps to global stroke tokens */
+  --table-border: var(--stroke-standard);
+  --table-border-transparent: var(--neutral-alpha-10);
+
+  /* Typography - maps to global text tokens */
+  --table-font-family: var(--font-family-text);
+  --table-font-size: 14px; /* desktop/text/md-regular from Figma */
+  --table-font-weight: var(--font-weight-regular);
+  --table-line-height: 1.4; /* From Figma desktop/text/md-regular */
+
+  /* Text colors - maps to global text tokens */
+  --table-text-primary: var(--text-primary);
+  --table-text-secondary: var(--text-secondary);
+  --table-text-tertiary: var(--text-tertiary);
+
+  /* Icon colors - maps to global icon tokens */
+  --table-icon-primary: var(--icon-primary);
+  --table-icon-active: var(--icon-active);
+  --table-icon-disabled: var(--icon-disabled);
+}

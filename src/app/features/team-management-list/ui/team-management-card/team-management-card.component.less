@@ -1,0 +1,116 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: var(--border-radius-large);
+  overflow: hidden;
+  background: var(--surface-background-empty);
+  border: 1px solid var(--stroke-transparent-10);
+
+  .team-management-card__link--dummy {
+    .team-management-card__details {
+      background: var(--surface-background-empty);
+    }
+  }
+
+  &:hover {
+    .team-management-card__details {
+      background: var(--surface-table-row-hover);
+    }
+
+    .team-management-card__link--dummy {
+      .team-management-card__details {
+        background: var(--surface-background-empty);
+      }
+    }
+  }
+}
+
+.team-management-card__link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.team-management-card__banner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-24);
+  background:
+    linear-gradient(
+      0deg,
+      var(--other-lavender-alpha-60) 0%,
+      var(--other-lavender-alpha-60) 100%
+    ),
+    var(--surface-background-empty);
+
+  &--admin {
+    background:
+      linear-gradient(
+        0deg,
+        var(--other-coral-alpha-60) 0%,
+        var(--other-coral-alpha-60) 100%
+      ),
+      var(--surface-background-empty);
+  }
+
+  img {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}
+
+actee-badge {
+  width: fit-content;
+}
+
+.team-management-card__banner-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding-top: var(--spacing-24);
+}
+
+.team-management-card__firstname {
+  .text-xl-medium();
+  color: var(--text-primary);
+}
+
+.team-management-card__lastname {
+  .display-md-bold();
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.team-management-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-24);
+  background: var(--surface-table-row);
+
+  actee-icon {
+    font-size: var(--size-18);
+  }
+}
+
+.team-management-card__email-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.team-management-card__email-icon {
+  font-size: var(--size-20);
+  color: var(--icon-secondary);
+}
+
+.team-management-card__email {
+  .text-md-regular();
+  color: var(--text-secondary);
+}

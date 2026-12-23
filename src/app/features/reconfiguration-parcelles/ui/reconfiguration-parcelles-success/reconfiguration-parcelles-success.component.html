@@ -1,0 +1,54 @@
+<div class="reconfiguration-parcelles-success">
+  <div class="success-icon" aria-hidden="true">
+    <actee-icon name="checkmark" />
+  </div>
+  <h1>Site modifié avec succès</h1>
+  <p>
+    Le site<a
+      acteeLink
+      tabindex="0"
+      (keyup.enter)="goToSite()"
+      variant="primary"
+      title="Aller au site"
+      >{{ siteName() }}</a
+    >a bien été modifié.
+  </p>
+  @if (hasRemovedParcelles()) {
+    <actee-infobox type="warning">
+      <actee-icon slot="actee-infobox-icon" name="warning-round" />
+      <div slot="actee-infobox-title">
+        Répartition de votre point de livraison à vérifier
+      </div>
+      <div slot="actee-infobox-content">
+        La suppression de la parcelle a entraîné celle des bâtiments concernés, et la
+        ventilation du point de livraison repasse au niveau du site. Vous pouvez l'ajuster
+        à tout moment depuis la fiche du site ou la fiche du PDL concerné.
+      </div>
+    </actee-infobox>
+  }
+
+  <div class="success-actions">
+    <div class="action-recommended">
+      <actee-badge color="var(--other-lilac)" rounded>
+        <actee-icon name="recommended" /> Recommandé
+      </actee-badge>
+      <actee-button-card size="big" (clicked)="goToReconfigurationBatiment()">
+        <actee-icon name="asset" />
+        Configurer les bâtiments
+        <p slot="acteeDescription">
+          Revoir la composition de vos bâtiments suite à la modification de vos parcelles.
+        </p>
+      </actee-button-card>
+    </div>
+
+    <actee-button-card size="big" (clicked)="goToSite()">
+      <actee-icon name="site" />
+      Retour à la fiche site
+      <p slot="acteeDescription">Voir les changements sur la fiche site.</p>
+    </actee-button-card>
+  </div>
+
+  <actee-button-link variant="primary" (clicked)="goToSites()">
+    Retour au tableau des sites <actee-icon name="arrow-right" />
+  </actee-button-link>
+</div>

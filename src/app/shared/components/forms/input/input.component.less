@@ -1,0 +1,154 @@
+@import 'mixins/index.less';
+
+.actee-input-base-container {
+  position: relative;
+  min-height: var(--size-36);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--spacing-6);
+  box-sizing: border-box;
+}
+
+.actee-input-container {
+  padding: 0 var(--spacing-12);
+  border: 1px solid var(--field-border-color);
+  border-radius: var(--border-radius-standard);
+  background-color: var(--field-bg-color);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+
+  &:not(&--readonly):has(
+      .actee-input:focus:not(:is(:disabled, :invalid, .actee-input--error))
+    ) {
+    border-color: var(--field-border-color-focus);
+    outline: 1px solid var(--field-border-color-focus);
+    outline-offset: 0;
+  }
+
+  &:not(&--readonly):has(
+      .actee-input:hover:not(:is(:disabled, :invalid, .actee-input--error))
+    ) {
+    border-color: var(--field-border-color-hover);
+    outline-color: var(--field-border-color-hover);
+  }
+
+  &:has(.actee-input--error),
+  &:has(.actee-input:invalid) {
+    border-color: var(--field-border-color-error);
+
+    &:has(.actee-input:focus) {
+      outline: 1px solid var(--field-border-color-error);
+    }
+
+    &:has(.actee-input:hover) {
+      border-color: var(--field-border-color-error-hover);
+      outline-color: var(--field-border-color-error-hover);
+    }
+  }
+
+  &:has(.actee-input:disabled) {
+    background-color: var(--surface-background-light);
+    border-color: var(--stroke-medium);
+    cursor: not-allowed;
+  }
+
+  &:has(.actee-input--s),
+  &:has(.actee-input--small) {
+    min-height: var(--size-28);
+    height: var(--size-28);
+  }
+
+  &:has(.actee-input--m),
+  &:has(.actee-input--medium) {
+    height: var(--size-36);
+  }
+
+  &--readonly {
+    border: none;
+    background-color: transparent;
+    padding: 0;
+
+    &:hover {
+      border-color: transparent;
+    }
+
+    &:has(.actee-input:focus) {
+      box-shadow: none;
+      outline: none;
+    }
+  }
+}
+
+.actee-input {
+  .text-md-regular();
+  width: 100%;
+  border: none;
+  background-color: transparent;
+  color: var(--field-color);
+  outline: none;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+.actee-input::placeholder {
+  color: var(--field-placeholder-color);
+}
+
+/* Sizes */
+.actee-input--s,
+.actee-input--small {
+  height: var(--size-28);
+}
+
+.actee-input--m,
+.actee-input--medium {
+  height: var(--size-36);
+}
+
+/* States */
+.actee-input--error {
+  color: var(--field-color-error);
+}
+
+.actee-input:disabled {
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+}
+
+.actee-input:read-only {
+  cursor: default;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.actee-input__readonly-value {
+  .text-md-regular();
+  display: block;
+  width: fit-content;
+  color: var(--text-primary);
+}
+
+.actee-input:disabled::placeholder {
+  color: var(--text-disabled);
+}
+
+/* Error message */
+.actee-input__error {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-error);
+}
+
+.actee-input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+.actee-input[type='number']::-webkit-outer-spin-button,
+.actee-input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

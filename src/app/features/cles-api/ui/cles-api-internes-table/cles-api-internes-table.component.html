@@ -1,0 +1,142 @@
+<actee-data-table
+  class="cles-api-table"
+  headerMatchesColumns
+  [attr.aria-label]="tableLabel()"
+  [data]="dataTable()"
+  [headersConfig]="columns()"
+  [displaySortable]="true"
+  [sortable]="sortTogglesActive()"
+  [sortValue]="sortValue()"
+  (sortValueChange)="onSort($event)"
+  emptyTableMessage="Aucune clé ne correspond à votre recherche."
+>
+  <ng-template
+    #header
+    let-columns="columns"
+    let-sortValue="sortValue"
+    let-sort="sort"
+    let-columnIds="columnIds"
+  >
+    @for (column of columns; track column.title; let index = $index) {
+      <th
+        scope="col"
+        [id]="columnIds[index]"
+        [attr.aria-sort]="ariaSort(column.title, sortValue)"
+      >
+        <div class="actee-data-table__header-cell">
+          @if (column.title === actionsColumn) {
+            <span class="sr-only">{{ column.title }}</span>
+          } @else {
+            {{ column.title }}
+          }
+          @if (isSortable(column.title)) {
+            <button
+              type="button"
+              class="sort-icon"
+              [class.active-asc]="
+                sortValue.active === column.title && sortValue.direction === 'asc'
+              "
+              [class.active-desc]="
+                sortValue.active === column.title && sortValue.direction === 'desc'
+              "
+              [class.disabled]="!sortTogglesActive()"
+              [disabled]="!sortTogglesActive()"
+              [attr.aria-label]="'Trier par ' + column.title"
+              (click)="sort(column.title)"
+            ></button>
+          }
+        </div>
+      </th>
+    }
+  </ng-template>
+
+  <ng-template #row let-row="row">
+    @let key = row.data;
+    <td>
+      <div class="key-cell">
+        <span class="key-name">{{ key.name }}</span>
+        @if (key.commentaire) {
+          <span class="key-comment">{{ key.commentaire }}</span>
+        }
+        <span class="key-prefix">{{ key.keyPrefix }}</span>
+      </div>
+    </td>
+    <td>{{ variant() === 'collectivites' ? key.organisme : key.portee }}</td>
+    <td class="data-cell">{{ key.donneesAccessibles }}</td>
+    <td>{{ key.createdAtLabel }}</td>
+    <td>
+      <span class="expiry" [class.expiry--warning]="key.expiry.warning">
+        @if (key.expiry.warning) {
+          <actee-icon name="warning-triangle" aria-hidden="true" />
+        }
+        {{ key.expiry.label }}
+      </span>
+    </td>
+    <td>{{ key.lastCallLabel }}</td>
+    <td class="status-cell">
+      <actee-badge rounded [color]="statusColor(key.status)">{{
+        key.statusLabel
+      }}</actee-badge>
+    </td>
+    <td class="actions-host" (click)="$event.stopPropagation()">
+      @if (key.canEdit || key.canRenew || key.canRevoke) {
+        <div class="actions-cell actions-cell--menu">
+          <button
+            acteeButton
+            type="button"
+            variant="secondary"
+            size="small"
+            iconOnly
+            aria-haspopup="menu"
+            [attr.aria-label]="'Actions pour ' + key.name"
+            [acteeContextMenu]="rowMenu(key)"
+          >
+            <actee-icon name="menu" aria-hidden="true" />
+          </button>
+        </div>
+      }
+      <div class="actions-cell actions-cell--inline">
+        @if (key.canEdit) {
+          <button
+            acteeButton
+            type="button"
+            variant="tertiary"
+            color="colored"
+            size="small"
+            [attr.aria-label]="'Modifier ' + key.name"
+            (click)="edit(key)"
+          >
+            Modifier
+          </button>
+        }
+        @if (key.canRenew) {
+          <button
+            acteeButton
+            type="button"
+            variant="tertiary"
+            color="colored"
+            size="small"
+            [attr.aria-label]="'Renouveler ' + key.name"
+            (click)="renew(key)"
+          >
+            Renouveler
+          </button>
+        }
+        @if (key.canRevoke) {
+          <button
+            acteeButton
+            type="button"
+            variant="tertiary"
+            color="colored"
+            size="small"
+            class="revoke-action"
+            [attr.aria-label]="'Révoquer ' + key.name"
+            (click)="revoke(key)"
+          >
+            Révoquer
+          </button>
+        }
+      </div>
+    </td>
+  </ng-template>
+</actee-data-table>

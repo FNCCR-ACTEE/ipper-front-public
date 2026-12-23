@@ -1,0 +1,40 @@
+@if (showEmptyTemplate()) {
+  <div class="actee-textarea-input actee-input-base-container">
+    <ng-container [ngTemplateOutlet]="emptyTemplate()!" />
+  </div>
+} @else if (readonly()) {
+  <div
+    class="actee-textarea-input actee-textarea-input--readonly actee-input-base-container"
+  >
+    <span class="actee-textarea-input__readonly-value">{{ value() }}</span>
+  </div>
+} @else {
+  <div [class]="wrapperClasses()">
+    <div class="actee-textarea-input__container">
+      <textarea
+        [id]="inputId()"
+        [class]="textareaClasses()"
+        [disabled]="isDisabled()"
+        [placeholder]="placeholder()"
+        [attr.aria-label]="ariaLabel() || null"
+        [rows]="size() === 's' ? 4 : 5"
+        [value]="value()"
+        [attr.maxlength]="maxlength() ?? null"
+        (input)="handleInput($event)"
+        (focus)="handleFocus()"
+        (blur)="handleBlur()"
+        (keydown)="handleKeydown($event)"
+        (paste)="handlePaste($event)"
+      ></textarea>
+      @if (isFocused() && maxlength() !== undefined) {
+        <span
+          #counter
+          class="actee-textarea-input__counter"
+          [class.actee-textarea-input__counter--over-limit]="isOverLimit()"
+        >
+          {{ value().length }} / {{ maxlength() }}
+        </span>
+      }
+    </div>
+  </div>
+}

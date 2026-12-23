@@ -1,0 +1,43 @@
+<div class="historique-data-row">
+  <div
+    class="historique-data-cell historique-data-cell--points"
+    role="section"
+    aria-label="Section points lumineux"
+  >
+    <div class="historique-data-cell__head">
+      <span class="historique-data-cell__title">Points lumineux</span>
+      <span class="historique-data-cell__icon historique-data-cell__icon--points">
+        <actee-icon-energy name="bright-spots" />
+      </span>
+    </div>
+    <actee-badge color="var(--surface-table-row-hover)">
+      <actee-icon name="streetlighting" />
+      <span role="status" aria-label="Valeur points lumineux">
+        @if (consommation()?.nombrePointsLumineux) {
+          {{ consommation()?.nombrePointsLumineux | number: '1.0-0' : 'fr-FR' }} unités
+        } @else {
+          -
+        }
+      </span>
+    </actee-badge>
+  </div>
+  <div
+    class="historique-data-cell historique-data-cell--conso"
+    role="group"
+    aria-label="Section consommation"
+    [class.historique-data-cell--empty]="!hasConsoValue()"
+  >
+    <div class="historique-data-cell__head">
+      <span class="historique-data-cell__title">Consommation</span>
+      <span class="historique-data-cell__icon historique-data-cell__icon--conso">
+        <actee-icon-energy name="bright-spots-conso" />
+      </span>
+    </div>
+    <actee-badge color="var(--surface-table-row-hover)">
+      <actee-icon name="consumption" />
+      <span role="status" aria-label="Valeur consommation annuelle"
+        >{{ consommation()?.donneePointsLumineux }} KWh</span
+      >
+    </actee-badge>
+  </div>
+</div>

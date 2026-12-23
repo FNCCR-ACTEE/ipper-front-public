@@ -1,0 +1,20 @@
+@import 'mixins/index.less';
+
+:host {
+  .text-md-regular();
+  width: 100%;
+  height: fit-content;
+  padding: var(--spacing-16);
+  background: var(--surface-background-empty);
+  border-radius: var(--border-radius-standard);
+  border: 1px solid var(--stroke-standard);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+
+  &.minimized {
+    padding: 0;
+    border: none;
+    align-items: center;
+  }
+}

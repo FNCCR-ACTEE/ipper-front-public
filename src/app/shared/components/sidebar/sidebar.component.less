@@ -1,0 +1,152 @@
+@sidebar-width: calc(var(--size-288) - var(--size-8));
+@sidebar-minimized-width: var(--size-64);
+
+.actee-sidebar {
+  width: @sidebar-width;
+  height: 100vh;
+  background: var(--surface-background-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  outline: inset 1px var(--stroke-transparent-10);
+  overflow: hidden;
+  transition: width ease-in-out 300ms;
+
+  &.minimized {
+    width: @sidebar-minimized-width;
+
+    .actee-sidebar--head {
+      gap: 0;
+    }
+
+    .actee-sidebar--head .actee-logo {
+      opacity: 0;
+      // Fondu juste avant la fin de l'animation de largeur (300ms)
+      transition: opacity linear 100ms 200ms;
+    }
+  }
+
+  &--body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  &--head,
+  &--op,
+  &--footer {
+    padding: var(--spacing-12);
+    box-sizing: content-box;
+  }
+
+  &--head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--size-40);
+    gap: var(--spacing-4);
+    transition: gap ease-in-out 300ms;
+
+    actee-button .actee-button {
+      box-sizing: border-box;
+      width: var(--size-36);
+      height: var(--size-36);
+    }
+
+    actee-icon {
+      color: var(--icon-primary);
+      font-size: var(--size-24);
+    }
+
+    .actee-logo {
+      height: var(--size-22);
+      min-width: 0;
+      overflow: hidden;
+      transition: opacity linear 100ms;
+    }
+  }
+
+  &--op {
+    actee-sidebar-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .op-label {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-8);
+      flex: 1;
+    }
+
+    .op-icon {
+      box-sizing: border-box;
+      width: var(--size-24);
+      height: var(--size-24);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--signal-success-40);
+      color: var(--base-contrast);
+      border: 1px solid var(--signal-success-35);
+    }
+  }
+
+  &--footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+
+    .profile-label {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-8);
+      flex: 1;
+    }
+
+    .profile-icon {
+      box-sizing: border-box;
+      flex: 0 0 var(--size-24);
+      height: var(--size-24);
+      border-radius: var(--border-radius-small);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--brand-primary);
+      color: var(--base-contrast);
+      border: 1px solid var(--brand-primary);
+    }
+
+    actee-sidebar-item {
+      actee-icon {
+        font-size: var(--size-20);
+        flex: 0 0 var(--size-20);
+      }
+    }
+  }
+
+  &--navigation {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+
+    actee-sidebar-item {
+      actee-icon {
+        font-size: var(--size-24);
+        flex: 0 0 var(--size-24);
+      }
+    }
+  }
+
+  &--footer {
+    actee-sidebar-item {
+      actee-icon {
+        font-size: var(--size-24);
+        flex: 0 0 var(--size-24);
+      }
+    }
+  }
+}

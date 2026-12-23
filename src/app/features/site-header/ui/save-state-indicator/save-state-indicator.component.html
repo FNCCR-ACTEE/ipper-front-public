@@ -1,0 +1,16 @@
+@switch (saveState()) {
+  @case ('saving') {
+    <span class="save-state-icon" aria-hidden="true">
+      <actee-spinner size="small" />
+    </span>
+  }
+  @case ('saved') {
+    <actee-icon class="save-state-icon" name="done" aria-hidden="true" />
+  }
+  @case ('error') {
+    <actee-icon class="save-state-icon" name="warning-round" aria-hidden="true" />
+  }
+}
+<span class="save-state-label" role="status" aria-live="polite"
+  >{{ stateLabel() }}<span aria-hidden="true">{{ elapsedLabel() }}</span></span
+>

@@ -1,0 +1,89 @@
+<form (ngSubmit)="$event.preventDefault()">
+  <div class="field">
+    <label class="label" for="adresseSearch">Localisation du site</label>
+    <div class="adresses-response-wrapper">
+      <actee-input
+        type="text"
+        [formControl]="adresseSearch"
+        (keydown.enter)="onEnterKey($event)"
+        (keydown)="onSearchKeydown($event)"
+        id="adresseSearch"
+        ariaLabel="Localisation du site"
+      >
+        <actee-icon name="search" startIcon />
+        @if (adresseSearch.value && adresseSearch.value.length > 0) {
+          <actee-icon class="clear-search" (click)="clearSearch()" name="close" endIcon />
+        }
+      </actee-input>
+      @if (adressesResponse() && adressesResponse().length > 0 && !adresseFound()) {
+        <actee-listbox #searchListbox class="adresses-response">
+          @for (adresse of adressesResponse(); track $index) {
+            <button type="button" acteeListboxItem (clicked)="setAddress(adresse)">
+              <div class="adress-option-wrapper">
+                <div class="adress-option-content">
+                  <actee-icon name="location"></actee-icon>
+                  <div class="option-label">
+                    {{ adresse.fulltext.split(',')[0] }}
+                    <div>{{ adresse.fulltext.split(',')[1] }}</div>
+                  </div>
+                </div>
+              </div>
+            </button>
+          }
+        </actee-listbox>
+      }
+    </div>
+  </div>
+  <div class="field">
+    @let parcelleList = parcelles();
+    @let items = parcelleItems();
+    <label class="label" for="parcelles">Parcelle(s) du site</label>
+    <div class="parcelles-wrapper" [class.empty]="items.length === 0">
+      @if (items.length === 0) {
+        <div class="empty-state">Aucune parcelle ajoutée</div>
+      } @else {
+        <div class="selected-parcelles" [ngPlural]="parcelleList.length">
+          <ng-template ngPluralCase="=1">1 parcelle sélectionnée</ng-template>
+          <ng-template ngPluralCase="other"
+            >{{ parcelleList.length }} parcelles selectionnées</ng-template
+          >
+        </div>
+        @for (item of items; track item.reference) {
+          @if (item.removed) {
+            <div class="parcelle removed" data-test="parcelle-removed">
+              <div class="ref">
+                <actee-icon name="close" />
+                <del>{{ item.reference }}</del>
+              </div>
+              <actee-button-link
+                variant="secondary"
+                (clicked)="restoreParcelle(item.reference)"
+              >
+                <actee-icon name="refresh" /> Rétablir
+              </actee-button-link>
+            </div>
+          } @else {
+            <div class="parcelle" data-test="parcelle" [class.added]="item.added">
+              <div class="ref">
+                <actee-icon [name]="item.added ? 'add' : 'checkmark'" />
+                {{ item.reference }}
+              </div>
+              <div class="parcelle-right">
+                @if (item.added) {
+                  <actee-badge color="var(--signal-success-alpha-20)"
+                    >Nouveau</actee-badge
+                  >
+                }
+                <actee-button-link
+                  (clicked)="deleteParcelleFromSelection(item.reference)"
+                >
+                  <actee-icon name="delete" /> Supprimer
+                </actee-button-link>
+              </div>
+            </div>
+          }
+        }
+      }
+    </div>
+  </div>
+</form>

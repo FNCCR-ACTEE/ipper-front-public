@@ -1,0 +1,72 @@
+@import 'mixins/index.less';
+
+/* Form Completion Progress component styles */
+
+.actee-form-completion-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+
+  &__bar {
+    position: relative;
+    height: var(--size-4);
+    width: var(--size-48);
+    background-color: var(--neutral-alpha-15);
+    border-radius: var(--border-radius-small);
+    overflow: hidden;
+  }
+
+  &__fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 0.3s ease;
+  }
+
+  &__text {
+    .text-sd-medium();
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    color: var(--text-tertiary);
+
+    &-completed,
+    &-separator,
+    &-total {
+      .text-sd-bold();
+    }
+
+    &-label {
+      .text-sd-medium();
+    }
+  }
+
+  &--mandatory {
+    .actee-form-completion-progress__fill {
+      background-color: var(--icon-error);
+    }
+
+    .actee-form-completion-progress__text {
+      color: var(--text-error);
+    }
+  }
+
+  &--complete {
+    .actee-form-completion-progress__fill {
+      background-color: var(--icon-success);
+    }
+
+    .actee-form-completion-progress__text {
+      color: var(--text-success);
+    }
+  }
+
+  &--optional {
+    .actee-form-completion-progress__fill {
+      background-color: var(--neutral-alpha-neutral-alpha-25);
+    }
+
+    .actee-form-completion-progress__text {
+      color: var(--text-tertiary);
+    }
+  }
+}

@@ -1,0 +1,32 @@
+:host {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.select-cell__trigger {
+  flex: 1;
+  min-width: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+
+  actee-icon {
+    font-size: var(--size-16);
+    flex-shrink: 0;
+  }
+}
+
+.select-cell__value {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.select-cell__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}

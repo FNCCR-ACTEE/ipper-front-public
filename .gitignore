@@ -1,0 +1,89 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+/lint
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.claude/*
+!.claude/skills/
+!.claude/settings.json
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.claude/settings.local.json
+
+# Terminals
+WARP.md
+
+# Claude (en attendant un accord entre dev de la team)
+claude.md
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+.eslintcache
+
+# Generated lint report (see scripts/ci-lint.js)
+/reports/lint-report.json
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env*
+!.env.example
+!.env.e2e.example
+
+.npmrc
+# Personal Access Token
+pat
+
+claude.md
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/.playwright-mcp/
+
+# Playwright BDD generated files
+.features-gen/
+
+# E2E auth config
+e2e/localStorage.config.json
+# E2E cleanup runtime file
+e2e/.pdl-cleanup.json
+e2e/**/.test-data.json
+
+# Sentry Config File
+.sentryclirc

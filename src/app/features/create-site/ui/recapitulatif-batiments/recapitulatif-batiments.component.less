@@ -1,0 +1,108 @@
+@import 'mixins/index.less';
+
+.recapitulatif-batiments-wrapper {
+  padding: var(--spacing-48) var(--spacing-24);
+
+  .recapitulatif {
+    width: calc(var(--size-208) * 4);
+    margin: 0 auto;
+
+    .card-site {
+      .text-md-regular();
+      padding: var(--spacing-16);
+      background: var(--surface-background-slight);
+      border-radius: var(--border-radius-standard);
+
+      .site-name {
+        .text-lg-regular();
+        color: var(--text-primary);
+        margin-bottom: var(--spacing-16);
+      }
+
+      .info-list {
+        li {
+          display: flex;
+          align-items: baseline;
+          gap: var(--spacing-24);
+          padding: var(--spacing-8) 0;
+
+          .info-key {
+            .text-md-medium();
+            flex: 0 0 var(--size-220);
+          }
+        }
+      }
+    }
+
+    actee-accordeon {
+      margin: var(--spacing-12) 0;
+      display: block;
+    }
+
+    .building-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      &--title {
+        .text-md-medium();
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-8);
+
+        .building-occurence {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          border: 1px solid var(--stroke-strongest);
+          width: var(--size-24);
+          height: var(--size-24);
+        }
+      }
+    }
+
+    .building-info-wrapper {
+      padding: var(--spacing-16);
+
+      .building-info-container {
+        border: 1px solid var(--stroke-standard);
+        background: var(--surface-background-slight);
+        border-radius: var(--border-radius-standard);
+        padding: var(--spacing-10) var(--spacing-20);
+
+        .section-title {
+          .text-sd-medium();
+          color: var(--text-secondary);
+          padding: var(--spacing-8) 0;
+        }
+
+        .building-info {
+          li {
+            display: flex;
+            align-items: center;
+            height: var(--size-36);
+            gap: var(--spacing-24);
+
+            .info-key {
+              .text-md-medium();
+              flex: 0 0 var(--size-220);
+            }
+
+            .info-value {
+              .text-md-regular();
+            }
+          }
+        }
+
+        hr {
+          margin: var(--spacing-10) 0;
+          border-top: 1px solid var(--stroke-standard);
+          border-bottom: none;
+          border-left: none;
+          border-right: none;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+@if (request(); as popoverRequest) {
+  <div
+    #popoverRef
+    class="popover-wrapper"
+    [class.popover-wrapper--positioned]="position() !== null"
+    [style.top]="position()?.top ?? '0px'"
+    [style.left]="position()?.left ?? '0px'"
+  >
+    <ng-container
+      *ngComponentOutlet="
+        popoverRequest.component;
+        inputs: componentInputs();
+        injector: popoverRequest.injector
+      "
+    >
+    </ng-container>
+  </div>
+}

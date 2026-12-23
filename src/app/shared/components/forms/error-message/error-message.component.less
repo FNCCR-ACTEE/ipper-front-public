@@ -1,0 +1,22 @@
+@import 'mixins/index.less';
+
+// ============================================================================
+// Variables surchargeables par le consommateur
+// ----------------------------------------------------------------------------
+// --actee-error-message-text-color
+// ============================================================================
+
+.error-message {
+  --_color: var(--actee-error-message-text-color, var(--text-error));
+
+  color: var(--_color);
+
+  &.error-message-small {
+    .text-sd-regular();
+    line-height: 1;
+  }
+
+  &.error-message-medium {
+    .text-md-regular();
+  }
+}

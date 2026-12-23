@@ -1,0 +1,211 @@
+@if (hasError()) {
+  <actee-infobox type="alert">
+    <actee-icon slot="actee-infobox-icon" aria-hidden="true" name="warning-round" />
+    <p acteeInfoboxContent>Impossible de charger cette demande de vérification.</p>
+  </actee-infobox>
+} @else if (isLoading() || !detail()) {
+  <div class="verification-detail__loader">
+    <actee-spinner size="large" />
+  </div>
+} @else {
+  @let demande = detail()!;
+  <div class="verification-detail">
+    <header class="verification-detail__header">
+      <div class="verification-detail__title">
+        <h1 class="verification-detail__name">{{ opNom() }}</h1>
+        <span class="verification-detail__siren">{{ demande.opId | siren }}</span>
+        @if (statut(); as statut) {
+          <actee-badge size="small" [color]="statut.badgeColor">
+            <actee-icon [name]="statut.iconName" aria-hidden="true" />
+            {{ statut.label }}
+          </actee-badge>
+        }
+      </div>
+      <span
+        [acteeTooltip]="NO_VERIFY_PERMISSION_MESSAGE"
+        [acteeTooltipDisabled]="canVerify()"
+      >
+        <button
+          acteeButton
+          type="button"
+          variant="primary"
+          [loading]="isVerifying()"
+          [disabled]="!canVerify() || !isAVerifier() || isVerifying()"
+          (click)="verifier()"
+        >
+          <actee-icon name="checkmark" aria-hidden="true" />
+          {{ isAVerifier() ? 'Marquer comme vérifié' : 'Demande vérifiée' }}
+        </button>
+      </span>
+    </header>
+
+    <div class="verification-detail__layout">
+      <div class="verification-detail__col verification-detail__col--left">
+        <ipper-details-card role="region" aria-labelledby="verification-info-title">
+          <div slot="title" class="verification-detail__card-header">
+            <actee-icon name="identity-general" aria-hidden="true" />
+            <h2 id="verification-info-title">Informations</h2>
+          </div>
+          <dl slot="content" class="verification-detail__info">
+            <div>
+              <dt>Déclarant</dt>
+              <dd>{{ declarant() }}</dd>
+            </div>
+            <div>
+              <dt>Adresse email</dt>
+              <dd>{{ demande.declaredByEmail | noValue }}</dd>
+            </div>
+            <div>
+              <dt>Date de confirmation</dt>
+              <dd>{{ demande.declaredAt | date: DATE_TIME_FORMAT }}</dd>
+            </div>
+            <div>
+              <dt>Source</dt>
+              <dd>{{ sourceLabel() }}</dd>
+            </div>
+            @if (isImportHorsPlateforme()) {
+              <div>
+                <dt>Expéditeur</dt>
+                <dd>{{ demande.expediteur | noValue }}</dd>
+              </div>
+              <div>
+                <dt>Fichier</dt>
+                <dd>{{ demande.fichierNom | noValue }}</dd>
+              </div>
+              <div>
+                <dt>Commentaire</dt>
+                <dd>{{ demande.commentaire | noValue }}</dd>
+              </div>
+            }
+            <div>
+              <dt>Vérifiée par</dt>
+              <dd>
+                @if (demande.verifiedAt) {
+                  {{ demande.verifiedByEmail }} le
+                  {{ demande.verifiedAt | date: DATE_TIME_FORMAT }}
+                } @else {
+                  -
+                }
+              </dd>
+            </div>
+          </dl>
+        </ipper-details-card>
+      </div>
+
+      <div class="verification-detail__col verification-detail__col--right">
+        <div class="verification-detail__counts">
+          <actee-badge [color]="nbAjoutes() > 0 ? 'success' : 'info'">
+            {{ nbAjoutesLabel() }}
+          </actee-badge>
+          <actee-badge [color]="nbRetires() > 0 ? 'warning' : 'info'">
+            {{ nbRetiresLabel() }}
+          </actee-badge>
+        </div>
+
+        <div class="verification-detail__perimetres">
+          <ipper-details-card role="region" aria-labelledby="perimetre-confirme-title">
+            <div slot="title" class="verification-detail__card-header">
+              <actee-icon name="actee-op" aria-hidden="true" />
+              <h2 id="perimetre-confirme-title">
+                Périmètre confirmé ({{ enfants().length }})
+              </h2>
+            </div>
+            <div slot="actions" class="verification-detail__card-actions">
+              <button
+                acteeButton
+                type="button"
+                variant="tertiary"
+                size="small"
+                iconOnly
+                acteeTooltip="Copier le périmètre"
+                aria-label="Copier le périmètre confirmé"
+                [disabled]="!hasEnfants()"
+                (click)="copyPerimetre(PERIMETRE_KINDS.CONFIRME)"
+              >
+                <actee-icon name="copy" aria-hidden="true" />
+              </button>
+              <button
+                acteeButton
+                type="button"
+                variant="tertiary"
+                size="small"
+                iconOnly
+                acteeTooltip="Exporter en CSV"
+                aria-label="Exporter le périmètre confirmé en CSV"
+                [disabled]="!hasEnfants()"
+                (click)="exportPerimetreCsv(PERIMETRE_KINDS.CONFIRME)"
+              >
+                <actee-icon name="export" aria-hidden="true" />
+              </button>
+            </div>
+            <ul slot="content" class="verification-detail__enfants">
+              @for (enfant of enfants(); track enfant.siren) {
+                <li [class]="'enfant enfant--' + enfant.diff">
+                  @if (enfant.diff === 'ajoute') {
+                    <actee-icon name="add" aria-hidden="true" />
+                    <span class="sr-only">Ajoutée :</span>
+                  }
+                  <span class="enfant__nom">{{ enfant.label }}</span>
+                  <span class="enfant__siren">{{ enfant.siren | siren }}</span>
+                </li>
+              } @empty {
+                <li class="verification-detail__empty">Aucune collectivité</li>
+              }
+            </ul>
+          </ipper-details-card>
+
+          <ipper-details-card role="region" aria-labelledby="perimetre-precedent-title">
+            <div slot="title" class="verification-detail__card-header">
+              <actee-icon name="history" aria-hidden="true" />
+              <h2 id="perimetre-precedent-title">
+                Périmètre précédent ({{ enfantsActuels().length }})
+              </h2>
+            </div>
+            <div slot="actions" class="verification-detail__card-actions">
+              <button
+                acteeButton
+                type="button"
+                variant="tertiary"
+                size="small"
+                iconOnly
+                acteeTooltip="Copier le périmètre"
+                aria-label="Copier le périmètre précédent"
+                [disabled]="!hasEnfantsActuels()"
+                (click)="copyPerimetre(PERIMETRE_KINDS.PRECEDENT)"
+              >
+                <actee-icon name="copy" aria-hidden="true" />
+              </button>
+              <button
+                acteeButton
+                type="button"
+                variant="tertiary"
+                size="small"
+                iconOnly
+                acteeTooltip="Exporter en CSV"
+                aria-label="Exporter le périmètre précédent en CSV"
+                [disabled]="!hasEnfantsActuels()"
+                (click)="exportPerimetreCsv(PERIMETRE_KINDS.PRECEDENT)"
+              >
+                <actee-icon name="export" aria-hidden="true" />
+              </button>
+            </div>
+            <ul slot="content" class="verification-detail__enfants">
+              @for (enfant of enfantsActuels(); track enfant.siren) {
+                <li [class]="'enfant enfant--' + enfant.diff">
+                  @if (enfant.diff === 'retire') {
+                    <actee-icon name="minus" aria-hidden="true" />
+                    <span class="sr-only">Retirée :</span>
+                  }
+                  <span class="enfant__nom">{{ enfant.label }}</span>
+                  <span class="enfant__siren">{{ enfant.siren | siren }}</span>
+                </li>
+              } @empty {
+                <li class="verification-detail__empty">Aucune collectivité</li>
+              }
+            </ul>
+          </ipper-details-card>
+        </div>
+      </div>
+    </div>
+  </div>
+}

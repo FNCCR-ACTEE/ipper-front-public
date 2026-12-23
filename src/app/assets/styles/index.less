@@ -1,0 +1,31 @@
+@import './tokens/index.less';
+@import './overrides/index.less';
+@import './utilities/index.less';
+@import (optional) './fonts-marianne.less';
+@import './directives/tooltip.directive.less';
+@import './directives/popover.directive.less';
+@import './directives/select-overlay.directive.less';
+@import './directives/context-menu.directive.less';
+@import '../../shared/components/forms/inline-input/inline-input.directive.less';
+
+body {
+  box-sizing: border-box;
+}
+
+/* Global utilities (optional) */
+.actee-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.actee-focus-visible {
+  outline: var(--focus-outline-width) solid var(--main-accent-alpha-40);
+  outline-offset: var(--focus-outline-offset);
+}

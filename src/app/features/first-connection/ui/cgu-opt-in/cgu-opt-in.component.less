@@ -1,0 +1,23 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+}
+
+.cgu-opt-in {
+  &__link {
+    color: var(--text-link);
+    text-decoration: underline;
+    text-underline-offset: var(--spacing-2);
+
+    &:hover {
+      color: var(--text-link-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--stroke-brand);
+      outline-offset: var(--spacing-2);
+      border-radius: var(--spacing-2);
+    }
+  }
+}

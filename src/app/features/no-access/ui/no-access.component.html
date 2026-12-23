@@ -1,0 +1,32 @@
+<div class="no-access-wrapper">
+  <div class="no-access-content">
+    <div class="no-access-heading">
+      <img src="images/logo.svg" alt="" />
+      <div class="identity">
+        Connecté en tant que
+        @if (connectedUserEmail()) {
+          <div class="identity-email">{{ connectedUserEmail() }}</div>
+        }
+        <button acteeLink (click)="disconnect()">Me déconnecter</button>
+      </div>
+    </div>
+    <div class="no-access-details">
+      @if (isPrivateOrganisme()) {
+        <h1>Aucune collectivité rattachée à votre compte</h1>
+        <p>
+          Vous n’avez accès aux données d’aucune collectivité pour le moment. Ajoutez un
+          ou plusieurs mandats pour accéder aux données de vos collectivités partenaires.
+        </p>
+        <button acteeButton (click)="openFirstConnexion()">
+          Rattacher une collectivité
+        </button>
+      } @else {
+        <h1>Aucun organisme public rattaché à votre compte</h1>
+        <p>
+          Vous n’avez accès aux données d’aucune collectivité pour le moment. Contactez
+          votre administrateur pour vérifier votre rattachement.
+        </p>
+      }
+    </div>
+  </div>
+</div>

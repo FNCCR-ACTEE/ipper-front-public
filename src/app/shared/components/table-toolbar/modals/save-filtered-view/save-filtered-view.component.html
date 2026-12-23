@@ -1,0 +1,37 @@
+<form (ngSubmit)="save()" [formGroup]="form">
+  <div class="modal-content">
+    <p class="description">Sauvegardez ce filtre pour un accès rapide à vos résultats:</p>
+
+    <div class="fields-row">
+      <actee-form-field class="name-field">
+        <actee-field-label label="Nom" [required]="true" />
+        <actee-input
+          formControlName="name"
+          placeholder="Nom de la vue"
+          ariaLabel="Nom de la vue"
+        />
+        @if (form.controls.name.hasError('nameNotUnique')) {
+          <!-- TODO Add this error message to error message matrix -->
+          <actee-error-message>
+            Création impossible : un filtre avec ce nom est déjà enregistré.
+          </actee-error-message>
+        }
+        @if (form.controls.name.hasError('required') && form.controls.name.touched) {
+          <actee-error-message>
+            {{ 'ER_002' | errorMessage }}
+          </actee-error-message>
+        }
+      </actee-form-field>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <actee-button (clicked)="cancel()" variant="secondary" size="medium">
+      Annuler
+    </actee-button>
+    <actee-button submit variant="primary" size="medium" [disabled]="form.invalid">
+      <actee-icon name="tag" />
+      Sauvegarder ce filtre
+    </actee-button>
+  </div>
+</form>

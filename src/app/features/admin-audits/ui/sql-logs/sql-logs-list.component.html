@@ -1,0 +1,37 @@
+<div class="sql-logs-container">
+  <!-- Loading state -->
+  @if (facade.sqlLogsLoading()) {
+    <div class="loading-state">
+      <actee-spinner />
+      <p>Chargement des logs SQL...</p>
+    </div>
+  }
+
+  <!-- Error state -->
+  @if (facade.sqlLogsError(); as error) {
+    <div class="error-state">
+      <actee-icon name="warning-triangle" />
+      <p>Erreur lors du chargement</p>
+      <actee-button variant="primary" (clicked)="facade.reloadSqlLogs()">
+        Réessayer
+      </actee-button>
+    </div>
+  }
+
+  <!-- Empty state -->
+  @if (facade.sqlLogsIsEmpty() && !facade.sqlLogsLoading() && !facade.sqlLogsError()) {
+    <div class="empty-state">
+      <actee-icon name="empty-table-circular-icon" />
+      <p>Aucun log SQL trouvé</p>
+    </div>
+  }
+
+  <!-- SQL logs list -->
+  @if (facade.hasSqlLogs() && !facade.sqlLogsError()) {
+    <div class="sql-logs-list">
+      @for (log of facade.sqlLogs(); track log.id) {
+        <ipper-sql-log-card [log]="log" />
+      }
+    </div>
+  }
+</div>

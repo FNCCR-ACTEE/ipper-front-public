@@ -1,0 +1,193 @@
+<div class="consentements-content">
+  <header class="consentements-header">
+    <h1>Partage et gestion de vos données de consommation électrique</h1>
+    <p class="consentements-intro">
+      L’outil IPPER vous permet de suivre, analyser et optimiser les consommations
+      d’énergie de votre patrimoine. Pour cela, nous devons accéder aux données de vos
+      compteurs électriques (PRM/PDL), via les services sécurisés d’Enedis.
+    </p>
+  </header>
+
+  <div class="consentements-cards">
+    <section
+      id="consentements-conditions-anchor"
+      class="consentements-card consentements-card-collected-data"
+      aria-labelledby="consentements-donnees-title"
+    >
+      <h2 id="consentements-donnees-title" class="consentements-card__title">
+        Quelles données sont collectées ?
+      </h2>
+      <div class="consentements-card__two-cols">
+        <div class="consentements-col">
+          <div class="consentements-col-content">
+            <h3>Données de consommation</h3>
+            <p class="consentements-col__text">
+              Les mesures de consommation et des puissances atteintes ou dépassements
+              éventuels, les relevés d’index et puissance max quotidiens, la courbe de
+              charge au pas restitué par Enedis.
+            </p>
+          </div>
+          <div class="consentements-figure">
+            <img
+              src="images/consentements_graph_data.svg"
+              alt="Schéma illustrant les données de consommation et courbes de charge"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="consentements-col">
+          <div class="consentements-col-content">
+            <h3>Données techniques et contractuelles</h3>
+            <p class="consentements-col__text">
+              Les données techniques et contractuelles disponibles du site,
+              caractéristiques du raccordement, du dispositif de comptage et des
+              informations contractuelles (option tarifaire, puissance souscrite…) Les
+              données sont collectées sur la période autorisée par les services Enedis (24
+              ou 36 mois maximum selon la donnée) et pour les 3/4/5 prochaines années.
+            </p>
+          </div>
+          <div class="consentements-figure">
+            <img
+              src="images/consentements_map_batiments.svg"
+              alt="Schéma illustrant les données techniques et la cartographie des bâtiments"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="consentements-card consentements-card-data-purpose"
+      aria-labelledby="consentements-usage-title"
+    >
+      <h2 id="consentements-usage-title" class="consentements-card__title">
+        A quoi servent ces données ?
+      </h2>
+      <ul class="consentements-checklist">
+        <li class="consentements-checklist__item">
+          <actee-icon class="consentements-checklist__icon" name="checkmark" />
+          <span>Suivre les consommations d’énergie dans le temps</span>
+        </li>
+        <li class="consentements-checklist__item">
+          <actee-icon class="consentements-checklist__icon" name="checkmark" />
+          <span>Repérer les dérives et équipements énergivores</span>
+        </li>
+        <li class="consentements-checklist__item">
+          <actee-icon class="consentements-checklist__icon" name="checkmark" />
+          <span>Comparer les usages entre sites similaires</span>
+        </li>
+        <li class="consentements-checklist__item">
+          <actee-icon class="consentements-checklist__icon" name="checkmark" />
+          <span>Evaluer les économies réalisées</span>
+        </li>
+        <li class="consentements-checklist__item">
+          <actee-icon class="consentements-checklist__icon" name="checkmark" />
+          <span>Planifier et prioriser les actions de rénovation</span>
+        </li>
+      </ul>
+    </section>
+
+    <section
+      class="consentements-card consentements-card-related-pdls"
+      aria-labelledby="consentements-pdl-title"
+    >
+      <h2 id="consentements-pdl-title" class="consentements-card__title">
+        Quels points de livraison sont concernés ?
+      </h2>
+      <div class="consentements-card__text-block">
+        <p class="consentements-card__lead">
+          <strong
+            >L’autorisation s’applique à l’ensemble de vos points de livraison (PDL ou
+            PCE) rattachés à votre contrat, qu’ils soient déjà actifs ou créés
+            ultérieurement.</strong
+          >
+        </p>
+        <p class="consentements-card__text">
+          Cela garantit une continuité du suivi énergétique sans qu’il soit nécessaire de
+          renouveler votre consentement à chaque ajout de site ou de compteur.
+        </p>
+      </div>
+      <actee-button
+        (clicked)="viewConcernedPdls()"
+        variant="secondary"
+        size="medium"
+        endIcon="chevron-right"
+        ariaLabel="Voir les points de livraison concernés"
+      >
+        Voir les points de livraisons concernés
+      </actee-button>
+
+      <img
+        src="images/consentements_pdl_map.svg"
+        alt="Carte des points de livraison et sites concernés"
+        loading="lazy"
+      />
+    </section>
+
+    <div class="consentements-stack">
+      <section
+        class="consentements-card consentements-card-data-access"
+        aria-labelledby="consentements-acces-title"
+      >
+        <h2 id="consentements-acces-title" class="consentements-card__title">
+          Qui peut accéder à ces données ?
+        </h2>
+        <div class="consentements-card__text-block">
+          <p class="consentements-card__lead">
+            Seuls les membres habilités de votre collectivité, ses partenaires techniques
+            et ACTEE, éditeur d’IPPER, peuvent consulter ces données.
+          </p>
+          <p class="consentements-card__text">
+            Elles sont utilisées exclusivement pour le suivi et l’amélioration de la
+            performance énergétique, dans un cadre sécurisé et conforme à la
+            réglementation. Vous pouvez à tout moment consulter
+            <span class="consentements-inline-link">
+              la liste des partenaires autorisés
+            </span>
+            ou retirer votre consentement.
+          </p>
+        </div>
+        <actee-button
+          (clicked)="viewPartners()"
+          variant="secondary"
+          size="medium"
+          endIcon="chevron-right"
+          ariaLabel="Lire les partenaires autorisés"
+        >
+          Lire les partenaires autorisés
+        </actee-button>
+      </section>
+
+      <section
+        class="consentements-card consentements-card-retract"
+        aria-labelledby="consentements-retrait-title"
+      >
+        <h2 id="consentements-retrait-title" class="consentements-card__title">
+          Retrait du consentement
+        </h2>
+        <p class="consentements-card__lead">
+          <strong>Vous pouvez retirer votre consentement à tout moment.</strong>
+        </p>
+        <p class="consentements-card__text">
+          L’autorisation est valable 3 ans, renouvelable. <br /><br />
+          Pour la retirer :
+        </p>
+        <ul class="consentements-checklist consentements-checklist--compact">
+          <li class="consentements-checklist__item">
+            <actee-icon class="consentements-checklist__icon" name="checkmark" />
+            <span>Depuis votre espace membre</span>
+          </li>
+          <li class="consentements-checklist__item">
+            <actee-icon class="consentements-checklist__icon" name="checkmark" />
+            <span
+              >Par mail à
+              <strong class="consentements-card__strong">contact@ipper.fr</strong></span
+            >
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>

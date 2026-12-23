@@ -1,0 +1,40 @@
+@import 'mixins/index.less';
+@import './file-input-attachment.tokens.less';
+
+@unavailable-selector: ~':is([slot=actee-file-input-attachment-unavailable], actee-file-input-attachment-unavailable, [acteeFileInputAttachmentUnavailable])';
+@picto-selector: ~':is([slot=actee-file-input-attachment-picto], actee-file-input-attachment-picto, [acteeFileInputAttachmentPicto])';
+
+.actee-file-input-attachment {
+  .text-md-medium();
+  display: flex;
+  gap: var(--spacing-10);
+  align-items: center;
+  width: var(--actee-file-input-attachment-width);
+  color: var(--neutral-20);
+  height: 32px;
+
+  &__default-icon:has(~ @{picto-selector}).icon {
+    display: none;
+  }
+
+  .actee-file-input-attachment__cta {
+    margin-left: auto;
+  }
+
+  progress {
+    width: 72px;
+    margin-left: auto;
+  }
+
+  &--unavailable {
+    color: var(--neutral-40);
+  }
+
+  &--error {
+    color: var(--signal-error-40);
+  }
+
+  @{unavailable-selector}:empty {
+    display: none;
+  }
+}

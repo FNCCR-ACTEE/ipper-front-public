@@ -1,0 +1,245 @@
+@import 'mixins/index.less';
+
+@panel-width: min(621px, 40.43vw);
+@card-width: min(529px, 34.44vw);
+@card-overlap: min(91px, 5.92vw);
+@large-screen: ~'(min-width: 1800px) and (min-height: 800px)';
+
+.step-colors(@color) {
+  --step-color: ~'var(--other-@{color})';
+  --step-background: ~'var(--other-@{color}-alpha-20)';
+  --panel-background: ~'var(--other-@{color}-alpha-60)';
+}
+
+.illustration-position(@width, @left, @top) {
+  width: @width;
+  left: @left;
+  top: @top;
+}
+
+:host {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  background: var(--surface-background-empty);
+
+  &.sites {
+    .step-colors(yellow-green);
+  }
+
+  &.consommations {
+    .step-colors(coral);
+  }
+
+  &.flotte {
+    .step-colors(lilac);
+  }
+
+  &.aide {
+    .step-colors(sage-green);
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-64) calc(@card-overlap + var(--spacing-8));
+  background: var(--surface-background-subtle-main);
+
+  @media @large-screen {
+    padding: var(--spacing-64) var(--spacing-24);
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-40);
+  width: 100%;
+  max-width: 508px;
+
+  @media @large-screen {
+    max-width: 530px;
+  }
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+
+  .overline {
+    .text-md-regular();
+    text-box: trim-both cap alphabetic;
+    line-height: 1.4;
+    color: var(--text-tertiary);
+  }
+
+  h1 {
+    .display-lg-regular();
+    text-box: trim-both cap alphabetic;
+    line-height: 1.2;
+    color: var(--text-primary);
+    outline: none;
+
+    @media (min-width: 1400px) {
+      white-space: nowrap;
+    }
+  }
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  padding-left: var(--spacing-16);
+  border-left: 2px solid var(--stroke-standard);
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-16);
+  border-radius: var(--border-radius-standard);
+  color: var(--text-primary);
+
+  &.active {
+    background: var(--step-background);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(-1 * (var(--spacing-16) + var(--spacing-3)));
+      width: var(--size-4);
+      border-radius: var(--border-radius-small);
+      background: var(--step-color);
+    }
+  }
+
+  .step-title {
+    .text-lg-medium();
+    text-box: trim-both cap alphabetic;
+    line-height: 1.4;
+  }
+
+  .step-description {
+    .text-md-regular();
+    min-height: var(--size-30);
+    text-box: trim-both cap alphabetic;
+    line-height: 1.4;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pagination {
+  display: flex;
+  gap: var(--spacing-16);
+
+  .dot {
+    width: var(--size-10);
+    height: var(--size-10);
+    border-radius: 50%;
+    background: var(--neutral-80);
+
+    &.active {
+      background: var(--brand-primary);
+    }
+  }
+}
+
+.access {
+  min-height: var(--size-36);
+}
+
+.panel {
+  position: relative;
+  flex: 0 0 @panel-width;
+  background: var(--panel-background);
+}
+
+.card {
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * @card-overlap);
+  width: @card-width;
+  aspect-ratio: 529 / 492;
+  transform: translateY(-50%);
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--surface-background-empty);
+  box-shadow: 0 8px 22px -2px var(--neutral-alpha-15);
+
+  @media @large-screen {
+    left: -277px;
+    width: 705px;
+    aspect-ratio: 705 / 673;
+  }
+}
+
+.illustration {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  visibility: hidden;
+
+  &.visible {
+    visibility: visible;
+  }
+
+  &--sites {
+    .illustration-position(106%, -5.5%, 13.6%);
+  }
+
+  &--consommations {
+    .illustration-position(109.3%, -9.3%, 11%);
+  }
+
+  &--flotte {
+    .illustration-position(113.4%, -6.8%, 9.3%);
+  }
+
+  &--aide {
+    .illustration-position(113.4%, -6.6%, 9.3%);
+  }
+
+  @media @large-screen {
+    &--sites {
+      .illustration-position(107.1%, -5.4%, 14%);
+    }
+
+    &--consommations {
+      .illustration-position(116.9%, -11.8%, 9.1%);
+    }
+
+    &--flotte {
+      .illustration-position(118.4%, -9.2%, 8.9%);
+    }
+
+    &--aide {
+      .illustration-position(109.8%, -5.1%, 11.7%);
+    }
+  }
+}
+
+.close-button {
+  position: absolute;
+  top: var(--spacing-24);
+  right: var(--spacing-24);
+}

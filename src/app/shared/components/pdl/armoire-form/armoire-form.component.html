@@ -1,0 +1,132 @@
+<div class="armoire-form">
+  <div class="armoire-form__fields">
+    <actee-form-field>
+      <actee-field-label
+        label="Nom usuel de l’armoire (facultatif)"
+        [inputId]="nomInputId"
+      >
+        <actee-icon
+          slot="actee-field-tooltip"
+          name="info-outline"
+          acteeTooltip="Un nom qui vous aide à reconnaître l’armoire, par exemple sa rue ou le bâtiment voisin."
+        />
+      </actee-field-label>
+      <actee-input
+        [formField]="form().nom"
+        [inputId]="nomInputId"
+        placeholder="Ex : Armoire de la plage"
+        data-test="armoire-nom"
+      />
+      @let nom = form().nom();
+      @if ((nom.dirty() || nom.touched()) && nom.errors().length) {
+        <actee-error-message>{{ nom.errors()[0].message }}</actee-error-message>
+      }
+    </actee-form-field>
+
+    <actee-form-field>
+      <actee-field-label
+        label="Adresse de l’armoire (facultatif)"
+        [inputId]="adresseInputId"
+      >
+        <actee-icon
+          slot="actee-field-tooltip"
+          name="info-outline"
+          acteeTooltip="L’adresse la plus proche de l’armoire, choisie parmi les suggestions. Elle place l’armoire sur la carte."
+        />
+      </actee-field-label>
+      <div class="armoire-form__search">
+        <actee-input
+          [value]="displayedSearchText()"
+          [inputId]="adresseInputId"
+          [ariaDescribedBy]="adresseHelperId"
+          placeholder="Rechercher une adresse"
+          data-test="armoire-adresse-search"
+          (inputChange)="onSearchInput($event)"
+          (keydown)="onSearchKeydown($event)"
+        >
+          <actee-icon startIcon name="search" aria-hidden="true" />
+          @if (hasSearchText()) {
+            <button
+              endIcon
+              acteeButton
+              type="button"
+              variant="tertiary"
+              size="small"
+              iconOnly
+              aria-label="Effacer l’adresse"
+              data-test="armoire-adresse-clear"
+              (click)="clearAdresse()"
+            >
+              <actee-icon name="close" aria-hidden="true" />
+            </button>
+          }
+        </actee-input>
+
+        @if (suggestionsVisible()) {
+          <actee-listbox
+            #suggestionList
+            class="armoire-form__suggestions"
+            data-test="armoire-adresse-suggestions"
+            (mousedown)="$event.preventDefault()"
+          >
+            @for (suggestion of adresseSuggestions(); track suggestion.cleInteropBan) {
+              <button
+                type="button"
+                acteeListboxItem
+                data-test="armoire-adresse-suggestion"
+                (clicked)="selectAdresse(suggestion)"
+              >
+                <span class="armoire-form__suggestion">
+                  <actee-icon name="location-map" aria-hidden="true" />
+                  <span class="armoire-form__suggestion-label">
+                    {{ formatRue(suggestion) }}
+                    <span class="armoire-form__suggestion-commune">
+                      {{ formatCommune(suggestion) }}
+                    </span>
+                  </span>
+                </span>
+              </button>
+            }
+          </actee-listbox>
+        }
+      </div>
+      <p [id]="adresseHelperId" class="armoire-form__helper">
+        @if (adresse()) {
+          Point placé sur l’adresse. Pas tout à fait au bon endroit ? Essayez le numéro
+          voisin.
+        } @else {
+          Facultatif. Sans adresse, l’armoire pourra être localisée plus tard depuis la
+          fiche du compteur.
+        }
+      </p>
+    </actee-form-field>
+  </div>
+
+  <div
+    class="armoire-form__map"
+    [class.armoire-form__map--empty]="!adresse()"
+    aria-hidden="true"
+  >
+    <ipper-map showMap [view]="mapView()" />
+    @if (adresse()) {
+      <div class="armoire-form__point" data-test="armoire-map-point">
+        <span class="armoire-form__point-label">{{ adresseLabel() }}</span>
+        <img
+          class="armoire-form__point-icon"
+          ngSrc="images/pdl/armoire-pin.svg"
+          width="48"
+          height="48"
+          alt=""
+        />
+      </div>
+    } @else {
+      <div class="armoire-form__empty" data-test="armoire-map-empty">
+        <img ngSrc="images/pdl/armoire-apercu-vide.svg" width="60" height="60" alt="" />
+        <p class="armoire-form__empty-title">Aperçu de l’emplacement</p>
+        <p class="armoire-form__empty-text">
+          Le point se place automatiquement dès que vous choisissez une adresse.
+        </p>
+      </div>
+    }
+  </div>
+</div>

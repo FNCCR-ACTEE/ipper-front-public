@@ -1,0 +1,71 @@
+<div class="pdl-card" [class.pdl-card--expanded]="!collapsible() || expanded()">
+  @if (collapsible()) {
+    <button
+      type="button"
+      class="pdl-card-header"
+      [attr.aria-expanded]="expanded()"
+      [attr.aria-controls]="detailsId()"
+      [attr.aria-label]="toggleLabel()"
+      (click)="onHeaderClick()"
+    >
+      <ng-container [ngTemplateOutlet]="cardHeader" />
+    </button>
+  } @else {
+    <div class="pdl-card-header pdl-card-header--static">
+      <ng-container [ngTemplateOutlet]="cardHeader" />
+    </div>
+  }
+
+  <ng-template #cardHeader>
+    <div class="pdl-card-identity">
+      <div class="energy-icon-wrapper">
+        <actee-icon-energy [name]="energyIconName()" />
+        @if (pdl().estCommunicant) {
+          <actee-icon name="remote" class="communicant-badge" />
+        }
+      </div>
+      <div class="pdl-info">
+        @if (pdl().customIdentifier) {
+          <span class="pdl-name">{{ pdl().customIdentifier }}</span>
+        }
+        <span class="pdl-identifier">{{ pdl().pdlIdentifier }}</span>
+      </div>
+      @if (pdl().distribution.items.length > 1) {
+        <actee-badge [acteeTooltip]="multiSiteTooltip()">
+          <actee-icon aria-hidden="true" name="connect-path" />
+          {{ multiSiteLabel() }}
+        </actee-badge>
+      }
+    </div>
+    <div class="pdl-card-actions">
+      <button
+        acteeButton
+        class="pdl-card-fiche"
+        variant="secondary"
+        size="small"
+        [disabled]="!canRead()"
+        [acteeTooltip]="NO_PERMISSION_MESSAGE"
+        [acteeTooltipDisabled]="canRead()"
+        (click)="goToPdl(pdl().id, $event)"
+      >
+        <actee-icon name="lookup" aria-hidden="true" />
+        Voir la fiche PDL
+      </button>
+      @if (collapsible()) {
+        <span class="pdl-card-chevron" aria-hidden="true">
+          <actee-icon [name]="expanded() ? 'chevron-up' : 'chevron-down'" />
+        </span>
+      }
+    </div>
+  </ng-template>
+
+  @if (!collapsible() || expanded()) {
+    <div class="pdl-card-content" [id]="detailsId()">
+      <ipper-pdl-card-details
+        [pdl]="pdl()"
+        [selectedSiteId]="selectedSiteId()"
+        [typeEnergieInfo]="typeEnergieInfo()"
+      />
+    </div>
+  }
+</div>

@@ -1,0 +1,97 @@
+@import 'mixins/index.less';
+
+.header-creation-site {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: var(--spacing-16);
+
+  .creation-site-title {
+    display: flex;
+    align-items: center;
+    padding-left: var(--spacing-24);
+
+    h1 {
+      .display-sm-bold();
+      color: var(--text-primary);
+      padding-right: var(--spacing-16);
+      border-right: 1px solid var(--stroke-medium);
+    }
+
+    .creation-site-stepper {
+      padding-left: var(--spacing-16);
+    }
+
+    .creation-site-subtitle {
+      .text-md-medium();
+      padding-left: var(--spacing-16);
+      color: var(--text-tertiary);
+
+      span {
+        color: var(--text-primary);
+      }
+    }
+  }
+}
+
+.creation-site-close {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+
+  .tuto-cta {
+    border-radius: var(--spacing-20);
+    --actee-button-bg: var(--other-yellow-green-alpha-60);
+    --actee-button-bg-hover: var(--other-yellow-green);
+    --actee-button-bg-active: var(--other-yellow-green);
+    color: var(--text-primary);
+  }
+}
+
+.creation-site-wrapper {
+  display: flex;
+
+  .creation-site-content {
+    flex: 0 0 26.75rem;
+    border-right: 1px solid var(--stroke-standard);
+    transition: width ease-in-out 0.3s;
+
+    &.info-building {
+      flex: 0 0 66rem;
+    }
+
+    .creation-site-form {
+      height: calc(100vh - var(--size-128));
+      overflow: hidden;
+      overflow-y: auto;
+
+      &.full {
+        height: calc(100vh - (var(--size-16) + var(--size-44)));
+      }
+    }
+  }
+
+  .creation-site-footer {
+    padding: var(--spacing-16);
+    border-top: 1px solid var(--stroke-standard);
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+
+    .batiment-form-actions {
+      display: flex;
+      gap: var(--spacing-16);
+      flex-direction: row;
+    }
+  }
+
+  .creation-site-map {
+    flex: 0 0 calc(100vw - 26.75rem);
+
+    &.small {
+      flex: 0 0 calc(100vw - 66rem);
+    }
+  }
+}

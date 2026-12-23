@@ -1,0 +1,5 @@
+<ng-template #buttonsTemplate>
+  <ng-content select="actee-switch-button" />
+</ng-template>
+
+<ng-container [ngTemplateOutlet]="activeTemplate() || buttonsTemplate" />

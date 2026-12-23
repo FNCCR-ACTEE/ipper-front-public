@@ -1,0 +1,35 @@
+<div class="empty-state-stage">
+  <div class="empty-state-halo empty-state-halo--top-left" aria-hidden="true"></div>
+  <div
+    class="empty-state-halo empty-state-halo--bottom-right-large"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="empty-state-halo empty-state-halo--bottom-right-small"
+    aria-hidden="true"
+  ></div>
+
+  <section class="empty-state-panel">
+    <div class="empty-state-image">
+      <img [ngSrc]="image()" alt="" fill />
+    </div>
+
+    <div class="empty-state-text">
+      <div class="empty-state-title">
+        <ng-content select="[ipperEmptyStateTitle]" />
+      </div>
+
+      @if (canWrite()) {
+        <div class="empty-state-description">
+          <ng-content select="[ipperEmptyStateDescription]" />
+        </div>
+      }
+    </div>
+
+    @if (canWrite()) {
+      <div class="empty-state-cta">
+        <ng-content select="[ipperEmptyStateCta]" />
+      </div>
+    }
+  </section>
+</div>

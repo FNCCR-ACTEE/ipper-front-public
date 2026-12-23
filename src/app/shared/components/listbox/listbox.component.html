@@ -1,0 +1,42 @@
+<!-- optional slots -->
+<ng-template #header>
+  <ng-content select="[acteeListboxHeader], [slot=acteeListboxHeader]" />
+</ng-template>
+<ng-template #before>
+  <ng-content select="[acteeListboxBefore], [slot=acteeListboxBefore]" />
+</ng-template>
+<ng-template #after>
+  <ng-content select="[acteeListboxAfter], [slot=acteeListboxAfter]" />
+</ng-template>
+<ng-template #items>
+  <ng-content />
+</ng-template>
+
+<!-- content -->
+<ng-container [ngTemplateOutlet]="header" />
+@if (searchable()) {
+  <actee-input
+    [placeholder]="searchPlaceholder()"
+    [value]="search()"
+    (inputChange)="search.set($event)"
+  >
+    <ng-container startIcon>
+      <ng-content select="[acteeListboxSearchIcon], [slot=acteeListboxSearchIcon]" />
+    </ng-container>
+  </actee-input>
+  <hr class="actee-listbox-separator" />
+}
+<ng-container [ngTemplateOutlet]="before" />
+<hr class="actee-listbox-separator actee-listbox-before-separator" />
+@if (readonly()) {
+  <!-- Safari removes semantics of ul with list-style: none -->
+  <ul class="actee-listbox__items" role="list" [id]="listboxItemsId">
+    <ng-container [ngTemplateOutlet]="items" />
+  </ul>
+} @else {
+  <div class="actee-listbox__items" [id]="listboxItemsId">
+    <ng-container [ngTemplateOutlet]="items" />
+  </div>
+}
+<hr class="actee-listbox-separator actee-listbox-after-separator" />
+<ng-container [ngTemplateOutlet]="after" />

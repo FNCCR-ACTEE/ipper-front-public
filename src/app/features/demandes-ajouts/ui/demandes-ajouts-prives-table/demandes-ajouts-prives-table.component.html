@@ -1,0 +1,83 @@
+<actee-data-table
+  (sortValueChange)="onUpdateSorting($event)"
+  [sortable]="sortTogglesActive()"
+  [sortValue]="sortValue()"
+  [displaySortable]="true"
+  [data]="dataTable()"
+  [headersConfig]="displayedColumns"
+  [attr.aria-busy]="isLoading()"
+  [emptyTableMessage]="
+    isLoading()
+      ? 'Chargement des demandes…'
+      : 'Aucune demande ne correspond à cette recherche.'
+  "
+  aria-label="Demandes de rattachement d'organismes privés"
+>
+  <ng-template #row let-row="row">
+    @let demande = row.data;
+    <td>{{ demande.requestedAt | date: 'dd/MM/yyyy' : 'UTC' }}</td>
+    <td class="full-name">{{ demande.fullName }}</td>
+    <td class="statut-cell">
+      @let statut = statutOption(demande.statut);
+      <actee-badge size="small" [color]="statut.badgeColor">
+        <actee-icon [name]="statut.iconName" aria-hidden="true" />
+        {{ statut.label }}
+      </actee-badge>
+    </td>
+    <td class="role-cell">
+      <span
+        class="cell-truncate"
+        ipperCheckOverflow
+        #roleOverflow="ipperCheckOverflow"
+        [acteeTooltip]="demande.roleLabel"
+        [acteeTooltipDisabled]="!roleOverflow.isOverflowing()"
+        >{{ demande.roleLabel }}</span
+      >
+    </td>
+    <td class="collectivite-cell">
+      <span
+        class="cell-truncate"
+        ipperCheckOverflow
+        #collectiviteOverflow="ipperCheckOverflow"
+        [acteeTooltip]="demande.collectivite"
+        [acteeTooltipDisabled]="!collectiviteOverflow.isOverflowing()"
+        >{{ demande.collectivite }}</span
+      >
+    </td>
+    <td class="email-cell">
+      <span
+        class="cell-truncate"
+        ipperCheckOverflow
+        #emailOverflow="ipperCheckOverflow"
+        [acteeTooltip]="demande.email"
+        [acteeTooltipDisabled]="!emailOverflow.isOverflowing()"
+        >{{ demande.email }}</span
+      >
+    </td>
+    <td class="action-cell">
+      @if (demande.statut === statutEnAttente) {
+        <button
+          acteeLink
+          type="button"
+          [attr.aria-label]="'Vérifier la demande de ' + demande.fullName"
+          (click)="onVerify(demande.userId)"
+        >
+          <actee-icon name="lookup" leftIcon aria-hidden="true" />
+          Vérifier
+        </button>
+      } @else {
+        <span acteeTooltip="Disponible prochainement">
+          <button
+            acteeLink
+            type="button"
+            disabled
+            [attr.aria-label]="'Détails de la demande de ' + demande.fullName"
+          >
+            <actee-icon name="info" leftIcon aria-hidden="true" />
+            Détails
+          </button>
+        </span>
+      }
+    </td>
+  </ng-template>
+</actee-data-table>

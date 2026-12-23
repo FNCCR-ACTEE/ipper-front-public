@@ -1,0 +1,54 @@
+<div class="select-type-rattachement">
+  <h1 class="title">À quoi ce compteur est-il rattaché ?</h1>
+
+  <div class="cards">
+    <button
+      type="button"
+      class="rattachement-card"
+      data-test="rattachement-sites-batiments"
+      [class.rattachement-card--active]="isSitesBatimentsSelected()"
+      [attr.aria-pressed]="isSitesBatimentsSelected()"
+      (click)="selectSitesBatiments()"
+    >
+      <span class="visual visual--sites">
+        <img
+          ngSrc="images/create-pdl/rattachement-sites.svg"
+          width="112"
+          height="92"
+          alt=""
+        />
+      </span>
+      <span class="card-text">
+        <span class="card-title">Des sites et bâtiments</span>
+        <span class="card-description">
+          Mairie, école, gymnase… Vous choisirez les sites, puis la répartition en %.
+        </span>
+      </span>
+    </button>
+
+    <button
+      type="button"
+      class="rattachement-card"
+      data-test="rattachement-eclairage-public"
+      [class.rattachement-card--active]="isEclairagePublicSelected()"
+      [attr.aria-pressed]="isEclairagePublicSelected()"
+      (click)="selectEclairagePublic()"
+    >
+      <span class="visual visual--eclairage">
+        <img
+          ngSrc="images/create-pdl/rattachement-eclairage-public.svg"
+          width="112"
+          height="92"
+          alt=""
+        />
+      </span>
+      <span class="card-text">
+        <span class="card-title">De l’éclairage public</span>
+        <span class="card-description">
+          Armoire de commande, candélabres, illuminations. Pas de site ni de répartition à
+          indiquer.
+        </span>
+      </span>
+    </button>
+  </div>
+</div>

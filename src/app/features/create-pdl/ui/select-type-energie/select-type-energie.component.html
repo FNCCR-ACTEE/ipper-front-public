@@ -1,0 +1,158 @@
+<div class="select-type-energie">
+  <h1 class="title">Sélectionnez un type d’énergie</h1>
+
+  @if (!showSubTypes()) {
+    <div class="families">
+      <section class="family-card" role="region" aria-label="Réseau de distribution">
+        <div class="family-header">
+          <img
+            class="family-visual"
+            ngSrc="images/create-pdl/energy-family-network.png"
+            width="85"
+            height="85"
+            alt=""
+          />
+          <div class="family-text">
+            <h2 class="family-title">Réseau de distribution</h2>
+            <p class="family-description">
+              Compteur relié au réseau. Remontée automatique des relevés possible (Enedis,
+              bientôt GRDF)
+            </p>
+          </div>
+        </div>
+
+        <div class="family-energies">
+          @for (typeEnergie of categoriesReseauDistribution(); track typeEnergie.code) {
+            <actee-button-card
+              [active]="typeEnergieSelected() === typeEnergie.code"
+              (clicked)="onSelectTypeEnergie(typeEnergie.code)"
+              [ariaLabel]="`Sélectionnez ${typeEnergie.label}`"
+            >
+              <actee-icon-energy [name]="typeEnergie.iconName" /><span
+                class="energy-label"
+                ipperCheckOverflow
+                #overflow="ipperCheckOverflow"
+                [acteeTooltip]="typeEnergie.label"
+                [acteeTooltipDisabled]="!overflow.isOverflowing()"
+                >{{ typeEnergie.label }}</span
+              >
+            </actee-button-card>
+          }
+        </div>
+      </section>
+
+      <section class="family-card" role="region" aria-label="Énergie livrée">
+        <div class="family-header">
+          <img
+            class="family-visual"
+            ngSrc="images/create-pdl/energy-family-delivered.png"
+            width="85"
+            height="85"
+            alt=""
+          />
+          <div class="family-text">
+            <h2 class="family-title">Énergie livrée</h2>
+            <p class="family-description">
+              Vous êtes livré et stockez l’énergie sur place. Vous saisissez ensuite vos
+              livraisons manuellement.
+            </p>
+          </div>
+        </div>
+
+        <div class="family-energies">
+          <actee-button-card
+            (clicked)="onSelectCategory('bois')"
+            ariaLabel="Sélectionnez Bois (plaquettes, bûches, granulés)"
+          >
+            <actee-icon-energy name="wood-generic" /><span
+              class="energy-label"
+              ipperCheckOverflow
+              #overflowBois="ipperCheckOverflow"
+              acteeTooltip="Bois (plaquettes, bûches, granulés)"
+              [acteeTooltipDisabled]="!overflowBois.isOverflowing()"
+              >Bois (plaquettes, bûches, granulés)</span
+            >
+          </actee-button-card>
+          <actee-button-card
+            (clicked)="onSelectCategory('gaz')"
+            ariaLabel="Sélectionnez Gaz (propane, butane, GNL)"
+          >
+            <actee-icon-energy name="gaz-generic" /><span
+              class="energy-label"
+              ipperCheckOverflow
+              #overflowGaz="ipperCheckOverflow"
+              acteeTooltip="Gaz (propane, butane, GNL)"
+              [acteeTooltipDisabled]="!overflowGaz.isOverflowing()"
+              >Gaz (propane, butane, GNL)</span
+            >
+          </actee-button-card>
+          <actee-button-card
+            (clicked)="onSelectCategory('fioul_charbon')"
+            ariaLabel="Sélectionnez Fioul, charbon et autres"
+          >
+            <actee-icon-energy name="fuel-others" /><span
+              class="energy-label"
+              ipperCheckOverflow
+              #overflowFioul="ipperCheckOverflow"
+              acteeTooltip="Fioul, charbon et autres"
+              [acteeTooltipDisabled]="!overflowFioul.isOverflowing()"
+              >Fioul, charbon et autres</span
+            >
+          </actee-button-card>
+        </div>
+      </section>
+
+      <section class="family-card" role="region" aria-label="Compteur d’eau">
+        <div class="family-header">
+          <img
+            class="family-visual"
+            ngSrc="images/create-pdl/energy-family-water.png"
+            width="85"
+            height="85"
+            alt=""
+          />
+          <div class="family-text">
+            <h2 class="family-title">Compteur d’eau</h2>
+            <p class="family-description">
+              Compteur d’eau général d’un site. Consommation en m³, saisie à l’année.
+            </p>
+          </div>
+        </div>
+
+        <div class="family-energies">
+          <actee-button-card
+            [active]="typeEnergieSelected() === 'eau'"
+            (clicked)="onSelectTypeEnergie('eau')"
+            ariaLabel="Sélectionnez Eau"
+          >
+            <actee-icon-energy name="water" /><span class="energy-label">Eau</span>
+          </actee-button-card>
+        </div>
+      </section>
+    </div>
+  } @else {
+    <div class="energy-types-container">
+      <actee-button-link ariaLabel="Retour aux catégories" (clicked)="backToCategories()"
+        >← Retour</actee-button-link
+      >
+      <div class="cards-grid">
+        @for (typeEnergie of displayedTypeEnergies(); track typeEnergie.code) {
+          <actee-button-card
+            [active]="typeEnergieSelected() === typeEnergie.code"
+            (clicked)="onSelectTypeEnergie(typeEnergie.code)"
+            [ariaLabel]="`Sélectionnez ${typeEnergie.label}`"
+          >
+            <actee-icon-energy [name]="typeEnergie.iconName" /><span
+              class="energy-label"
+              ipperCheckOverflow
+              #overflowSub="ipperCheckOverflow"
+              [acteeTooltip]="typeEnergie.label"
+              [acteeTooltipDisabled]="!overflowSub.isOverflowing()"
+              >{{ typeEnergie.label }}</span
+            >
+          </actee-button-card>
+        }
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,80 @@
+<div class="rnb-tutorial-wrapper modal-content">
+  <div class="rnb-tutorial-header">
+    <actee-badge color="var(--color-surface-tuto)" rounded>
+      <actee-icon name="tutorial"></actee-icon> Tutoriel: comprendre les RNB
+    </actee-badge>
+    <actee-modal-stepper [(currentStep)]="step" [totalSteps]="3"></actee-modal-stepper>
+  </div>
+  <div class="rnb-tutorial-content">
+    <div class="content-text">
+      @if (step() === 1) {
+        <h2>Comprendre les RNB pour regrouper vos bâtiments</h2>
+        <p>
+          Un RNB (Référentiel National des Bâtiments) correspond à une partie de bâtiment
+          identifiable : un volume construit avec une sortie vers l’extérieur, séparé des
+          autres par un mur ou une cloison sans passage direct.
+        </p>
+        <p>
+          Un bâtiment peut donc contenir plusieurs RNB. IPPER les utilise pour référencer
+          précisément les zones bâties d’une parcelle et mieux structurer les données de
+          consommation et de gestion.
+        </p>
+      }
+      @if (step() === 2) {
+        <h2>IPPER propose des regroupements de RNB</h2>
+        <p>
+          IPPER vous suggère des regroupements de RNB qui semblent former un même
+          bâtiment.
+        </p>
+        <p>
+          Quand les données sont incomplètes, le regroupement se base uniquement sur des
+          RNB contigus. Ces propositions peuvent donc être imprécises.
+        </p>
+      }
+      @if (step() === 3) {
+        <h2>Vérifiez et corrigez</h2>
+        <p>Vous pouvez ajuster ces regroupements :</p>
+        <ul>
+          <li>ajouter un RNB qui manque,</li>
+          <li>retirer un RNB qui ne fait pas partie du bâtiment.</li>
+          <li>créer un nouveau bâtiment et y intégrer des RNB.</li>
+        </ul>
+      }
+    </div>
+    <div class="content-image">
+      <img
+        [src]="`/images/tutorial-rnb-${step()}.svg`"
+        alt="représentation d'un groupement de bâtiments en se basant sur leurs définition du RNB."
+      />
+    </div>
+  </div>
+</div>
+<div class="modal-footer">
+  <actee-button
+    (clicked)="goToPreviousSlide()"
+    [class.ipper-hidden]="step() === 1"
+    variant="tertiary"
+    size="medium"
+    >Précédent</actee-button
+  >
+  <div class="footer-right">
+    @if (step() === 3) {
+      <actee-checkbox [formControl]="hideForever">
+        <actee-field-label
+          align="center"
+          label="Ne plus afficher le tutoriel la prochaine fois"
+        ></actee-field-label>
+      </actee-checkbox>
+      <actee-button (clicked)="close()" variant="primary" size="medium"
+        >J'ai compris</actee-button
+      >
+    } @else {
+      <actee-button (clicked)="close()" variant="secondary" size="medium"
+        >Passer le tutoriel</actee-button
+      >
+      <actee-button (clicked)="goToNextSlide()" variant="primary" size="medium"
+        >Suivant</actee-button
+      >
+    }
+  </div>
+</div>

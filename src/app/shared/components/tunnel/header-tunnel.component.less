@@ -1,0 +1,28 @@
+.header-tunnel-wrapper {
+  width: 100%;
+
+  &--bordered {
+    border-bottom: 1px solid var(--stroke-standard);
+  }
+
+  .header-tunnel-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 56px;
+    padding-right: var(--spacing-16);
+  }
+
+  .stepper {
+    width: 100%;
+    height: 3px;
+    background-color: var(--stroke-medium);
+
+    .step {
+      background-color: var(--brand-primary);
+      height: 3px;
+      transition: all ease-out 0.3s;
+    }
+  }
+}

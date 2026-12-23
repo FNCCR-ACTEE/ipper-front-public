@@ -1,0 +1,134 @@
+@import 'mixins/index.less';
+@import 'breakpoints.less';
+
+.tunnel-stepper__list {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tunnel-stepper__entry {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+}
+
+.tunnel-stepper__separator {
+  width: var(--size-8);
+  height: var(--size-8);
+  color: var(--icon-tertiary);
+  flex-shrink: 0;
+}
+
+.tunnel-stepper__step {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  padding: var(--spacing-4) var(--spacing-12) var(--spacing-4) var(--spacing-4);
+  border: none;
+  border-radius: var(--size-16);
+  background: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+}
+
+.tunnel-stepper__number {
+  .text-sd-regular();
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-22);
+  height: var(--size-22);
+  border-radius: 50%;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.tunnel-stepper__label {
+  .text-sd-regular();
+  line-height: 1.4;
+}
+
+.tunnel-stepper__step--current {
+  background-color: var(--surface-background-mid-main);
+
+  .tunnel-stepper__number {
+    .text-sd-bold();
+    background-color: var(--surface-button-primary);
+    color: var(--text-contrast);
+  }
+
+  .tunnel-stepper__label {
+    .text-sd-medium();
+    color: var(--text-primary);
+  }
+}
+
+.tunnel-stepper__step--done {
+  cursor: pointer;
+
+  .tunnel-stepper__number {
+    .text-sd-bold();
+    background-color: var(--surface-button-primary);
+    border: 1px solid var(--stroke-brand);
+    color: var(--text-contrast);
+  }
+
+  .tunnel-stepper__label {
+    color: var(--text-secondary);
+  }
+
+  &:hover {
+    background-color: var(--surface-hover-standard);
+
+    .tunnel-stepper__label {
+      color: var(--text-primary);
+    }
+  }
+}
+
+.tunnel-stepper__step--todo {
+  cursor: default;
+
+  .tunnel-stepper__number {
+    background-color: var(--surface-background-empty);
+    border: 1px solid var(--stroke-medium);
+    color: var(--text-tertiary);
+  }
+
+  .tunnel-stepper__label {
+    color: var(--text-tertiary);
+  }
+
+  &:hover {
+    background-color: var(--surface-hover-standard);
+
+    .tunnel-stepper__number {
+      border-color: var(--stroke-brand);
+      color: var(--text-link);
+    }
+
+    .tunnel-stepper__label {
+      color: var(--text-primary);
+    }
+  }
+}
+
+@media @screen-lg-down {
+  .tunnel-stepper__step--done,
+  .tunnel-stepper__step--todo {
+    padding: var(--spacing-4);
+
+    .tunnel-stepper__label {
+      display: none;
+    }
+  }
+}

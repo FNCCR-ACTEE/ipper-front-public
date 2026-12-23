@@ -1,0 +1,39 @@
+@import 'mixins/index.less';
+
+// Hauteur fixe (header + contenu) : la barre de filtres, ouverte sous le header,
+// réduit la zone du tableau / de la carte au lieu de faire défiler la page.
+:host {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--content-height) + var(--size-56));
+}
+
+.page-wrapper {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.header-content-inner {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  height: 56px;
+  h2 {
+    .text-xl-bold();
+    color: var(--text-primary);
+    padding: 0 var(--spacing-24);
+  }
+  .vertical-separator {
+    background: var(--stroke-medium, #d1cdc7);
+    height: 20px;
+    width: 1px;
+  }
+  .inner-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

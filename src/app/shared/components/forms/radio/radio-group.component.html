@@ -1,0 +1,5 @@
+@if (showEmptyTemplate()) {
+  <ng-container [ngTemplateOutlet]="emptyTemplate()!" />
+} @else {
+  <ng-content />
+}

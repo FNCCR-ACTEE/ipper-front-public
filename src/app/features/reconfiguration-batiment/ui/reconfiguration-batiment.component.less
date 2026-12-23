@@ -1,0 +1,104 @@
+@import 'mixins/index.less';
+
+.header-reconfiguration {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: var(--spacing-16);
+
+  .reconfiguration-title {
+    display: flex;
+    align-items: center;
+    padding-left: var(--spacing-24);
+
+    h1 {
+      .display-sm-bold();
+      color: var(--text-primary);
+      padding-right: var(--spacing-16);
+      border-right: 1px solid var(--stroke-medium);
+    }
+
+    .reconfiguration-stepper {
+      padding-left: var(--spacing-16);
+    }
+
+    .reconfiguration-subtitle {
+      .text-md-medium();
+      padding-left: var(--spacing-16);
+      color: var(--text-tertiary);
+
+      span {
+        color: var(--text-primary);
+      }
+    }
+  }
+}
+
+.reconfiguration-close {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+
+  .tuto-cta {
+    border-radius: var(--spacing-20);
+    --actee-button-bg: var(--other-yellow-green-alpha-60);
+    --actee-button-bg-hover: var(--other-yellow-green);
+    --actee-button-bg-active: var(--other-yellow-green);
+    color: var(--text-primary);
+  }
+}
+
+.reconfiguration-wrapper {
+  display: flex;
+
+  .reconfiguration-content {
+    flex: 0 0 calc(var(--size-384) + var(--size-44));
+    border-right: 1px solid var(--stroke-standard);
+
+    &.info-building {
+      flex: 0 0 calc(var(--size-320) * 3 + var(--size-96));
+    }
+  }
+
+  .reconfiguration-form {
+    height: calc(100vh - var(--size-128));
+    overflow: hidden;
+    overflow-y: auto;
+
+    actee-infobox {
+      margin: var(--spacing-24) var(--spacing-24) 0;
+
+      &.stepper-infobox {
+        display: flex;
+        margin: 0 0 var(--spacing-16);
+      }
+    }
+
+    &.full {
+      height: calc(100vh - (var(--size-16) + var(--size-44)));
+    }
+  }
+
+  .reconfiguration-footer {
+    padding: var(--spacing-16);
+    border-top: 1px solid var(--stroke-standard);
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+
+    .batiment-form-actions {
+      display: flex;
+      gap: var(--spacing-16);
+    }
+  }
+
+  .reconfiguration-map {
+    flex: 0 0 calc(100vw - (var(--size-384) + var(--size-44)));
+
+    &.small {
+      flex: 0 0 calc(100vw - (var(--size-320) * 3 + var(--size-96)));
+    }
+  }
+}

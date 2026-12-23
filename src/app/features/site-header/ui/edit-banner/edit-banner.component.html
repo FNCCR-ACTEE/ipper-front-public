@@ -1,0 +1,13 @@
+<actee-infobox class="edit-banner">
+  <actee-icon acteeInfoboxIcon name="edit" aria-hidden="true" />
+  <div acteeInfoboxContent class="edit-banner-content">
+    <p>
+      Vous êtes en mode Édition. Les modifications sont enregistrées directement dans le
+      tableau.
+    </p>
+    <ipper-save-state-indicator
+      [saveState]="saveState()"
+      [minutesSinceLastSave]="minutesSinceLastSave()"
+    />
+  </div>
+</actee-infobox>

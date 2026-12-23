@@ -1,0 +1,131 @@
+<div
+  class="tableau-curtain"
+  [class.closed]="!isLoading()"
+  role="progressbar"
+  aria-label="Chargement des membres"
+>
+  <div class="tableau-loader">
+    <img src="/images/loader.svg" alt="Chargement en cours" />
+  </div>
+</div>
+<actee-data-table
+  (sortValueChange)="onUpdateSorting($event)"
+  [sortable]="sortTogglesActive()"
+  [sortValue]="sortValue()"
+  [displaySortable]="true"
+  [data]="usersDataTable()"
+  [headersConfig]="displayedColumns"
+  emptyTableMessage="Aucun membre"
+  role="table"
+  aria-label="Tableau des membres"
+>
+  <ng-template #row let-row="row">
+    @let userData = row.data;
+    <td class="last-login">
+      {{ userData.lastLoginAt | date: 'dd/MM/yyyy' }}
+    </td>
+    <td class="full-name">
+      <button
+        acteeLink
+        type="button"
+        [attr.aria-label]="'Voir le profil de ' + userData.fullName"
+        (click)="onEdit(userData.id)"
+      >
+        {{ userData.fullName }}
+      </button>
+    </td>
+    <td class="ops-cell">
+      @if (userData.primaryOpLabel) {
+        <div class="cell-flex">
+          <span
+            class="cell-truncate"
+            ipperCheckOverflow
+            #opOverflow="ipperCheckOverflow"
+            [acteeTooltip]="userData.opsOverflowTooltip"
+            [acteeTooltipDisabled]="!opOverflow.isOverflowing()"
+            >{{ userData.primaryOpLabel }}</span
+          >
+          @if (userData.opsOverflowCount > 0) {
+            <actee-badge
+              [color]="overflowBadgeColor"
+              [acteeTooltip]="userData.opsOverflowTooltip"
+            >
+              +{{ userData.opsOverflowCount }}
+            </actee-badge>
+          }
+        </div>
+      } @else if (
+        !userData.primaryOpLabel && userData.primaryRoleLabel !== 'En attente validation'
+      ) {
+        <actee-badge color="var(--signal-error-85)">
+          <actee-icon name="warning-triangle" aria-hidden="true" /> Aucun OP rattaché
+        </actee-badge>
+      }
+    </td>
+    <td class="email-cell">
+      <span
+        class="cell-truncate"
+        ipperCheckOverflow
+        #emailOverflow="ipperCheckOverflow"
+        [acteeTooltip]="userData.email"
+        [acteeTooltipDisabled]="!emailOverflow.isOverflowing()"
+        >{{ userData.email | lowercase }}</span
+      >
+    </td>
+    <td class="roles-cell">
+      @if (userData.primaryRoleLabel) {
+        <div class="cell-flex">
+          <actee-badge [color]="userData.primaryRoleColor">
+            {{ userData.primaryRoleLabel }}
+          </actee-badge>
+          @if (userData.rolesOverflowCount > 0) {
+            <actee-badge
+              [color]="overflowBadgeColor"
+              [acteeTooltip]="userData.rolesOverflowTooltip"
+            >
+              +{{ userData.rolesOverflowCount }}
+            </actee-badge>
+          }
+        </div>
+      } @else {
+        -
+      }
+    </td>
+    <td class="siren-cell">
+      <span
+        [acteeTooltip]="userData.proconnectOrganisationName ?? ''"
+        [acteeTooltipDisabled]="!userData.proconnectOrganisationName"
+        >{{ userData.proconnectSiren | siren }}</span
+      >
+    </td>
+    <td class="organisation-status-cell">
+      @if (userData.organisationStatusLabel) {
+        <actee-badge [color]="userData.organisationStatusColor">
+          {{ userData.organisationStatusLabel }}
+        </actee-badge>
+      } @else {
+        -
+      }
+    </td>
+    <td class="cgu-cell">
+      @if (userData.cguAcceptedAt) {
+        {{ userData.cguAcceptedAt | date: 'dd/MM/yyyy' }}
+      } @else {
+        -
+      }
+    </td>
+    <td class="text-right">{{ userData.nombreConnexions }}</td>
+    <td class="action-cell">
+      <button
+        acteeButton
+        type="button"
+        variant="tertiary"
+        color="colored"
+        [attr.aria-label]="'Modifier profil de ' + userData.fullName"
+        (click)="onEdit(userData.id)"
+      >
+        <actee-icon name="edit" aria-hidden="true" /> Modifier profil
+      </button>
+    </td>
+  </ng-template>
+</actee-data-table>

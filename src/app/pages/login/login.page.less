@@ -1,0 +1,38 @@
+@import 'mixins/index.less';
+
+@login-width: calc(var(--size-240) * 2);
+
+.login-container {
+  background-color: var(--surface-background-empty);
+  display: flex;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+
+  .error {
+    text-align: center;
+    margin-bottom: 12px;
+    color: red;
+  }
+
+  .login-form {
+    width: @login-width;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .login-logo {
+      width: var(--size-96);
+    }
+
+    .login-info {
+      /*.desktop-display-lg-regular();*/
+      font-family: var(--desktop-display-lg-regular-font-family);
+      font-size: var(--desktop-display-lg-regular-font-size);
+      font-weight: var(--desktop-display-lg-regular-font-weight);
+      margin: var(--spacing-48) 0;
+      color: var(--text-primary);
+      text-align: center;
+    }
+  }
+}

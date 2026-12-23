@@ -1,0 +1,11 @@
+<actee-button-link
+  variant="primary"
+  ariaLabel="Nous contacter (nouvel onglet)"
+  ipperTrackEvent="contact_clicked"
+  (clicked)="openContactForm()"
+>
+  <actee-icon [name]="'email'" aria-hidden="true" />
+  @if (!minimized()) {
+    <span class="contact-link__label">Nous contacter</span>
+  }
+</actee-button-link>

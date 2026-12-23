@@ -1,0 +1,71 @@
+@if (hasError()) {
+  <actee-infobox type="alert">
+    <actee-icon slot="actee-infobox-icon" aria-hidden="true" name="warning-round" />
+    <p acteeInfoboxContent>Impossible de charger la fiche de ce membre.</p>
+  </actee-infobox>
+} @else if (isLoading()) {
+  <div class="demande-detail__loader">
+    <actee-spinner size="large" />
+  </div>
+} @else {
+  <div class="demande-detail">
+    <header class="demande-detail__header">
+      <h1 class="demande-detail__name">{{ fullName() }}</h1>
+      <actee-badge>
+        <actee-icon name="locked" aria-hidden="true" />
+        Organisme privé
+      </actee-badge>
+    </header>
+
+    <div class="demande-detail__layout">
+      <div class="demande-detail__col demande-detail__col--left">
+        @if (generalInfo(); as user) {
+          <ipper-user-general-info [user]="user" />
+        }
+        @if (organisationInfo(); as organisation) {
+          <ipper-organisation-info [organisation]="organisation" />
+        }
+      </div>
+
+      <div class="demande-detail__col demande-detail__col--right">
+        <ipper-details-card role="region" aria-labelledby="demandes-en-attente-title">
+          <div slot="title" class="demande-detail__card-header">
+            <actee-icon name="notification" aria-hidden="true" />
+            <h2 id="demandes-en-attente-title">
+              Demandes en attente ({{ pendingCount() }})
+            </h2>
+          </div>
+          <div slot="content" class="demande-detail__demandes">
+            @for (demande of pendingDemandes(); track demande.id) {
+              <ipper-demande-rattachement-card
+                [demande]="demande"
+                [roleOptions]="roleOptions()"
+                (roleChange)="onRoleChange(demande.id, $event)"
+                (validate)="onValidate(demande)"
+                (refuse)="onRefuse(demande)"
+              />
+            } @empty {
+              <p class="demande-detail__empty">Aucune demande en cours</p>
+            }
+          </div>
+        </ipper-details-card>
+
+        <ipper-demandes-historique label="demandes acceptées" [count]="acceptedCount()">
+          @for (demande of acceptedDemandes(); track demande.id) {
+            <ipper-demande-traitee-card [demande]="demande" />
+          } @empty {
+            <p class="demande-detail__empty">Aucune demande acceptée</p>
+          }
+        </ipper-demandes-historique>
+
+        <ipper-demandes-historique label="demandes refusées" [count]="refusedCount()">
+          @for (demande of refusedDemandes(); track demande.id) {
+            <ipper-demande-traitee-card [demande]="demande" />
+          } @empty {
+            <p class="demande-detail__empty">Aucune demande refusée</p>
+          }
+        </ipper-demandes-historique>
+      </div>
+    </div>
+  </div>
+}

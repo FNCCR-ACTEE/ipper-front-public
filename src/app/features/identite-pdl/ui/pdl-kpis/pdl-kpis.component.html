@@ -1,0 +1,184 @@
+@let kpiData = kpis();
+
+@if (kpiData.isLoading) {
+  <actee-spinner />
+} @else if (showKpisEmptyState() && isWaterMeter()) {
+  <div class="pdl-kpis-empty" role="region" aria-labelledby="pdl-kpis-empty-title-eau">
+    <div class="pdl-kpis-empty-surface pdl-kpis-empty-surface--water">
+      <div class="pdl-kpis-empty-water-content">
+        <div class="pdl-kpis-empty-water-text">
+          <h2 class="pdl-kpis-empty-title" id="pdl-kpis-empty-title-eau">
+            Aucune consommation enregistrée
+          </h2>
+          <p class="pdl-kpis-empty-description">
+            Renseignez vos consommations pour suivre votre consommation annuelle.
+          </p>
+        </div>
+        @if (canAddConsommation()) {
+          <actee-button variant="secondary" size="medium" (clicked)="onAddConsommation()">
+            <actee-icon name="add" aria-hidden="true" />
+            Ajouter une consommation
+          </actee-button>
+        }
+      </div>
+      <img src="images/empty-state/empty-state-conso-eau.svg" alt="" />
+    </div>
+  </div>
+} @else if (showKpisEmptyState()) {
+  @switch (pdlHistoryType()) {
+    @case (HISTORY_TYPE.TELERELEVE) {
+      <div
+        class="pdl-kpis-empty"
+        role="region"
+        [attr.aria-label]="'Données ' + kpisCurrentYear() + ' indisponibles'"
+      >
+        <div class="pdl-kpis-empty-surface pdl-kpis-empty-surface--communicant">
+          <div class="pdl-kpis-empty-content">
+            <img src="images/empty-state/empty-state-conso-icon.svg" alt="" />
+            <div class="actee-d-flex actee-f-column actee-g-12">
+              <h2 class="pdl-kpis-empty-title">
+                Données {{ kpisCurrentYear() }} indisponibles
+              </h2>
+              <p class="pdl-kpis-empty-description">
+                @if (canGiveConsent()) {
+                  Accordez l'accès Enedis pour récupérer votre consommation.
+                }
+                Vous pouvez saisir vos consommations manuellement.
+              </p>
+            </div>
+            <div class="pdl-kpis-empty-actions">
+              @if (canGiveConsent()) {
+                <actee-button
+                  variant="secondary"
+                  size="medium"
+                  (clicked)="onGiveConsent()"
+                >
+                  <actee-icon name="edit" aria-hidden="true" />
+                  Donner mon consentement
+                </actee-button>
+              }
+              <actee-button
+                variant="primary"
+                size="medium"
+                (clicked)="onAddConsommation()"
+              >
+                <actee-icon name="add" aria-hidden="true" />
+                Ajouter une consommation
+              </actee-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+    @case (HISTORY_TYPE.LIVRAISON) {
+      <div
+        class="pdl-kpis-empty"
+        role="region"
+        aria-labelledby="pdl-kpis-empty-title-livraison"
+      >
+        <div class="pdl-kpis-empty-surface pdl-kpis-empty-surface--manual">
+          <div class="pdl-kpis-empty-content">
+            <img src="images/empty-state/empty-state-conso-icon.svg" alt="" />
+            <div class="pdl-kpis-empty-text">
+              <h2 class="pdl-kpis-empty-title" id="pdl-kpis-empty-title-livraison">
+                Aucune livraison enregistrée
+              </h2>
+              <p class="pdl-kpis-empty-description">
+                Renseignez vos livraisons pour<br />
+                suivre votre consommation annuelle.
+              </p>
+            </div>
+            <actee-button variant="secondary" size="medium" (clicked)="onAddLivraison()">
+              <actee-icon name="add" aria-hidden="true" />
+              Ajouter une livraison
+            </actee-button>
+          </div>
+        </div>
+      </div>
+    }
+    @default {
+      <div
+        class="pdl-kpis-empty"
+        role="region"
+        aria-labelledby="pdl-kpis-empty-title-consommation"
+      >
+        <div class="pdl-kpis-empty-surface pdl-kpis-empty-surface--manual">
+          <div class="pdl-kpis-empty-content">
+            <img src="images/empty-state/empty-state-conso-icon.svg" alt="" />
+            <div class="pdl-kpis-empty-text">
+              <h2 class="pdl-kpis-empty-title" id="pdl-kpis-empty-title-consommation">
+                Aucune consommation enregistrée
+              </h2>
+              <p class="pdl-kpis-empty-description">
+                Renseignez vos consommations pour<br />
+                suivre votre consommation annuelle.
+              </p>
+            </div>
+            <actee-button
+              variant="secondary"
+              size="medium"
+              (clicked)="onAddConsommation()"
+            >
+              <actee-icon name="add" aria-hidden="true" />
+              Ajouter une consommation
+            </actee-button>
+          </div>
+        </div>
+      </div>
+    }
+  }
+} @else if (kpiData.cards.length > 0) {
+  <div role="region" aria-label="Indicateurs du point de livraison">
+    @if (kpiData.equivalenceUnavailable) {
+      <p class="pdl-kpis-equivalence-status" role="status">
+        L’équivalence en kWh n’a pas pu être calculée.
+      </p>
+    }
+    <div class="actee-d-flex actee-g-16">
+      @for (card of kpiData.cards; track card.id) {
+        <article
+          class="pdl-kpi-card"
+          [class.pdl-kpi-card--water]="isWaterMeter()"
+          [attr.aria-labelledby]="'pdl-kpi-' + card.id"
+        >
+          <div class="actee-d-flex actee-ai-center actee-g-16">
+            <h2 class="pdl-kpi-card-title" [id]="'pdl-kpi-' + card.id">
+              {{ card.title }}
+            </h2>
+          </div>
+
+          <div class="pdl-kpi-card-value-row">
+            <span class="pdl-kpi-card-value">{{
+              card.displayValue ?? (card.value | number: '1.0-0')
+            }}</span>
+            @if (card.unit) {
+              <span class="pdl-kpi-card-unit">{{ card.unit }}</span>
+            }
+          </div>
+
+          @if (card.footer) {
+            <p
+              class="pdl-kpi-card-footer"
+              [class.pdl-kpi-card-footer--equivalence]="!!card.equivalence"
+            >
+              <span>{{ card.footer }}</span>
+              @if (card.equivalence; as equivalence) {
+                <span class="pdl-kpi-card-equivalence">
+                  (= {{ equivalence.value | number: '1.0-0' }} {{ equivalence.unit }})
+                </span>
+                <button
+                  type="button"
+                  class="pdl-kpi-card-info"
+                  aria-label="Coefficient appliqué"
+                  [acteeTooltip]="equivalence.tooltip"
+                >
+                  <actee-icon name="info" aria-hidden="true" />
+                </button>
+              }
+            </p>
+          }
+        </article>
+      }
+    </div>
+  </div>
+}

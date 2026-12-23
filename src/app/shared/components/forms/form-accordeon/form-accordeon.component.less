@@ -1,0 +1,41 @@
+@import 'mixins/index.less';
+
+/* Form Accordeon component styles */
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+.actee-form-accordeon {
+  background-color: var(--surface-background-empty);
+  border: 1px solid var(--stroke-standard);
+  border-radius: var(--border-radius-standard);
+  overflow: hidden;
+
+  &__mandatory-icon {
+    color: var(--icon-error);
+    flex-shrink: 0;
+    font-size: var(--size-12);
+  }
+
+  &__title {
+    .display-xs-bold();
+    color: var(--text-primary);
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    white-space: pre-wrap;
+  }
+
+  &__progress-section {
+    flex-shrink: 0;
+  }
+
+  &__content {
+    padding: var(--spacing-20);
+    background: var(--surface-background-empty);
+  }
+}

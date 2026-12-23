@@ -1,0 +1,19 @@
+@import 'mixins/index.less';
+
+.header-content-inner {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  height: 56px;
+  h2 {
+    .text-xl-medium();
+    color: var(--text-primary);
+    padding: 0 var(--spacing-24);
+  }
+  .vertical-separator {
+    background: var(--stroke-medium, #d1cdc7);
+    height: 20px;
+    width: 1px;
+  }
+}

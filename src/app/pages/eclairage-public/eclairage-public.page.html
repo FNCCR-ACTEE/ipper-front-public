@@ -1,0 +1,65 @@
+<ipper-page-header>
+  <div class="header-content-inner">
+    <h2 data-testid="page-heading-accueil">Éclairage public</h2>
+    <a
+      class="eclairage-public-help-link"
+      acteeButton
+      variant="tertiary"
+      [href]="helpUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <actee-icon name="help" aria-hidden="true" />
+      En savoir plus sur l'éclairage public
+      <span class="sr-only">(nouvel onglet)</span>
+    </a>
+  </div>
+</ipper-page-header>
+@if (isLoading() && hasNoConsommations()) {
+  <div class="eclairage-public-loading" role="status">
+    <img ngSrc="images/loader.svg" width="85" height="85" alt="Chargement en cours" />
+  </div>
+} @else if (showEmptyState()) {
+  <div class="eclairage-public-empty">
+    @if (metersCount() > 0) {
+      <ipper-eclairage-public-rattachement />
+    }
+    <ipper-empty-state
+      image="images/empty-state-lights-animated.svg"
+      theme="pdl"
+      [canWrite]="canWrite()"
+    >
+      <h2 ipperEmptyStateTitle>
+        Vous n'avez aucune donnée de consommation d'éclairage public.
+      </h2>
+      <p ipperEmptyStateDescription>
+        Renseignez les informations de consommation et le nombre de points lumineux pour
+        cette année.
+      </p>
+      <button
+        type="button"
+        ipperEmptyStateCta
+        acteeButton
+        variant="primary"
+        (click)="openAddConsommation()"
+      >
+        <actee-icon name="add" aria-hidden="true" /> Renseigner des données
+      </button>
+    </ipper-empty-state>
+  </div>
+} @else {
+  <div class="eclairage-public-content">
+    <section>
+      <ipper-eclairage-public-graph />
+      <ipper-eclairage-public-actions />
+    </section>
+    @if (metersCount() > 0) {
+      <section>
+        <ipper-eclairage-public-rattachement />
+      </section>
+    }
+    <section>
+      <ipper-eclairage-public-historique />
+    </section>
+  </div>
+}

@@ -1,0 +1,71 @@
+@import 'mixins/index.less';
+
+.batiments-form {
+  display: flex;
+  flex-direction: column;
+
+  section,
+  ipper-required-fields-legend {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16);
+    padding: var(--spacing-24) 0;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--stroke-medium);
+    }
+
+    .batiment-form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-4);
+
+      > actee-form-field {
+        padding: var(--spacing-10);
+      }
+    }
+
+    .section-title {
+      .text-sd-medium();
+      gap: var(--spacing-8);
+      display: flex;
+      align-items: center;
+      color: var(--text-secondary);
+      padding: 0 var(--spacing-10);
+
+      actee-icon {
+        font-size: var(--size-16);
+      }
+    }
+
+    .group-fields {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-14);
+      align-items: flex-start;
+
+      actee-form-field {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    .fields-inline {
+      display: flex;
+      gap: var(--spacing-16);
+
+      actee-form-field {
+        flex: 0 0 calc(50% - var(--spacing-8));
+        padding: var(--spacing-10);
+      }
+    }
+  }
+}

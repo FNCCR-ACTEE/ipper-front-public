@@ -1,0 +1,27 @@
+@import 'mixins/index.less';
+
+:host {
+  display: contents;
+}
+
+.sites-delete-ribbon {
+  position: absolute;
+  bottom: var(--spacing-16);
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12) var(--spacing-16);
+  border: 1px solid var(--stroke-transparent-10);
+  border-radius: var(--border-radius-medium);
+  background-color: var(--surface-background-empty);
+  box-shadow: var(--shadow-dropover);
+}
+
+.sites-delete-ribbon__count {
+  .text-md-regular();
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}

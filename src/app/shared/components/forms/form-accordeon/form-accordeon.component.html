@@ -1,0 +1,27 @@
+<actee-accordeon
+  [style.--accordeon-border-color]="color()"
+  [style.--accordeon-header-background]="backgroundColor()"
+  [(opened)]="opened"
+>
+  <actee-accordeon-header>
+    <div class="header-content">
+      @if (isMandatory()) {
+        <actee-icon name="mandatory" class="actee-form-accordeon__mandatory-icon" />
+      }
+      <h3 class="actee-form-accordeon__title">{{ title() }}</h3>
+      <div class="actee-form-accordeon__progress-section">
+        <ng-content select="[slot=progress]" />
+      </div>
+    </div>
+  </actee-accordeon-header>
+  <actee-accordeon-content>
+    <div class="actee-form-accordeon__content">
+      <!-- Usage of ng-container with ngTemplateOutlet, using ng-template in usage of the component, 
+      because it is a bad Angular practice to put a ng-content inside a conditional statement -->
+      <ng-container
+        [ngTemplateOutlet]="accordeonContent()"
+        [ngTemplateOutletContext]="context()"
+      />
+    </div>
+  </actee-accordeon-content>
+</actee-accordeon>

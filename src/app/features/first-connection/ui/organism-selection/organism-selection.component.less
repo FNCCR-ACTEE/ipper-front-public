@@ -1,0 +1,175 @@
+@import 'mixins/index.less';
+
+.pending-content {
+  width: calc(var(--size-20) + var(--size-320) * 2);
+
+  .title {
+    h1 {
+      .display-sm-bold();
+    }
+
+    p {
+      .text-md-regular();
+      color: var(--text-tertiary);
+    }
+  }
+
+  .organism-selection {
+    background: var(--surface-background-empty);
+    border: 1px solid var(--stroke-medium);
+    border-radius: var(--border-radius-standard);
+    padding: var(--spacing-16);
+
+    label {
+      .text-sd-medium();
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+      margin: var(--spacing-12) 0;
+    }
+
+    .selection-action {
+      margin-top: var(--spacing-12);
+      display: flex;
+      justify-content: end;
+    }
+    .verification-result {
+      .result-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-16);
+        margin-bottom: var(--spacing-16);
+      }
+
+      .result-summary {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-16);
+
+        .summary-verified,
+        .summary-unknown {
+          .text-md-regular();
+          display: inline-flex;
+          align-items: center;
+          gap: var(--spacing-6);
+        }
+
+        strong {
+          font-weight: 700;
+        }
+
+        .dot {
+          width: var(--size-8);
+          height: var(--size-8);
+          border-radius: 50%;
+        }
+
+        .summary-verified {
+          color: var(--text-success);
+          .dot {
+            background: var(--icon-success);
+          }
+        }
+
+        .summary-unknown {
+          color: var(--text-error);
+          .dot {
+            background: var(--icon-error);
+          }
+        }
+      }
+
+      .result-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+
+        th {
+          .text-md-medium();
+          color: var(--text-primary);
+          text-align: left;
+          padding: var(--spacing-12);
+          box-shadow: var(--shadow-hover);
+          clip-path: inset(0 0 calc(var(--spacing-12) * -1) 0);
+
+          &:first-child {
+            padding: var(--spacing-12) var(--spacing-8);
+          }
+        }
+
+        td {
+          .text-md-medium();
+          color: var(--text-primary);
+          padding: var(--spacing-8) var(--spacing-12);
+          border-bottom: 1px solid var(--stroke-medium);
+
+          &:first-child {
+            padding: var(--spacing-8) var(--spacing-16);
+          }
+        }
+
+        .col-status {
+          width: var(--size-64);
+        }
+
+        .col-actions {
+          width: var(--size-48);
+          text-align: right;
+        }
+
+        .col-siren {
+          width: var(--size-160);
+        }
+
+        tbody td.col-siren {
+          color: var(--text-tertiary);
+        }
+
+        .row-error {
+          td {
+            background: var(--signal-error-98);
+            color: var(--text-error);
+          }
+
+          td.col-siren {
+            color: var(--text-primary);
+          }
+        }
+
+        .siren-invalid {
+          display: inline-block;
+          min-width: var(--size-112);
+          padding: var(--spacing-8) var(--spacing-12);
+          background: var(--surface-background-empty);
+          border: 1px solid var(--stroke-error);
+          border-radius: var(--border-radius-standard);
+        }
+
+        .status {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: var(--size-24);
+          height: var(--size-24);
+          border-radius: var(--border-radius-standard);
+
+          &--success {
+            background: var(--signal-success-90);
+            color: var(--icon-success);
+          }
+
+          &--error {
+            background: var(--signal-error-90);
+            color: var(--icon-error);
+          }
+        }
+
+        .col-actions button {
+          color: var(--text-secondary);
+        }
+      }
+    }
+  }
+}

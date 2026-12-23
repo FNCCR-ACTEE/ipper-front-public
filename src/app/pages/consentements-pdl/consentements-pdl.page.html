@@ -1,0 +1,18 @@
+<div class="consentements-pdl">
+  <header class="consentements-pdl__header">
+    <div class="consentements-pdl__title-row">
+      <h2 class="consentements-pdl__title">Les points de livraisons concernés</h2>
+      <actee-badge size="small">{{ pdlCount() }} PDL rattachés</actee-badge>
+    </div>
+    <p class="consentements-pdl__subtitle">
+      Uniquement pour l'électricité. Tout nouveau compteur ajouté par la suite sera
+      automatiquement pris en compte.
+    </p>
+  </header>
+
+  @if (!pdlIsLoading() && pdlCount() === 0) {
+    <ipper-consentements-pdl-empty-state />
+  } @else {
+    <ipper-consentements-pdl-table />
+  }
+</div>

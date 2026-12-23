@@ -1,0 +1,35 @@
+<!-- Design temporaire : en attente d'un ticket de refonte de cette page -->
+<div class="cookie-policy-wrapper">
+  <div class="cookie-policy-content">
+    <h1>Politique de cookies</h1>
+    <p>
+      Ce site utilise des cookies pour améliorer votre expérience de navigation. Vous
+      pouvez gérer vos préférences en matière de cookies à tout moment en cliquant sur le
+      panneau de gestion des cookies accessible depuis le bas de chaque page.
+    </p>
+    <p>
+      Pour en savoir plus sur l'utilisation des cookies et la gestion de vos données
+      personnelles, consultez notre politique de confidentialité.
+    </p>
+
+    <h2>Mesure d'audience Eulerian</h2>
+    <p>
+      Ce site utilise Eulerian pour la mesure d'audience en mode exempté, conformément aux
+      recommandations de la CNIL. Vous pouvez désactiver cette mesure en cliquant sur le
+      bouton ci-dessous.
+    </p>
+    <!-- Le script tarteaucitron cible cet id pour y attacher le handler d'opt-out Eulerian -->
+    <actee-button id="eulerian-optout" variant="secondary" size="medium">
+      Désactiver la mesure d'audience Eulerian
+    </actee-button>
+
+    <div class="cookie-policy-actions">
+      <actee-button (clicked)="openCookieManager()" variant="secondary" size="medium"
+        >Gestion des cookies</actee-button
+      >
+      <actee-button routerLink="/" variant="primary" size="medium">
+        Retour à l'accueil
+      </actee-button>
+    </div>
+  </div>
+</div>

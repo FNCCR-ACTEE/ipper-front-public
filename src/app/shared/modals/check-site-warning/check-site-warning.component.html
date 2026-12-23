@@ -1,0 +1,46 @@
+<div class="modal-content">
+  <p>
+    Pour marquer ce site comme <strong>vérifié</strong>, tous les champs obligatoires des
+    bâtiments doivent être complétés.
+  </p>
+  @let resume = data().details;
+  @if (resume) {
+    <ul>
+      @for (batiment of resume.detail.batiments; track $index; let i = $index) {
+        <li>
+          <div class="batiment-name">
+            <div class="batiment-occurence">{{ i + 1 }}</div>
+            <span
+              class="batiment-nom"
+              ipperCheckOverflow
+              #nameOverflow="ipperCheckOverflow"
+              [acteeTooltip]="batiment.batimentNom"
+              [acteeTooltipDisabled]="!nameOverflow.isOverflowing()"
+              >{{ batiment.batimentNom }}</span
+            >
+          </div>
+          <div class="batiment-errors">
+            <div class="errors-resume" [ngPlural]="batiment.champsManquants.length">
+              <ng-template ngPluralCase="=1"
+                >{{ batiment.champsManquants.length }} donnée obligatoire manquante
+                *</ng-template
+              >
+              <ng-template ngPluralCase="other"
+                >{{ batiment.champsManquants.length }} données obligatoires manquantes
+                *</ng-template
+              >
+            </div>
+            @for (error of batiment.champsManquants; track $index; let iError = $index) {
+              <div class="error">{{ iError + 1 }}. {{ error.libelle }}</div>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>
+<div class="modal-footer">
+  <button acteeButton type="button" variant="primary" (click)="close()">
+    {{ data().ctaLabel }}
+  </button>
+</div>

@@ -1,0 +1,117 @@
+<form [formRoot]="form">
+  <div class="modal-content">
+    <section class="etape" aria-labelledby="remplacer-liste-etape-1">
+      <div class="etape-texte">
+        <h3 id="remplacer-liste-etape-1">1. Téléchargez le modèle de fichier</h3>
+        <p>
+          Le fichier doit contenir une colonne A avec les numéros SIREN des collectivités
+          (9 chiffres).
+        </p>
+        <button acteeLink variant="tertiary" type="button" (click)="downloadModele()">
+          <actee-icon name="download" aria-hidden="true" />
+          Télécharger le modèle (.csv)
+        </button>
+      </div>
+
+      <div class="apercu">
+        <div class="apercu-cadre">
+          <table class="apercu-tableur">
+            <caption class="sr-only">
+              Aperçu du modèle : la colonne A contient les numéros SIREN, la colonne B
+              reste vide.
+            </caption>
+            <thead>
+              <tr class="apercu-reperes">
+                <td class="apercu-coin"></td>
+                <th scope="col">A</th>
+                <th scope="col" class="apercu-colonne-vide">B</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="apercu-ligne-entete">
+                <th scope="row">1</th>
+                <td>{{ modeleHeader }}</td>
+                <td class="apercu-vide">…</td>
+              </tr>
+              @for (siren of apercuSiren; track siren) {
+                <tr>
+                  <th scope="row">{{ $index + 2 }}</th>
+                  <td>{{ siren }}</td>
+                  <td class="apercu-vide">…</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="apercu-legende">Colonne A : numéros SIREN (9 chiffres)</p>
+      </div>
+    </section>
+
+    <section class="etape-import" aria-labelledby="remplacer-liste-etape-2">
+      <h3 id="remplacer-liste-etape-2">2. Importez votre liste</h3>
+
+      <button
+        acteeFileInput
+        type="button"
+        id="remplacer-liste-fichier"
+        [accept]="acceptedExtensions"
+        [formField]="form.files"
+      >
+        <actee-icon name="upload" aria-hidden="true" />
+        Cliquer pour importer
+        <span slot="actee-file-input-helper">
+          ou glissez-déposez un fichier .xlsx ou .csv (Taille max 1mb)
+        </span>
+        <span slot="actee-file-input-dragover-hint">Déposez le fichier ici</span>
+      </button>
+
+      <div class="bloc-fichier" [class.bloc-fichier--rempli]="fichier() !== null">
+        @if (fichier(); as file) {
+          <div
+            acteeFileInputAttachment
+            downloadAriaLabel=""
+            [file]="file"
+            [error]="enErreur()"
+            [progress]="lectureProgress()"
+            [removeAriaLabel]="'Retirer le fichier ' + file.name"
+            (remove)="removeFichier()"
+          >
+            <img
+              slot="actee-file-input-attachment-picto"
+              class="picto-tableur"
+              src="/images/fichier_tableur.svg"
+              alt=""
+              width="24"
+              height="24"
+            />
+          </div>
+        }
+
+        <div aria-live="polite">
+          @if (messageErreur(); as message) {
+            <actee-error-message>
+              <actee-icon-status class="icone-erreur" name="missing" size="0.75rem" />
+              {{ message }}
+            </actee-error-message>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-footer">
+    <button acteeButton type="button" variant="secondary" (click)="close()">
+      Annuler
+    </button>
+    <button
+      acteeButton
+      type="submit"
+      variant="primary"
+      [loading]="isControleEnCours()"
+      [disabled]="validationImpossible()"
+    >
+      <actee-icon name="checkmark" aria-hidden="true" />
+      Valider l'import
+    </button>
+  </div>
+</form>

@@ -1,0 +1,8 @@
+@import './button-shared.less';
+
+/* Host shrink-wraps to content; `<actee-button>` relied on its inline-block wrapper for this.
+   Scoped to directive hosts via `[acteeButton]` (never matches the component's inner button). */
+button.actee-button[acteeButton],
+a.actee-button[acteeButton] {
+  display: inline-flex;
+}

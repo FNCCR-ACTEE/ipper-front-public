@@ -1,0 +1,24 @@
+<button
+  class="button-card"
+  type="button"
+  data-testid="button-card"
+  [disabled]="disabled()"
+  [class.active]="active()"
+  [class.big]="size() === 'big'"
+  [class.top-aligned]="topAligned()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-pressed]="active()"
+  (click)="handleClick()"
+>
+  <div class="header">
+    <div class="icon-slot" data-testid="icon-slot" [class.big]="size() === 'big'">
+      <ng-content select="[slot=acteeIcon], actee-icon, actee-icon-energy" />
+    </div>
+    <div class="text-content" data-testid="text-content" [class.big]="size() === 'big'">
+      <ng-content />
+    </div>
+  </div>
+  <div class="description-slot" data-testid="description-slot">
+    <ng-content select="[slot=acteeDescription], [acteeDescription]" />
+  </div>
+</button>

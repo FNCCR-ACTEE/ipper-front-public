@@ -1,0 +1,23 @@
+@let f = field()();
+<ng-content />
+@if (showError()) {
+  <actee-anchored-popover
+    position="below"
+    panelClass="ipper-error-bubble"
+    [openDelay]="openDelay"
+    [open]="!modalOpen()"
+  >
+    <actee-icon name="warning-round" aria-hidden="true" />
+    {{ f.errors()[0]?.message }}
+  </actee-anchored-popover>
+} @else if (info(); as info) {
+  <actee-anchored-popover
+    position="below"
+    panelClass="ipper-info-bubble"
+    [openDelay]="openDelay"
+    [open]="!modalOpen()"
+  >
+    <p class="ipper-info-bubble__title">{{ info.title }}</p>
+    <p>{{ info.detail }}</p>
+  </actee-anchored-popover>
+}

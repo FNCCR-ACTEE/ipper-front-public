@@ -1,0 +1,379 @@
+<ipper-edit-mode-status />
+<actee-data-table
+  class="sites-edit-table__datatable"
+  (sortValueChange)="updateSorting($event)"
+  [data]="tableData()"
+  [headersConfig]="columns"
+  [expandable]="false"
+  virtualize
+  [estimatedRowSize]="40"
+  headerMatchesColumns
+  [sortable]="sortTogglesActive()"
+  [sortValue]="sortValue()"
+  [displaySortable]="true"
+  [attr.aria-busy]="isBatimentsLoading()"
+  aria-label="Tableau des sites en mode Édition"
+>
+  <ng-template #header let-sortable="sortable" let-sort="sort">
+    @for (column of columns; track column.id) {
+      <th
+        scope="col"
+        [class]="'sites-edit-table__th--' + column.id"
+        [attr.aria-sort]="ariaSort(column)"
+        [acteeTooltip]="column.tooltip || ''"
+        [acteeTooltipDisabled]="column.tooltip === undefined"
+      >
+        <div class="actee-data-table__header-cell">
+          @if (column.id === 'selection') {
+            <actee-icon
+              class="sites-edit-table__header-icon"
+              name="delete"
+              aria-hidden="true"
+            />
+          }
+          <span
+            class="sites-edit-table__header-label"
+            [class.sr-only]="column.labelHidden"
+            >{{ column.label }}
+            @if (column.srSuffix) {
+              <span class="sr-only">{{ column.srSuffix }}</span>
+            }
+          </span>
+          @if (column.sortKey) {
+            <span
+              class="sites-edit-table__header-actions"
+              [acteeTooltip]="SORTING_DISABLED_TOOLTIP"
+              [acteeTooltipDisabled]="sortable"
+            >
+              <button
+                type="button"
+                class="sort-icon"
+                [acteeTooltip]="SORTING_ICON_TOOLTIP"
+                [class.active-asc]="
+                  sortValue().active === column.sortKey && sortValue().direction === 'asc'
+                "
+                [class.active-desc]="
+                  sortValue().active === column.sortKey &&
+                  sortValue().direction === 'desc'
+                "
+                [class.disabled]="!sortable"
+                [disabled]="!sortable"
+                [attr.aria-label]="'Trier par ' + column.label"
+                (click)="sort(column.sortKey)"
+              ></button>
+            </span>
+          }
+        </div>
+      </th>
+    }
+  </ng-template>
+
+  <ng-template #row let-row="row">
+    @let rowData = row.data;
+    @let selectedForDeletion = isSiteSelected(row.isSubRow ? rowData.siteId : rowData.id);
+    <td
+      class="cell-center selection-cell"
+      [class.selection-cell--selected]="selectedForDeletion"
+      [class.selection-cell--sub-row]="row.isSubRow"
+    >
+      @if (!row.isSubRow) {
+        <actee-checkbox
+          [checkboxId]="'select-site-' + rowData.id"
+          [checked]="selectedForDeletion"
+          [disabled]="!canDelete()"
+          [acteeTooltip]="noPermissionMessage"
+          [acteeTooltipDisabled]="canDelete()"
+          (checkedChange)="toggleSiteSelection(rowData.id)"
+        >
+          <actee-field-label
+            class="sr-only"
+            [label]="'Sélectionner le site ' + rowData.nom + ' pour suppression'"
+            [inputId]="'select-site-' + rowData.id"
+          />
+        </actee-checkbox>
+      }
+    </td>
+    <td class="cell-center valid-site">
+      @if (!row.isSubRow) {
+        @if (rowData.verified === 'verified') {
+          <actee-icon-status
+            [acteeTooltip]="getVerifiedTooltip(rowData.verified)"
+            size="var(--size-14)"
+            [name]="rowData.verified"
+          />
+        } @else {
+          <button
+            acteeButton
+            variant="secondary"
+            size="small"
+            type="button"
+            iconOnly
+            [disabled]="!canVerify(rowData.notLocated)"
+            [acteeTooltip]="verifyTooltip(rowData.notLocated, rowData.verified)"
+            cdkOverlayOrigin
+            #verifyOrigin="cdkOverlayOrigin"
+            aria-haspopup="menu"
+            [active]="verifyPopover.isOpen()"
+            [attr.aria-expanded]="verifyPopover.isOpen()"
+            [attr.aria-label]="'Vérification du site ' + rowData.nom"
+            (click)="toggleVerifyPopover(verifyPopover)"
+          >
+            <actee-icon-status
+              size="var(--size-14)"
+              [name]="rowData.verified"
+              aria-hidden="true"
+            />
+          </button>
+          <ng-template
+            acteePopover
+            #verifyPopover="acteePopover"
+            cdkConnectedOverlay
+            [cdkConnectedOverlayOrigin]="verifyOrigin"
+            [cdkConnectedOverlayHasBackdrop]="true"
+            cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+            (backdropClick)="verifyPopover.close()"
+            (overlayKeydown)="closeOnEscape($event, verifyPopover)"
+          >
+            <actee-listbox role="menu">
+              <button
+                type="button"
+                acteeListboxItem
+                role="menuitem"
+                (click)="verifierSite(rowData.id, verifyPopover)"
+              >
+                {{ verifierSiteLabel }}
+                <actee-icon-status
+                  name="verified"
+                  size="var(--size-14)"
+                  aria-hidden="true"
+                />
+              </button>
+            </actee-listbox>
+          </ng-template>
+        }
+      }
+    </td>
+    <td class="sites-edit-table__nom-cell">
+      <span
+        class="sites-edit-table__nom"
+        [class.sites-edit-table__nom--sub-row]="row.isSubRow"
+      >
+        @if (row.isSubRow) {
+          <i class="ipper-i-corner-right-down" aria-hidden="true"></i>
+        }
+        @if (cellField(row.id, 'nom'); as field) {
+          <ipper-text-cell
+            class="sites-edit-table__nom-input"
+            [cellKey]="{ rowId: row.id, field: 'nom' }"
+            [field]="field"
+            [label]="row.isSubRow ? 'Nom du bâtiment' : 'Nom du site'"
+          />
+        } @else {
+          <span
+            ipperCheckOverflow
+            #nomOverflow="ipperCheckOverflow"
+            [acteeTooltip]="rowData.nom"
+            [acteeTooltipDisabled]="!nomOverflow.isOverflowing()"
+            >{{ rowData.nom || '-' }}</span
+          >
+        }
+      </span>
+    </td>
+    <td>
+      <ipper-readonly-cell [tooltip]="READONLY_TOOLTIPS.commune">{{
+        rowData.commune || '-'
+      }}</ipper-readonly-cell>
+    </td>
+    <td>
+      @if (cellField(row.id, 'adresse'); as field) {
+        <ipper-adresse-edit-cell
+          [cellKey]="{ rowId: row.id, field: 'adresse' }"
+          [field]="field"
+          [row]="rowData"
+        />
+      } @else {
+        <ipper-adresse-cell
+          [adresse]="rowData.adresse"
+          [adresseManquante]="rowData.adresseManquante"
+        />
+      }
+    </td>
+    <td>
+      @if (cellField(row.id, 'usagePrincipal'); as field) {
+        <ipper-select-cell
+          [cellKey]="{ rowId: row.id, field: 'usagePrincipal' }"
+          [field]="field"
+          [options]="usageOptions"
+          [label]="row.isSubRow ? 'Usage du bâtiment' : 'Usage du site'"
+        />
+      } @else {
+        <ipper-usage-cell [usage]="rowData.usage" />
+      }
+    </td>
+    @if (row.isSubRow) {
+      <td class="text-right">
+        @if (cellField(row.id, 'surfacePlancher'); as field) {
+          <ipper-text-cell
+            type="number"
+            suffix="m²"
+            label="Surface du bâtiment (m²)"
+            [cellKey]="{ rowId: row.id, field: 'surfacePlancher' }"
+            [field]="field"
+          />
+        } @else {
+          {{ rowData.surface ? (rowData.surface | surface) : '-' }}
+        }
+      </td>
+      <td>
+        @if (cellField(row.id, 'estChauffeRefroidi'); as field) {
+          <ipper-select-cell
+            label="Chauffé/refroidi"
+            [cellKey]="{ rowId: row.id, field: 'estChauffeRefroidi' }"
+            [field]="field"
+            [options]="chauffeRefroidiOptions"
+          />
+        } @else {
+          @switch (rowData.estChauffeRefroidi) {
+            @case (true) {
+              Oui
+            }
+            @case (false) {
+              Non
+            }
+            @default {
+              -
+            }
+          }
+        }
+      </td>
+      <td class="text-right">
+        @if (cellField(row.id, 'surfaceChauffee'); as field) {
+          @if (field().hidden()) {
+            <ipper-readonly-cell
+              class="sites-edit-table__readonly-number"
+              [tooltip]="READONLY_TOOLTIPS.surfaceChauffee"
+              ><span aria-hidden="true">—</span
+              ><span class="sr-only">Non applicable</span></ipper-readonly-cell
+            >
+          } @else {
+            <ipper-text-cell
+              type="number"
+              suffix="m²"
+              label="Surface chauffée (m²)"
+              [cellKey]="{ rowId: row.id, field: 'surfaceChauffee' }"
+              [field]="field"
+            />
+          }
+        } @else {
+          {{
+            rowData.surfaceChauffee === null ? '-' : (rowData.surfaceChauffee | surface)
+          }}
+        }
+      </td>
+      <td>
+        @if (cellField(row.id, 'niveauHpe'); as field) {
+          <ipper-select-cell
+            fitContent
+            label="Niveau HPE du bâtiment"
+            [cellKey]="{ rowId: row.id, field: 'niveauHpe' }"
+            [field]="field"
+            [options]="hpeOptions"
+          >
+            <ng-template [ipperSelectCellOption]="hpeOptions" let-niveau>
+              <ipper-hpe-cell
+                [niveau]="niveau"
+                [tooltipText]="hpeTooltip(niveau)"
+                [tooltipTitle]="hpeTooltipTitle(niveau)"
+              />
+            </ng-template>
+          </ipper-select-cell>
+        } @else {
+          <ipper-hpe-cell
+            [niveau]="rowData.niveauHpe"
+            [tooltipText]="hpeTooltip(rowData.niveauHpe)"
+            [tooltipTitle]="hpeTooltipTitle(rowData.niveauHpe)"
+          />
+        }
+      </td>
+      <td>
+        @if (cellField(row.id, 'sirenProprietaire'); as field) {
+          <ipper-text-cell
+            label="SIREN du propriétaire"
+            [cellKey]="{ rowId: row.id, field: 'sirenProprietaire' }"
+            [field]="field"
+          />
+        } @else {
+          {{ rowData.sirenProprietaire | siren }}
+        }
+      </td>
+      <td>
+        <ipper-readonly-cell [tooltip]="READONLY_TOOLTIPS.raisonSociale">{{
+          rowData.raisonSocialeProprietaire || '-'
+        }}</ipper-readonly-cell>
+      </td>
+      <td>
+        @if (cellField(row.id, 'sirenOccupant'); as field) {
+          <ipper-text-cell
+            label="SIREN de l'occupant"
+            [cellKey]="{ rowId: row.id, field: 'sirenOccupant' }"
+            [field]="field"
+          />
+        } @else {
+          {{ rowData.sirenOccupant | siren }}
+        }
+      </td>
+      <td>
+        <ipper-readonly-cell [tooltip]="READONLY_TOOLTIPS.raisonSociale">{{
+          rowData.raisonSocialeOccupant || '-'
+        }}</ipper-readonly-cell>
+      </td>
+      <td>
+        @if (cellField(row.id, 'anneeConstruction'); as field) {
+          <ipper-text-cell
+            type="number"
+            label="Année de construction"
+            [cellKey]="{ rowId: row.id, field: 'anneeConstruction' }"
+            [field]="field"
+          />
+        } @else {
+          {{ rowData.anneeConstruction ?? '-' }}
+        }
+      </td>
+    } @else {
+      <td class="text-right">
+        <ipper-readonly-cell
+          class="sites-edit-table__readonly-number"
+          [tooltip]="READONLY_TOOLTIPS.surfaceSite"
+          >{{ rowData.surface ? (rowData.surface | surface) : '-' }}</ipper-readonly-cell
+        >
+      </td>
+      <!-- Colonnes spécifiques aux bâtiments (Chauffé/refroidi, Surface chauffée) : vides sur une ligne site -->
+      <td></td>
+      <td></td>
+      <td class="cell-center">
+        <ipper-hpe-cell
+          [niveau]="rowData.niveauHpe"
+          [tooltipText]="READONLY_TOOLTIPS.niveauHpeSite"
+          [tooltipTitle]="hpeTooltipTitle(rowData.niveauHpe)"
+        />
+      </td>
+      <!-- Colonnes spécifiques aux bâtiments (SIREN et raison sociale propriétaire / occupant, Année de construction) : vides sur une ligne site -->
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    }
+  </ng-template>
+
+  <ng-template #emptyTemplate>
+    <div class="sites-edit-table__empty">
+      <img src="images/empty-state.png" alt="" />
+      <h2>Aucun site trouvé</h2>
+      <p>
+        Vous n'avez actuellement aucun site répondant à cette recherche. Veuillez vérifier
+        les données.
+      </p>
+    </div>
+  </ng-template>
+</actee-data-table>

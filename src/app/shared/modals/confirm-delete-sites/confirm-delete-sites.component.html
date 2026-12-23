@@ -1,0 +1,40 @@
+<div class="modal-content">
+  <p>
+    Vous êtes sur le point de supprimer
+    <ng-container [ngPlural]="count()">
+      <ng-template ngPluralCase="=1">1 site</ng-template>
+      <ng-template ngPluralCase="other">{{ count() }} sites</ng-template>
+    </ng-container>
+    de votre inventaire.
+    <strong>Cette suppression est définitive et irréversible.</strong>
+  </p>
+  @if (hasPdl()) {
+    <actee-infobox type="warning">
+      <actee-icon name="warning-round" slot="actee-infobox-icon" />
+      <div slot="actee-infobox-title">Points de livraisons dissociés</div>
+      <div slot="actee-infobox-content">
+        Les PDL rattachés à ces sites seront automatiquement dissociés. Vous pourrez à
+        tout moment les rattacher à d’autres sites ou les supprimer également.
+      </div>
+    </actee-infobox>
+  }
+</div>
+<div class="modal-footer" role="group" aria-label="Actions de confirmation">
+  <button acteeButton type="button" variant="tertiary" size="medium" (click)="cancel()">
+    Annuler
+  </button>
+  <button
+    acteeButton
+    type="button"
+    class="ipper-delete-button"
+    variant="primary"
+    size="medium"
+    (click)="confirm()"
+  >
+    <actee-icon name="delete" aria-hidden="true" />
+    <ng-container [ngPlural]="count()">
+      <ng-template ngPluralCase="=1">Supprimer 1 site</ng-template>
+      <ng-template ngPluralCase="other">Supprimer {{ count() }} sites</ng-template>
+    </ng-container>
+  </button>
+</div>

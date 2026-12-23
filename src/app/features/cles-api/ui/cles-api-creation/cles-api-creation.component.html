@@ -1,0 +1,374 @@
+@if (created(); as createdKey) {
+  <section class="creation">
+    <header class="creation__intro">
+      <h2>{{ isRenew ? 'Nouvelle clé' : 'Clé créée' }}</h2>
+    </header>
+    <div class="creation__body">
+      <article class="card">
+        <div class="card__header">
+          <actee-icon name="lock" aria-hidden="true" />
+          <h3>Clé à copier</h3>
+        </div>
+        <div class="card__body">
+          @if (createdKey.secret) {
+            <p class="help">
+              Copiez cette clé maintenant. Elle ne sera plus affichée.
+              @if (isRenew) {
+                L'ancienne clé reste active jusqu'à son échéance.
+              }
+            </p>
+            <div class="secret">
+              <actee-input
+                [value]="createdKey.secret"
+                [readonly]="true"
+                ariaLabel="Clé API"
+              />
+              <button
+                acteeButton
+                type="button"
+                variant="secondary"
+                size="medium"
+                (click)="copySecret()"
+              >
+                <actee-icon name="copy" aria-hidden="true" />
+                {{ copied() ? 'Copiée' : 'Copier' }}
+              </button>
+            </div>
+            @if (copyError()) {
+              <p class="copy-error" role="alert">{{ copyError() }}</p>
+            }
+          } @else {
+            <p class="help" role="alert">
+              La clé a été créée, mais sa valeur secrète n'a pas été renvoyée.
+            </p>
+          }
+        </div>
+      </article>
+    </div>
+    <footer class="creation__footer">
+      <button
+        acteeButton
+        type="button"
+        variant="primary"
+        size="medium"
+        (click)="finish()"
+      >
+        J'ai copié la clé
+      </button>
+    </footer>
+  </section>
+} @else if (saved()) {
+  <section class="creation">
+    <header class="creation__intro">
+      <h2>Modifications enregistrées</h2>
+    </header>
+    <div class="creation__body">
+      <p class="help">Le secret de la clé n'a pas changé.</p>
+    </div>
+    <footer class="creation__footer">
+      <button
+        acteeButton
+        type="button"
+        variant="primary"
+        size="medium"
+        (click)="finish()"
+      >
+        Retour à la liste
+      </button>
+    </footer>
+  </section>
+} @else if (pendingKey()) {
+  <p class="creation__intro help">Chargement de la clé…</p>
+} @else if (missingKey()) {
+  <p class="creation__intro creation__error" role="alert">Cette clé est introuvable.</p>
+} @else {
+  <form class="creation" novalidate [formRoot]="form" (submit)="onSubmit($event)">
+    <header class="creation__intro" [class.creation__intro--banner]="isEdit">
+      @if (isEdit) {
+        <h2>{{ sourceName() }}</h2>
+        <actee-badge [color]="statusColor()">{{ sourceStatusLabel() }}</actee-badge>
+      } @else {
+        <h2>{{ heading }}</h2>
+        @if (isRenew) {
+          <p class="help">
+            La nouvelle clé reprend les paramètres de l'ancienne. L'ancienne clé reste
+            active jusqu'à son échéance.
+          </p>
+        }
+      }
+    </header>
+
+    <div class="creation__body">
+      <article class="card">
+        <div class="card__header">
+          <actee-icon name="documents" aria-hidden="true" />
+          <h3>Informations de la clé</h3>
+        </div>
+        <div class="card__body info-fields">
+          <actee-form-field>
+            <actee-field-label label="Nom de la clé" />
+            <actee-input [formField]="form.name" />
+            @let name = form.name();
+            @if (
+              !name.pending() && (name.dirty() || name.touched()) && name.errors().length
+            ) {
+              <actee-error-message>{{ name.errors()[0].message }}</actee-error-message>
+            }
+          </actee-form-field>
+          @if (canComment()) {
+            <actee-form-field>
+              <actee-field-label
+                label="Commentaire (facultatif, visible des super admins uniquement)"
+              />
+              <actee-input [formField]="form.comment" />
+            </actee-form-field>
+          }
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__header">
+          <actee-icon name="lock" aria-hidden="true" />
+          <h3>Portée de la clé</h3>
+        </div>
+        <div class="card__body">
+          <div class="choices" role="radiogroup" aria-label="Portée de la clé">
+            <label
+              class="choice"
+              [class.choice--selected]="form.portee().value() === allPortee"
+            >
+              <input
+                class="sr-only"
+                type="radio"
+                name="api-key-portee"
+                [checked]="form.portee().value() === allPortee"
+                (change)="setPortee(allPortee)"
+              />
+              Tous les OP
+            </label>
+            <label
+              class="choice"
+              [class.choice--selected]="form.portee().value() === selectedPortee"
+            >
+              <input
+                class="sr-only"
+                type="radio"
+                name="api-key-portee"
+                [checked]="form.portee().value() === selectedPortee"
+                (change)="setPortee(selectedPortee)"
+              />
+              OP choisis
+            </label>
+          </div>
+          @if (form.portee().value() === allPortee) {
+            <p class="help">Tous les OP : la clé couvre aussi les OP créés plus tard.</p>
+          } @else {
+            <p class="help" id="op-couverts-aide">
+              Seuls les OP sélectionnés sont couverts, pas leurs enfants.
+            </p>
+            <div class="op-search">
+              <actee-field-label label="OP couverts" />
+              <actee-input
+                placeholder="Rechercher un OP par nom ou SIREN"
+                ariaLabel="Rechercher un OP par nom ou SIREN"
+                ariaDescribedBy="op-couverts-aide"
+                [value]="query()"
+                (inputChange)="onQuery($event)"
+              />
+              @if (query().trim().length >= 2) {
+                <ul class="op-results" role="listbox" aria-label="Organismes publics">
+                  @if (searching()) {
+                    <li class="op-results__status">Recherche…</li>
+                  } @else if (searchFailed()) {
+                    <li class="op-results__status" role="alert">
+                      La recherche d'organismes a échoué.
+                    </li>
+                  } @else if (results().length === 0) {
+                    <li class="op-results__status">
+                      Aucun organisme public ne correspond.
+                    </li>
+                  } @else {
+                    @for (organisme of results(); track organisme.siren) {
+                      <li role="presentation">
+                        <button
+                          type="button"
+                          role="option"
+                          aria-selected="false"
+                          (mousedown)="$event.preventDefault()"
+                          (click)="selectOrganisme(organisme)"
+                        >
+                          {{ organisme.nom }}
+                        </button>
+                      </li>
+                    }
+                  }
+                </ul>
+              }
+              @let organismes = form.organismes();
+              @if (
+                (organismes.touched() || organismes.dirty()) && organismes.errors().length
+              ) {
+                <actee-error-message>{{
+                  organismes.errors()[0].message
+                }}</actee-error-message>
+              }
+              @if (organismes.value().length) {
+                <div class="op-chips" role="list">
+                  @for (organisme of organismes.value(); track organisme.siren) {
+                    <actee-chip
+                      [label]="organisme.nom"
+                      (removed)="removeOrganisme(organisme.siren)"
+                    >
+                      {{ organisme.nom }}
+                    </actee-chip>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__header">
+          <actee-icon name="sites" aria-hidden="true" />
+          <h3>Données accessibles</h3>
+        </div>
+        <div class="card__body data-options">
+          <p class="help">
+            @if (form.importSites().value()) {
+              Cochez au moins un type de données. L'import de sites est en écriture, les
+              autres accès restent en lecture seule.
+            } @else {
+              Cochez au moins un type de données. L'accès est en lecture seule.
+            }
+          </p>
+          @let dataField = form.sitesBatiments();
+          @if ((dataField.touched() || dataField.dirty()) && dataField.errors().length) {
+            <actee-error-message>{{ dataField.errors()[0].message }}</actee-error-message>
+          }
+          <actee-checkbox [formField]="form.sitesBatiments">
+            <span class="data-option">
+              Sites et bâtiments
+              <actee-badge color="light-grey">Lecture</actee-badge>
+            </span>
+          </actee-checkbox>
+          <actee-checkbox [formField]="form.energiesPdl">
+            <span class="data-option">
+              Points de livraison et consommations
+              <actee-badge color="light-grey">Lecture</actee-badge>
+            </span>
+          </actee-checkbox>
+          <actee-checkbox [formField]="form.vehicules">
+            <span class="data-option">
+              Véhicules
+              <actee-badge color="light-grey">Lecture</actee-badge>
+            </span>
+          </actee-checkbox>
+          <actee-checkbox [formField]="form.eclairagePublic">
+            <span class="data-option">
+              Éclairage public
+              <actee-badge color="light-grey">Lecture</actee-badge>
+            </span>
+          </actee-checkbox>
+          <actee-checkbox [formField]="form.statistiques">
+            <span
+              class="data-option"
+              [class.data-option--disabled]="form.statistiques().disabled()"
+            >
+              Statistiques
+              <actee-badge color="light-grey">Lecture</actee-badge>
+            </span>
+          </actee-checkbox>
+          <actee-checkbox [formField]="form.importSites">
+            <span
+              class="data-option"
+              [class.data-option--disabled]="form.importSites().disabled()"
+            >
+              Import de sites
+              <actee-badge color="light-grey">Écriture</actee-badge>
+            </span>
+          </actee-checkbox>
+          <p class="note">
+            @if (form.portee().value() === allPortee) {
+              Statistiques et import de sites : uniquement avec la portée « Tous les OP ».
+            } @else {
+              Statistiques et import de sites : indisponibles avec « OP choisis ».
+            }
+          </p>
+        </div>
+      </article>
+
+      @if (isEdit) {
+        <p class="notice">
+          <actee-icon name="info" aria-hidden="true" />
+          <span>{{ expiryNotice() }}</span>
+        </p>
+      } @else {
+        <article class="card">
+          <div class="card__header">
+            <actee-icon name="calendar" aria-hidden="true" />
+            <h3>Durée de validité</h3>
+          </div>
+          <div class="card__body">
+            <div class="choices" role="radiogroup" aria-label="Durée de validité">
+              @for (option of durations; track option.value) {
+                <label
+                  class="choice"
+                  [class.choice--selected]="form.duration().value() === option.value"
+                >
+                  <input
+                    class="sr-only"
+                    type="radio"
+                    name="api-key-duration"
+                    [checked]="form.duration().value() === option.value"
+                    (change)="setDuration(option.value)"
+                  />
+                  {{ option.label }}
+                </label>
+              }
+            </div>
+            <p class="help">
+              Un rappel est envoyé au créateur 30 jours avant l'expiration. Sans
+              expiration : la clé reste active jusqu'à sa révocation.
+            </p>
+          </div>
+        </article>
+      }
+    </div>
+
+    <footer class="creation__footer">
+      @if (error()) {
+        <p class="creation__error" role="alert">{{ error() }}</p>
+      }
+      <button
+        acteeButton
+        type="button"
+        variant="secondary"
+        size="medium"
+        (click)="cancel()"
+      >
+        Annuler
+      </button>
+      <button
+        acteeButton
+        type="submit"
+        variant="primary"
+        size="medium"
+        [loading]="saving()"
+        [disabled]="saving()"
+      >
+        @if (!isEdit && !isRenew) {
+          <actee-icon name="add" aria-hidden="true" />
+        }
+        {{
+          isEdit
+            ? 'Enregistrer les modifications'
+            : isRenew
+              ? 'Renouveler la clé'
+              : 'Créer la clé'
+        }}
+      </button>
+    </footer>
+  </form>
+}

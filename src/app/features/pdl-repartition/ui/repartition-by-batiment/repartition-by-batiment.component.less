@@ -1,0 +1,131 @@
+@import 'mixins/index.less';
+
+p {
+  .text-md-regular();
+  color: var(--text-secondary);
+  padding: var(--spacing-16) 0;
+}
+
+.form-info {
+  .text-sd-regular();
+  color: var(--text-tertiary);
+
+  span {
+    color: var(--text-error);
+  }
+}
+
+actee-infobox {
+  margin-top: var(--spacing-16);
+}
+
+.repartition-site-wrapper {
+  width: 100%;
+  border: 1px solid var(--stroke-standard);
+  border-radius: var(--size-8);
+  margin-top: var(--spacing-16);
+  overflow: hidden;
+
+  table {
+    width: 100%;
+
+    thead {
+      th {
+        color: var(--text-tertiary);
+
+        .site-name {
+          width: var(--size-288);
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
+
+        span {
+          color: var(--text-error);
+        }
+
+        &:first-child {
+          .text-md-medium();
+          color: var(--text-primary);
+        }
+      }
+    }
+
+    tr {
+      &:not(:last-child) {
+        border-bottom: 1px solid var(--stroke-standard);
+      }
+
+      td {
+        color: var(--text-primary);
+      }
+    }
+
+    tr.site-row {
+      background: var(--surface-background-subtle);
+
+      th,
+      td {
+        .text-md-medium();
+        padding-top: var(--spacing-16);
+        padding-bottom: var(--spacing-16);
+      }
+
+      .site-name {
+        width: var(--size-288);
+      }
+
+      .surface {
+        .text-md-bold();
+      }
+
+      .subtotal {
+        text-align: right;
+        white-space: nowrap;
+
+        .dot {
+          display: inline-block;
+          width: var(--size-12);
+          height: var(--size-12);
+          margin-right: var(--spacing-8);
+          border-radius: 50%;
+          background: var(--stroke-medium);
+        }
+      }
+    }
+
+    th.batiment {
+      span {
+        display: block;
+        white-space: nowrap;
+        width: var(--size-224);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    th,
+    td {
+      .text-md-regular();
+      text-align: left;
+      padding: var(--spacing-20) var(--spacing-16);
+
+      &:first-child {
+        padding-left: var(--spacing-20);
+      }
+
+      &:last-child {
+        padding-right: var(--spacing-20);
+      }
+
+      &.right {
+        text-align: right;
+      }
+    }
+
+    thead {
+      border-bottom: 1px solid var(--stroke-standard);
+      background: var(--surface-background-slight);
+    }
+  }
+}

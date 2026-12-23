@@ -1,0 +1,102 @@
+@if (nonLocatedSiteLength() > 0) {
+  <div class="unlocated-site-list__info-card">
+    <img
+      src="/images/icons/localize-sites-icon.svg"
+      alt="localize sites icon"
+      aria-hidden="true"
+    />
+
+    <div class="unlocated-site-list__info-content">
+      <p class="unlocated-site-list__info-title">
+        Pourquoi vos sites ne sont-ils pas localisés ?
+      </p>
+      <p class="unlocated-site-list__info-text">
+        Lors de l'import en masse, l'adresse ou la parcelle de ces sites n'a pas pu être
+        exploitée automatiquement. Pointez chaque site sur la carte pour le localiser
+        correctement.
+      </p>
+    </div>
+  </div>
+}
+
+<ul class="unlocated-site-list__sites">
+  @for (site of nonLocatedSiteList(); track site.id) {
+    <li
+      [id]="site.id"
+      class="unlocated-site-list__item"
+      [class.unlocated-site-list__item--expanded]="expandedSiteId() === site.id"
+      [class.unlocated-site-list__item--pointing]="isPointingSite(site.id)"
+    >
+      <button
+        type="button"
+        class="unlocated-site-list__site-header"
+        (click)="expandSite(site.id)"
+      >
+        <span class="unlocated-site-list__site-icon" aria-hidden="true">
+          <actee-icon name="wrong_location" />
+        </span>
+        <span class="unlocated-site-list__site-name">{{ site.nom }}</span>
+      </button>
+
+      @if (expandedSiteId() === site.id) {
+        @if (isPointingSite(site.id)) {
+          <div
+            class="unlocated-site-list__import-data unlocated-site-list__import-data--compact"
+          >
+            <div class="unlocated-site-list__import-field">
+              <span class="unlocated-site-list__import-label"
+                >Adresse de votre fichier</span
+              >
+              <span class="unlocated-site-list__import-value">{{
+                getImportAdresse(site)
+              }}</span>
+            </div>
+            <div class="unlocated-site-list__import-field">
+              <span class="unlocated-site-list__import-label"
+                >Parcelle(s) de votre fichier</span
+              >
+              <span class="unlocated-site-list__import-value">{{
+                getImportParcelles(site)
+              }}</span>
+            </div>
+          </div>
+
+          <ipper-localiser-site-form variant="accordion" />
+        } @else {
+          <div class="unlocated-site-list__import-data">
+            <div class="unlocated-site-list__import-title">
+              <span>Données issues de votre fichier</span>
+              <actee-icon name="locked" aria-hidden="true" />
+            </div>
+            <div class="unlocated-site-list__import-field">
+              <span class="unlocated-site-list__import-label">Adresse</span>
+              <span class="unlocated-site-list__import-value">{{
+                getImportAdresse(site)
+              }}</span>
+            </div>
+            <div class="unlocated-site-list__import-field">
+              <span class="unlocated-site-list__import-label">Parcelle(s)</span>
+              <span class="unlocated-site-list__import-value">{{
+                getImportParcelles(site)
+              }}</span>
+            </div>
+          </div>
+
+          <div class="unlocated-site-list__todo">
+            <div class="unlocated-site-list__todo-content">
+              <p class="unlocated-site-list__todo-title">À faire</p>
+              <p class="unlocated-site-list__todo-text">
+                Cliquez sur la parcelle ou l'emplacement de ce site sur la carte.
+              </p>
+            </div>
+            <actee-button size="small" (clicked)="startPointingOnMap(site.id)">
+              <actee-icon name="location-target" aria-hidden="true" />
+              Localiser mon site maintenant
+              <actee-icon name="arrow-right" aria-hidden="true" />
+            </actee-button>
+          </div>
+        }
+      }
+    </li>
+  }
+</ul>

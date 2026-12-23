@@ -1,0 +1,99 @@
+@import 'mixins/index.less';
+
+.pdl-heading {
+  display: flex;
+  padding: var(--spacing-20) var(--spacing-24);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-24);
+  height: calc(var(--size-96) - var(--size-20));
+
+  .pdl-identite {
+    padding-right: var(--spacing-24);
+    border-right: 1px solid var(--stroke-medium);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-16);
+
+    .pdl-energy-icon {
+      position: relative;
+
+      .energie-connecte {
+        position: absolute;
+        right: calc(var(--spacing-6) * -1);
+        bottom: calc(var(--spacing-6) * -1);
+        width: var(--size-20);
+        height: var(--size-20);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--surface-background-slight);
+
+        actee-icon {
+          font-size: var(--size-16);
+          color: var(--icon-success);
+        }
+      }
+    }
+
+    .pdl-name {
+      min-width: 0;
+      max-width: var(--size-320);
+
+      .pdl-caption,
+      .pdl-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .pdl-caption {
+        .text-sd-regular();
+        color: var(--text-tertiary);
+      }
+
+      .pdl-title {
+        .display-sm-bold();
+        color: var(--text-primary);
+        margin: var(--spacing-2) 0 0;
+      }
+    }
+  }
+
+  .pdl-site {
+    flex: 1;
+
+    .pdl-site-type {
+      .text-sd-regular();
+      color: var(--text-tertiary);
+    }
+
+    .pdl-site-title {
+      .display-sm-regular();
+      color: var(--text-primary);
+      margin-top: var(--spacing-2);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+
+      &--orphan {
+        color: var(--text-error);
+      }
+
+      actee-badge {
+        .text-sd-medium();
+      }
+    }
+  }
+
+  .pdl-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-12);
+
+    &__action-icon {
+      font-size: var(--size-20);
+    }
+  }
+}

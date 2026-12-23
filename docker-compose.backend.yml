@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: kartoza/postgis:18-3.6
+    environment:
+      POSTGRES_DB: ipper_test
+      POSTGRES_USER: ipper
+      POSTGRES_PASS: ipper_test
+      POSTGRES_PASSWORD: ipper_test
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ipper -d ipper_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: ghcr.io/fnccr-actee/ipper-back:develop
+    platform: linux/amd64
+    command: gunicorn -w 4 -k uvicorn.workers.UvicornWorker -b 0.0.0.0:8000 app.main:ipper
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: e2e
+      ALGORITHM: HS256
+      TOKEN_DURATION: "60"
+      # Clé privée age : l'entrypoint du backend l'utilise comme SOPS_AGE_KEY pour
+      # déchiffrer env/e2e.env.enc.yaml (qui redéfinit SECRET_KEY en secret JWT).
+      # À renseigner dans e2e/.env.e2e — ne jamais la mettre en dur ici (fichier versionné).
+      SECRET_KEY: "${SECRET_KEY:?renseignez la cle privee age dans e2e/.env.e2e (cf. secret CI E2E_SECRET_KEY)}"
+      FRONT_URL: "http://localhost:4200"
+      DATABASE_USER: ipper
+      DATABASE_PASSWORD: ipper_test
+      DATABASE_HOST: postgres   # nom du service, pas localhost
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: ipper_test
+      PROCONNECT_URL: "https://fca.integ01.dev-agentconnect.fr"
+      CLIENT_ID: test
+      CLIENT_SECRET: test
+      REDIRECT_URI: "http://localhost:4200/authorize"
+      OVERRIDE_EMAIL_TO: "dev@ipper.fr"

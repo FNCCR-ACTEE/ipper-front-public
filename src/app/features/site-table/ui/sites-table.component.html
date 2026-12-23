@@ -1,0 +1,123 @@
+<div class="tableau-curtain" [class.closed]="loading() === false">
+  <div class="tableau-loader">
+    <img src="/images/loader.svg" alt="loader" />
+  </div>
+</div>
+
+@if (inventoryLength() > 0 && isEditMode()) {
+  @if (showEditTable()) {
+    <ipper-sites-edit-table />
+    <ipper-sites-delete-ribbon />
+  } @else {
+    <div class="sites-table__edit-pending" role="status">
+      <img
+        class="sites-table__edit-loader"
+        src="/images/loader.svg"
+        alt="Chargement des bâtiments"
+      />
+    </div>
+  }
+} @else if (inventoryLength() > 0) {
+  <actee-data-table
+    class="sites-table-datatable"
+    (expandRow)="toggleBatiments($event)"
+    (rowClicked)="openSite($event)"
+    (sortValueChange)="updateSorting($event)"
+    [data]="tableData()"
+    [headersConfig]="headersConfig"
+    [expandable]="true"
+    virtualize
+    [estimatedRowSize]="estimatedRowSize"
+    [selectedRowId]="selectedSite() || null"
+    [sortable]="sortTogglesActive()"
+    [sortValue]="sortValue()"
+    [displaySortable]="true"
+    aria-label="Tableau des sites"
+  >
+    <ng-template #row let-row="row" let-index="index">
+      @let rowData = row.data;
+      <td class="cell-center valid-site">
+        @if (!row.isSubRow) {
+          <actee-icon-status
+            [acteeTooltip]="getVerifiedTooltip(rowData.verified)"
+            size="var(--size-14)"
+            [name]="rowData.verified"
+          />
+        }
+      </td>
+      <td data-ignore-outside-click>
+        <div [class.expanded]="row.isSubRow" class="select-site">
+          @if (row.isSubRow) {
+            <i class="ipper-i-corner-right-down"></i>
+          }
+          <span
+            ipperCheckOverflow
+            #nomOverflow="ipperCheckOverflow"
+            [acteeTooltip]="rowData.nom"
+            [acteeTooltipDisabled]="!nomOverflow.isOverflowing()"
+            >{{ rowData.nom || '-' }}</span
+          >
+        </div>
+      </td>
+      <td>{{ rowData.commune || '-' }}</td>
+      <td>
+        <ipper-adresse-cell
+          [adresse]="rowData.adresse"
+          [adresseManquante]="rowData.adresseManquante"
+        />
+      </td>
+      <td>
+        <ipper-usage-cell [usage]="rowData.usage" />
+      </td>
+      <td class="cell-center">
+        <ipper-hpe-cell
+          [niveau]="rowData.niveauHpe"
+          [tooltipText]="hpeTooltipForSitesTable(rowData.niveauHpe)"
+          [tooltipTitle]="hpeTooltipTitleForSitesTable(rowData.niveauHpe)"
+        />
+      </td>
+      <td class="text-right">
+        {{ rowData.surface ? (rowData.surface | surface) : '-' }}
+      </td>
+      <!-- <td class="text-right">{{ rowData.consommation || '-' }}</td> -->
+      <td class="row-action-cell" (click)="$event.stopPropagation()">
+        @if (!row.isSubRow && rowData.notLocated) {
+          <ipper-localiser-cell
+            [siteNom]="rowData.nom"
+            (localiser)="goToLocateSite(rowData.id)"
+          />
+        }
+      </td>
+    </ng-template>
+    <ng-template #emptyTemplate>
+      <div class="empty-filter-container">
+        <img src="images/empty-state.png" alt="image d'un tiroir vide" />
+        <h2>Aucun site trouvé</h2>
+        <p>
+          Vous n'avez actuellement aucun site répondant à cette recherche. Veuillez
+          vérifier les données.
+        </p>
+      </div>
+    </ng-template>
+  </actee-data-table>
+} @else {
+  <ipper-empty-state
+    image="images/empty-state-sites-animated.svg"
+    theme="account"
+    [canWrite]="canWrite()"
+  >
+    <h2 ipperEmptyStateTitle>Vous n'avez aucun site dans votre inventaire.</h2>
+    <p ipperEmptyStateDescription>
+      Cliquez sur "Ajouter des sites" pour démarrer votre inventaire de bâtiments publics.
+    </p>
+    <button
+      type="button"
+      (click)="goToCreateSite()"
+      ipperEmptyStateCta
+      acteeButton
+      variant="primary"
+    >
+      <actee-icon name="add" aria-hidden="true" /> Ajouter des sites
+    </button>
+  </ipper-empty-state>
+}

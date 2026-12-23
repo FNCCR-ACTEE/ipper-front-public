@@ -1,0 +1,27 @@
+@if (isLoading()) {
+  <div class="cles-api-internes__loader" role="status">
+    <ipper-loader />
+    <span class="sr-only">Chargement des clés API</span>
+  </div>
+} @else if (error()) {
+  <p class="cles-api-internes__error" role="alert">Impossible de charger les clés API.</p>
+} @else if (!hasKeys()) {
+  <div class="empty-state" role="status">
+    <img src="images/empty-state.png" alt="image d'un tiroir vide" />
+    <h2>Vous n'avez aucune clé API générée</h2>
+    <button
+      acteeButton
+      variant="primary"
+      size="medium"
+      type="button"
+      (click)="createKey()"
+    >
+      <actee-icon name="add" aria-hidden="true" />
+      Créer une clé
+    </button>
+  </div>
+} @else {
+  <ipper-cles-api-internes-toolbar />
+  <ipper-cles-api-internes-table />
+}
+<router-outlet />

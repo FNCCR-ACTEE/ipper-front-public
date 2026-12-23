@@ -1,0 +1,55 @@
+@displays: none, inline, inline-block, block, flex, inline-flex;
+
+each(@displays, #(@value) {
+  .actee-d-@{value} {
+    display: @value !important;
+  }
+});
+
+.actee-jc-start {
+  justify-content: flex-start !important;
+}
+
+.actee-jc-end {
+  justify-content: flex-end !important;
+}
+
+.actee-jc-center {
+  justify-content: center !important;
+}
+
+.actee-jc-between {
+  justify-content: space-between !important;
+}
+
+.actee-jc-around {
+  justify-content: space-around !important;
+}
+
+.actee-ai-start {
+  align-items: flex-start !important;
+}
+
+.actee-ai-end {
+  align-items: flex-end !important;
+}
+
+.actee-ai-center {
+  align-items: center !important;
+}
+
+.actee-ai-baseline {
+  align-items: baseline !important;
+}
+
+.actee-ai-stretch {
+  align-items: stretch !important;
+}
+
+.actee-f-row {
+  flex-direction: row !important;
+}
+
+.actee-f-column {
+  flex-direction: column !important;
+}

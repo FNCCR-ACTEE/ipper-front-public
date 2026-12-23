@@ -1,0 +1,20 @@
+<ipper-details-card role="region" aria-labelledby="fiche-identite-batiment">
+  <div slot="title">
+    <h2 id="fiche-identite-batiment">
+      <actee-icon name="asset" aria-hidden="true" />
+      Bâtiments du site ({{ batiments().length }})
+    </h2>
+  </div>
+
+  <div slot="content" class="identite-batiments-list-container">
+    @if (batiments().length > 0) {
+      <ul class="identite-batiments-list">
+        @for (batiment of batiments(); track batiment.id; let i = $index) {
+          <li>
+            <ipper-batiment-card [batiment]="batiment" [index]="i" />
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</ipper-details-card>

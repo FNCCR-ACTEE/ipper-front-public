@@ -1,0 +1,229 @@
+<header class="site-header" [class.site-header--search-open]="isSearchExpanded()">
+  <div class="left-content">
+    <h1>
+      <strong>Sites</strong> ({{ displayedSitesCount() }})
+      <button
+        type="button"
+        class="inventaire-info"
+        cdkOverlayOrigin
+        #inventaireInfoOrigin="cdkOverlayOrigin"
+        aria-label="D'où viennent ces données ?"
+        aria-haspopup="dialog"
+        [attr.aria-expanded]="inventaireInfoPopover.isOpen()"
+        (click)="toggle(inventaireInfoPopover)"
+      >
+        <actee-icon name="info-outline" aria-hidden="true" />
+      </button>
+    </h1>
+    <ng-template
+      acteePopover
+      #inventaireInfoPopover="acteePopover"
+      cdkConnectedOverlay
+      [cdkConnectedOverlayOrigin]="inventaireInfoOrigin"
+      [cdkConnectedOverlayPositions]="popoverPositions"
+      [cdkConnectedOverlayHasBackdrop]="true"
+      cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+      (backdropClick)="inventaireInfoPopover.close()"
+      (overlayKeydown)="$event.key === 'Escape' && inventaireInfoPopover.close()"
+    >
+      <div
+        class="inventaire-info-popover"
+        role="dialog"
+        aria-labelledby="inventaire-info-popover-title"
+      >
+        <div class="inventaire-info-popover__header">
+          <actee-badge
+            id="inventaire-info-popover-title"
+            class="inventaire-info-popover__title"
+            color="var(--main-accent-plus-70)"
+            size="small"
+            rounded
+          >
+            <actee-icon name="info-outline" aria-hidden="true" />
+            D'où viennent ces données ?
+          </actee-badge>
+          <button
+            acteeButton
+            type="button"
+            variant="tertiary"
+            size="small"
+            iconOnly
+            aria-label="Fermer"
+            (click)="inventaireInfoPopover.close()"
+          >
+            <actee-icon name="close" aria-hidden="true" />
+          </button>
+        </div>
+        <div class="inventaire-info-popover__body">
+          <p>
+            Bienvenue sur votre inventaire qui recense des bâtiments publics présuggérés
+            pour votre collectivité et centralise leurs informations clés : usage,
+            surface, adresse et suivi des consommations.
+          </p>
+          <p>Des données vous paraissent incomplètes ou incohérentes ?</p>
+        </div>
+        <a
+          class="inventaire-info-popover__link"
+          acteeButton
+          variant="secondary"
+          color="colored"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://ipper.zendesk.com/hc/fr/articles/36911605708189-Pourquoi-certaines-donn%C3%A9es-paraissent-incompl%C3%A8tes-ou-incoh%C3%A9rentes"
+        >
+          Consultez notre article dédié
+        </a>
+      </div>
+    </ng-template>
+    <ipper-tab-switch
+      variant="secondary"
+      [actions]="actions"
+      [selectedIndex]="isMapActive()"
+      [iconOnly]="isCompact()"
+    />
+    @if (inventoryLength() > 0) {
+      <ipper-filter-select
+        [filters]="filters()"
+        [value]="selectedFilter()"
+        [canCreateView]="canCreateView()"
+        (valueChange)="selectFilter($event)"
+        (createView)="createView()"
+        (manageViews)="manageViews()"
+      />
+    }
+  </div>
+  @if (inventoryLength() > 0) {
+    <div class="site-header--tools">
+      <div class="site-search">
+        @if (isSearchExpanded()) {
+          <actee-input
+            class="site-search__field"
+            size="m"
+            type="search"
+            placeholder="Chercher un site, PDL, surface..."
+            [value]="searchQuery()"
+            [disabled]="!canRead()"
+            (inputChange)="setSearchQuery($event)"
+            (inputBlur)="collapseSearchIfEmpty()"
+            (keydown.escape)="closeSearch()"
+          >
+            @if (searchQuery().length > 0) {
+              <button
+                class="site-search__clear"
+                endIcon
+                acteeButton
+                type="button"
+                variant="tertiary"
+                size="small"
+                iconOnly
+                aria-label="Effacer la recherche"
+                (click)="clearSearch()"
+              >
+                <actee-icon name="close" aria-hidden="true" />
+              </button>
+            } @else {
+              <actee-icon name="search" endIcon aria-hidden="true" />
+            }
+          </actee-input>
+        } @else {
+          <span [acteeTooltip]="NO_PERMISSION_MESSAGE" [acteeTooltipDisabled]="canRead()">
+            <button
+              class="icon-only-button"
+              acteeButton
+              type="button"
+              variant="secondary"
+              aria-label="Rechercher un site"
+              aria-expanded="false"
+              [disabled]="!canRead()"
+              (click)="openSearch()"
+            >
+              <actee-icon name="search" aria-hidden="true" />
+            </button>
+          </span>
+        }
+      </div>
+      <div class="site-actions">
+        <button
+          class="site-actions__filter"
+          acteeButton
+          variant="secondary"
+          type="button"
+          [class.has-active-filters]="hasActiveFilters()"
+          [active]="isFiltersBarOpen() || hasActiveFilters()"
+          [attr.aria-expanded]="isFiltersBarOpen()"
+          [attr.aria-controls]="FILTER_BAR_ID"
+          [attr.aria-label]="isCompact() ? 'Filtrer' : null"
+          acteeTooltip="Filtrer"
+          [acteeTooltipDisabled]="!isCompact()"
+          (click)="toggleFiltersBar()"
+        >
+          <actee-icon name="filter" aria-hidden="true" />
+          @if (!isCompact()) {
+            Filtrer
+          }
+        </button>
+        @if (isEditMode()) {
+          <button type="button" acteeButton variant="primary" (click)="exitEditMode()">
+            <actee-icon name="checkmark" /> Terminer
+          </button>
+        } @else {
+          @let editTooltip = editDisabledReason() ?? (isCompact() ? 'Modifier' : '');
+          <span [acteeTooltip]="editTooltip" [acteeTooltipDisabled]="!editTooltip">
+            <button
+              acteeButton
+              variant="secondary"
+              type="button"
+              [attr.aria-label]="isCompact() ? 'Modifier' : null"
+              [disabled]="!canEdit()"
+              (click)="enterEditMode()"
+            >
+              <actee-icon name="edit" aria-hidden="true" />
+              @if (!isCompact()) {
+                Modifier
+              }
+            </button>
+          </span>
+          @let addTooltip =
+            canWrite() ? (isCompact() ? 'Ajouter' : '') : NO_PERMISSION_MESSAGE;
+          <span [acteeTooltip]="addTooltip" [acteeTooltipDisabled]="!addTooltip">
+            <button
+              acteeButton
+              variant="primary"
+              type="button"
+              [attr.aria-label]="isCompact() ? 'Ajouter' : null"
+              [disabled]="!canWrite()"
+              (click)="createSite()"
+            >
+              <actee-icon name="add" aria-hidden="true" />
+              @if (!isCompact()) {
+                Ajouter
+              }
+            </button>
+          </span>
+        }
+      </div>
+      @if (!isEditMode()) {
+        <span [acteeTooltip]="NO_PERMISSION_MESSAGE" [acteeTooltipDisabled]="canRead()">
+          <button
+            acteeTooltip="Exporter la vue"
+            type="button"
+            class="icon-only-button"
+            acteeButton
+            variant="secondary"
+            aria-label="Exporter le tableau des sites"
+            [disabled]="!canRead()"
+            (click)="downloadExport()"
+          >
+            <actee-icon name="export" aria-hidden="true" />
+          </button>
+        </span>
+      }
+    </div>
+  }
+</header>
+@if (isFiltersBarOpen()) {
+  <ipper-sites-filter-bar
+    animate.enter="sites-filter-bar--entering"
+    animate.leave="sites-filter-bar--leaving"
+  />
+}

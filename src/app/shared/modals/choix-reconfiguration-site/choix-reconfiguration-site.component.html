@@ -1,0 +1,22 @@
+<div class="modal-content">
+  <p>
+    Choisissez le type de modification que vous souhaitez apporter à la structure de ce
+    site.
+  </p>
+  <div class="reconfiguration-choice">
+    <actee-button-card (clicked)="goToParcellesReconfiguration()">
+      <actee-icon class="icon-choice" name="map" />
+      Gérer les parcelles
+      <div slot="acteeDescription">
+        Ajouter, retirer ou réaménager les parcelles du site.
+      </div>
+    </actee-button-card>
+    <actee-button-card (clicked)="goToRnbReconfiguration()">
+      <actee-icon class="icon-choice" name="asset" />
+      Gérer les bâtiment
+      <div slot="acteeDescription">
+        Réorganisez, complétez ou supprimez les bâtiments de votre site.
+      </div>
+    </actee-button-card>
+  </div>
+</div>

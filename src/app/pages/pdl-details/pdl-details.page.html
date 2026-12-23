@@ -1,0 +1,15 @@
+<section class="pdl-details-wrapper" aria-label="Détails du PDL">
+  <ipper-pdl-details-heading />
+  @if (isOrphan()) {
+    <actee-infobox type="alert" class="pdl-orphan-banner" role="status">
+      <actee-icon slot="actee-infobox-icon" name="info" aria-hidden="true" />
+      <p acteeInfoboxTitle>Ce PDL n’est rattaché à aucun site</p>
+      <p acteeInfoboxContent>
+        Sa consommation n’est comptée dans aucun site. Rattachez-le à un ou plusieurs
+        sites pour la répartir.
+      </p>
+    </actee-infobox>
+  }
+  <ipper-bandeau-consentement [dismissible]="true" [pdlId]="pdlId()" />
+  <router-outlet />
+</section>

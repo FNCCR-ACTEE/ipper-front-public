@@ -1,0 +1,10 @@
+{
+  "sentry": {
+    "enabled": false,
+    "environment": "local",
+    "tracesSampleRate": 1.0,
+    "replaysSessionSampleRate": 0.1,
+    "sendDefaultPii": true
+  },
+  "magicLinkEnabled": true
+}

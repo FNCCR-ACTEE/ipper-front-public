@@ -1,0 +1,241 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  background: var(--surface-background-subtle);
+}
+
+.consentements-content {
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: var(--spacing-48) var(--spacing-128) var(--spacing-128) var(--spacing-128);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-40);
+
+  h1 {
+    .display-xl-regular();
+  }
+
+  p {
+    margin: 0;
+    .text-lg-regular();
+  }
+}
+
+.consentements-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-40);
+  max-width: 800px;
+
+  p {
+    color: var(--stroke-brand);
+  }
+}
+
+.consentements-cards {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-24);
+  flex-wrap: wrap;
+
+  .consentements-stack {
+    width: calc(50% - (var(--spacing-24) / 2));
+  }
+
+  .consentements-card {
+    border: 1px solid var(--stroke-transparent-10);
+    border-radius: var(--spacing-12);
+    padding: var(--spacing-48);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-24);
+
+    &.consentements-card-collected-data {
+      background: rgba(163, 162, 196, 0.6);
+      width: calc(70% - (var(--spacing-24) / 2));
+    }
+
+    &.consentements-card-data-purpose {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-24);
+      background: rgba(164, 218, 246, 0.6);
+      overflow: hidden;
+      padding-bottom: var(--spacing-16);
+      background-image: url('/images/consentements_street.svg');
+      background-size: 100% 40%;
+      background-position: bottom;
+      background-repeat: no-repeat;
+      width: calc(30% - (var(--spacing-24) / 2));
+    }
+
+    &.consentements-card-related-pdls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-24);
+      background: rgba(208, 237, 139, 0.6);
+      width: calc(50% - (var(--spacing-24) / 2));
+    }
+
+    &.consentements-card-data-access {
+      background: rgba(248, 208, 90, 0.6);
+    }
+
+    &.consentements-card-retract {
+      background: rgba(234, 131, 64, 0.6);
+      height: 100%;
+    }
+
+    h2 {
+      .display-md-medium();
+      margin: 0;
+    }
+
+    h3 {
+      .text-lg-bold();
+      margin: 0;
+    }
+
+    p {
+      .text-md-regular();
+    }
+  }
+}
+
+.consentements-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.consentements-card__title {
+  .display-md-medium();
+  margin: 0 0 var(--spacing-24);
+  color: var(--text-primary);
+}
+
+.consentements-card__two-cols {
+  display: flex;
+  gap: var(--spacing-24);
+  flex-wrap: wrap;
+
+  .consentements-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--spacing-24);
+
+    &:first-of-type {
+      width: 37%;
+    }
+
+    &:last-of-type {
+      width: calc(100% - 37% - 24px);
+    }
+
+    .consentements-col-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-24);
+    }
+
+    .consentements-figure {
+      margin: 0;
+      max-height: var(--size-208);
+    }
+  }
+}
+
+.consentements-card__text-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.consentements-card__text,
+.consentements-col__text {
+  margin: 0;
+  .text-md-regular();
+  color: var(--text-secondary);
+}
+
+.consentements-card__strong {
+  font-weight: 700;
+}
+
+.consentements-inline-link {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.consentements-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.consentements-checklist--compact {
+  gap: var(--spacing-12);
+}
+
+.consentements-checklist__item {
+  display: flex;
+  gap: var(--spacing-12);
+  align-items: flex-start;
+  .text-md-regular();
+  color: var(--text-primary);
+}
+
+.consentements-checklist__icon {
+  flex-shrink: 0;
+  font-size: var(--size-16);
+  color: var(--icon-success);
+}
+
+.consentements-figure {
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+}
+
+@media (max-width: 1350px) {
+  .consentements-header {
+    max-width: 100%;
+  }
+
+  .consentements-cards {
+    .consentements-card {
+      &.consentements-card-collected-data {
+        width: 100%;
+      }
+      &.consentements-card-data-purpose {
+        width: calc(50% - (var(--spacing-24) / 2));
+      }
+      &.consentements-card-related-pdls {
+        width: calc(50% - (var(--spacing-24) / 2));
+      }
+    }
+
+    .consentements-stack {
+      width: 100%;
+      flex-direction: row;
+
+      .consentements-card-data-access {
+        width: calc(50% - (var(--spacing-24) / 2));
+      }
+
+      .consentements-card-retract {
+        width: calc(50% - (var(--spacing-24) / 2));
+      }
+    }
+  }
+}

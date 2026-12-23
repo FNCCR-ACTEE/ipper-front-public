@@ -1,0 +1,71 @@
+<section class="pdl-identifier-check" aria-labelledby="pdl-check-title">
+  <header class="check-header">
+    <ipper-pdl-energy-summary
+      [typeEnergie]="typeEnergieInfo()"
+      [isEclairagePublic]="isEclairagePublic()"
+    />
+    <h1 id="pdl-check-title" class="check-title">Saisissez un numéro PRM ou PDL</h1>
+    <p class="check-description">
+      Veuillez saisir le numéro de PRM ou PDL de votre compteur, nous récupérerons ses
+      données techniques auprès du gestionnaire de réseau si disponibles.
+    </p>
+  </header>
+
+  <form
+    class="check-form"
+    [formRoot]="form"
+    [attr.aria-busy]="form().pending() ? 'true' : null"
+  >
+    <p class="required-hint">
+      <span>Les champs marqués d'un </span>
+      <span class="required-mark">*</span>
+      <span> sont requis.</span>
+    </p>
+
+    <actee-form-field>
+      <actee-field-label label="N° PRM ou PDL" inputId="pdl-identifier" required />
+      @let pdlField = form.pdlIdentifier();
+      @let isChecking = pdlField.pending() && !pdlField.errors().length;
+      <div class="input-with-icon">
+        <actee-input
+          [formField]="form.pdlIdentifier"
+          inputId="pdl-identifier"
+          placeholder="Saisissez un numéro PRM ou PDL"
+          autocomplete="off"
+        />
+        @if (isChecking) {
+          <actee-icon class="loading" name="refresh" aria-hidden="true" />
+        }
+        <span class="sr-only" role="status" aria-live="polite">
+          @if (isChecking) {
+            Vérification du numéro en cours
+          }
+        </span>
+      </div>
+      @if (
+        !pdlField.pending() &&
+        (pdlField.dirty() || pdlField.touched()) &&
+        pdlField.errors().length
+      ) {
+        <actee-error-message>
+          {{ pdlField.errors()[0].message }}
+        </actee-error-message>
+      }
+    </actee-form-field>
+
+    @if (pdlIdentifierNotFound()) {
+      <actee-error-message>
+        {{ verificationResult()?.libelle }}
+      </actee-error-message>
+    }
+
+    <actee-button
+      variant="primary"
+      size="medium"
+      (clicked)="onVerify()"
+      [disabled]="form.pdlIdentifier().invalid() || form.pdlIdentifier().pending()"
+    >
+      Vérifier le numéro
+    </actee-button>
+  </form>
+</section>

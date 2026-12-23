@@ -1,0 +1,38 @@
+<a
+  class="team-management-card__link"
+  [class.team-management-card__link--dummy]="isDummyUser()"
+  [aria-label]="cardLinkLabel()"
+  [routerLink]="isDummyUser() ? null : [member().id]"
+>
+  <header
+    class="team-management-card__banner"
+    [class.team-management-card__banner--admin]="isAdmin()"
+  >
+    <div class="team-management-card__banner-text">
+      <span class="team-management-card__firstname">{{ member().prenom }}</span>
+      <span class="team-management-card__lastname">{{ member().nom }}</span>
+    </div>
+
+    <img
+      [src]="isAdmin() ? '/images/big_icon_admin.svg' : '/images/big_icon_user.svg'"
+      alt="user card icon"
+    />
+  </header>
+
+  <div class="team-management-card__details">
+    <actee-badge size="small" [color]="badgeColor()">
+      <actee-icon [name]="getIconName()" aria-hidden="true" />
+      {{ roleLabel() }}
+    </actee-badge>
+
+    <p class="team-management-card__email-row">
+      <actee-icon
+        name="email"
+        aria-hidden="true"
+        class="team-management-card__email-icon"
+      />
+
+      <span class="team-management-card__email">{{ member().email }}</span>
+    </p>
+  </div>
+</a>

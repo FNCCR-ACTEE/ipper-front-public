@@ -1,0 +1,10 @@
+<actee-badge size="big" [color]="color()">
+  <actee-field-label align="left" [label]="label()">
+    @if (description()) {
+      <span acteeFieldDescription>{{ description() }}</span>
+    }
+  </actee-field-label>
+</actee-badge>
+<actee-button variant="tertiary" size="medium" (clicked)="closeNotification()">
+  <actee-icon name="close" />
+</actee-button>

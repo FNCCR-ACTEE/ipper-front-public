@@ -1,0 +1,51 @@
+@import 'mixins/index.less';
+
+.pdl-repartition-wrapper {
+  width: calc((var(--size-384) * 2) - var(--size-20));
+  margin: 0 auto;
+
+  .repartition-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-20);
+    margin-bottom: var(--spacing-48);
+    text-align: center;
+  }
+
+  .repartition-heading-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-16);
+    max-width: calc(var(--size-256) * 2 + var(--size-8));
+
+    h2 {
+      .display-sm-bold();
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin: 0;
+
+      actee-icon {
+        display: inline-flex;
+        margin-left: var(--spacing-4);
+        vertical-align: middle;
+        font-size: var(--size-16);
+      }
+    }
+
+    p {
+      .text-md-regular();
+      color: var(--text-secondary);
+      margin: 0;
+    }
+  }
+
+  .repartition-form-wrapper {
+    padding: var(--spacing-24);
+    border: 1px solid var(--stroke-transparent-10);
+    border-radius: var(--border-radius-standard);
+    background: var(--surface-background-empty);
+    margin-bottom: var(--spacing-24);
+  }
+}

@@ -1,0 +1,12 @@
+<actee-badge
+  rounded
+  color="var(--surface-background-slight)"
+  class="adresse-non-verifiee-badge"
+  tabindex="0"
+  [acteeTooltip]="badge().tooltip"
+  [acteeTooltipTitle]="TOOLTIP_TITLE"
+>
+  <actee-icon [name]="badge().icon" aria-hidden="true" />
+  <span>{{ badge().label }}</span>
+  <span class="sr-only">. {{ TOOLTIP_TITLE }} : {{ badge().tooltip }}</span>
+</actee-badge>

@@ -1,0 +1,130 @@
+<ipper-page-header>
+  <div class="header-content-inner">
+    <h2>Feature flags</h2>
+  </div>
+</ipper-page-header>
+
+<main class="page-wrapper">
+  <actee-infobox type="information" class="feature-flags-info">
+    <actee-icon slot="actee-infobox-icon" name="info-outline" />
+    <div slot="actee-infobox-title">Activation sans déploiement</div>
+    <div slot="actee-infobox-content">
+      Un feature flag active une fonctionnalité pour tous les membres de cet
+      environnement. Le changement est pris en compte en 5 minutes au plus, sans recharger
+      la page. Un flag n'est pas une sécurité : la fonctionnalité reste protégée par les
+      permissions.
+    </div>
+  </actee-infobox>
+
+  <div class="feature-flags-toolbar">
+    <button acteeButton variant="secondary" type="button" (click)="reload()">
+      <actee-icon name="refresh" />
+      Rafraîchir
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="feature-flags-loader">
+      <ipper-loader />
+    </div>
+  }
+
+  @if (error()) {
+    <actee-infobox type="alert">
+      <actee-icon slot="actee-infobox-icon" name="warning-triangle" />
+      <div slot="actee-infobox-content">
+        Impossible de charger l'état des feature flags.
+      </div>
+    </actee-infobox>
+  }
+
+  <actee-data-table
+    [data]="dataTable()"
+    [headersConfig]="tableHeaders"
+    emptyTableMessage="Aucun feature flag déclaré"
+  >
+    <ng-template #row let-row="row">
+      @let flag = row.data;
+      <td class="feature-cell">
+        <div class="feature-flag-label">{{ flag.label }}</div>
+        <div class="feature-flag-description">{{ flag.description }}</div>
+        <code class="feature-flag-name">{{ flag.name }}</code>
+      </td>
+      <td>{{ flag.updatedByName ?? '—' }}</td>
+      <td>
+        @if (flag.updatedAt) {
+          {{ flag.updatedAt | date: 'dd/MM/yyyy HH:mm' }}
+        } @else {
+          —
+        }
+      </td>
+      <td>
+        <fieldset acteeSwitch class="feature-flag-switch" [disabled]="!canWrite()">
+          <legend class="actee-sr-only">Activation de {{ flag.label }}</legend>
+          <label>
+            <input
+              type="radio"
+              [name]="'feature-flag-' + flag.name"
+              [checked]="!flag.isEnabled"
+              (change)="toggle(flag, false)"
+            />
+            Inactive
+          </label>
+          <label>
+            <input
+              type="radio"
+              [name]="'feature-flag-' + flag.name"
+              [checked]="flag.isEnabled"
+              (change)="toggle(flag, true)"
+            />
+            Active
+          </label>
+        </fieldset>
+      </td>
+    </ng-template>
+  </actee-data-table>
+
+  @if (obsoleteFlags().length > 0) {
+    <section class="obsolete-flags" aria-labelledby="obsolete-flags-heading">
+      <h3 id="obsolete-flags-heading">Flags obsolètes</h3>
+      <p class="obsolete-flags-intro">
+        Ces flags sont encore enregistrés en base mais n'existent plus dans l'application
+        : ils n'ont aucun effet. Supprimez-les pour qu'un futur flag du même nom ne
+        reprenne pas leur ancien état.
+      </p>
+      <actee-data-table
+        [data]="obsoleteDataTable()"
+        [headersConfig]="obsoleteTableHeaders"
+      >
+        <ng-template #row let-row="row">
+          @let flag = row.data;
+          <td>
+            <code class="feature-flag-name">{{ flag.name }}</code>
+          </td>
+          <td>{{ flag.isEnabled ? 'Active' : 'Inactive' }}</td>
+          <td>{{ flag.updatedByName ?? '—' }}</td>
+          <td>
+            @if (flag.updatedAt) {
+              {{ flag.updatedAt | date: 'dd/MM/yyyy HH:mm' }}
+            } @else {
+              —
+            }
+          </td>
+          <td>
+            <button
+              acteeButton
+              variant="tertiary"
+              type="button"
+              [disabled]="!canDelete()"
+              [attr.aria-label]="'Supprimer le flag ' + flag.name"
+              (click)="deleteObsolete(flag)"
+            >
+              <actee-icon name="delete" aria-hidden="true" />
+              Supprimer
+            </button>
+          </td>
+        </ng-template>
+      </actee-data-table>
+    </section>
+  }
+</main>

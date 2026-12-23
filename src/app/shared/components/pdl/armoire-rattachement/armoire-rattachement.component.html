@@ -1,0 +1,25 @@
+<section class="armoire-rattachement" [attr.aria-labelledby]="titleId">
+  <header class="header">
+    <ipper-pdl-energy-summary
+      size="sm"
+      mode="pdl"
+      [typeEnergie]="typeEnergie()"
+      [pdlIdentifier]="pdlIdentifier()"
+      [pdlName]="pdlName()"
+    />
+    @if (titleLevel() === 1) {
+      <h1 [id]="titleId" class="title">À quelle armoire ce compteur est-il rattaché ?</h1>
+    } @else {
+      <h2 [id]="titleId" class="title">À quelle armoire ce compteur est-il rattaché ?</h2>
+    }
+    <p class="description">
+      Donnez-lui un nom usuel et placez-la sur la carte. Les deux sont facultatifs.
+    </p>
+  </header>
+
+  <ipper-armoire-form
+    [form]="form()"
+    [adresseSuggestions]="adresseSuggestions()"
+    (adresseSearchChange)="adresseSearchChange.emit($event)"
+  />
+</section>

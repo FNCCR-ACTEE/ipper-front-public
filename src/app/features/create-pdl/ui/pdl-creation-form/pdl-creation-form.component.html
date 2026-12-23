@@ -1,0 +1,741 @@
+<div class="pdl-form-container">
+  @if (isWithPDLNumberVerification()) {
+    <ipper-pdl-verification-result />
+  }
+
+  <div class="pdl-form-wrapper">
+    @if (!isWithPDLNumberVerification()) {
+      <ipper-pdl-energy-summary
+        class="energy-header"
+        [typeEnergie]="typeEnergieSelectedInfo()"
+        [isEclairagePublic]="isEclairagePublic()"
+      />
+    }
+
+    <header class="form-header">
+      <h1 class="form-header__title">{{ formHeaderTitle() }}</h1>
+      <p class="form-header__description">
+        @if (isWaterMeter()) {
+          Veuillez compléter le numéro de compteur, seul champ obligatoire. Profitez-en
+          pour renseigner les champs facultatifs et ainsi faciliter le suivi de vos
+          consommations d'eau.
+        } @else if (isEclairagePublic()) {
+          Veuillez compléter les champs obligatoires manquants. Profitez-en pour
+          renseigner les champs facultatifs et ainsi faciliter le suivi et l'optimisation
+          énergétique de votre éclairage public.
+        } @else {
+          Veuillez compléter les champs obligatoires manquants. Profitez-en pour
+          renseigner les champs facultatifs et ainsi faciliter le suivi et l'optimisation
+          énergétique de vos sites et bâtiments.
+        }
+      </p>
+    </header>
+
+    <div class="pdl-creation-form">
+      @if (nbRequired()) {
+        <actee-form-accordeon
+          [accordeonContent]="requiredTemplate"
+          title="Champs obligatoires"
+          [isMandatory]="true"
+          [isComplete]="requiredIsComplete()"
+        >
+          <actee-form-completion-progress
+            slot="progress"
+            [completedValue]="nbRequiredCompleted()"
+            [totalValue]="nbRequired()"
+            [state]="requiredIsComplete() ? 'complete' : 'mandatory'"
+          />
+        </actee-form-accordeon>
+      }
+
+      @if (nbOptional()) {
+        <actee-form-accordeon
+          [accordeonContent]="optionalTemplate"
+          title="Champs facultatifs"
+          [isMandatory]="false"
+          [isComplete]="optionalIsComplete()"
+        >
+          <actee-form-completion-progress
+            slot="progress"
+            [completedValue]="nbOptionalCompleted()"
+            [totalValue]="nbOptional()"
+            [state]="optionalIsComplete() ? 'complete' : 'optional'"
+          />
+        </actee-form-accordeon>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- Champs obligatoires -->
+<ng-template #requiredTemplate>
+  <div class="mandatory-section">
+    @if (!form.pdlIdentifier().hidden() && form.pdlIdentifier().required()) {
+      <actee-form-field>
+        <actee-field-label
+          [label]="
+            isWaterMeter() ? 'Numéro du compteur (identifiant PDL)' : 'Identifiant PDL'
+          "
+          inputId="pdl-creation-pdl-identifier-required"
+          required
+        >
+          <actee-icon
+            slot="actee-field-tooltip"
+            name="info"
+            [acteeTooltip]="getPdlIdentifierInfoMesage()"
+          />
+        </actee-field-label>
+        <div class="input-with-icon">
+          <actee-input
+            inputId="pdl-creation-pdl-identifier-required"
+            [formField]="form.pdlIdentifier"
+            [placeholder]="
+              isWaterMeter()
+                ? 'Saisissez le numéro inscrit sur votre compteur d’eau'
+                : 'Saisissez l\'identifiant de votre point de livraison'
+            "
+          />
+          @if (checkingPdlIdentifier()) {
+            <actee-icon class="loading" name="refresh" />
+          }
+        </div>
+        @let pdlIdRequired = form.pdlIdentifier();
+        @if (
+          (pdlIdRequired.dirty() || pdlIdRequired.touched()) &&
+          pdlIdRequired.errors().length
+        ) {
+          <actee-error-message>{{
+            pdlIdRequired.errors()[0].message
+          }}</actee-error-message>
+        }
+      </actee-form-field>
+    }
+
+    @if (form.estCommunicant().required() && !form.estCommunicant().hidden()) {
+      <actee-form-field>
+        <actee-field-label label="Est-ce que ce compteur est communicant ?" required>
+          @if (!form.estCommunicant().readonly()) {
+            <actee-field-description>
+              <p>Par défaut, nous considérons que votre compteur est communicant.</p>
+              <p>Si ce n'est pas le cas, sélectionnez <strong>"Non"</strong></p>
+            </actee-field-description>
+          }
+          <actee-icon
+            slot="actee-field-tooltip"
+            name="info"
+            acteeTooltip="Avec votre consentement, les consommations d'un compteur communicant (ex : Linky, Gazpar) sont collectées automatiquement. Dans le cas contraire, les consommations sont saisies manuellement."
+          />
+        </actee-field-label>
+        <actee-switch-button-group
+          [formField]="form.estCommunicant"
+          class="ipper-switch-button-group-custom-properties"
+        >
+          <actee-switch-button [value]="true">
+            <actee-icon name="remote" />
+            <span>Oui</span>
+          </actee-switch-button>
+          <actee-switch-button [value]="false">
+            <actee-icon name="no-remote" />
+            <span>Non</span>
+          </actee-switch-button>
+          <ng-template acteeReadonlyFormValueTemplate>{{
+            form.estCommunicant().value() ? 'Oui' : 'Non'
+          }}</ng-template>
+        </actee-switch-button-group>
+      </actee-form-field>
+    }
+
+    @if (!form.unit().hidden() && form.unit().required()) {
+      <actee-form-field>
+        <actee-field-label label="Unité" inputId="pdl-creation-unit-required" required />
+        <actee-select-input
+          inputId="pdl-creation-unit-required"
+          [formField]="form.unit"
+          [options]="getFieldOptionsForType('unite', typeCode())"
+          placeholder="Sélectionner le type d'unité"
+        />
+        @let unitRequired = form.unit();
+        @if (
+          (unitRequired.dirty() || unitRequired.touched()) && unitRequired.errors().length
+        ) {
+          <actee-error-message>{{
+            unitRequired.errors()[0].message
+          }}</actee-error-message>
+        }
+      </actee-form-field>
+    }
+  </div>
+</ng-template>
+
+<!-- Champs facultatifs -->
+<ng-template #optionalTemplate>
+  <!-- Section : Informations du point de livraison -->
+  <section class="form-section">
+    <h2 class="section-title">
+      <actee-icon name="identity-general" />
+      Informations du point de livraison
+    </h2>
+
+    @if (!form.pdlIdentifier().hidden() && !form.pdlIdentifier().required()) {
+      <actee-form-field>
+        <actee-field-label
+          label="Identifiant PDL"
+          inputId="pdl-creation-pdl-identifier"
+          [required]="false"
+        >
+          <actee-icon
+            slot="actee-field-tooltip"
+            name="info"
+            [acteeTooltip]="getPdlIdentifierInfoMesage()"
+          />
+        </actee-field-label>
+        <div class="input-with-icon">
+          <actee-input
+            inputId="pdl-creation-pdl-identifier"
+            [formField]="form.pdlIdentifier"
+            placeholder="Saisissez l'identifiant de votre point de livraison"
+          />
+          @if (checkingPdlIdentifier()) {
+            <actee-icon class="loading" name="refresh" />
+          }
+        </div>
+        @let pdlId = form.pdlIdentifier();
+        @if ((pdlId.dirty() || pdlId.touched()) && pdlId.errors().length) {
+          <actee-error-message>{{ pdlId.errors()[0].message }}</actee-error-message>
+        }
+      </actee-form-field>
+    }
+
+    @if (!form.estCommunicant().required() && !form.estCommunicant().hidden()) {
+      <actee-form-field>
+        <actee-field-label
+          label="Est-ce que ce compteur est communicant ?"
+          [required]="form.estCommunicant().required()"
+        >
+          <actee-field-description>
+            <p>Par défaut, nous considérons que votre compteur est communicant.</p>
+            <p>Si ce n'est pas le cas, sélectionnez <strong>"Non"</strong></p>
+          </actee-field-description>
+          <actee-icon
+            slot="actee-field-tooltip"
+            name="info"
+            acteeTooltip="Avec votre consentement, les consommations d'un compteur communicant (ex : Linky, Gazpar) sont collectées automatiquement. Dans le cas contraire, les consommations sont saisies manuellement."
+          />
+        </actee-field-label>
+        <actee-switch-button-group
+          [formField]="form.estCommunicant"
+          class="ipper-switch-button-group-custom-properties"
+        >
+          <actee-switch-button [value]="true">
+            <actee-icon name="remote" />
+            <span>Oui</span>
+          </actee-switch-button>
+          <actee-switch-button [value]="false">
+            <actee-icon name="no-remote" />
+            <span>Non</span>
+          </actee-switch-button>
+        </actee-switch-button-group>
+      </actee-form-field>
+    }
+
+    @if (!form.customIdentifier().hidden()) {
+      <actee-form-field>
+        <actee-field-label
+          label="Identifiant interne"
+          inputId="pdl-creation-custom-identifier"
+          [required]="form.customIdentifier().required()"
+        >
+          <actee-icon
+            slot="actee-field-tooltip"
+            name="info"
+            acteeTooltip="Identifiant interne pour mieux distinguer vos PDL. Vous pouvez choisir librement ce code (ex. : référence interne, code site)"
+          />
+        </actee-field-label>
+        <actee-input
+          inputId="pdl-creation-custom-identifier"
+          [formField]="form.customIdentifier"
+          placeholder="Saisissez un identifiant pour mieux distinguer les PDL de votre organisme"
+        />
+        @let customId = form.customIdentifier();
+        @if ((customId.dirty() || customId.touched()) && customId.errors().length) {
+          <actee-error-message>{{ customId.errors()[0].message }}</actee-error-message>
+        }
+      </actee-form-field>
+    }
+
+    @if (!form.distributeurEau().hidden()) {
+      <actee-form-field>
+        <actee-field-label
+          label="Distributeur d’eau"
+          inputId="pdl-creation-distributeur-eau"
+          [required]="form.distributeurEau().required()"
+        >
+          <actee-icon
+            slot="actee-field-tooltip"
+            name="info"
+            acteeTooltip="Organisme qui facture l’eau de ce compteur."
+          />
+        </actee-field-label>
+        <actee-input
+          inputId="pdl-creation-distributeur-eau"
+          [formField]="form.distributeurEau"
+          placeholder="Exemple : régie des eaux, Veolia, Saur, SUEZ…"
+        />
+        @let distributeurEau = form.distributeurEau();
+        @if (
+          (distributeurEau.dirty() || distributeurEau.touched()) &&
+          distributeurEau.errors().length
+        ) {
+          <actee-error-message>{{
+            distributeurEau.errors()[0].message
+          }}</actee-error-message>
+        }
+      </actee-form-field>
+    }
+
+    @if (!form.unit().hidden() && !form.unit().required()) {
+      <actee-form-field>
+        <actee-field-label label="Unité" inputId="pdl-creation-unit" [required]="false" />
+        <actee-select-input
+          inputId="pdl-creation-unit"
+          [formField]="form.unit"
+          [options]="getFieldOptionsForType('unite', typeCode())"
+          placeholder="Sélectionner le type d'unité"
+        />
+      </actee-form-field>
+    }
+
+    @if (!form.volumeDeStockage().hidden()) {
+      <actee-form-field>
+        <actee-field-label
+          label="Volume de stockage"
+          inputId="pdl-creation-volume-stockage"
+          [required]="form.volumeDeStockage().required()"
+        >
+          <actee-icon
+            slot="actee-field-tooltip"
+            name="info"
+            acteeTooltip="Volume de stockage disponible pour cette source d'énergie, exprimé en tonnes."
+          />
+        </actee-field-label>
+        <div class="input-with-unit">
+          <actee-input
+            inputId="pdl-creation-volume-stockage"
+            [formField]="form.volumeDeStockage"
+            placeholder="Saisissez le volume de stockage"
+            type="number"
+          />
+          <span class="unit-label">Tonne</span>
+        </div>
+        @let storage = form.volumeDeStockage();
+        @if ((storage.dirty() || storage.touched()) && storage.errors().length) {
+          <actee-error-message>{{ storage.errors()[0].message }}</actee-error-message>
+        }
+      </actee-form-field>
+    }
+
+    @if (!form.marqueModele().hidden()) {
+      <actee-form-field>
+        <actee-field-label
+          label="Marque, modèle"
+          inputId="pdl-creation-marque-modele"
+          [required]="form.marqueModele().required()"
+        />
+        <actee-input
+          inputId="pdl-creation-marque-modele"
+          [formField]="form.marqueModele"
+          placeholder="Exemple: Linky"
+        />
+        @let marque = form.marqueModele();
+        @if ((marque.dirty() || marque.touched()) && marque.errors().length) {
+          <actee-error-message>{{ marque.errors()[0].message }}</actee-error-message>
+        }
+      </actee-form-field>
+    }
+
+    @if (!form.dateMiseEnService().hidden()) {
+      <actee-form-field>
+        <actee-field-label
+          label="Date de mise en service"
+          inputId="pdl-creation-date-mise-en-service"
+          [required]="form.dateMiseEnService().required()"
+        />
+        <actee-input-datepicker
+          inputId="pdl-creation-date-mise-en-service"
+          [formField]="form.dateMiseEnService"
+        />
+        @let dateMES = form.dateMiseEnService();
+        @if (dateMES.dirty() || dateMES.touched()) {
+          @let dateMESErrors = dateMES.errors();
+          @if (hasError(dateMESErrors, INPUT_DATEPICKER_INVALID_FORMAT_ERROR)) {
+            <actee-error-message>{{ 'ER_014' | errorMessage }}</actee-error-message>
+          } @else if (hasError(dateMESErrors, INPUT_DATEPICKER_INVALID_DATE_ERROR)) {
+            <actee-error-message>{{ 'ER_022' | errorMessage }}</actee-error-message>
+          } @else if (dateMESErrors.length) {
+            <actee-error-message>{{ dateMESErrors[0].message }}</actee-error-message>
+          }
+        }
+      </actee-form-field>
+    }
+
+    @if (!form.position().hidden()) {
+      <actee-form-field>
+        <actee-field-label
+          label="Coordonnées GPS (latitude, longitude)"
+          inputId="pdl-creation-position"
+          [required]="form.position().required()"
+        >
+          <actee-icon
+            slot="actee-field-tooltip"
+            name="info"
+            acteeTooltip="Localisation géographique précise du point de livraison, au format latitude, longitude (ex: 48.85822, 2.34700). Latitude : -90 à 90. Longitude : -180 à 180."
+          />
+        </actee-field-label>
+        <actee-input
+          inputId="pdl-creation-position"
+          [formField]="form.position"
+          placeholder="Exemple: 48.85822, 2.34700"
+        />
+        @let pos = form.position();
+        @if ((pos.dirty() || pos.touched()) && pos.errors().length) {
+          <actee-error-message>{{ pos.errors()[0].message }}</actee-error-message>
+        }
+      </actee-form-field>
+    }
+
+    @if (!form.description().hidden()) {
+      <actee-form-field>
+        <actee-field-label
+          label="Description"
+          inputId="pdl-creation-description"
+          [required]="form.description().required()"
+        >
+          <actee-icon
+            slot="actee-field-tooltip"
+            name="info"
+            acteeTooltip="Informations complémentaires sur ce point d'énergie (localisation, accès, remarques)"
+          />
+        </actee-field-label>
+        <actee-textarea-input
+          inputId="pdl-creation-description"
+          [formField]="form.description"
+          placeholder="Saisissez une description pour préciser des éléments sur le PDL"
+        />
+        @let desc = form.description();
+        @if ((desc.dirty() || desc.touched()) && desc.errors().length) {
+          <actee-error-message>{{ desc.errors()[0].message }}</actee-error-message>
+        }
+      </actee-form-field>
+    }
+  </section>
+
+  <!-- Section : Données du contrat -->
+  @if (hasContrat()) {
+    <hr class="section-separator" />
+    <section class="form-section">
+      <h2 class="section-title">
+        <actee-icon name="documents" />
+        Données du contrat
+      </h2>
+
+      @if (!form.contrat.identifiant().hidden()) {
+        <actee-form-field>
+          <actee-field-label
+            label="Contrat de fourniture"
+            inputId="pdl-creation-contrat-identifiant"
+            [required]="form.contrat.identifiant().required()"
+          />
+          <actee-input
+            inputId="pdl-creation-contrat-identifiant"
+            [formField]="form.contrat.identifiant"
+            placeholder="Saisissez l'identifiant du contrat"
+          />
+          @let contratId = form.contrat.identifiant();
+          @if ((contratId.dirty() || contratId.touched()) && contratId.errors().length) {
+            <actee-error-message>{{ contratId.errors()[0].message }}</actee-error-message>
+          }
+        </actee-form-field>
+      }
+
+      @if (!form.contrat.fournisseur().hidden()) {
+        <actee-form-field>
+          <actee-field-label
+            label="Fournisseur"
+            inputId="pdl-creation-contrat-fournisseur"
+            [required]="form.contrat.fournisseur().required()"
+          />
+          <actee-input
+            inputId="pdl-creation-contrat-fournisseur"
+            [formField]="form.contrat.fournisseur"
+            placeholder="Saisissez le nom du fournisseur"
+          />
+          @let fourn = form.contrat.fournisseur();
+          @if ((fourn.dirty() || fourn.touched()) && fourn.errors().length) {
+            <actee-error-message>{{ fourn.errors()[0].message }}</actee-error-message>
+          }
+        </actee-form-field>
+      }
+
+      @if (!form.contrat.consommationAnnuelleReference().hidden()) {
+        <actee-form-field>
+          <actee-field-label
+            label="Consommation annuelle de référence"
+            inputId="pdl-creation-contrat-car"
+            [required]="form.contrat.consommationAnnuelleReference().required()"
+          >
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip='Cette valeur est généralement mentionnée sur vos factures, sous l&apos;intitulé "Consommation Annuelle de Référence (CAR)"'
+            />
+          </actee-field-label>
+          <div class="input-with-unit">
+            <actee-input
+              inputId="pdl-creation-contrat-car"
+              [formField]="form.contrat.consommationAnnuelleReference"
+              type="number"
+              placeholder="Saisissez la consommation annuelle de référence"
+            />
+            <span class="unit-label">kWh</span>
+          </div>
+          @let car = form.contrat.consommationAnnuelleReference();
+          @if ((car.dirty() || car.touched()) && car.errors().length) {
+            <actee-error-message>{{ car.errors()[0].message }}</actee-error-message>
+          }
+        </actee-form-field>
+      }
+
+      @if (!form.contrat.profilConsommation().hidden()) {
+        <actee-form-field>
+          <actee-field-label
+            label="Profil de consommation"
+            inputId="pdl-creation-contrat-profil"
+            [required]="form.contrat.profilConsommation().required()"
+          >
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip="Profil indiqué sur votre facture (P11 à P19), définie selon votre niveau de consommation."
+            />
+          </actee-field-label>
+          <actee-select-input
+            inputId="pdl-creation-contrat-profil"
+            [formField]="form.contrat.profilConsommation"
+            [options]="getFieldOptionsForType('profilConsommation', typeCode())"
+          />
+        </actee-form-field>
+      }
+
+      @if (!form.contrat.optionTarifaire().hidden()) {
+        <actee-form-field>
+          <actee-field-label
+            label="Option tarifaire"
+            inputId="pdl-creation-contrat-option-tarifaire"
+            [required]="form.contrat.optionTarifaire().required()"
+          >
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip="Option tarifaire mentionnée sur votre facture (T1, T2, T3, T4 ou TP), définie selon votre niveau de consommation."
+            />
+          </actee-field-label>
+          <actee-select-input
+            inputId="pdl-creation-contrat-option-tarifaire"
+            [formField]="form.contrat.optionTarifaire"
+            [options]="getFieldOptionsForType('optionTarifaire', typeCode())"
+          />
+        </actee-form-field>
+      }
+
+      @if (!form.contrat.puissanceSouscrite().hidden()) {
+        <actee-form-field>
+          <actee-field-label
+            label="Puissance souscrite"
+            inputId="pdl-creation-contrat-puissance"
+            [required]="form.contrat.puissanceSouscrite().required()"
+          >
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip="Puissance souscrite auprès de votre fournisseur, exprimée en kVA. Cette information figure sur votre contrat."
+            />
+          </actee-field-label>
+          <div class="input-with-unit">
+            <actee-input
+              inputId="pdl-creation-contrat-puissance"
+              [formField]="form.contrat.puissanceSouscrite"
+              placeholder="Saisissez la puissance souscrite"
+              type="number"
+            />
+            <span class="unit-label">kVA</span>
+          </div>
+          @let puissance = form.contrat.puissanceSouscrite();
+          @if ((puissance.dirty() || puissance.touched()) && puissance.errors().length) {
+            <actee-error-message>{{ puissance.errors()[0].message }}</actee-error-message>
+          }
+        </actee-form-field>
+      }
+
+      @if (!form.contrat.tarif().hidden()) {
+        <actee-form-field>
+          <actee-field-label
+            label="Segment tarifaire"
+            inputId="pdl-creation-contrat-segment"
+            [required]="form.contrat.tarif().required()"
+          >
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip="Segment tarifaire indiqué dans votre contrat d'électricité. Classement de C1 à C5 selon la consommation, le type de compteur et la puissance."
+            />
+          </actee-field-label>
+          <actee-select-input
+            inputId="pdl-creation-contrat-segment"
+            [formField]="form.contrat.tarif"
+            [options]="getFieldOptionsForType('segmentTarifaire', typeCode())"
+          />
+        </actee-form-field>
+      }
+
+      @if (!form.contrat.prestataireReseau().hidden()) {
+        <actee-form-field>
+          <actee-field-label
+            label="Prestataire réseau"
+            inputId="pdl-creation-contrat-prestataire"
+            [required]="form.contrat.prestataireReseau().required()"
+          >
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip="Nom du gestionnaire du réseau de chaleur ou de froid urbain (RCU/RFU), visible sur votre contrat ou facture."
+            />
+          </actee-field-label>
+          <actee-input
+            inputId="pdl-creation-contrat-prestataire"
+            [formField]="form.contrat.prestataireReseau"
+            placeholder="Saisissez le nom du prestataire réseau"
+          />
+          @let prestataire = form.contrat.prestataireReseau();
+          @if (
+            (prestataire.dirty() || prestataire.touched()) && prestataire.errors().length
+          ) {
+            <actee-error-message>{{
+              prestataire.errors()[0].message
+            }}</actee-error-message>
+          }
+        </actee-form-field>
+      }
+
+      @if (!form.contrat.sousStationAssociee().hidden()) {
+        <actee-form-field>
+          <actee-field-label
+            label="Sous-station associée"
+            inputId="pdl-creation-contrat-sous-station"
+            [required]="form.contrat.sousStationAssociee().required()"
+          >
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip="Sous-station raccordée à votre installation. Elle correspond au point d'échange entre le réseau et votre bâtiment."
+            />
+          </actee-field-label>
+          <actee-input
+            inputId="pdl-creation-contrat-sous-station"
+            [formField]="form.contrat.sousStationAssociee"
+            placeholder="Saisissez la sous-station associée"
+          />
+          @let sousStation = form.contrat.sousStationAssociee();
+          @if (
+            (sousStation.dirty() || sousStation.touched()) && sousStation.errors().length
+          ) {
+            <actee-error-message>{{
+              sousStation.errors()[0].message
+            }}</actee-error-message>
+          }
+        </actee-form-field>
+      }
+
+      <div class="group-fields">
+        @if (!form.contrat.dateDebut().hidden()) {
+          <actee-form-field>
+            <actee-field-label
+              label="Date de début de contrat"
+              inputId="pdl-creation-contrat-date-debut"
+              [required]="form.contrat.dateDebut().required()"
+            />
+            <actee-input-datepicker
+              inputId="pdl-creation-contrat-date-debut"
+              [formField]="form.contrat.dateDebut"
+              [maxDate]="dateDebutMax()"
+            />
+            @let debut = form.contrat.dateDebut();
+            @if (debut.dirty() || debut.touched()) {
+              @let debutErrors = debut.errors();
+              @if (hasError(debutErrors, INPUT_DATEPICKER_INVALID_FORMAT_ERROR)) {
+                <actee-error-message>{{ 'ER_014' | errorMessage }}</actee-error-message>
+              } @else if (hasError(debutErrors, INPUT_DATEPICKER_INVALID_DATE_ERROR)) {
+                <actee-error-message>{{ 'ER_022' | errorMessage }}</actee-error-message>
+              } @else if (debutErrors.length) {
+                <actee-error-message>{{ debutErrors[0].message }}</actee-error-message>
+              }
+            }
+          </actee-form-field>
+        }
+        @if (!form.contrat.dateFin().hidden()) {
+          <actee-form-field>
+            <actee-field-label
+              label="Date de fin de contrat"
+              inputId="pdl-creation-contrat-date-fin"
+              [required]="form.contrat.dateFin().required()"
+            />
+            <actee-input-datepicker
+              inputId="pdl-creation-contrat-date-fin"
+              [formField]="form.contrat.dateFin"
+              [minDate]="dateFinMin()"
+            />
+            @let fin = form.contrat.dateFin();
+            @if (fin.dirty() || fin.touched()) {
+              @let finErrors = fin.errors();
+              @if (hasError(finErrors, INPUT_DATEPICKER_INVALID_FORMAT_ERROR)) {
+                <actee-error-message>{{ 'ER_014' | errorMessage }}</actee-error-message>
+              } @else if (hasError(finErrors, INPUT_DATEPICKER_INVALID_DATE_ERROR)) {
+                <actee-error-message>{{ 'ER_022' | errorMessage }}</actee-error-message>
+              } @else if (finErrors.length) {
+                <actee-error-message>{{ finErrors[0].message }}</actee-error-message>
+              }
+            }
+          </actee-form-field>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Section : Équipements -->
+  @if (!form.descriptionEquipements().hidden()) {
+    <hr class="section-separator" />
+    <section class="form-section">
+      <h2 class="section-title">
+        <actee-icon name="bullet-list" />
+        Équipements
+      </h2>
+      <actee-form-field>
+        <actee-field-label
+          label="Description du système et des équipements associés au PDL"
+          inputId="pdl-creation-description-equipements"
+          [required]="form.descriptionEquipements().required()"
+        />
+        <actee-textarea-input
+          inputId="pdl-creation-description-equipements"
+          [formField]="form.descriptionEquipements"
+          placeholder="Listez les équipements, leur nom, infos, autre..."
+        />
+        @let equipements = form.descriptionEquipements();
+        @if (
+          (equipements.dirty() || equipements.touched()) && equipements.errors().length
+        ) {
+          <actee-error-message>{{ equipements.errors()[0].message }}</actee-error-message>
+        }
+      </actee-form-field>
+    </section>
+  }
+</ng-template>

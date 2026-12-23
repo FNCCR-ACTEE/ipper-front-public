@@ -1,0 +1,84 @@
+<div class="toolbar-content">
+  <div class="toolbar-filters">
+    <div class="toolbar-search">
+      <actee-field-label
+        class="sr-only"
+        [label]="searchLabel"
+        inputId="searchDemandesAjouts"
+      ></actee-field-label>
+      <actee-input
+        [formField]="searchField"
+        inputId="searchDemandesAjouts"
+        type="search"
+        [placeholder]="searchPlaceholder"
+      >
+        <actee-icon aria-hidden="true" name="search" startIcon />
+        @if (searchField().value().length > 0) {
+          <actee-icon
+            tabindex="0"
+            class="clear-search"
+            (keyup.enter)="clearSearchQuery()"
+            (click)="clearSearchQuery()"
+            name="close"
+            endIcon
+          />
+        }
+      </actee-input>
+    </div>
+    <button
+      acteeButton
+      type="button"
+      variant="secondary"
+      size="medium"
+      aria-haspopup="dialog"
+      (click)="openSortModal()"
+    >
+      <actee-icon name="sort" aria-hidden="true" />
+      Trier
+      @if (sortCount() > 0) {
+        <actee-badge size="small" rounded>
+          {{ sortCount() }}<span class="sr-only"> critère(s) de tri</span>
+        </actee-badge>
+      }
+    </button>
+    <div class="statut-filter">
+      <actee-field-label
+        class="sr-only"
+        label="Statut de la demande"
+        inputId="filtreStatutDemande"
+      ></actee-field-label>
+      <actee-select-input
+        size="m"
+        inputId="filtreStatutDemande"
+        placeholder="Statut de la demande"
+        [options]="statutFilterOptions()"
+        [value]="statutFilter()"
+        (valueChange)="onStatutFilterChange($event)"
+      >
+        <ng-template #optionTemplate let-option>
+          @if (isStatutOption(option)) {
+            <actee-badge size="small" [color]="option.badgeColor">
+              <actee-icon [name]="option.iconName" aria-hidden="true" />
+              {{ option.label }}
+            </actee-badge>
+          } @else {
+            {{ option.label }}
+          }
+        </ng-template>
+        <ng-template #inputTemplate let-selected>
+          @if (isStatutOption(selected)) {
+            <actee-badge size="small" [color]="selected.badgeColor">
+              <actee-icon [name]="selected.iconName" aria-hidden="true" />
+              {{ selected.label }}
+            </actee-badge>
+          } @else {
+            <span class="statut-filter-placeholder">Statut de la demande</span>
+          }
+        </ng-template>
+      </actee-select-input>
+    </div>
+  </div>
+  <p class="toolbar-results" role="status">
+    {{ resultsCount() }} résultat{{ resultsCount() > 1 ? 's' : '' }}
+  </p>
+</div>

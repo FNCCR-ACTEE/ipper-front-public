@@ -1,0 +1,15 @@
+<div class="team-management-list">
+  @if (filteredMembers().length === 0) {
+    <div class="team-management-panel__empty">
+      <p>Aucun collaborateur ne correspond à votre recherche.</p>
+    </div>
+  } @else {
+    <ul class="team-management-panel__grid">
+      @for (m of filteredMembers(); track m.id) {
+        <li class="team-management-panel__grid-item">
+          <ipper-team-management-card [member]="m" />
+        </li>
+      }
+    </ul>
+  }
+</div>

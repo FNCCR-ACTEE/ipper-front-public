@@ -1,0 +1,18 @@
+<div class="active-mask"></div>
+@for (action of actions(); track $index; let i = $index) {
+  @let showIcon = iconOnly() && !!action.icon;
+  <button
+    type="button"
+    [class.active]="selectedIndex() === i"
+    [attr.aria-label]="showIcon ? action.label : null"
+    [acteeTooltip]="action.label"
+    [acteeTooltipDisabled]="!showIcon"
+    (click)="handleClick(i)"
+  >
+    @if (showIcon) {
+      <actee-icon [name]="action.icon!" aria-hidden="true" />
+    } @else {
+      {{ action.label }}
+    }
+  </button>
+}

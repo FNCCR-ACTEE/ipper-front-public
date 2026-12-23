@@ -1,0 +1,98 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.collectivites-declarees__update {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  padding: var(--spacing-16);
+  border: 1px solid var(--stroke-standard);
+  border-radius: var(--border-radius-standard);
+  background: var(--surface-background-subtle);
+
+  p {
+    .text-md-regular();
+    margin: 0;
+    color: var(--text-tertiary);
+  }
+
+  strong {
+    .text-md-bold();
+  }
+}
+
+.collectivites-declarees__search {
+  display: block;
+  width: 100%;
+  max-width: var(--size-400);
+}
+
+.collectivites-declarees__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  actee-icon {
+    font-size: var(--size-16);
+  }
+}
+
+.collectivites-declarees__list-container {
+  max-height: var(--size-360);
+  overflow-y: auto;
+  padding: var(--spacing-16) var(--spacing-16) 0;
+  border: 1px solid var(--stroke-standard);
+  border-radius: var(--border-radius-medium);
+}
+
+.collectivites-declarees__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+    padding: var(--spacing-12) var(--spacing-8);
+    border-bottom: 1px solid var(--stroke-standard);
+  }
+}
+
+.collectivites-declarees__name {
+  .text-md-regular();
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.collectivites-declarees__siren {
+  .text-md-regular();
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+}
+
+.collectivites-declarees__empty {
+  .text-md-regular();
+  margin: 0 0 var(--spacing-16);
+  text-align: center;
+  color: var(--text-tertiary);
+}
+
+.collectivites-declarees__note {
+  background-color: var(--main-accent-plus-70);
+}

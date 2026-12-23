@@ -1,0 +1,73 @@
+@import 'mixins/index.less';
+
+// ============================================================================
+// Variables surchargeables par le consommateur
+// ----------------------------------------------------------------------------
+// --actee-switch-button-bg-inactive
+// --actee-switch-button-color-inactive
+// --actee-switch-button-bg-active
+// --actee-switch-button-color-active
+// --actee-switch-button-bg-inactive-disabled
+// --actee-switch-button-color-inactive-disabled
+// --actee-switch-button-bg-active-disabled
+// --actee-switch-button-color-active-disabled
+// ============================================================================
+
+:host {
+  --_bg: var(--actee-switch-button-bg-inactive, var(--surface-background-slight));
+  --_color: var(--actee-switch-button-color-inactive, var(--text-secondary));
+
+  display: flex;
+  height: var(--size-30);
+  padding: var(--spacing-10) var(--spacing-4);
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-6);
+  flex: 1 0 0;
+  border-radius: var(--border-radius-small);
+  background: var(--_bg);
+  color: var(--_color);
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  outline: none;
+
+  .text-sd-medium();
+}
+
+:host(.actee-switch-button--active) {
+  --_bg: var(--actee-switch-button-bg-active, var(--signal-success-25));
+  --_color: var(--actee-switch-button-color-active, var(--text-contrast));
+  cursor: default;
+}
+
+:host(.actee-switch-button--inactive.actee-switch-button--disabled) {
+  --_bg: var(
+    --actee-switch-button-bg-inactive-disabled,
+    var(--surface-background-slight)
+  );
+  --_color: var(--actee-switch-button-color-inactive-disabled, var(--text-disabled));
+  cursor: not-allowed;
+}
+
+:host(.actee-switch-button--active.actee-switch-button--disabled) {
+  --_bg: var(
+    --actee-switch-button-bg-active-disabled,
+    var(--surface-button-primary-disabled)
+  );
+  --_color: var(--actee-switch-button-color-active-disabled, var(--text-disabled));
+  cursor: not-allowed;
+}
+
+:host(.actee-switch-button--readonly) {
+  --_bg: transparent;
+  --_color: var(--text-primary);
+  .text-sd-regular();
+  padding: 0;
+  height: auto;
+  cursor: default;
+}
+
+:host(:focus-visible) {
+  box-shadow: var(--shadow-focus-primary);
+}

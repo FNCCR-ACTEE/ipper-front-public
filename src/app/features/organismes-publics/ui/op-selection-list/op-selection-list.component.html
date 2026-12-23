@@ -1,0 +1,47 @@
+<div class="op-container">
+  <div class="op-content">
+    <div class="op-header">
+      <div class="op-tagline">
+        <img src="images/logo_green.svg" alt="" />
+        <span class="tagline"
+          >Inventaire<br />du patrimoine public<br />de l'énergie<br />et de la
+          rénovation</span
+        >
+      </div>
+      <div class="op-info">
+        Connecté en tant que
+        <span class="connected-user">{{ connectedUserEmail() }}</span>
+        <actee-button-link (click)="logout()">Me déconnecter</actee-button-link>
+      </div>
+    </div>
+
+    <div class="op-search">
+      <p>Choisissez un organisme pour commencer</p>
+      <actee-input
+        type="search"
+        placeholder="Rechercher un organisme..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="setQuery($event)"
+      >
+        <actee-icon name="search" startIcon />
+        @if (searchQuery().length > 0) {
+          <actee-icon class="clear-search" (click)="clearSearch()" name="close" endIcon />
+        }
+      </actee-input>
+    </div>
+    @let ops = opList();
+    @if (ops !== null && ops.length > 0) {
+      <ul class="op-list">
+        @for (op of ops; track op.id) {
+          <li>
+            <button (click)="selectOp(op.id)" class="button button-list">
+              {{ op.nom }}
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="no-result">Aucun organisme ne correspond à votre recherche</div>
+    }
+  </div>
+</div>

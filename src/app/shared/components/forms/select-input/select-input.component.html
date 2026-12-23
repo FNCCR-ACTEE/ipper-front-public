@@ -1,0 +1,133 @@
+@if (showEmptyTemplate()) {
+  <ng-container [ngTemplateOutlet]="emptyTemplate()!" />
+} @else {
+  <!-- Combobox -->
+  @if (variant() === 'link') {
+    <actee-button-link
+      variant="tertiary"
+      cdkOverlayOrigin
+      [ariaLabel]="ariaLabel()"
+      (click)="toggleDropdown()"
+      (keydown.arrowup)="toggleDropdown('last')"
+      (keydown.arrowdown)="toggleDropdown('first')"
+    >
+      {{ selectedLabel() }}
+      <actee-icon size="16" [name]="isOpen() ? 'chevron-up' : 'chevron-down'" />
+    </actee-button-link>
+  } @else {
+    <button
+      type="button"
+      cdkOverlayOrigin
+      [id]="inputId()"
+      [class]="selectTriggerClasses()"
+      [disabled]="disabled()"
+      [attr.aria-controls]="listbox()?.id()"
+      [attr.aria-expanded]="isOpen()"
+      [attr.aria-haspopup]="'listbox'"
+      [attr.aria-readonly]="readonly()"
+      (click)="$event.preventDefault(); toggleDropdown()"
+      (keydown.arrowup)="$event.preventDefault(); toggleDropdown('last')"
+      (keydown.arrowdown)="$event.preventDefault(); toggleDropdown('first')"
+    >
+      <ng-container
+        [ngTemplateOutlet]="this.templateRefInput() ?? defaultInputTemplate"
+        [ngTemplateOutletContext]="{ $implicit: selectedOption() }"
+      />
+      @if (!readonly()) {
+        <actee-icon
+          name="chevron-down"
+          class="actee-select-input__icon"
+          [class.actee-select-input__icon--rotated]="isOpen()"
+        />
+      }
+    </button>
+  }
+
+  <!-- Listbox -->
+  <ng-template
+    acteePopover
+    acteeSelectOverlay
+    [cdkConnectedOverlayOrigin]="overlayOrigin()"
+    [cdkConnectedOverlayMinWidth]="overlayMinWidth()"
+    (backdropClick)="onBackdropClick()"
+    (detach)="onDetach()"
+  >
+    <actee-listbox
+      role="listbox"
+      [attr.aria-labelledby]="labelId() ?? null"
+      [maxHeight]="maxHeight()"
+      [value]="value()"
+      [searchable]="searchable()"
+      [multiple]="multiple()"
+      [searchPlaceholder]="searchPlaceholder()"
+      [(search)]="search"
+      (valueChange)="onListboxValueChange($event)"
+    >
+      <div class="actee-select-input__listbox-header" slot="acteeListboxHeader">
+        <ng-content select="[acteeSelectInputHeader], [slot=acteeSelectInputHeader]" />
+      </div>
+      <div class="actee-select-input__listbox-before" slot="acteeListboxBefore">
+        <ng-content select="[acteeSelectInputBefore], [slot=acteeSelectInputBefore]" />
+      </div>
+      @for (option of options(); track $index) {
+        @if (option.hasSeparator) {
+          <hr class="actee-select-input__dropdown-separator" />
+        }
+        <!-- Directive acteeListboxItem handles aria-selected binding, set here in template for linter -->
+        @if (option.disabled && option.disabledHint) {
+          <span
+            class="actee-select-input__disabled-option"
+            [acteeTooltip]="option.disabledHint"
+          >
+            <button
+              type="button"
+              acteeListboxItem
+              role="option"
+              aria-selected="false"
+              [disabled]="true"
+              [attr.aria-label]="option.label + ', ' + option.disabledHint"
+              [value]="option.value"
+            >
+              <ng-container
+                [ngTemplateOutlet]="this.templateRefOption() ?? defaultTemplate"
+                [ngTemplateOutletContext]="{ $implicit: option }"
+              />
+            </button>
+          </span>
+        } @else {
+          <button
+            type="button"
+            acteeListboxItem
+            role="option"
+            aria-selected="false"
+            [disabled]="option.disabled"
+            [value]="option.value"
+            (clicked)="onOptionClicked()"
+          >
+            <ng-container
+              [ngTemplateOutlet]="this.templateRefOption() ?? defaultTemplate"
+              [ngTemplateOutletContext]="{ $implicit: option }"
+            />
+          </button>
+        }
+      }
+      <div class="actee-select-input__listbox-after" slot="acteeListboxAfter">
+        <ng-content select="[acteeSelectInputAfter], [slot=acteeSelectInputAfter]" />
+      </div>
+    </actee-listbox>
+  </ng-template>
+
+  <ng-template #defaultTemplate let-option>
+    {{ option.label }}
+  </ng-template>
+
+  <ng-template #defaultInputTemplate>
+    <span
+      class="actee-select-input__selected-text"
+      [class.actee-select-input__selected-text--placeholder]="!hasValue()"
+    >
+      <ng-content />
+      {{ selectedLabel() }}
+    </span>
+  </ng-template>
+}

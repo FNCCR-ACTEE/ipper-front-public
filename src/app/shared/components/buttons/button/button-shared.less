@@ -1,0 +1,379 @@
+@import 'mixins/index.less';
+/* Shared button styles — consumed by both ButtonComponent (`<actee-button>`) and
+   ButtonDirective (`<button acteeButton>` / `<a acteeButton>`) so the two stay in sync.
+   Design tokens are imported globally. */
+
+/* Base button styles */
+.actee-button {
+  .text-md-medium();
+  display: flex;
+  align-items: center;
+  justify-content: var(--actee-button-inner-justify, center);
+  width: var(--actee-button-inner-width, auto);
+  border: none;
+  border-radius: var(--border-radius-standard);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  text-decoration: none;
+  outline: none;
+  white-space: nowrap;
+  user-select: none;
+  padding: 0 var(--spacing-12);
+  height: var(--actee-button-height, 28px);
+  max-height: var(--actee-button-max-height, unset);
+  position: relative;
+  overflow: hidden;
+  gap: var(--spacing-4);
+
+  &[disabled] {
+    cursor: not-allowed;
+  }
+
+  /* Primary variant — override --actee-button-* on the host to customise */
+  &--primary {
+    background-color: var(--actee-button-bg, var(--surface-button-primary));
+    color: var(--actee-button-color, var(--text-contrast));
+    box-shadow: var(--actee-button-shadow, var(--shadow-neutral));
+
+    &:focus-visible:not([disabled]) {
+      background-color: var(--actee-button-bg-hover, var(--surface-button-primary-hover));
+      box-shadow: var(--shadow-focus-primary);
+    }
+
+    &:hover:not([disabled]) {
+      background-color: var(--actee-button-bg-hover, var(--surface-button-primary-hover));
+      box-shadow: var(--actee-button-shadow-hover, var(--shadow-hover));
+    }
+
+    &:active:not([disabled]) {
+      background: var(--actee-button-bg-active, var(--surface-button-primary-active));
+      box-shadow: var(--actee-button-shadow-active, var(--shadow-neutral));
+    }
+
+    &[disabled] {
+      background-color: var(
+        --actee-button-bg-disabled,
+        var(--surface-button-primary-disabled)
+      );
+      color: var(--actee-button-color-disabled, var(--text-disabled));
+      box-shadow: none;
+    }
+  }
+
+  /* Secondary variant — override --actee-button-secondary-* (falls back to --actee-button-*, then the variant default) */
+  &--secondary {
+    background-color: var(
+      --actee-button-secondary-bg,
+      var(--actee-button-bg, var(--surface-button-secondary))
+    );
+    color: var(
+      --actee-button-secondary-color,
+      var(--actee-button-color, var(--text-secondary))
+    );
+    box-shadow: var(
+      --actee-button-secondary-shadow,
+      var(--actee-button-shadow, var(--button-secondary-neutral))
+    );
+
+    &.actee-button--colored {
+      box-shadow: var(
+        --actee-button-secondary-colored-shadow,
+        var(
+          --actee-button-secondary-shadow,
+          var(--actee-button-shadow, var(--button-secondary-colored))
+        )
+      );
+      color: var(
+        --actee-button-secondary-colored-color,
+        var(--actee-button-secondary-color, var(--actee-button-color, var(--text-link)))
+      );
+    }
+
+    &:focus-visible:not([disabled]) {
+      background-color: var(
+        --actee-button-secondary-bg-hover,
+        var(--actee-button-bg-hover, var(--surface-button-secondary))
+      );
+      box-shadow: var(--shadow-focus-secondary);
+
+      &.actee-button--colored {
+        box-shadow: var(--shadow-focus-secondary-colored);
+      }
+    }
+
+    &:hover:not([disabled]) {
+      box-shadow: var(
+        --actee-button-secondary-shadow-hover,
+        var(--actee-button-shadow-hover, var(--button-secondary-hover))
+      );
+
+      &.actee-button--colored {
+        box-shadow: var(
+          --actee-button-secondary-colored-shadow-hover,
+          var(
+            --actee-button-secondary-shadow-hover,
+            var(--actee-button-shadow-hover, var(--button-secondary-colored-hover))
+          )
+        );
+      }
+    }
+
+    &:active:not([disabled]) {
+      background: var(
+        --actee-button-secondary-bg-active,
+        var(--actee-button-bg-active, var(--surface-button-secondary-active))
+      );
+      box-shadow: var(
+        --actee-button-secondary-shadow-active,
+        var(--actee-button-shadow-active, var(--button-secondary-neutral))
+      );
+
+      &.actee-button--colored {
+        box-shadow: var(
+          --actee-button-secondary-colored-shadow-active,
+          var(
+            --actee-button-secondary-shadow-active,
+            var(--actee-button-shadow-active, var(--button-secondary-colored-active))
+          )
+        );
+      }
+    }
+
+    &[disabled] {
+      background-color: var(
+        --actee-button-secondary-bg-disabled,
+        var(--actee-button-bg-disabled, var(--surface-button-secondary))
+      );
+      color: var(
+        --actee-button-secondary-color-disabled,
+        var(--actee-button-color-disabled, var(--text-disabled))
+      );
+      box-shadow: 0px 0px 0px 1px var(--neutral-alpha-neutral-alpha-15);
+    }
+  }
+
+  /* Tertiary variant — override --actee-button-tertiary-* (falls back to --actee-button-*, then the variant default) */
+  &--tertiary {
+    background-color: var(
+      --actee-button-tertiary-bg,
+      var(--actee-button-bg, transparent)
+    );
+    color: var(
+      --actee-button-tertiary-color,
+      var(--actee-button-color, var(--text-secondary))
+    );
+    box-shadow: var(--actee-button-tertiary-shadow, var(--actee-button-shadow, none));
+
+    &.actee-button--colored {
+      color: var(
+        --actee-button-tertiary-colored-color,
+        var(--actee-button-tertiary-color, var(--actee-button-color, var(--text-link)))
+      );
+    }
+
+    &:focus-visible:not([disabled]) {
+      background-color: var(
+        --actee-button-tertiary-bg-hover,
+        var(--actee-button-bg-hover, var(--surface-button-secondary))
+      );
+      box-shadow: var(--shadow-focus-tertiary);
+    }
+
+    &:hover:not([disabled]) {
+      background-color: var(
+        --actee-button-tertiary-bg-hover,
+        var(--actee-button-bg-hover, var(--surface-hover-standard))
+      );
+      box-shadow: var(
+        --actee-button-tertiary-shadow-hover,
+        var(--actee-button-shadow-hover, none)
+      );
+    }
+
+    &:active:not([disabled]) {
+      background: var(
+        --actee-button-tertiary-bg-active,
+        var(--actee-button-bg-active, var(--main-accent-plus-60))
+      );
+      color: var(--text-link);
+      box-shadow: var(
+        --actee-button-tertiary-shadow-active,
+        var(--actee-button-shadow-active, none)
+      );
+    }
+
+    &[disabled] {
+      background-color: var(
+        --actee-button-tertiary-bg-disabled,
+        var(--actee-button-bg-disabled, transparent)
+      );
+      color: var(
+        --actee-button-tertiary-color-disabled,
+        var(--actee-button-color-disabled, var(--text-disabled))
+      );
+    }
+  }
+
+  &--active {
+    background: var(--main-accent-plus-60);
+    color: var(--text-link);
+  }
+
+  /* Contrast color mode for tertiary variant — override --actee-button-tertiary-contrast-* (falls back to --actee-button-tertiary-*, then --actee-button-*, then the default) */
+  &--contrast {
+    &.actee-button--tertiary {
+      color: var(
+        --actee-button-tertiary-contrast-color,
+        var(
+          --actee-button-tertiary-color,
+          var(--actee-button-color, var(--text-contrast))
+        )
+      );
+      box-shadow: var(
+        --actee-button-tertiary-contrast-shadow,
+        var(--actee-button-tertiary-shadow, var(--actee-button-shadow, none))
+      );
+
+      &:focus-visible:not([disabled]) {
+        background-color: var(
+          --actee-button-tertiary-contrast-bg-hover,
+          var(
+            --actee-button-tertiary-bg-hover,
+            var(--actee-button-bg-hover, var(--surface-background-darker))
+          )
+        );
+        box-shadow: var(--shadow-focus-tertiary);
+      }
+
+      &:hover:not([disabled]) {
+        background-color: var(
+          --actee-button-tertiary-contrast-bg-hover,
+          var(
+            --actee-button-tertiary-bg-hover,
+            var(--actee-button-bg-hover, var(--surface-background-darker))
+          )
+        );
+        box-shadow: var(
+          --actee-button-tertiary-contrast-shadow-hover,
+          var(
+            --actee-button-tertiary-shadow-hover,
+            var(--actee-button-shadow-hover, none)
+          )
+        );
+      }
+
+      &:active:not([disabled]) {
+        background: var(
+          --actee-button-tertiary-contrast-bg-active,
+          var(
+            --actee-button-tertiary-bg-active,
+            var(--actee-button-bg-active, var(--surface-background-dark))
+          )
+        );
+        color: var(--text-contrast);
+        box-shadow: var(
+          --actee-button-tertiary-contrast-shadow-active,
+          var(
+            --actee-button-tertiary-shadow-active,
+            var(--actee-button-shadow-active, none)
+          )
+        );
+      }
+
+      &[disabled] {
+        background-color: var(
+          --actee-button-tertiary-contrast-bg-disabled,
+          var(
+            --actee-button-tertiary-bg-disabled,
+            var(--actee-button-bg-disabled, transparent)
+          )
+        );
+        color: var(
+          --actee-button-tertiary-contrast-color-disabled,
+          var(
+            --actee-button-tertiary-color-disabled,
+            var(--actee-button-color-disabled, var(--text-contrast))
+          )
+        );
+        opacity: 0.6;
+      }
+    }
+  }
+
+  /* Size variants */
+  &--small {
+    padding: 0 var(--spacing-8);
+    height: var(--actee-button-height-small, var(--actee-button-height, 1.75rem));
+  }
+
+  &--medium {
+    padding: 0 var(--spacing-12);
+    height: var(--actee-button-height-medium, var(--actee-button-height, 2.25rem));
+  }
+
+  /* Icon support */
+  &__start-icon,
+  &__end-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    font-size: var(--spacing-12);
+  }
+
+  &__icon {
+    font-size: 16px;
+    line-height: 1;
+    font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 20;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+    white-space: pre;
+  }
+
+  /* Icon-only variant */
+  &--icon-only {
+    height: auto;
+    padding: var(--spacing-6);
+    aspect-ratio: 1;
+  }
+
+  /* Loading state — content (label + icons) stays visible; the spinner is a real flex
+     item inserted before it, so it sits to the left of all existing content. */
+  &--loading {
+    &::before {
+      content: '';
+      order: -1;
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      border-top: 2px solid transparent;
+      animation: button-loading-spin 1s linear infinite;
+    }
+  }
+}
+
+@keyframes button-loading-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

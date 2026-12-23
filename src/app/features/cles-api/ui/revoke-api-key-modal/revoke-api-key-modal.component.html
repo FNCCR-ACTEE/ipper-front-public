@@ -1,0 +1,19 @@
+<div class="modal-content">
+  <!-- prettier-ignore -->
+  <p class="description">Vous êtes sur le point de révoquer l'accès à la clé <strong>{{ name() }}</strong>{{ suffix() }}</p>
+</div>
+
+<div class="modal-footer">
+  <button acteeButton type="button" variant="secondary" (click)="cancel()">
+    Annuler
+  </button>
+  <button
+    acteeButton
+    type="button"
+    class="actee-delete-button"
+    variant="primary"
+    (click)="confirm()"
+  >
+    Révoquer l'accès
+  </button>
+</div>

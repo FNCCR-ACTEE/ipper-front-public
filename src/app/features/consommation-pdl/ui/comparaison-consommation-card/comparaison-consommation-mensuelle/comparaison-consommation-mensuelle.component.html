@@ -1,0 +1,13 @@
+<div class="comparaison-mensuelle">
+  <div class="comparaison-mensuelle__chart">
+    <ipper-line-chart
+      [categories]="categories()"
+      [series]="chartSeries()"
+      [yAxisLabel]="yAxisLabel()"
+      [seriesUnit]="unitPdl()"
+      [tooltipFormatter]="formatTooltip"
+    />
+  </div>
+
+  <ipper-comparaison-year-legend />
+</div>

@@ -1,0 +1,101 @@
+<actee-sidebar [minimized]="minimized()" (minimizedChange)="toggleSidebar()">
+  <div slot="actee-logo">
+    <img src="images/logo_admin.svg" alt="IPPER Admin" />
+  </div>
+  <div
+    role="navigation"
+    aria-label="Navigation administration"
+    class="navigation"
+    slot="actee-navigation"
+  >
+    <actee-sidebar-item
+      aria-label="Aller aux membres"
+      [active]="activatedRoute() === routes.UTILISATEURS"
+      [outstanding]="true"
+      (clicked)="goTo(routes.UTILISATEURS)"
+    >
+      <actee-icon name="manage" /> Membres
+    </actee-sidebar-item>
+    <actee-sidebar-item
+      aria-label="Aller aux demandes d'ajouts"
+      [active]="activatedRoute() === routes.DEMANDES_AJOUTS"
+      [outstanding]="true"
+      (clicked)="goTo(routes.DEMANDES_AJOUTS)"
+    >
+      <actee-icon name="home" /> Demandes d'ajouts
+      @if (demandesAjoutsPendingCount() > 0 && !minimized()) {
+        <span class="nav-badge">
+          {{ demandesAjoutsPendingCount()
+          }}<span class="sr-only"> demandes en attente</span>
+        </span>
+      }
+    </actee-sidebar-item>
+    @if (showApiKeys()) {
+      <actee-sidebar-item
+        aria-label="Aller aux clés API"
+        [active]="activatedRoute() === routes.CLES_API"
+        [outstanding]="true"
+        (clicked)="goTo(routes.CLES_API)"
+      >
+        <actee-icon name="lock" aria-hidden="true" /> Clés API
+      </actee-sidebar-item>
+    }
+    <actee-sidebar-item
+      aria-label="Aller aux audits"
+      [active]="activatedRoute() === routes.AUDITS"
+      [outstanding]="true"
+      (clicked)="goTo(routes.AUDITS)"
+    >
+      <actee-icon name="history" /> Audits
+    </actee-sidebar-item>
+    <actee-sidebar-item
+      aria-label="Aller aux tâches administratives"
+      [active]="activatedRoute() === routes.TACHES"
+      [outstanding]="true"
+      (clicked)="goTo(routes.TACHES)"
+    >
+      <actee-icon name="settings" /> Tâches
+    </actee-sidebar-item>
+    <actee-sidebar-item
+      aria-label="Aller aux feature flags"
+      [active]="activatedRoute() === routes.FEATURE_FLAGS"
+      [outstanding]="true"
+      (clicked)="goTo(routes.FEATURE_FLAGS)"
+    >
+      <actee-icon name="compliance" /> Feature flags
+    </actee-sidebar-item>
+    @if (mcpAvailable()) {
+      <actee-sidebar-item
+        aria-label="Aller aux assistants IA"
+        [active]="activatedRoute() === routes.ASSISTANTS_IA"
+        [outstanding]="true"
+        (clicked)="goTo(routes.ASSISTANTS_IA)"
+      >
+        <actee-icon name="assist" aria-hidden="true" /> Assistants IA
+      </actee-sidebar-item>
+    }
+    <actee-sidebar-item
+      aria-label="Aller aux déclarations de périmètre"
+      [active]="activatedRoute() === routes.DECLARATIONS_PERIMETRE"
+      [outstanding]="true"
+      (clicked)="goTo(routes.DECLARATIONS_PERIMETRE)"
+    >
+      <actee-icon name="actee-op" aria-hidden="true" /> Déclarations de périmètre
+      @if (verificationsAVerifierCount() > 0 && !minimized()) {
+        <span class="nav-badge">
+          {{ verificationsAVerifierCount()
+          }}<span class="sr-only"> demandes à vérifier</span>
+        </span>
+      }
+    </actee-sidebar-item>
+  </div>
+  <div slot="actee-footer" class="admin-sidebar__footer">
+    <actee-sidebar-item bordered [acteeContextMenu]="profileActions">
+      <div class="profile-label">
+        <div class="profile-icon">{{ userInitials() }}</div>
+        {{ user()?.prenom }} {{ user()?.nom }}
+      </div>
+      <actee-icon name="chevron-down" />
+    </actee-sidebar-item>
+  </div>
+</actee-sidebar>

@@ -1,0 +1,71 @@
+<actee-select-input
+  [inputId]="selectInputId()"
+  [options]="listOptions()"
+  [maxHeight]="maxHeight()"
+  [overlayMinWidth]="listMinWidth()"
+  [readonly]="readonly()"
+  [disabled]="disabled()"
+  [placeholder]="placeholder()"
+  [value]="suggestionValue()"
+  (valueChange)="onValueChange($event)"
+>
+  <ng-template #inputTemplate let-option>
+    <span
+      class="actee-select-input__selected-text"
+      [class.actee-select-input__selected-text--placeholder]="!closedLabel(option)"
+    >
+      {{ closedLabel(option) || placeholder() }}
+    </span>
+  </ng-template>
+  @if (!readonly() && suggestionsEmpty() && !hasImportAdresse()) {
+    <div class="adresse-suggestion__manual-group" acteeSelectInputBefore>
+      <p class="adresse-suggestion__empty">Aucune adresse trouvée</p>
+      <ng-container [ngTemplateOutlet]="manualOption" />
+    </div>
+  }
+  @if (!readonly() && suggestionsEmpty() && hasImportAdresse()) {
+    <p class="adresse-suggestion__empty" acteeSelectInputBefore>Aucune adresse trouvée</p>
+  }
+  @if (!readonly() && (!suggestionsEmpty() || hasImportAdresse())) {
+    <div
+      class="adresse-suggestion__manual-group adresse-suggestion__manual-group-after"
+      acteeSelectInputAfter
+    >
+      <ng-container [ngTemplateOutlet]="manualOption" />
+    </div>
+  }
+  <ng-template #optionTemplate let-option>
+    @if (isImportOption(option)) {
+      <span class="adresse-suggestion__text">
+        <span class="adresse-suggestion__rue">{{ option.label }}</span>
+      </span>
+      <ipper-adresse-non-verifiee-badge source="import" />
+    } @else {
+      <span class="adresse-suggestion__text">
+        <span class="adresse-suggestion__rue">{{ option.rue }}</span>
+        <span class="adresse-suggestion__commune">{{ option.commune }}</span>
+      </span>
+      <actee-badge
+        class="adresse-suggestion__badge"
+        [color]="suggestionBadgeColor(option.type)"
+        [acteeTooltip]="distanceTooltip()"
+      >
+        <actee-icon name="distance" aria-hidden="true" />
+        {{ option.distanceLabel }}
+      </actee-badge>
+    }
+  </ng-template>
+  @if (emptyValueTemplate(); as emptyValueTemplate) {
+    <ng-template acteeEmptyFormValueTemplate>
+      <ng-container [ngTemplateOutlet]="emptyValueTemplate" />
+    </ng-template>
+  }
+</actee-select-input>
+
+<ng-template #manualOption>
+  <button type="button" class="adresse-suggestion__manual" (click)="openManualEntry()">
+    <actee-icon name="edit" aria-hidden="true" />
+    <span>Saisir l'adresse manuellement</span>
+    <actee-icon name="chevron-right" aria-hidden="true" />
+  </button>
+</ng-template>

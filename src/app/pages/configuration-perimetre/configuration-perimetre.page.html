@@ -1,0 +1,59 @@
+<div class="header" role="banner">
+  <h1>
+    <div class="icon-wrapper">
+      <actee-icon name="sites" />
+    </div>
+    @if (isDeclarationStatusResolved()) {
+      {{ isEditMode() ? 'Modifiez' : 'Déclarez' }} les collectivités gérées par
+      {{ op()?.nom }}
+    }
+  </h1>
+  <button acteeButton (click)="goToPreviousPage()" variant="tertiary">
+    Quitter <actee-icon name="close" />
+  </button>
+</div>
+<div class="configuration-perimetre-wrapper">
+  <div class="configuration-perimetre-content">
+    <div class="intro">
+      <h2>Quelles collectivités {{ op()?.nom }} accompagne-t-elle ?</h2>
+      <p>
+        Confirmez toutes les collectivités adhérentes à votre organisme. Ce périmètre sera
+        pour tous les membres rattachés à {{ op()?.nom }}, pas seulement pour votre usage.
+      </p>
+      <actee-infobox type="information">
+        <actee-icon name="info-outline" acteeInfoboxIcon />
+        <div acteeInfoboxContent>
+          Une fois connecté(e), vous pourrez configurer vos propres favoris parmi les
+          collectivités du périmètre, pour retrouver rapidement celles que vous suivez au
+          quotidien.
+        </div>
+      </actee-infobox>
+      @if (hasResultatImport()) {
+        <actee-infobox type="warning" class="infobox-support">
+          <actee-icon name="help" acteeInfoboxIcon />
+          <div acteeInfoboxContent class="support-content">
+            <p class="support-titre"><strong>Une erreur persiste ?</strong></p>
+            <p class="support-texte">
+              <a
+                acteeLink
+                class="lien-support"
+                href="mailto:support@ipper.fr"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Contactez notre support</a
+              >
+              si vous rencontrez des erreurs lors de l'import de votre liste de
+              collectivités.
+            </p>
+          </div>
+        </actee-infobox>
+      }
+    </div>
+    @if (hasResultatImport()) {
+      <ipper-resultat-import />
+    } @else {
+      <ipper-children-list />
+    }
+  </div>
+</div>
+<ipper-configuration-perimetre-footer />

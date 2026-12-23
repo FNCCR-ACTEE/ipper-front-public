@@ -1,0 +1,82 @@
+<actee-data-table
+  (sortValueChange)="onUpdateSorting($event)"
+  [sortable]="sortTogglesActive()"
+  [sortValue]="sortValue()"
+  [displaySortable]="true"
+  [data]="dataTable()"
+  [headersConfig]="displayedColumns"
+  [attr.aria-busy]="isLoading()"
+  [emptyTableMessage]="
+    isLoading()
+      ? 'Chargement des demandes…'
+      : 'Aucune demande ne correspond à cette recherche.'
+  "
+  aria-label="Demandes d'ajout d'organismes publics inconnus"
+>
+  <ng-template #row let-row="row">
+    @let demande = row.data;
+    <td>{{ demande.requestedAt | date: 'dd/MM/yyyy' : 'UTC' }}</td>
+    <td class="full-name">{{ demande.fullName }}</td>
+    <td class="statut-cell">
+      @let statut = statutOption(demande.statut);
+      <actee-badge size="small" [color]="statut.badgeColor">
+        <actee-icon [name]="statut.iconName" aria-hidden="true" />
+        {{ statut.label }}
+      </actee-badge>
+    </td>
+    <td class="collectivite-cell">
+      <span class="cell-truncate">{{ demande.collectivite }}</span>
+    </td>
+    <td class="siren-cell">{{ demande.siren | siren }}</td>
+    <td class="email-cell">
+      <span
+        class="cell-truncate"
+        ipperCheckOverflow
+        #emailOverflow="ipperCheckOverflow"
+        [acteeTooltip]="demande.email"
+        [acteeTooltipDisabled]="!emailOverflow.isOverflowing()"
+        >{{ demande.email }}</span
+      >
+    </td>
+    <td class="action-cell">
+      @if (demande.statut === statutEnAttente) {
+        <div class="action-buttons">
+          <button
+            acteeButton
+            type="button"
+            variant="secondary"
+            size="small"
+            iconOnly
+            acteeTooltip="Valider la demande"
+            [attr.aria-label]="'Valider la demande de ' + demande.fullName"
+            (click)="acceptDemande(demande)"
+          >
+            <actee-icon
+              class="action-icon action-icon--accept"
+              name="checkmark"
+              aria-hidden="true"
+            />
+          </button>
+          <button
+            acteeButton
+            type="button"
+            variant="secondary"
+            size="small"
+            iconOnly
+            acteeTooltip="Refuser la demande"
+            [attr.aria-label]="'Refuser la demande de ' + demande.fullName"
+            (click)="refuseDemande(demande)"
+          >
+            <actee-icon
+              class="action-icon action-icon--refuse"
+              name="close"
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+      } @else {
+        <span class="action-empty">-</span>
+      }
+    </td>
+  </ng-template>
+</actee-data-table>

@@ -1,0 +1,79 @@
+@import 'mixins/index.less';
+
+.actee-tooltip {
+  position: fixed;
+  z-index: var(--tooltip-z-index);
+  max-width: var(--size-288);
+  background-color: var(--surface-background-full);
+  color: var(--text-contrast);
+  border-radius: var(--border-radius-small);
+  pointer-events: auto;
+  animation: tooltip-fade-in 150ms ease-out;
+}
+
+// Annule la feuille de style du navigateur pour [popover] (inset, marge, bordure).
+.actee-tooltip[popover] {
+  margin: 0;
+  border: none;
+  padding: 0;
+  inset: auto;
+  overflow: visible;
+  width: max-content;
+  height: auto;
+  background-color: var(--surface-background-full);
+  color: var(--text-contrast);
+}
+
+@keyframes tooltip-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.actee-tooltip__content {
+  padding: var(--spacing-6) var(--spacing-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  justify-content: center;
+  overflow-wrap: break-word;
+}
+
+.actee-tooltip__title {
+  .text-sd-bold();
+  color: var(--text-contrast);
+}
+
+.actee-tooltip__body {
+  .text-sd-medium();
+  color: var(--text-contrast);
+  line-height: 1.4;
+}
+
+.actee-tooltip__arrow {
+  position: absolute;
+  width: var(--size-8);
+  height: var(--size-8);
+  background-color: var(--surface-background-full);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.actee-tooltip__arrow--top {
+  top: calc(var(--size-8) * -0.5);
+}
+
+.actee-tooltip__arrow--bottom {
+  bottom: calc(var(--size-8) * -0.5);
+}
+
+.actee-tooltip__arrow--left {
+  left: calc(var(--size-8) * -0.5);
+}
+
+.actee-tooltip__arrow--right {
+  right: calc(var(--size-8) * -0.5);
+}

@@ -1,0 +1,196 @@
+<ipper-page-header>
+  <div class="header-content-inner">
+    <h2>Assistants IA</h2>
+  </div>
+</ipper-page-header>
+
+<main class="page-wrapper">
+  @if (isConfigLoading()) {
+    <div class="assistants-loader">
+      <ipper-loader />
+    </div>
+  } @else if (!mcpUrl()) {
+    <actee-infobox type="warning">
+      <actee-icon slot="actee-infobox-icon" name="warning-triangle" aria-hidden="true" />
+      <div slot="actee-infobox-content">
+        La connexion des assistants IA n'est pas activée sur cet environnement.
+      </div>
+    </actee-infobox>
+  } @else {
+    <section class="connector">
+      <div class="connector-header">
+        <h3>Connecter un assistant</h3>
+        <p class="connector-intro">
+          Déclarez cette URL dans votre assistant. Il vous demandera de l'autoriser puis
+          de vous connecter avec ProConnect, et agira ensuite avec les droits de votre
+          compte IPPER.
+        </p>
+      </div>
+
+      <div class="connector-url">
+        <code>{{ mcpUrl() }}</code>
+        <button
+          acteeButton
+          variant="secondary"
+          aria-label="Copier l'URL du connecteur"
+          (click)="copyConnectorUrl()"
+        >
+          <actee-icon name="copy" aria-hidden="true" />
+          Copier
+        </button>
+      </div>
+
+      <ul class="clients" role="list">
+        <li class="client">
+          <span class="client-name">Claude Code</span>
+          <span class="client-step">Dans un terminal :</span>
+          <div class="client-command">
+            <code>{{ claudeCodeCommand() }}</code>
+            <button
+              acteeButton
+              variant="tertiary"
+              size="small"
+              iconOnly
+              aria-label="Copier la commande Claude Code"
+              (click)="copyClaudeCodeCommand()"
+            >
+              <actee-icon name="copy" aria-hidden="true" />
+            </button>
+          </div>
+          <span class="client-step"
+            >puis <code>/mcp</code> pour lancer la connexion.</span
+          >
+        </li>
+
+        <li class="client">
+          <span class="client-name">Claude (claude.ai)</span>
+          <span class="client-step">
+            Paramètres &rsaquo; Connecteurs &rsaquo; Ajouter un connecteur personnalisé,
+            avec l'URL ci-dessus.
+          </span>
+        </li>
+
+        <li class="client">
+          <span class="client-name">Le Chat (Mistral)</span>
+          <span class="client-step">
+            Connecteurs &rsaquo; Ajouter un serveur MCP, avec l'URL ci-dessus.
+          </span>
+        </li>
+      </ul>
+
+      <actee-infobox type="information">
+        <actee-icon slot="actee-infobox-icon" name="info" aria-hidden="true" />
+        <div slot="actee-infobox-content" class="connector-notes">
+          <p>
+            ProConnect réutilise la session du navigateur : déconnectez-vous d'IPPER avant
+            de connecter un assistant avec un autre compte.
+          </p>
+          <p>
+            « Lecture » et « Écriture » bornent ce que l'assistant peut tenter ; vos rôles
+            sur chaque organisme s'appliquent ensuite à chaque action.
+          </p>
+        </div>
+      </actee-infobox>
+    </section>
+
+    <section class="authorizations">
+      <div class="authorizations-toolbar">
+        <h3>
+          @if (canManageAll()) {
+            Applications connectées
+          } @else {
+            Mes applications connectées
+          }
+        </h3>
+        <button acteeButton variant="secondary" size="small" (click)="reload()">
+          <actee-icon name="refresh" aria-hidden="true" />
+          Rafraîchir
+        </button>
+      </div>
+
+      @if (isLoading()) {
+        <div class="assistants-loader">
+          <ipper-loader />
+        </div>
+      } @else if (error()) {
+        <actee-infobox type="alert">
+          <actee-icon
+            slot="actee-infobox-icon"
+            name="warning-triangle"
+            aria-hidden="true"
+          />
+          <div slot="actee-infobox-content">
+            Impossible de charger les applications connectées.
+          </div>
+        </actee-infobox>
+      } @else if (isEmpty()) {
+        <div class="assistants-empty" role="status">
+          <ipper-empty-container-icon aria-hidden="true">
+            <actee-icon name="unplugged" />
+          </ipper-empty-container-icon>
+          <p class="assistants-empty-title">Aucune application connectée.</p>
+          <p class="assistants-empty-detail">
+            Copiez l'URL ci-dessus dans votre assistant pour le connecter.
+          </p>
+        </div>
+      } @else {
+        <actee-data-table [data]="dataTable()" [headersConfig]="tableHeaders()">
+          <ng-template #row let-row="row">
+            @let authorization = row.data;
+
+            @if (canManageAll()) {
+              <td>
+                <div class="user-cell">
+                  <span>{{ authorization.userLabel }}</span>
+                  @if (authorization.userName) {
+                    <span class="user-email">{{ authorization.userEmail }}</span>
+                  }
+                </div>
+              </td>
+            }
+            <td>{{ authorization.clientLabel }}</td>
+            <td>
+              <div class="scopes">
+                @for (scopeLabel of authorization.scopeLabels; track scopeLabel) {
+                  <actee-badge size="small" color="light-grey">{{
+                    scopeLabel
+                  }}</actee-badge>
+                } @empty {
+                  —
+                }
+              </div>
+            </td>
+            <td>
+              <actee-badge size="small" [color]="authorization.statusBadge.color">
+                <actee-icon [name]="authorization.statusBadge.icon" aria-hidden="true" />
+                {{ authorization.statusLabel }}
+              </actee-badge>
+            </td>
+            <td>{{ authorization.lastAuthorizedAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              @if (authorization.lastUsedAt) {
+                {{ authorization.lastUsedAt | date: 'dd/MM/yyyy HH:mm' }}
+              } @else {
+                —
+              }
+            </td>
+            <td class="actions-cell">
+              @if (authorization.status === 'active') {
+                <button
+                  acteeButton
+                  variant="secondary"
+                  size="small"
+                  [attr.aria-label]="'Révoquer l\'accès de ' + authorization.clientLabel"
+                  (click)="revoke(authorization)"
+                >
+                  <actee-icon name="restrict" aria-hidden="true" />
+                  Révoquer l'accès
+                </button>
+              }
+            </td>
+          </ng-template>
+        </actee-data-table>
+      }
+    </section>
+  }
+</main>

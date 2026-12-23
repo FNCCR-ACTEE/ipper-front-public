@@ -1,0 +1,109 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+
+  &:not(.localiser-site-form--accordion) {
+    margin-top: var(--spacing-8);
+    padding: var(--spacing-12);
+    border: 1px solid var(--stroke-transparent-10);
+    border-radius: var(--border-radius-standard);
+    background: var(--surface-background-empty);
+  }
+}
+
+:host(.localiser-site-form--accordion) {
+  gap: 0;
+}
+
+.localiser-site-form {
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16);
+    padding: var(--spacing-12);
+    border: 1px solid var(--stroke-transparent-10);
+    border-radius: var(--border-radius-standard);
+    background: var(--surface-background-subtle-main);
+  }
+
+  &__panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-8);
+    color: var(--text-link);
+
+    actee-icon {
+      color: inherit;
+    }
+  }
+
+  &__panel-title {
+    .text-md-medium();
+    color: var(--text-link);
+  }
+
+  &__parcelles-zone {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 68px;
+    padding: var(--spacing-12) var(--spacing-16);
+    border: 1px solid var(--stroke-transparent-10);
+    border-radius: var(--border-radius-standard);
+    background: var(--surface-background-slight);
+  }
+
+  &__empty-label {
+    .text-sd-regular();
+    color: var(--text-tertiary);
+    text-align: center;
+  }
+
+  &__parcelle-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__parcelle-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-8);
+    padding: var(--spacing-12) var(--spacing-16);
+    border-radius: var(--border-radius-standard);
+    background: var(--surface-background-empty);
+    box-shadow: var(--shadow-neutral);
+  }
+
+  &__parcelle-id {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-16);
+    .text-md-regular();
+    color: var(--text-primary);
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-8);
+  }
+
+  &__legend {
+    .text-sd-regular();
+    color: var(--text-tertiary);
+  }
+
+  &__required {
+    color: var(--text-error);
+  }
+}

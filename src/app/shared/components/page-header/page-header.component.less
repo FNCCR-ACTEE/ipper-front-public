@@ -1,0 +1,30 @@
+@import 'mixins/index.less';
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+
+  .header-content {
+    width: 100%;
+  }
+  .header-me {
+    flex: 1 0 auto;
+  }
+
+  .header-me {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    padding-right: var(--spacing-12);
+  }
+
+  h2 {
+    .text-xl-bold();
+    color: var(--text-primary);
+    padding: 0 var(--spacing-24);
+  }
+}

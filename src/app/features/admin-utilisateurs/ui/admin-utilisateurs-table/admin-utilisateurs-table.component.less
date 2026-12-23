@@ -1,0 +1,67 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.tableau-curtain {
+  position: fixed;
+  z-index: 1;
+  width: calc(100vw - 280px);
+  background: white;
+  height: calc(100vh - 56px);
+  opacity: 1;
+  transition: all ease-out 0.2s;
+  transition-delay: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.closed {
+    z-index: -1;
+    opacity: 0;
+  }
+
+  .tableau-loader {
+    width: 85px;
+  }
+}
+
+actee-data-table {
+  height: calc(100vh - 56px - var(--size-64) + var(--size-4));
+
+  td {
+    vertical-align: middle;
+  }
+
+  td.ops-cell .cell-flex,
+  td.roles-cell .cell-flex {
+    display: flex;
+    align-items: center;
+    gap: 0 var(--spacing-8);
+  }
+
+  td.email-cell,
+  td.ops-cell {
+    max-width: 240px;
+  }
+
+  td.full-name {
+    max-width: 180px;
+  }
+
+  td.siren-cell,
+  td.organisation-status-cell,
+  td.cgu-cell {
+    white-space: nowrap;
+  }
+}
+
+.cell-truncate {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}

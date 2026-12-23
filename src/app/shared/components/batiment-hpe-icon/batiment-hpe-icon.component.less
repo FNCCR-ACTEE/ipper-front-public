@@ -1,0 +1,31 @@
+:host {
+  display: inline-flex;
+}
+
+.batiment-hpe-icon {
+  border-radius: 50%;
+  padding: var(--spacing-4);
+  font-size: var(--size-16);
+  height: var(--size-24);
+  width: var(--size-24);
+
+  &--non_renseigne {
+    background-color: var(--surface-background-slight);
+    border: 1px dashed var(--stroke-medium);
+  }
+
+  &--non_atteint {
+    background-color: var(--other-yellow-alpha-60);
+    border: 1px solid var(--stroke-transparent-10);
+  }
+
+  &--en_cours {
+    background-color: var(--other-dark-green-alpha-20);
+    border: 1px solid var(--stroke-transparent-10);
+  }
+
+  &--atteint {
+    background-color: var(--other-dark-green-alpha-60);
+    border: 1px solid var(--stroke-transparent-10);
+  }
+}

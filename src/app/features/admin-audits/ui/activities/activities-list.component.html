@@ -1,0 +1,39 @@
+<div class="activities-container">
+  <!-- Loading state -->
+  @if (facade.activitiesLoading()) {
+    <div class="loading-state">
+      <actee-spinner />
+      <p>Chargement des activités...</p>
+    </div>
+  }
+
+  <!-- Error state -->
+  @if (facade.activitiesError(); as error) {
+    <div class="error-state">
+      <actee-icon name="warning-triangle" />
+      <p>Erreur lors du chargement</p>
+      <actee-button variant="primary" (clicked)="facade.reloadActivities()">
+        Réessayer
+      </actee-button>
+    </div>
+  }
+
+  <!-- Empty state -->
+  @if (
+    facade.activitiesIsEmpty() && !facade.activitiesLoading() && !facade.activitiesError()
+  ) {
+    <div class="empty-state">
+      <actee-icon name="empty-table-circular-icon" />
+      <p>Aucune activité trouvée</p>
+    </div>
+  }
+
+  <!-- Activities list -->
+  @if (facade.hasActivities() && !facade.activitiesError()) {
+    <div class="activities-list">
+      @for (activity of facade.activities(); track activity.id) {
+        <ipper-activity-card [activity]="activity" />
+      }
+    </div>
+  }
+</div>

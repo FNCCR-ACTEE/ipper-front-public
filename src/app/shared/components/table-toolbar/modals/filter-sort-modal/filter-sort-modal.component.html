@@ -1,0 +1,60 @@
+<div class="filter-sort-modal">
+  <div class="modal-header">
+    <actee-tabs-bar>
+      <actee-tab [active]="isTabActive('filter')" (activeChange)="selectTab('filter')">
+        <actee-icon name="filter" />
+        Filtrer
+        @if (filterCount() > 0) {
+          <actee-badge color="orange" size="small">
+            {{ filterCount() }}
+          </actee-badge>
+        }
+      </actee-tab>
+      <actee-tab [active]="isTabActive('sort')" (activeChange)="selectTab('sort')">
+        <actee-icon name="sort" />
+        Trier
+        @if (sortCount() > 0) {
+          <actee-badge color="orange" size="small">
+            {{ sortCount() }}
+          </actee-badge>
+        }
+      </actee-tab>
+    </actee-tabs-bar>
+  </div>
+  <form (ngSubmit)="apply()">
+    <div class="modal-content">
+      @if (modalData(); as data) {
+        @if (isTabActive('filter')) {
+          <ipper-filter [config]="data.config" [(conditions)]="filterConditions" />
+        } @else {
+          <ipper-sort [config]="data.config" [(conditions)]="sortConditions" />
+        }
+      }
+
+      <div class="modal-actions">
+        <div class="left-actions">
+          @if (isTabActive('filter')) {
+            <actee-button variant="tertiary" (clicked)="onAddCondition()">
+              <actee-icon name="add" />
+              Ajouter une condition
+            </actee-button>
+          } @else {
+            <actee-button variant="tertiary" (clicked)="onAddSortCondition()">
+              <actee-icon name="add" />
+              Ajouter un tri
+            </actee-button>
+          }
+        </div>
+        <div class="right-actions">
+          <actee-button variant="tertiary" (clicked)="clearAll()">
+            <actee-icon name="delete"></actee-icon>
+            Effacer tout
+          </actee-button>
+          <actee-button submit variant="primary" size="medium" [disabled]="!canApply()">
+            Appliquer
+          </actee-button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

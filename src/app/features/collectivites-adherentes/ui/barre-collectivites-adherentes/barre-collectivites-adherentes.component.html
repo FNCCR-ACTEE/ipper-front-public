@@ -1,0 +1,22 @@
+@if (isVisible()) {
+  <section class="barre" aria-label="Collectivités adhérentes">
+    <actee-icon class="barre__icon" name="team" aria-hidden="true" />
+    <div class="barre__copy">
+      <p class="barre__count">{{ countLabel() }}</p>
+      <!-- TODO IS-2131 link the administrators to Mon organisme -->
+      <p class="barre__hint">{{ hintLabel() }}</p>
+    </div>
+    @if (isAdmin()) {
+      <button
+        acteeButton
+        type="button"
+        variant="secondary"
+        size="small"
+        (click)="editList()"
+      >
+        <actee-icon name="edit" aria-hidden="true" />
+        Modifier la liste
+      </button>
+    }
+  </section>
+}

@@ -1,0 +1,67 @@
+@import 'mixins/index.less';
+
+.identity-provider-login {
+  text-align: center;
+
+  .identity-provider-info {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+
+    .error-message {
+      .text-md-medium();
+      color: var(--text-error);
+      margin-top: var(--spacing-16);
+    }
+
+    .identity-provider-cgu {
+      .text-sd-regular();
+      color: var(--text-secondary);
+      margin-top: var(--spacing-48);
+
+      a {
+        font-weight: 700;
+        color: var(--text-secondary);
+      }
+    }
+  }
+
+  .proconnect-link {
+    display: block;
+    margin-top: var(--spacing-16);
+  }
+}
+
+.proconnect-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.proconnect-button {
+  cursor: pointer;
+  background-color: transparent !important;
+  background-image: url('./../../../../../../public/images/pc.svg');
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  width: 214px;
+  height: 56px;
+  border: none;
+}
+
+.proconnect-button:hover {
+  background-image: url('./../../../../../../public/images/pc-hover.svg');
+}
+
+.proconnect-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}

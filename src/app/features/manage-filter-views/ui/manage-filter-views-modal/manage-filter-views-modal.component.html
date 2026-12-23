@@ -1,0 +1,125 @@
+<div class="modal-content">
+  <p class="manage-filter-views__intro">
+    Renommez, réordonnez et choisissez les vues affichées dans la barre. Les vues
+    décochées restent accessibles dans <actee-icon name="settings" aria-hidden="true" />
+    <strong class="manage-filter-views__intro-link"> Gérer mes vues </strong>
+  </p>
+
+  <div class="manage-filter-views__table">
+    @if (rows().length) {
+      <div
+        class="manage-filter-views__row manage-filter-views__row--header"
+        aria-hidden="true"
+      >
+        <span>Ordre</span>
+        <span>Nom de la vue</span>
+        <span>Affichée</span>
+        <span>Actions</span>
+      </div>
+
+      <ul
+        class="manage-filter-views__list"
+        aria-label="Vues sauvegardées"
+        cdkDropList
+        cdkDropListLockAxis="y"
+        [cdkDropListData]="rows()"
+        (cdkDropListDropped)="drop($event)"
+      >
+        @for (row of rows(); track row.id; let index = $index) {
+          <li class="manage-filter-views__row manage-filter-views__item" cdkDrag>
+            <button
+              #handle
+              type="button"
+              class="manage-filter-views__handle"
+              cdkDragHandle
+              [attr.aria-label]="
+                'Déplacer ' +
+                row.name +
+                ', position ' +
+                (index + 1) +
+                ' sur ' +
+                rows().length
+              "
+              aria-describedby="manage-filter-views-handle-help"
+              (keydown.arrowup)="moveWithKeyboard($event, index, -1)"
+              (keydown.arrowdown)="moveWithKeyboard($event, index, 1)"
+            >
+              <actee-icon name="drag-dots" aria-hidden="true" />
+            </button>
+
+            <span class="manage-filter-views__name">
+              {{ row.name }}
+              <span class="manage-filter-views__count">({{ row.count }})</span>
+            </span>
+
+            @let checkboxId = 'manage-filter-views-displayed-' + row.id;
+            <actee-checkbox
+              class="manage-filter-views__displayed"
+              [checkboxId]="checkboxId"
+              [checked]="row.displayed"
+              (checkedChange)="setDisplayed(row.id, $event)"
+            >
+              <label [for]="checkboxId">
+                <span class="sr-only">Afficher {{ row.name }} dans la barre :</span>
+                {{ row.displayed ? 'oui' : 'non' }}
+              </label>
+            </actee-checkbox>
+
+            <div class="manage-filter-views__actions">
+              <button
+                acteeButton
+                type="button"
+                variant="tertiary"
+                size="small"
+                iconOnly
+                acteeTooltip="Renommer"
+                [attr.aria-label]="'Renommer ' + row.name"
+                (click)="rename(row.id)"
+              >
+                <actee-icon name="edit" aria-hidden="true" />
+              </button>
+              <button
+                acteeButton
+                type="button"
+                variant="tertiary"
+                size="small"
+                iconOnly
+                acteeTooltip="Dupliquer"
+                [attr.aria-label]="'Dupliquer ' + row.name"
+                (click)="duplicate(row.id)"
+              >
+                <actee-icon name="duplicate" aria-hidden="true" />
+              </button>
+              <button
+                acteeButton
+                type="button"
+                variant="tertiary"
+                size="small"
+                iconOnly
+                acteeTooltip="Supprimer"
+                [attr.aria-label]="'Supprimer ' + row.name"
+                (click)="delete(row.id)"
+              >
+                <actee-icon name="delete" aria-hidden="true" />
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+      <p id="manage-filter-views-handle-help" class="sr-only">
+        Glissez-déposez ou utilisez les flèches haut et bas pour changer l'ordre.
+      </p>
+    } @else {
+      <p class="manage-filter-views__empty">Aucune vue sauvegardée pour le moment.</p>
+    }
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button acteeButton type="button" variant="secondary" size="medium" (click)="cancel()">
+    Annuler
+  </button>
+  <button acteeButton type="button" variant="primary" size="medium" (click)="confirm()">
+    Terminer
+  </button>
+</div>

@@ -1,0 +1,26 @@
+<div class="title">
+  <actee-icon name="notification" />
+  À faire
+</div>
+<div class="todo-list">
+  <ul>
+    @if (todoList()['favorites']) {
+      <li>
+        <div class="todo-title">
+          <actee-icon name="settings" />
+          Configurez votre périmètre d'inventorisation
+        </div>
+        <div class="todo-content">
+          <p class="todo-description">
+            Selon les collectivités pour lesquelles vous travaillez, vous pouvez définir
+            quel est votre périmètre d’inventorisation (les communes que vous gérez),
+            grâce à notre outil de favoris.
+          </p>
+          <actee-button (clicked)="openFavoriteSelection()" variant="primary"
+            >Configurez vos favoris</actee-button
+          >
+        </div>
+      </li>
+    }
+  </ul>
+</div>

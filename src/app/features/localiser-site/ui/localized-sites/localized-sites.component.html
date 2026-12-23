@@ -1,0 +1,43 @@
+<div class="localized-sites">
+  <div class="localized-sites__header">
+    <div class="localized-sites__summary">
+      <span class="localized-sites__icon" aria-hidden="true">
+        <actee-icon name="checkmark" />
+      </span>
+      <span class="localized-sites__label" [ngPlural]="localizedSites().length">
+        <ng-template ngPluralCase="=1">1 site localisé</ng-template>
+        <ng-template ngPluralCase="other"
+          >{{ localizedSites().length }} sites localisés</ng-template
+        >
+      </span>
+    </div>
+    @if (!isPanel()) {
+      <button
+        acteeLink
+        variant="tertiary"
+        [attr.aria-expanded]="expanded()"
+        (click)="toggleExpanded()"
+      >
+        <actee-icon
+          leftIcon
+          [name]="expanded() ? 'chevron-up' : 'chevron-down'"
+          aria-hidden="true"
+        />
+        {{ expanded() ? 'Réduire' : 'Afficher' }}
+      </button>
+    }
+  </div>
+
+  @if (isExpanded()) {
+    <ul class="localized-sites__list">
+      @for (site of localizedSites(); track site.id) {
+        <li class="localized-sites__item">
+          <span class="localized-sites__item-icon" aria-hidden="true">
+            <actee-icon name="right-location" />
+          </span>
+          <span class="localized-sites__item-name">{{ site.nom }}</span>
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,212 @@
+[
+    {
+        "id": "electricite",
+        "category": "electricite",
+        "canBeCommunicating": true,
+        "withPdlNumberVerification": false,
+        "code": "electricite",
+        "label": "Électricité",
+        "typeReseau": "Réseau de distribution",
+        "iconName": "electricty",
+        "units": [{ "value": "kwh", "label": "kWh" }],
+        "defaultUnit": "kwh"
+    },
+    {
+        "id": "gaz_naturel",
+        "category": "gaz_reseau",
+        "canBeCommunicating": true,
+        "withPdlNumberVerification": false,
+        "code": "gaz_naturel",
+        "label": "Gaz naturel",
+        "typeReseau": "Réseau de distribution",
+        "iconName": "gaz-natural",
+        "units": [
+            { "value": "kwh", "label": "kWh" },
+            { "value": "m3", "label": "m³" }
+        ],
+        "defaultUnit": "kwh"
+    },
+    {
+        "id": "rcu",
+        "category": "rcu",
+        "canBeCommunicating": false,
+        "withPdlNumberVerification": false,
+        "code": "rcu",
+        "label": "Réseau de chaleur urbain",
+        "typeReseau": "Réseau de distribution",
+        "iconName": "district-heating",
+        "units": [{ "value": "kwh", "label": "kWh" }],
+        "defaultUnit": "kwh"
+    },
+    {
+        "id": "rfu",
+        "category": "rfu",
+        "canBeCommunicating": false,
+        "withPdlNumberVerification": false,
+        "code": "rfu",
+        "label": "Réseau de froid urbain",
+        "typeReseau": "Réseau de distribution",
+        "iconName": "district-cooling",
+        "units": [{ "value": "kwh", "label": "kWh" }],
+        "defaultUnit": "kwh"
+    },
+    {
+        "id": "plaquettes_industrie",
+        "category": "bois",
+        "canBeCommunicating": false,
+        "withPdlNumberVerification": false,
+        "code": "plaquettes_industrie",
+        "label": "Bois - plaquettes d'industrie",
+        "typeReseau": "Hors-réseau",
+        "iconName": "wood-chips-industry",
+        "units": [
+            { "value": "kg", "label": "kg" },
+            { "value": "kwh", "label": "kWh" }
+        ],
+        "defaultUnit": "kg"
+    },
+    {
+        "id": "plaquettes_forestieres",
+        "category": "bois",
+        "canBeCommunicating": false,
+        "withPdlNumberVerification": false,
+        "code": "plaquettes_forestieres",
+        "label": "Bois - plaquettes forestières",
+        "typeReseau": "Hors-réseau",
+        "iconName": "wood-chips-forest",
+        "units": [
+            { "value": "kg", "label": "kg" },
+            { "value": "kwh", "label": "kWh" }
+        ],
+        "defaultUnit": "kg"
+    },
+    {
+        "id": "pellets",
+        "category": "bois",
+        "canBeCommunicating": false,
+        "withPdlNumberVerification": false,
+        "code": "pellets",
+        "label": "Bois - Granulés (pellets) ou briquettes",
+        "typeReseau": "Hors-réseau",
+        "iconName": "wood-pellets",
+        "units": [
+            { "value": "kg", "label": "kg" },
+            { "value": "kwh", "label": "kWh" }
+        ],
+        "defaultUnit": "kg"
+    },
+    {
+        "id": "bois_buches",
+        "category": "bois",
+        "canBeCommunicating": false,
+        "withPdlNumberVerification": false,
+        "code": "bois_buches",
+        "label": "Bois - Bûches",
+        "typeReseau": "Hors-réseau",
+        "iconName": "wood-logs",
+        "units": [
+            { "value": "stere", "label": "Stères" },
+            { "value": "kwh", "label": "kWh" }
+        ],
+        "defaultUnit": "stere"
+    },
+    {
+        "id": "gaz_naturel_liquefie",
+        "category": "gaz",
+        "canBeCommunicating": false,
+        "withPdlNumberVerification": false,
+        "code": "gaz_naturel_liquefie",
+        "label": "Gaz naturel liquéfié",
+        "typeReseau": "Hors-réseau",
+        "iconName": "gaz-gnl",
+        "units": [
+            { "value": "m3", "label": "m³" },
+            { "value": "kg", "label": "kg" },
+            { "value": "kwh", "label": "kWh" }
+        ],
+        "defaultUnit": "m3"
+    },
+    {
+        "id": "propane",
+        "category": "gaz",
+        "canBeCommunicating": false,
+        "withPdlNumberVerification": false,
+        "code": "propane",
+        "label": "Gaz propane",
+        "typeReseau": "Hors-réseau",
+        "iconName": "gaz-propane",
+        "units": [
+            { "value": "m3", "label": "m³" },
+            { "value": "kg", "label": "kg" },
+            { "value": "kwh", "label": "kWh" }
+        ],
+        "defaultUnit": "m3"
+    },
+    {
+        "id": "butane",
+        "category": "gaz",
+        "canBeCommunicating": false,
+        "withPdlNumberVerification": false,
+        "code": "butane",
+        "label": "Gaz butane",
+        "typeReseau": "Hors-réseau",
+        "iconName": "gaz-butane",
+        "units": [
+            { "value": "m3", "label": "m³" },
+            { "value": "kg", "label": "kg" },
+            { "value": "kwh", "label": "kWh" }
+        ],
+        "defaultUnit": "m3"
+    },
+    {
+        "id": "fioul_domestique",
+        "category": "fioul_charbon",
+        "canBeCommunicating": false,
+        "withPdlNumberVerification": false,
+        "code": "fioul_domestique",
+        "label": "Fioul domestique",
+        "typeReseau": "Hors-réseau",
+        "iconName": "fuel-generic",
+        "units": [
+            { "value": "litre", "label": "L" },
+            { "value": "kwh", "label": "kWh" }
+        ],
+        "defaultUnit": "litre"
+    },
+    {
+        "id": "charbon_agglomeres_briquettes",
+        "category": "fioul_charbon",
+        "canBeCommunicating": false,
+        "withPdlNumberVerification": false,
+        "code": "charbon_agglomeres_briquettes",
+        "label": "Charbon - Agglomérés et briquettes",
+        "typeReseau": "Hors-réseau",
+        "iconName": "coal",
+        "units": [{ "value": "kwh", "label": "kWh" }],
+        "defaultUnit": "kwh"
+    },
+    {
+        "id": "autres_combustibles_fossiles",
+        "category": "fioul_charbon",
+        "canBeCommunicating": false,
+        "withPdlNumberVerification": false,
+        "code": "autres_combustibles_fossiles",
+        "label": "Autres combustibles fossiles",
+        "typeReseau": "Hors-réseau",
+        "iconName": "fuel-others",
+        "units": [{ "value": "kwh", "label": "kWh" }],
+        "defaultUnit": "kwh"
+    },
+    {
+        "id": "eau",
+        "category": "eau",
+        "canBeCommunicating": false,
+        "withPdlNumberVerification": false,
+        "code": "eau",
+        "label": "Eau",
+        "typeReseau": "Eau",
+        "iconName": "water",
+        "units": [{ "value": "m3", "label": "m³" }],
+        "defaultUnit": "m3"
+    }
+]

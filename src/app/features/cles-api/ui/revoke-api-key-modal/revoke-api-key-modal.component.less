@@ -1,0 +1,30 @@
+@import 'mixins/index.less';
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  padding: 0 var(--spacing-20) var(--spacing-24);
+}
+
+.description {
+  .text-md-regular();
+  margin: 0;
+
+  strong {
+    .text-md-bold();
+  }
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.actee-delete-button.actee-button--primary {
+  --actee-button-bg: var(--signal-error-50);
+  --actee-button-bg-hover: var(--signal-error-30);
+  --actee-button-bg-active: var(--signal-error-25);
+}

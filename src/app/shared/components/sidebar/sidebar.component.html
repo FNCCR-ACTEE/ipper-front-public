@@ -1,0 +1,26 @@
+<div class="actee-sidebar--body">
+  <div class="actee-sidebar--head">
+    <div class="actee-logo">
+      <ng-content select="actee-logo, [slot='actee-logo']">
+        <img src="assets/svg/actee-logo.svg" alt="Actee" />
+      </ng-content>
+    </div>
+    <actee-sidebar-item
+      [acteeTooltip]="
+        minimized() ? 'Étendre le menu principal' : 'Réduire le menu principal'
+      "
+      (clicked)="toggle()"
+    >
+      <actee-icon [name]="minimized() ? 'expand' : 'collapse'" />
+    </actee-sidebar-item>
+  </div>
+  <div class="actee-sidebar--op">
+    <ng-content select="actee-op, [slot='actee-op']" />
+  </div>
+  <div class="actee-sidebar--navigation">
+    <ng-content select="actee-navigation, [slot='actee-navigation']" />
+  </div>
+</div>
+<div class="actee-sidebar--footer">
+  <ng-content select="actee-footer, [slot='actee-footer']" />
+</div>

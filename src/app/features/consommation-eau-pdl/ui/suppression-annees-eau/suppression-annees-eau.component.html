@@ -1,0 +1,21 @@
+@if (selectedCount() > 0) {
+  <section class="suppression-ribbon" aria-label="Suppression des années sélectionnées">
+    <p class="suppression-ribbon__count" aria-live="polite" [ngPlural]="selectedCount()">
+      <ng-template ngPluralCase="=1">1 année à supprimer</ng-template>
+      <ng-template ngPluralCase="other"
+        >{{ selectedCount() }} années à supprimer</ng-template
+      >
+    </p>
+    <button
+      acteeButton
+      type="button"
+      class="ipper-delete-button"
+      variant="primary"
+      size="medium"
+      (click)="deleteSelectedYears()"
+    >
+      <actee-icon name="delete" aria-hidden="true" />
+      Confirmer la suppression
+    </button>
+  </section>
+}

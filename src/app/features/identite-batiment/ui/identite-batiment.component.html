@@ -1,0 +1,454 @@
+<div class="identite-common-wrapper">
+  <header class="identite-batiment-header">
+    <h1 class="identite-batiment-header__title">{{ selectedSite()?.nom }}</h1>
+    @let batiment = selectedBatiment();
+    @if (batiment) {
+      <div class="identite-batiment-header__content">
+        <div class="identite-batiment-header__info">
+          <h2
+            ipperCheckOverflow
+            #overflowNom="ipperCheckOverflow"
+            [acteeTooltip]="batiment.nom"
+            [acteeTooltipDisabled]="!overflowNom.isOverflowing()"
+          >
+            {{ batiment.nom }}
+          </h2>
+          @if (batiment.usagePrincipal) {
+            <span class="identite-batiment-header__separator" aria-hidden="true"></span>
+            <actee-badge
+              class="identite-batiment-badge"
+              [color]="batiment.usagePrincipal | usageColor"
+            >
+              <actee-icon
+                [name]="getUsageIcon(batiment.usagePrincipal)"
+                aria-hidden="true"
+              />
+              <span>{{ batiment.usagePrincipal | usage }}</span>
+            </actee-badge>
+          }
+        </div>
+        <output class="identite-batiment-header__status">
+          @let missingCount = missingRequiredCount();
+          @if (missingCount > 0) {
+            <actee-badge
+              class="identite-batiment-badge"
+              rounded
+              color="var(--signal-error-95)"
+            >
+              <actee-icon-status name="missing" size="1rem" />
+              <span class="identite-batiment-badge__label"
+                >{{ missingCount }} donnée{{ missingCount > 1 ? 's' : '' }} obligatoire{{
+                  missingCount > 1 ? 's' : ''
+                }}
+                à saisir</span
+              >
+            </actee-badge>
+          } @else {
+            <actee-badge
+              class="identite-batiment-badge"
+              rounded
+              color="var(--signal-success-95)"
+            >
+              <actee-icon class="identite-batiment-badge__icon" name="checkmark" />
+              <span class="identite-batiment-badge__label"
+                >Vous avez renseigné toutes les données obligatoires</span
+              >
+            </actee-badge>
+          }
+        </output>
+      </div>
+    }
+  </header>
+  <div class="identite-common">
+    <ipper-details-card
+      [isEditMode]="isSurfaceFormEditMode()"
+      role="region"
+      class="identite-batiment-surface"
+      aria-labelledby="identite-batiment-surface-title"
+    >
+      <ng-container slot="title">
+        <h2 id="identite-batiment-surface-title" class="identite-batiment-surface__title">
+          <actee-icon name="identity-surface" />
+          Surface
+        </h2>
+      </ng-container>
+
+      <ng-container slot="actions" class="identite-batiment-surface__actions">
+        @if (isSurfaceFormEditMode()) {
+          <button
+            acteeButton
+            (click)="onCancelUpdateSurface()"
+            size="small"
+            variant="tertiary"
+          >
+            <actee-icon name="close" aria-hidden="true" />Annuler
+          </button>
+          <button
+            acteeButton
+            [disabled]="surfaceForm().invalid()"
+            (click)="onSubmitSurface()"
+            size="small"
+          >
+            <actee-icon name="checkmark" aria-hidden="true" />Sauvegarder
+          </button>
+        } @else {
+          <button
+            acteeLink
+            [disabled]="!canWrite() || isGeneralFormEditMode()"
+            (click)="onUpdateSurface()"
+            variant="tertiary"
+            [acteeTooltip]="
+              !canWrite()
+                ? 'Vous n\'avez pas les droits nécessaires pour effectuer cette action. Contactez votre administrateur pour modifier vos permissions.'
+                : 'Veuillez sauvegarder vos modifications en cours'
+            "
+            [acteeTooltipDisabled]="!isGeneralFormEditMode() && canWrite()"
+          >
+            <actee-icon name="edit" aria-hidden="true" /> Modifier
+          </button>
+        }
+      </ng-container>
+
+      <div slot="content" class="identite-batiment-surface__content">
+        <actee-form-field>
+          <actee-field-label
+            label="Surface plancher"
+            size="small"
+            [required]="isSurfaceFormEditMode()"
+          >
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip="Surface intérieure en m² utilisable d'un bâtiment, calculée au niveau des murs intérieurs et en excluant les espaces non aménageables (murs, escaliers, gaines techniques, etc.)."
+            />
+          </actee-field-label>
+          @if (surfaceForm.surfacePlancher().readonly()) {
+            <div class="surface-readonly-label">
+              @if (surfaceForm.surfacePlancher().value()) {
+                <span>{{ surfaceForm.surfacePlancher().value() }}m²</span>
+              } @else {
+                <span class="empty-required-form-value">Manquante</span>
+              }
+
+              @if (
+                surfaceForm.surfaceChauffee().value() !== '' &&
+                surfaceForm.surfaceChauffee().value() !== '0'
+              ) {
+                (dont {{ surfaceForm.surfaceChauffee().value() }}m² chauffée)
+              }
+            </div>
+          } @else {
+            <actee-input [formField]="surfaceForm.surfacePlancher">
+              <ng-template acteeEmptyFormValueTemplate>
+                <span class="empty-required-form-value">Manquante</span>
+              </ng-template>
+            </actee-input>
+          }
+          @if (isSurfaceFormEditMode()) {
+            @let surfacePlancherErrors = surfaceForm.surfacePlancher().errors();
+            @if (surfacePlancherErrors.length > 0) {
+              <actee-error-message>
+                {{ surfacePlancherErrors[0].message }}
+              </actee-error-message>
+            }
+          }
+        </actee-form-field>
+
+        <actee-form-field>
+          <actee-field-label
+            label="Chauffé et/ou refroidi"
+            size="small"
+            [required]="isSurfaceFormEditMode()"
+          >
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip="Le bâtiment dispose-t-il d'un système de chauffage et/ou de climatisation ?"
+            />
+          </actee-field-label>
+
+          <actee-radio-group
+            [formField]="surfaceForm.estChauffeRefroidi"
+            [readonly]="!isSurfaceFormEditMode()"
+          >
+            <actee-radio [value]="true" name="estChauffeRefroidi">Oui </actee-radio>
+            <actee-radio [value]="false" name="estChauffeRefroidi">Non </actee-radio>
+          </actee-radio-group>
+          @if (surfaceForm.estChauffeRefroidi().dirty()) {
+            @if (surfaceForm.estChauffeRefroidi().errors().length > 0) {
+              <actee-error-message>
+                {{ surfaceForm.estChauffeRefroidi().errors()[0].message }}
+              </actee-error-message>
+            }
+          }
+        </actee-form-field>
+
+        @if (isSurfaceFormEditMode() && !surfaceForm.surfaceChauffee().hidden()) {
+          <actee-form-field>
+            <actee-field-label label="Surface chauffée" size="small" />
+            <actee-input [formField]="surfaceForm.surfaceChauffee" type="number">
+              <ng-template acteeEmptyFormValueTemplate>
+                <span class="empty-form-value">-</span>
+              </ng-template>
+            </actee-input>
+            @if (isSurfaceFormEditMode()) {
+              @let surfaceChauffeeErrors = surfaceForm.surfaceChauffee().errors();
+              @if (surfaceChauffeeErrors.length > 0) {
+                <actee-error-message>{{
+                  surfaceChauffeeErrors[0].message
+                }}</actee-error-message>
+              }
+            }
+          </actee-form-field>
+        }
+      </div>
+    </ipper-details-card>
+
+    <ipper-batiment-hpe-card
+      [editDisabled]="isSurfaceFormEditMode() || isGeneralFormEditMode() || !canWrite()"
+    />
+
+    <ipper-details-card
+      [isEditMode]="isGeneralFormEditMode()"
+      role="region"
+      class="identite-batiment-general"
+      aria-labelledby="identite-batiment-general-title"
+    >
+      <ng-container slot="title">
+        <h2 id="identite-batiment-general-title" class="identite-batiment-general__title">
+          <actee-icon name="identity-general" />
+          Informations générales
+        </h2>
+      </ng-container>
+
+      <ng-container slot="actions" class="identite-batiment-general__actions">
+        @if (isGeneralFormEditMode()) {
+          <button
+            acteeButton
+            (click)="onCancelUpdateGeneral()"
+            size="small"
+            variant="tertiary"
+          >
+            <actee-icon name="close" aria-hidden="true" />Annuler
+          </button>
+          <button
+            acteeButton
+            [disabled]="generalForm().invalid()"
+            (click)="onSubmitGeneral()"
+            size="small"
+          >
+            <actee-icon name="checkmark" aria-hidden="true" />Sauvegarder
+          </button>
+        } @else {
+          <button
+            acteeLink
+            [disabled]="!canWrite() || isSurfaceFormEditMode()"
+            (click)="onUpdateGeneral()"
+            variant="tertiary"
+            [acteeTooltip]="
+              !canWrite()
+                ? 'Vous n\'avez pas les droits nécessaires pour effectuer cette action. Contactez votre administrateur pour modifier vos permissions.'
+                : 'Veuillez sauvegarder vos modifications en cours'
+            "
+            [acteeTooltipDisabled]="canWrite() && !isSurfaceFormEditMode()"
+          >
+            <actee-icon name="edit" aria-hidden="true" /> Modifier
+          </button>
+        }
+      </ng-container>
+
+      <div slot="content" class="identite-batiment-general__content">
+        <actee-form-field>
+          <actee-field-label
+            label="Nom du bâtiment"
+            [required]="isGeneralFormEditMode()"
+            size="small"
+          >
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip="Dénomination usuelle du bâtiment."
+            />
+          </actee-field-label>
+          @if (isGeneralFormEditMode()) {
+            <actee-input [formField]="generalForm.nom">
+              <ng-template acteeEmptyFormValueTemplate>
+                <span class="empty-required-form-value">Manquant</span>
+              </ng-template>
+            </actee-input>
+          } @else {
+            @let nom = selectedBatiment()?.nom;
+            @if (nom) {
+              <span
+                class="identite-batiment-general-name"
+                ipperCheckOverflow
+                #overflowNomInput="ipperCheckOverflow"
+                [acteeTooltip]="nom"
+                [acteeTooltipDisabled]="!overflowNomInput.isOverflowing()"
+                >{{ nom }}</span
+              >
+            } @else {
+              <span class="empty-required-form-value">Manquant</span>
+            }
+          }
+          @if (isGeneralFormEditMode()) {
+            @let nomErrors = generalForm.nom().errors();
+            @if (nomErrors.length > 0) {
+              <actee-error-message>
+                {{ nomErrors[0].message }}
+              </actee-error-message>
+            }
+          }
+        </actee-form-field>
+
+        <actee-form-field>
+          <actee-field-label label="Année de construction" size="small" />
+          <actee-input type="number" [formField]="generalForm.anneeConstruction">
+            <ng-template acteeEmptyFormValueTemplate>-</ng-template>
+          </actee-input>
+          @if (isGeneralFormEditMode()) {
+            @let anneeConstructionErrors = generalForm.anneeConstruction().errors();
+            @if (anneeConstructionErrors.length > 0) {
+              <actee-error-message>
+                {{ anneeConstructionErrors[0].message }}
+              </actee-error-message>
+            }
+          }
+        </actee-form-field>
+
+        <actee-form-field>
+          <actee-field-label
+            label="Adresse du bâtiment"
+            size="small"
+            [required]="isGeneralFormEditMode()"
+          />
+          <ipper-adresse-suggestion-select
+            [formField]="generalForm.adresse"
+            [options]="adresseOptions()"
+            [suggestionsEmpty]="adresseSuggestionsEmpty()"
+            [currentAdresse]="currentAdresse()"
+            [importAdresse]="importAdresse()"
+          >
+            <ng-template acteeEmptyFormValueTemplate>
+              @if (adresseDisplay(); as adresse) {
+                <span class="identite-batiment-adresse-non-verifiee">
+                  <span>{{ adresse.texte }}</span>
+                  @if (adresse.source !== 'ban') {
+                    <ipper-adresse-non-verifiee-badge [source]="adresse.source" />
+                  }
+                </span>
+              } @else {
+                <span class="empty-required-form-value">Manquante</span>
+              }
+            </ng-template>
+          </ipper-adresse-suggestion-select>
+          @if (isGeneralFormEditMode()) {
+            @if (generalForm.adresse().errors().length > 0) {
+              <actee-error-message>
+                {{ generalForm.adresse().errors()[0].message }}
+              </actee-error-message>
+            }
+          }
+        </actee-form-field>
+
+        <actee-form-field>
+          <actee-field-label
+            label="Usage principal du bâtiment"
+            [required]="isGeneralFormEditMode()"
+            size="small"
+          />
+          <actee-select-input
+            [options]="usageOptions"
+            [formField]="generalForm.usagePrincipal"
+          >
+            <ng-template #optionTemplate let-option>
+              <actee-badge [color]="option.value | usageColor">
+                <actee-icon [name]="getUsageIcon(option.value)" aria-hidden="true" />
+                <span>{{ option.value | usage }}</span>
+              </actee-badge>
+            </ng-template>
+            <ng-template #inputTemplate>
+              @let selectedOption = generalForm.usagePrincipal().value();
+              @if (selectedOption) {
+                <actee-badge [color]="selectedOption | usageColor">
+                  <actee-icon [name]="getUsageIcon(selectedOption)" aria-hidden="true" />
+                  <span>{{ selectedOption | usage }}</span>
+                </actee-badge>
+              } @else {
+                <span
+                  class="actee-select-input__selected-text actee-select-input__selected-text--placeholder"
+                >
+                  Veuillez choisir un usage
+                </span>
+              }
+            </ng-template>
+            <ng-template acteeEmptyFormValueTemplate>
+              <span class="empty-required-form-value">Manquant</span>
+            </ng-template>
+          </actee-select-input>
+          @if (isGeneralFormEditMode()) {
+            @if (generalForm.usagePrincipal().errors().length > 0) {
+              <actee-error-message>
+                {{ generalForm.usagePrincipal().errors()[0].message }}
+              </actee-error-message>
+            }
+          }
+        </actee-form-field>
+
+        <actee-form-field>
+          <actee-field-label
+            label="Siren du propriétaire du bâtiment"
+            size="small"
+            inputId="identite-batiment-siren-proprietaire"
+          >
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip="Siren de l'entité possédant le bâtiment"
+            />
+          </actee-field-label>
+
+          <ipper-siren-field
+            inputId="identite-batiment-siren-proprietaire"
+            [formField]="generalForm.sirenProprietaire"
+          />
+          @if (isGeneralFormEditMode() && generalForm.sirenProprietaire().dirty()) {
+            @let sirenProprietaireErrors = generalForm.sirenProprietaire().errors();
+            @if (sirenProprietaireErrors.length > 0) {
+              <actee-error-message>
+                {{ sirenProprietaireErrors[0].message }}
+              </actee-error-message>
+            }
+          }
+        </actee-form-field>
+
+        <actee-form-field>
+          <actee-field-label
+            label="Siren de l'occupant principal"
+            size="small"
+            inputId="identite-batiment-siren-occupant"
+          >
+            <actee-icon
+              slot="actee-field-tooltip"
+              name="info"
+              acteeTooltip="Siren de l'organisation qui occupe principalement le bâtiment."
+            />
+          </actee-field-label>
+
+          <ipper-siren-field
+            inputId="identite-batiment-siren-occupant"
+            [formField]="generalForm.sirenOccupant"
+          />
+          @if (isGeneralFormEditMode() && generalForm.sirenOccupant().dirty()) {
+            @let sirenOccupantErrors = generalForm.sirenOccupant().errors();
+            @if (sirenOccupantErrors.length > 0) {
+              <actee-error-message>
+                {{ sirenOccupantErrors[0].message }}
+              </actee-error-message>
+            }
+          }
+        </actee-form-field>
+      </div>
+    </ipper-details-card>
+  </div>
+</div>

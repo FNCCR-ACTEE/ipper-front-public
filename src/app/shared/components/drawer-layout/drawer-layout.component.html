@@ -1,0 +1,33 @@
+<actee-drawer
+  [isOpen]="isDrawerOpened()"
+  (isOpenChange)="close()"
+  position="right"
+  mode="over"
+  drawerWidth="80%"
+>
+  <div actee-drawer-content class="drawer-wrapper">
+    <actee-drawer-top-bar (closeClick)="close()">
+      <h1 acteeDrawerTitle>{{ drawerTitle() }}</h1>
+      <actee-tabs-bar>
+        <router-outlet name="tabs" />
+      </actee-tabs-bar>
+      @if (showApiDocs()) {
+        <button
+          drawerTopBarEnd
+          acteeButton
+          type="button"
+          variant="tertiary"
+          size="small"
+          color="contrast"
+          (click)="openApiDocs()"
+        >
+          <actee-icon name="info" aria-hidden="true" />
+          Documentation de l'API
+        </button>
+      }
+    </actee-drawer-top-bar>
+    <div class="drawer-content">
+      <router-outlet (activate)="isDrawerOpened.set(true)" />
+    </div>
+  </div>
+</actee-drawer>

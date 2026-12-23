@@ -1,0 +1,56 @@
+@import 'mixins/index.less';
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  --accordeon-header-background: var(--surface-background-subtle);
+
+  h3 {
+    .text-md-bold();
+    margin-bottom: var(--spacing-6);
+  }
+
+  p {
+    .text-md-regular();
+    color: var(--text-secondary);
+  }
+}
+
+.children-list-header {
+  .display-xs-bold();
+}
+
+.revoke-confirm {
+  actee-icon {
+    color: var(--icon-error);
+  }
+}
+
+.child-list {
+  .text-md-regular();
+  padding: var(--spacing-14) var(--spacing-20);
+  max-height: var(--size-208);
+  overflow-y: auto;
+
+  .collectivite-name {
+    color: var(--text-tertiary);
+    margin-bottom: var(--spacing-16);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+
+    li {
+      display: flex;
+      height: var(--size-24);
+      gap: var(--spacing-8);
+
+      actee-icon {
+        color: var(--stroke-medium);
+      }
+    }
+  }
+}

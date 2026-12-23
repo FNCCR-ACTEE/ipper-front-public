@@ -1,0 +1,189 @@
+@import 'mixins/index.less';
+
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.sites-table__edit-pending {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.sites-table__edit-loader {
+  width: var(--size-80);
+}
+
+.tableau-curtain {
+  position: fixed;
+  z-index: 1;
+  width: calc(100vw - 280px);
+  background: white;
+  height: calc(100vh - 56px);
+  opacity: 1;
+  transition: all ease-out 0.2s;
+  transition-delay: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.closed {
+    z-index: -1;
+    opacity: 0;
+  }
+
+  .tableau-loader {
+    width: 85px;
+  }
+}
+
+actee-data-table,
+ipper-sites-edit-table {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.select-site {
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-weight: 500;
+  text-align: left;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+
+  &.expanded {
+    display: flex;
+    color: var(--text-primary);
+    font-weight: normal;
+    align-items: center;
+
+    i {
+      margin-right: var(--spacing-12);
+
+      &:before {
+        width: var(--spacing-16);
+        height: var(--spacing-16);
+        color: var(--text-tertiary);
+      }
+    }
+  }
+}
+
+// Pas de `display: flex` ici : la cellule sortirait du modèle de tableau, ne
+// s'étirerait plus à la hauteur de la ligne et laisserait le gap entre lignes
+// non peint. Le centrage horizontal vient de `.cell-center`, le vertical du
+// `vertical-align: middle` par défaut d'un `td`.
+.valid-site {
+  padding: var(--spacing-2) 0 0 0;
+}
+
+.select-site {
+  display: flex;
+  gap: var(--size-4);
+  align-items: center;
+
+  actee-icon {
+    font-size: var(--size-16);
+    flex-shrink: 0;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+}
+
+.empty-filter-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  img {
+    height: 195px;
+    margin-bottom: var(--spacing-64);
+  }
+
+  h2 {
+    .text-xl-bold();
+    color: var(--text-primary);
+  }
+
+  p {
+    .text-md-regular();
+    margin-top: var(--spacing-24);
+    width: 350px;
+    text-align: center;
+  }
+}
+
+.empty-filter-container {
+  height: calc(100vh - 275px);
+}
+
+.sites-table-datatable ::ng-deep tbody tr:not(.empty-table) {
+  cursor: pointer;
+}
+
+/**
+* Règles tableau site responsive
+*/
+
+// Les `cqi` sont relatifs à la largeur de la table (container query).
+actee-data-table.sites-table-datatable {
+  container-type: inline-size;
+}
+
+actee-data-table.sites-table-datatable ::ng-deep table {
+  width: 100%;
+  min-width: 1110px;
+  table-layout: fixed;
+}
+
+actee-data-table.sites-table-datatable ::ng-deep table thead th {
+  &:nth-child(1),
+  &:nth-child(2) {
+    width: 40px;
+  }
+
+  &:nth-child(3) {
+    width: clamp(240px, 21.6cqi, 400px);
+  }
+
+  &:nth-child(4) {
+    width: clamp(200px, 18cqi, 270px);
+  }
+
+  &:nth-child(5) {
+    width: clamp(200px, 18cqi, 270px);
+  }
+
+  &:nth-child(6) {
+    width: clamp(200px, 18cqi, 352px);
+  }
+
+  &:nth-child(7) {
+    width: clamp(246px, 22.2cqi, 372px);
+  }
+
+  &:nth-child(8) {
+    width: 106px;
+  }
+}

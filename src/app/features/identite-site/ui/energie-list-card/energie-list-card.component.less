@@ -1,0 +1,57 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.identite-energies {
+  &-count {
+    .display-xs-regular();
+    color: var(--text-tertiary);
+  }
+
+  &-list-container {
+    flex: 1;
+    width: 100%;
+  }
+
+  &-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-12);
+    padding: var(--spacing-16);
+  }
+
+  &-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-12);
+    width: 100%;
+    padding: var(--spacing-16);
+    box-sizing: border-box;
+    border: 1px solid var(--stroke-standard);
+    border-radius: var(--border-radius-medium);
+
+    &__title {
+      .text-md-bold();
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    &__count {
+      .text-md-regular();
+      color: var(--text-tertiary);
+    }
+
+    &__pdls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-12);
+      width: 100%;
+    }
+  }
+}

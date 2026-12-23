@@ -1,0 +1,114 @@
+<div class="resultat-import-wrapper">
+  <div class="resultat-entete">
+    <h2 class="resultat-titre">Résultat de votre import</h2>
+    <div class="resultat-header">
+      <div class="resultat-resume">
+        <strong>{{ nbRetenues() }}</strong> {{ collectivitesSummaryLabel() }}
+        {{ op()?.nom }}
+      </div>
+      <button
+        acteeButton
+        type="button"
+        variant="secondary"
+        color="colored"
+        (click)="nouvelImport()"
+      >
+        Nouvel import <actee-icon name="refresh" />
+      </button>
+    </div>
+  </div>
+
+  <div class="resultat-search">
+    <actee-field-label
+      class="sr-only"
+      label="Rechercher une collectivité"
+      inputId="searchResultat"
+    ></actee-field-label>
+    <actee-input
+      id="searchResultat"
+      [formField]="searchField"
+      type="search"
+      placeholder="Rechercher une collectivité"
+    >
+      <actee-icon aria-hidden="true" name="search" startIcon />
+      @if (searchField().value().length > 0) {
+        <actee-icon
+          tabindex="0"
+          class="clear-search"
+          (keyup.enter)="clearSearchQuery()"
+          (click)="clearSearchQuery()"
+          name="close"
+          endIcon
+        />
+      }
+    </actee-input>
+  </div>
+
+  <div class="resultat-body">
+    <div class="bloc bloc-retenues">
+      <div class="bloc-titre">
+        <span class="bloc-titre-principal">
+          <span class="pastille pastille--success" aria-hidden="true"></span>
+          {{ retainedLinesLabel() }}
+        </span>
+        @if (doublons().length > 0) {
+          <span class="tag-doublons" tabindex="0" [acteeTooltip]="doublonsTooltip()">
+            <actee-icon name="warning-round" aria-hidden="true" /> Doublons détectés
+          </span>
+        }
+      </div>
+      @if (lignes().length > 0) {
+        <ul class="list">
+          @for (ligne of lignes(); track ligne.siren) {
+            <li>
+              <actee-icon name="checkmark" class="ligne-ok" aria-hidden="true" />
+              <div class="ligne-nom">{{ ligne.raisonSociale }}</div>
+              <div class="ligne-siren">SIREN {{ formatSiren(ligne.siren) }}</div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="empty-state-resultat">
+          @if (nbRetenues() === 0) {
+            Aucune ligne de votre fichier n'a pu être retenue
+          } @else {
+            Aucune collectivité ne correspond à la recherche
+          }
+        </div>
+      }
+    </div>
+
+    @if (hasLignesIgnorees()) {
+      <div class="bloc bloc-ignores">
+        <div class="bloc-titre">
+          <span class="bloc-titre-principal">
+            <span class="pastille pastille--error" aria-hidden="true"></span>
+            {{ ignoredLinesLabel() }}
+          </span>
+        </div>
+        <p class="bloc-texte">
+          Les lignes ignorées ne seront pas importées. Corrigez votre fichier et relancez
+          l'import si nécessaire.
+        </p>
+        <ul class="list">
+          @for (ligne of lignesIgnorees(); track $index) {
+            <li>
+              <actee-icon
+                [name]="motifIcon(ligne.motif)"
+                class="ligne-motif-icone"
+                aria-hidden="true"
+              />
+              <div class="ligne-motif">{{ motifLabel(ligne.motif) }}</div>
+              <div
+                class="ligne-valeur"
+                [class.ligne-valeur--invalide]="ligne.motif === 'format_incorrect'"
+              >
+                {{ motifValeur(ligne) }}
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</div>

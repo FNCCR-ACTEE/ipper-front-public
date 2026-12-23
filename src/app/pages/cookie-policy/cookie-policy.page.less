@@ -1,0 +1,43 @@
+// Design temporaire : en attente d'un ticket de refonte de cette page
+@import 'mixins/index.less';
+
+.cookie-policy-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: var(--spacing-48);
+  background: var(--surface-background-slight);
+
+  .cookie-policy-content {
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    h1 {
+      .text-lg-bold();
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-24);
+    }
+
+    h2 {
+      .text-md-bold();
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-16);
+    }
+
+    p {
+      .text-md-regular();
+      margin-bottom: var(--spacing-24);
+    }
+
+    .cookie-policy-actions {
+      display: flex;
+      gap: var(--spacing-16);
+      margin-top: var(--spacing-24);
+    }
+  }
+}

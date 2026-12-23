@@ -1,0 +1,51 @@
+<div class="pending-content">
+  <div class="title">
+    <h1>Gérez-vous des collectivités adhérentes ?</h1>
+    <p class="subtitle">
+      Certaines communes ont délégué à {{ op()?.nom }} la gestion de leur patrimoine et de
+      leur suivi énergétique : on parle alors de collectivités adhérentes.
+    </p>
+  </div>
+  <div class="children-management">
+    <p>
+      Veuillez confirmer si vous gérez sur IPPER le patrimoine d’une ou de plusieurs
+      collectivités adhérentes à <strong>{{ op()?.nom }}</strong> ? <span>*</span>
+    </p>
+    <div
+      class="management-action"
+      role="radiogroup"
+      aria-label="Gestion des organismes adhérents"
+    >
+      <actee-button-card
+        role="radio"
+        [attr.aria-checked]="manageDescendants() === true"
+        [active]="manageDescendants() === true"
+        (clicked)="setManageDescendants(true)"
+        ariaLabel="Je gère des collectivités adhérentes"
+      >
+        <actee-icon class="card-selection__icon" name="thumb-up" aria-hidden="true" />
+        <p class="card-selection__card-title">Oui, j’en gère</p>
+        <p slot="acteeDescription" class="card-selection__card-description">
+          Je gère une ou plusieurs collectivités adhérentes pour leur compte sur IPPER.
+        </p>
+      </actee-button-card>
+      <actee-button-card
+        role="radio"
+        [attr.aria-checked]="manageDescendants() === false"
+        [active]="manageDescendants() === false"
+        (clicked)="setManageDescendants(false)"
+        ariaLabel="Je ne gère pas de collectivités adhérente"
+      >
+        <actee-icon class="card-selection__icon" name="thumb-down" aria-hidden="true" />
+        <p class="card-selection__card-title">Non, je n’en gère pas</p>
+        <p slot="acteeDescription" class="card-selection__card-description">
+          Je n'interviens que pour ma propre collectivité de rattachement.
+        </p>
+      </actee-button-card>
+    </div>
+    <ipper-cgu-opt-in />
+    <p class="required-fields-legend">
+      Les champs marqués d’un <span>*</span> sont requis.
+    </p>
+  </div>
+</div>

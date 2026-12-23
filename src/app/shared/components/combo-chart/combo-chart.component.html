@@ -1,0 +1,11 @@
+<div class="combo-chart-layout">
+  @if (barYAxisLabel()) {
+    <span class="axis-title axis-title--bar">{{ barYAxisLabel() }}</span>
+  }
+
+  <div echarts [options]="chartOptions()" [autoResize]="true" class="combo-chart"></div>
+
+  @if (hasLineSerie() && lineYAxisLabel()) {
+    <span class="axis-title axis-title--line">{{ lineYAxisLabel() }}</span>
+  }
+</div>

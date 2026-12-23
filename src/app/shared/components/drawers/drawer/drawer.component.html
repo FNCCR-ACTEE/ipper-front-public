@@ -1,0 +1,26 @@
+@if (mode() === 'over' && isOpen()) {
+  <div
+    class="drawer-backdrop"
+    role="button"
+    tabindex="0"
+    aria-label="Fermer le drawer"
+    animate.enter="backdrop-animation-enter"
+    animate.leave="backdrop-animation-leaving"
+    [style.z-index]="backdropDynamicZIndex()"
+    (click)="onBackdropClick()"
+  ></div>
+}
+<div
+  [class]="'drawer' + ' drawer-' + position() + ' drawer-' + mode()"
+  [style.--drawer-width]="this.drawerWidth()"
+  [style.transform]="this.getTranslationX()"
+  [style]="this.getPosition()"
+  [style.z-index]="mode() === 'over' ? dynamicZIndex() : null"
+  [class.opened]="isOpen()"
+>
+  <ng-content select="[actee-drawer-content]" />
+</div>
+
+<main class="content">
+  <ng-content />
+</main>

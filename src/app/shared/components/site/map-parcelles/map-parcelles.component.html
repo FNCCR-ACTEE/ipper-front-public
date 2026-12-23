@@ -1,0 +1,41 @@
+<div class="map-parcelles-wrapper">
+  @if (selectedParcelle()) {
+    @let parcelle = selectedParcelle();
+    @if (parcelle !== null) {
+      <div class="tup-container">
+        <div class="tup-header">
+          <h2>
+            <img src="images/map-selection.svg" alt="" />
+            Sélection
+          </h2>
+          <button (click)="clearSelection()" class="button button-icon">
+            <i class="ipper-i-close"></i>
+          </button>
+        </div>
+        <div class="tup-content">
+          <div class="parcelle-info">
+            <b>Référence cadastrale</b>
+            <div class="parcelle-value">
+              {{ parcelle.referenceCadastrale || parcelle.id }}
+            </div>
+          </div>
+          @if (isAddedToForm()) {
+            <div class="tup-addition-success">Cette parcelle est ajoutée au site.</div>
+            <actee-button
+              (clicked)="removeFromForm(parcelle.referenceCadastrale)"
+              variant="secondary"
+              size="medium"
+            >
+              <actee-icon name="delete" /> Supprimer du site
+            </actee-button>
+          } @else {
+            <actee-button (clicked)="addToForm(parcelle)" variant="primary" size="medium">
+              <actee-icon name="add" /> Ajouter au site
+            </actee-button>
+          }
+        </div>
+      </div>
+    }
+  }
+  <div #mapContainer class="map_container"></div>
+</div>

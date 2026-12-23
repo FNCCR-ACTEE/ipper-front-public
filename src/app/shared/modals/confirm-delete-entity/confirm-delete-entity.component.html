@@ -1,0 +1,9 @@
+<p role="alert" class="modal-content">{{ message() }}</p>
+<div class="modal-footer" role="group" aria-label="Actions de confirmation">
+  <actee-button variant="secondary" size="medium" (click)="close(false)">{{
+    cancelLabel()
+  }}</actee-button>
+  <actee-button variant="primary" size="medium" (click)="close(true)">{{
+    confirmLabel()
+  }}</actee-button>
+</div>

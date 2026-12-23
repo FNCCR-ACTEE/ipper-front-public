@@ -1,0 +1,106 @@
+@let buildingKey = selectedBatiment();
+@let buildingIndex = selectedBuildingIndex();
+<div class="map-batiments-wrapper">
+  @if (selectedRnb() !== null && !useMergedShapes()) {
+    @let building = selectedRnbFeature();
+    <div class="building-info">
+      <div class="building-info-header">
+        <h2>
+          <img src="images/map-selection.svg" alt="" />
+          Sélection
+        </h2>
+        <button acteeButton (click)="clearSelection()" size="small" variant="tertiary">
+          <actee-icon name="close"></actee-icon>
+        </button>
+      </div>
+      <div class="building-info-content">
+        <div class="rnb-title">Référentiel National des Bâtiments (RNB)</div>
+        <div class="rnb-info">
+          <div class="rnb-info-label">Identifiant RNB</div>
+          {{ building?.properties?.id }}
+        </div>
+        <div class="rnb-info">
+          <div class="rnb-info-label">Adresse</div>
+          @for (adresse of adresses(); track $index) {
+            <div>{{ adresse | adresse }}</div>
+          }
+        </div>
+        <hr />
+        <actee-form-field>
+          <actee-field-label label="Bâtiment associé" />
+          <actee-select-input
+            [value]="selectedBatiment()"
+            (valueChange)="moveRnb($event)"
+            [options]="batimentsOptions()"
+          >
+            @if (buildingIndex !== null) {
+              <div
+                class="building-option-occurence"
+                [style.background]="buildingColors().get(selectedBatiment() ?? '')"
+              >
+                {{ buildingIndex + 1 }}
+              </div>
+            } @else {
+              <div class="empty-occurence"></div>
+            }
+
+            <ng-template #optionTemplate let-option>
+              <div class="building-option-wrapper">
+                @if (option.value === 'dissociated') {
+                  <div class="empty-occurence"></div>
+                } @else {
+                  <div
+                    class="building-option-occurence"
+                    [style.background]="buildingColors().get(option.value)"
+                  >
+                    {{ option.index + 1 }}
+                  </div>
+                }
+                {{ option.label }}
+              </div>
+            </ng-template>
+          </actee-select-input>
+        </actee-form-field>
+        @if (buildingKey !== null && buildingKey !== 'dissociated') {
+          <div class="action-button">
+            <button
+              acteeButton
+              (click)="removeFromBuilding(building?.properties?.id)"
+              variant="primary"
+            >
+              <actee-icon name="scissors" /> Dissocier du bâtiment
+            </button>
+          </div>
+
+          <div class="action-button">
+            <button
+              acteeButton
+              (click)="createNewBuildingFrom(building?.properties?.id)"
+              variant="primary"
+            >
+              <actee-icon name="add" /> Nouveau bâtiment
+            </button>
+          </div>
+        }
+        <div class="rnb-errone">
+          Il manque un bâtiment? Une adresse semble erronée?
+          <a
+            [href]="'https://rnb.beta.gouv.fr/carte?q=' + building?.properties?.id"
+            target="_blank"
+          >
+            <actee-button-link variant="secondary">
+              Améliorer le rnb
+              <actee-icon name="arrow-outward"></actee-icon>
+            </actee-button-link>
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="site-info">
+    <span>{{ siteName() }}</span>
+    <span>{{ siteAdress() }}</span>
+  </div>
+  <div #mapContainer class="map_container"></div>
+</div>

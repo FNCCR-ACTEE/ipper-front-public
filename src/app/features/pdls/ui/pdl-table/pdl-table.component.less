@@ -1,0 +1,182 @@
+@import 'mixins/index.less';
+
+:host {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tableau-curtain {
+  position: fixed;
+  z-index: 1;
+  width: calc(100vw - 280px);
+  background: white;
+  height: calc(100vh - 56px);
+  opacity: 1;
+  transition: all ease-out 0.2s;
+  transition-delay: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.closed {
+    z-index: -1;
+    opacity: 0;
+  }
+
+  .tableau-loader {
+    width: 85px;
+  }
+}
+
+actee-data-table {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.identifier {
+  .text-md-medium();
+}
+
+.align-start {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  margin-top: -4px;
+  gap: 5px;
+
+  actee-icon-energy {
+    flex-shrink: 0;
+  }
+}
+
+.energy-icon-wrapper {
+  position: relative;
+  display: inline-flex;
+
+  .distributor-badge {
+    position: absolute;
+    right: calc(-1 * var(--size-6));
+    bottom: calc(-1 * var(--size-6));
+    width: var(--size-16);
+    height: var(--size-16);
+    padding: var(--spacing-2);
+    border-radius: 50%;
+    background-color: var(--surface-background-empty);
+    color: var(--text-success);
+  }
+}
+
+.align-center {
+  text-align: center;
+}
+
+.missing {
+  color: var(--signal-signal-error-error-40, #b62125);
+  .text-sd-medium();
+}
+
+.not-applicable {
+  color: var(--text-tertiary);
+  .text-sd-regular();
+}
+
+actee-data-table {
+  td {
+    max-width: var(--size-144);
+  }
+  td.site-distribution-column {
+    max-width: var(--size-288);
+  }
+}
+
+.armoire-name {
+  .text-md-medium();
+  display: block;
+  overflow: hidden;
+  color: var(--text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &--missing {
+    color: var(--text-error);
+  }
+}
+
+.empty-filter-container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  flex: 1;
+
+  img {
+    height: 195px;
+    margin-bottom: var(--spacing-64);
+  }
+
+  .empty-state-icon {
+    margin: var(--spacing-40);
+  }
+
+  h2 {
+    .text-xl-bold();
+    color: var(--text-primary);
+  }
+
+  p {
+    .text-md-regular();
+    margin: var(--spacing-24);
+    text-align: center;
+  }
+
+  button {
+    margin-top: var(--spacing-24);
+  }
+
+  &-detail-info {
+    .text-md-regular();
+  }
+}
+
+/**
+* Règles tableau pdl reponsive
+*/
+
+// Les `cqi` sont relatifs à la largeur de la table (container query).
+actee-data-table.pdl-data-table {
+  container-type: inline-size;
+}
+
+actee-data-table.pdl-data-table ::ng-deep table {
+  width: 100%;
+  min-width: 1094px;
+  table-layout: fixed;
+
+  thead th {
+    &:nth-child(1) {
+      width: clamp(216px, 17cqi, 312px);
+    }
+
+    &:nth-child(2) {
+      width: 148px;
+    }
+
+    &:nth-child(3) {
+      width: clamp(172px, 15cqi, 300px);
+    }
+
+    &:nth-child(4) {
+      width: 196px;
+    }
+
+    &:nth-child(5) {
+      width: clamp(212px, 20cqi, 400px);
+    }
+
+    &:nth-child(6) {
+      width: 150px;
+    }
+  }
+}

@@ -1,0 +1,129 @@
+<ipper-page-header>
+  <div class="header-content-inner">
+    <h2 data-testid="page-heading-tasks">Tâches administratives</h2>
+  </div>
+</ipper-page-header>
+
+<main class="page-wrapper">
+  <!-- Barre d'actions -->
+  <div class="tasks-toolbar">
+    <button acteeButton variant="primary" (click)="triggerRecompute()">
+      Recalculer tous les sites
+    </button>
+    <button acteeButton variant="secondary" (click)="reload()">
+      <actee-icon name="refresh" />
+      Rafraîchir
+    </button>
+  </div>
+
+  <!-- Loader -->
+  @if (isLoading()) {
+    <div class="tasks-loader">
+      <ipper-loader />
+    </div>
+  }
+
+  <!-- État vide -->
+  @if (isEmpty()) {
+    <div class="tasks-empty">
+      <ipper-empty-container-icon
+        title="Aucune tâche"
+        description="Aucune exécution de tâche n'a encore été lancée."
+      />
+    </div>
+  }
+
+  <!-- Liste des exécutions -->
+  @if (!isEmpty()) {
+    <actee-data-table
+      [data]="dataTable()"
+      [headersConfig]="tableHeaders"
+      [expandable]="true"
+      (expandRow)="toggleExpand($event)"
+      emptyTableMessage="Aucune tâche"
+    >
+      <ng-template #row let-row="row">
+        @let run = row.data;
+
+        @if (row.isSubRow) {
+          <!-- Sous-ligne : détail de l'exécution -->
+          <td colspan="6" class="task-detail-cell">
+            <dl class="task-detail-grid">
+              <dt>ID</dt>
+              <dd>{{ run.id }}</dd>
+
+              <dt>Tâche</dt>
+              <dd>{{ run.taskName }}</dd>
+
+              <dt>Statut</dt>
+              <dd>
+                <actee-badge size="small" [color]="statusBadgeColor(run.status)">
+                  {{ statusLabel(run.status) }}
+                </actee-badge>
+              </dd>
+
+              <dt>Déclenchée par</dt>
+              <dd>{{ triggeredByLabel(run) }}</dd>
+
+              <dt>Déclenché le</dt>
+              <dd>{{ run.createdAt | date: 'dd/MM/yyyy HH:mm:ss' }}</dd>
+
+              <dt>Démarré le</dt>
+              <dd>
+                @if (run.startedAt) {
+                  {{ run.startedAt | date: 'dd/MM/yyyy HH:mm:ss' }}
+                } @else {
+                  —
+                }
+              </dd>
+
+              <dt>Terminé le</dt>
+              <dd>
+                @if (run.finishedAt) {
+                  {{ run.finishedAt | date: 'dd/MM/yyyy HH:mm:ss' }}
+                } @else {
+                  —
+                }
+              </dd>
+
+              @if (run.error) {
+                <dt>Erreur</dt>
+                <dd>
+                  <actee-infobox type="alert">
+                    <actee-icon slot="actee-infobox-icon" name="warning-triangle" />
+                    <div slot="actee-infobox-content">{{ run.error }}</div>
+                  </actee-infobox>
+                </dd>
+              }
+
+              @if (run.result) {
+                <dt>Résultat</dt>
+                <dd>
+                  <pre class="result-pre">{{ formatResult(run.result) }}</pre>
+                </dd>
+              }
+            </dl>
+          </td>
+        } @else {
+          <!-- Ligne normale -->
+          <td>{{ run.taskName }}</td>
+          <td>
+            <actee-badge size="small" [color]="statusBadgeColor(run.status)">
+              {{ statusLabel(run.status) }}
+            </actee-badge>
+          </td>
+          <td>{{ triggeredByLabel(run) }}</td>
+          <td>{{ run.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>
+            @if (run.finishedAt) {
+              {{ run.finishedAt | date: 'dd/MM/yyyy HH:mm' }}
+            } @else {
+              —
+            }
+          </td>
+          <td></td>
+        }
+      </ng-template>
+    </actee-data-table>
+  }
+</main>

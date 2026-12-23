@@ -1,0 +1,150 @@
+<div class="pending-content">
+  <div class="title">
+    <h1>Indiquez la ou les collectivités pour lesquelles vous êtes mandataire</h1>
+    <p>
+      @if (sirenVerified() && unknownCount() > 0) {
+        Corrigez ou supprimez les SIREN non reconnus pour continuer.
+      } @else {
+        Saisissez ou copiez-collez des SIREN à la suite, séparés d’un espace.
+      }
+    </p>
+  </div>
+  <div class="organism-selection">
+    @if (sirenVerified()) {
+      <div class="verification-result">
+        <div class="result-header">
+          <div class="result-summary" aria-live="polite">
+            <span class="summary-verified">
+              <span class="dot" aria-hidden="true"></span>
+              <strong>{{ verifiedCount() }}</strong> SIREN vérifiés
+            </span>
+            @if (unknownCount() > 0) {
+              <span class="summary-unknown">
+                <span class="dot" aria-hidden="true"></span>
+                <strong>{{ unknownCount() }}</strong> non reconnus
+              </span>
+            }
+          </div>
+          <button acteeButton type="button" variant="secondary" (click)="addSirens()">
+            <actee-icon name="add" aria-hidden="true" />
+            Ajouter des SIREN
+          </button>
+        </div>
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-status">Statut</th>
+              <th scope="col">Collectivité</th>
+              <th scope="col" class="col-siren">SIREN</th>
+              <th scope="col" class="col-actions">
+                <span class="sr-only">Actions</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of sortedResults(); track row.result.siren) {
+              <tr
+                [class.row-error]="
+                  row.result.status === 'error' && !verifyingIndexes().includes(row.index)
+                "
+              >
+                <td class="col-status">
+                  @if (verifyingIndexes().includes(row.index)) {
+                    <span class="status">
+                      <actee-spinner />
+                      <span class="sr-only">Vérification en cours</span>
+                    </span>
+                  } @else if (row.result.status === 'found') {
+                    <span class="status status--success">
+                      <actee-icon name="checkmark" aria-hidden="true" />
+                      <span class="sr-only">SIREN vérifié</span>
+                    </span>
+                  } @else {
+                    <span class="status status--error">
+                      <actee-icon name="close" aria-hidden="true" />
+                      <span class="sr-only">SIREN non reconnu</span>
+                    </span>
+                  }
+                </td>
+                <td class="col-name">
+                  @if (verifyingIndexes().includes(row.index)) {
+                    Vérification en cours...
+                  } @else if (row.result.status === 'found') {
+                    {{ row.result.op.nom }}
+                  } @else {
+                    Collectivité non trouvée
+                  }
+                </td>
+                <td class="col-siren">
+                  @if (row.result.status === 'found') {
+                    {{ row.result.siren | siren }}
+                  } @else {
+                    <actee-input
+                      size="s"
+                      state="error"
+                      [formField]="sirenCorrectionForm[row.index]"
+                      [ariaLabel]="'Corriger le SIREN ' + row.result.input"
+                      (inputChange)="onSirenCorrection(row.index, $event)"
+                    />
+                  }
+                </td>
+                <td class="col-actions">
+                  <button
+                    acteeButton
+                    type="button"
+                    variant="tertiary"
+                    size="small"
+                    iconOnly
+                    [attr.aria-label]="'Supprimer le SIREN ' + row.result.input"
+                    (click)="removeOp(row.index)"
+                  >
+                    <actee-icon name="delete" aria-hidden="true" />
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <actee-infobox class="first-connect__warning" type="warning" aria-live="polite">
+        <actee-icon
+          slot="actee-infobox-icon"
+          name="warning-triangle"
+          aria-hidden="true"
+        />
+        <span slot="actee-infobox-content">
+          Attention, veuillez uniquement sélectionner les collectivités avec lesquelles
+          vous avez une relation contractuelle.
+        </span>
+      </actee-infobox>
+      <actee-form-field>
+        <label for="siren-list">
+          Numéros SIREN
+          <actee-icon
+            name="info-outline"
+            acteeTooltip="Saisissez ou collez une liste de SIREN (séparés par des espaces, ou copiés depuis une colonne ou une ligne Excel)"
+          />
+        </label>
+        <actee-chips-input
+          id="siren-list"
+          [formField]="sirenList"
+          unique
+          [separators]="separators()"
+          [invalidChips]="invalidSirenIndexes()"
+          (duplicatesIgnored)="onDuplicateSirens($event)"
+        ></actee-chips-input>
+        @if (invalidSirenIndexes().length) {
+          <actee-error-message>
+            Un ou plusieurs SIREN sont invalides : Le SIREN doit contenir 9 chiffres.
+          </actee-error-message>
+        }
+      </actee-form-field>
+      <div class="selection-action">
+        <button acteeButton [disabled]="!canVerify()" (click)="verifySirenList()">
+          Vérifier les SIREN
+        </button>
+      </div>
+    }
+  </div>
+</div>

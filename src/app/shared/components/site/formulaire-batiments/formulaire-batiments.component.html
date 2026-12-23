@@ -1,0 +1,80 @@
+<div class="formulaire-batiments-wrapper">
+  <div class="batiments-stepper">
+    <ng-content />
+    @let buildingList = batimentList();
+    <div class="stepper-list">
+      @for (batiment of buildingList; track batiment.id; let i = $index) {
+        <div
+          tabindex="0"
+          [attr.aria-label]="'Bâtiment ' + (i + 1)"
+          role="button"
+          (keyup.space)="selectBuilding(batiment.id)"
+          (click)="selectBuilding(batiment.id)"
+          class="step"
+          [class.selected]="selectedBatiment() === batiment.id"
+        >
+          <div class="step-selector"></div>
+          <div class="step-content">
+            <div class="step-title">
+              <div
+                class="building-occurence"
+                [style.background]="buildingColors().get(batiment.id)"
+              >
+                {{ i + 1 }}
+              </div>
+              <span class="step-name">{{ batiment.nom }}</span>
+              @if (newBatimentIds().has(batiment.id)) {
+                <actee-badge color="light-green" size="small" data-test="badge-new">
+                  Nouveau
+                </actee-badge>
+              } @else if (modifiedBatimentIds().has(batiment.id)) {
+                <actee-badge color="light-yellow" size="small" data-test="badge-modified">
+                  <actee-icon name="warning-triangle" aria-hidden="true" />
+                  À vérifier
+                </actee-badge>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+  @if (selectedForm(); as form) {
+    <div class="form">
+      <div class="form-title">
+        @let buildingIndex = selectedBuildingIndex();
+        <div
+          class="building-occurence"
+          [style.background]="buildingColors().get(form.id().value())"
+        >
+          {{ (buildingIndex ?? 0) + 1 }}
+        </div>
+        {{ form.nom().value() }}
+      </div>
+      @if (newBatimentIds().has(form.id().value())) {
+        <actee-infobox class="info-modified-batiment" type="success">
+          <actee-icon name="edit" slot="actee-infobox-icon" />
+          <div slot="actee-infobox-title">Nouveau bâtiment à compléter</div>
+          <div slot="actee-infobox-content">
+            Ce bâtiment vient d'être créé lors de la réorganisation des RNB. Merci de
+            compléter ses informations.
+          </div>
+        </actee-infobox>
+      } @else if (modifiedBatimentIds().has(form.id().value())) {
+        <actee-infobox class="info-modified-batiment" type="warning">
+          <actee-icon name="warning" slot="actee-infobox-icon" />
+          <div slot="actee-infobox-title">À vérifier</div>
+          <div slot="actee-infobox-content">
+            Suite aux modifications, vous pouvez vérifier les informations de ce bâtiment.
+          </div>
+        </actee-infobox>
+      }
+      <ipper-batiment-form
+        [form]="form"
+        [adresseOptions]="adresseOptions()"
+        [adresseSuggestionsEmpty]="adresseSuggestionsEmpty()"
+        [importAdresse]="importAdresse()"
+      />
+    </div>
+  }
+</div>

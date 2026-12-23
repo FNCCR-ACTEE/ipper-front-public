@@ -1,0 +1,88 @@
+// Fonds « halo » partagés par le tunnel (ipper-tunnel-modal) et l'empty-state
+// (ipper-empty-state). Le thème est porté par une classe `<prefix>--<theme>`
+// sur l'hôte, cf. `HaloTheme` (shared/types/halo-theme.types.ts).
+
+@halo-blur-large: 80px;
+@halo-blur-small: 75px;
+
+// Variables par défaut (thème `pdl`), à appeler dans le `:host`.
+.halo-background-vars() {
+  --halo-top-left-color: var(--other-yellow);
+  --halo-top-left-opacity: 0.15;
+  --halo-top-left-left: -12.25rem;
+  --halo-top-left-top: -10rem;
+  --halo-large-color: var(--other-lavender);
+  --halo-large-opacity: 0.15;
+  --halo-small-color: var(--other-sky-blue);
+  --halo-small-opacity: 0.15;
+}
+
+// Surcharges par thème, à appeler au niveau racine du fichier du composant :
+// `.halo-background-themes(tunnel-modal);` génère `:host(.tunnel-modal--account)`…
+.halo-background-themes(@prefix) {
+  :host(.@{prefix}--account) {
+    --halo-top-left-color: var(--other-sage-green);
+    --halo-top-left-opacity: 0.2;
+    --halo-top-left-left: -19.75rem;
+    --halo-top-left-top: -8.125rem;
+    --halo-large-color: var(--other-sky-blue);
+    --halo-large-opacity: 0.25;
+    --halo-small-color: var(--other-yellow-green);
+    --halo-small-opacity: 0.2;
+  }
+
+  :host(.@{prefix}--delete) {
+    --halo-top-left-color: var(--other-mauve);
+    --halo-large-color: var(--other-sunset);
+    --halo-small-color: var(--other-mystic);
+    --halo-small-opacity: 0.2;
+  }
+
+  :host(.@{prefix}--vehicles) {
+    --halo-top-left-color: var(--other-coral);
+    --halo-top-left-opacity: 0.12;
+    --halo-large-color: var(--other-sky-blue);
+    --halo-large-opacity: 0.12;
+    --halo-small-color: var(--other-sky-blue);
+    --halo-small-opacity: 0.12;
+  }
+}
+
+// Formes des halos, à appliquer sur un élément décoratif (`aria-hidden="true"`)
+// positionné dans un conteneur `position: relative`. Modificateurs :
+// `&--top-left`, `&--bottom-right-large`, `&--bottom-right-small`.
+.halo-background-shapes() {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+
+  &--top-left {
+    top: var(--halo-top-left-top);
+    left: var(--halo-top-left-left);
+    width: 47.5rem;
+    height: 32.5rem;
+    background-color: var(--halo-top-left-color);
+    opacity: var(--halo-top-left-opacity);
+    filter: blur(@halo-blur-large);
+  }
+
+  &--bottom-right-large {
+    right: -20rem;
+    bottom: -1.25rem;
+    width: 56.25rem;
+    height: 38.75rem;
+    background-color: var(--halo-large-color);
+    opacity: var(--halo-large-opacity);
+    filter: blur(@halo-blur-large);
+  }
+
+  &--bottom-right-small {
+    right: -21.25rem;
+    bottom: -5rem;
+    width: 32.5rem;
+    height: 26.25rem;
+    background-color: var(--halo-small-color);
+    opacity: var(--halo-small-opacity);
+    filter: blur(@halo-blur-small);
+  }
+}

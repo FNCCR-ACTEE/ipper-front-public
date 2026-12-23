@@ -1,0 +1,21 @@
+@import 'mixins/index.less';
+
+.pdl-search-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-12) var(--spacing-16);
+
+  .search-input {
+    width: 30%;
+
+    .clear-search {
+      cursor: pointer;
+    }
+  }
+
+  .results-count {
+    .text-md-regular();
+    color: var(--text-tertiary);
+  }
+}

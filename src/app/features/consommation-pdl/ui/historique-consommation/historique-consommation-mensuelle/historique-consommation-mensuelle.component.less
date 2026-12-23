@@ -1,0 +1,178 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+}
+
+:host td {
+  height: var(--size-48);
+}
+
+:host th.is-filtering {
+  background: var(--surface-background-slight);
+  color: var(--text-primary);
+}
+
+// Le design-system fige les cellules (`height`, `overflow: hidden`, `max-width: 320px`) :
+// il faut les libérer pour les cellules à deux lignes, sinon la valeur secondaire est
+// rognée et le détail d'un conflit tronqué par l'ellipsis.
+:host td.consommation-cell,
+:host td.detail-cell {
+  height: auto;
+  min-height: var(--size-48);
+  max-width: none;
+  overflow: visible;
+}
+
+// Le design-system applique `text-transform: uppercase` sur `td span::first-letter`.
+// La règle ne touche que les spans de type bloc — ce que deviennent nos lignes empilées,
+// qui verraient alors « aucune donnée » réécrit en « Aucune donnée ».
+:host td .consommation-line::first-letter,
+:host td .detail-cell__line::first-letter {
+  text-transform: none;
+}
+
+:host td.is-conflict {
+  background: var(--signal-warning-90);
+}
+
+.header-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-20);
+  height: var(--size-20);
+  margin-inline-start: var(--spacing-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--icon-tertiary);
+  font-size: var(--size-16);
+  cursor: pointer;
+}
+
+.consommation-line {
+  display: block;
+  .text-sd-regular();
+  color: var(--text-tertiary);
+
+  &:first-child {
+    .text-md-medium();
+    color: var(--text-primary);
+  }
+
+  // Le barré n'est pas restitué par les lecteurs d'écran : c'est le `srPrefix` du
+  // template qui porte l'information.
+  &--ecartee {
+    font-style: italic;
+    text-decoration: line-through;
+  }
+
+  &__label {
+    .text-sd-regular();
+    color: var(--text-tertiary);
+  }
+
+  &__unit {
+    .text-sd-regular();
+    color: var(--text-tertiary);
+    margin-left: var(--spacing-4);
+  }
+}
+
+.detail-cell {
+  .text-sd-regular();
+  white-space: normal;
+
+  &__line {
+    display: block;
+
+    &--italic {
+      font-style: italic;
+      color: var(--text-tertiary);
+    }
+  }
+}
+
+.actions {
+  padding: var(--spacing-8) var(--spacing-4) var(--spacing-8) var(--spacing-16);
+}
+
+.actions-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-12);
+  padding: 0 var(--spacing-12);
+}
+
+/**
+* Règles tableau historique des consommations d'un PDL responsive
+*/
+
+actee-data-table.historique-consommation-data-table ::ng-deep table {
+  width: 100%;
+  min-width: 960px;
+  table-layout: fixed;
+
+  thead th {
+    &:nth-child(1) {
+      width: 10%;
+    }
+
+    &:nth-child(2) {
+      width: 13%;
+    }
+
+    &:nth-child(3) {
+      width: 18%;
+    }
+
+    &:nth-child(4) {
+      width: 16%;
+    }
+
+    &:nth-child(5) {
+      width: 28%;
+    }
+
+    &:nth-child(6) {
+      width: 15%;
+    }
+  }
+}
+
+// Le gaz ajoute la colonne « Énergie finale ». Sans largeur dédiée, table-layout:
+// fixed donne 0 à la 7e colonne et le menu d'actions disparaît.
+actee-data-table.historique-consommation-data-table--with-finale ::ng-deep table {
+  min-width: 1120px;
+
+  thead th {
+    &:nth-child(1) {
+      width: 8%;
+    }
+
+    &:nth-child(2) {
+      width: 10%;
+    }
+
+    &:nth-child(3) {
+      width: 15%;
+    }
+
+    &:nth-child(4) {
+      width: 16%;
+    }
+
+    &:nth-child(5) {
+      width: 14%;
+    }
+
+    &:nth-child(6) {
+      width: 22%;
+    }
+
+    &:nth-child(7) {
+      width: 15%;
+    }
+  }
+}

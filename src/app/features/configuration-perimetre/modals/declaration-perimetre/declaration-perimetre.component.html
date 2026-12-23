@@ -1,0 +1,45 @@
+<div class="modal-content">
+  <div class="legend-form">Les champs marqués d’un <span>*</span> sont requis.</div>
+  <div class="declaration-content">
+    <p>
+      <strong>
+        Avant de confirmer la configuration du périmètre de votre organisme, vous devez
+        déclarer votre habilitation à représenter {{ op()?.nom }}.
+      </strong>
+    </p>
+    <p>
+      Cet engagement porte sur votre habilitation à représenter {{ op()?.nom }} et non pas
+      sur l’exactitude de sa liste de collectivités adhérentes. Si vous signalez une
+      correction, elle sera prise en compte immédiatement, sans remettre en cause votre
+      engagement. L’équipe IPPER en sera informée et en vérifiera le contenu.
+    </p>
+  </div>
+  <div class="declaration-checkbox">
+    <actee-checkbox [formField]="form" checkboxId="declareOptin">
+      <actee-field-label
+        required
+        label="Je déclare sur l'honneur disposer du mandat / de la compétence m'autorisant à intervenir au nom de {{
+          op()?.nom
+        }} pour la gestion de son périmètre de collectivités adhérentes"
+        inputId="declareOptin"
+      />
+    </actee-checkbox>
+  </div>
+  <div class="declaration-warning">
+    Vous devez être en mesure de fournir une preuve du mandat en cas de contrôle. Dans le
+    cas contraire, cela constitue une usurpation d'identité punie d'un an d'emprisonnement
+    et de 15 000 euros d'amende (article 226-4-1 du Code pénal).
+  </div>
+</div>
+<div class="modal-footer">
+  <button acteeButton variant="secondary" (click)="close()">Annuler</button>
+  <button
+    acteeButton
+    variant="primary"
+    (click)="confirm()"
+    [disabled]="form().invalid() || isDeclarationPending()"
+    [loading]="isDeclarationPending()"
+  >
+    <actee-icon name="checkmark" aria-hidden="true" /> Valider la déclaration
+  </button>
+</div>

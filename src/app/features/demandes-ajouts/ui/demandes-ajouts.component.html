@@ -1,0 +1,17 @@
+<ipper-page-header>
+  <div class="header-content-inner">
+    <h2>
+      Demandes d'ajouts
+      <span class="header-count"
+        >({{ pendingTotal() }}<span class="sr-only"> demandes en attente</span>)</span
+      >
+    </h2>
+    <div class="vertical-separator" aria-hidden="true"></div>
+    <nav class="inner-nav" aria-label="Types de demandes d'ajouts">
+      <ipper-demandes-ajouts-tabs />
+    </nav>
+  </div>
+</ipper-page-header>
+<main class="demandes-ajouts">
+  <router-outlet />
+</main>

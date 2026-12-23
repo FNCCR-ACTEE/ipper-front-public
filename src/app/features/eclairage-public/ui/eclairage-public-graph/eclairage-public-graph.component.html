@@ -1,0 +1,28 @@
+<div class="eclairage-public-graph-wrapper">
+  <h2>
+    <actee-icon name="consumption" />
+    Consommation (en kWh) et nombre de points lumineux depuis 2021
+  </h2>
+
+  @if (!hasData()) {
+    <div class="empty-state-wrapper">
+      <h3>Aucune donnée disponible</h3>
+      <p>
+        Ajoutez vos données de consommation et le nombre de points lumineux pour afficher
+        l’évolution depuis 2021.
+      </p>
+    </div>
+  } @else {
+    <div class="chart-wrapper">
+      <ipper-combo-chart
+        [barColor]="chartBarColor()"
+        [data]="consumptionSeries()"
+        barYAxisLabel="Nombre de points lumineux"
+        lineYAxisLabel="Consommation en KWh"
+        lineSeriesUnit="KWh"
+        barSeriesUnit="points lumineux"
+        [barCategoryGap]="80"
+      />
+    </div>
+  }
+</div>

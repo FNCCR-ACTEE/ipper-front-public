@@ -1,0 +1,122 @@
+@if (fiche(); as fiche) {
+  <section
+    #card
+    class="mini-fiche"
+    role="dialog"
+    aria-labelledby="mini-fiche-title"
+    [style.left.px]="position().x"
+    [style.top.px]="position().y"
+    [class.mini-fiche--measuring]="!isMeasured()"
+  >
+    <header class="mini-fiche__header">
+      <h2 id="mini-fiche-title" class="mini-fiche__title">{{ fiche.site.nom }}</h2>
+      <button
+        acteeButton
+        variant="secondary"
+        size="small"
+        aria-label="Ouvrir la fiche du site"
+        (click)="openFull()"
+      >
+        <actee-icon name="openinnew" aria-hidden="true" />
+      </button>
+    </header>
+
+    <ul class="mini-fiche__rows">
+      <li class="mini-fiche__row" [class.mini-fiche__row--missing]="!fiche.usage">
+        @if (fiche.usage; as usage) {
+          <span class="mini-fiche__tile" [style.background]="usage | usageColor">
+            <actee-icon [name]="usage | usageIcon" aria-hidden="true" />
+          </span>
+          <span
+            class="mini-fiche__value mini-fiche__value--truncate"
+            acteeEllipsisTooltip
+            >{{ usage | usage }}</span
+          >
+        } @else {
+          <span class="mini-fiche__tile"
+            ><actee-icon name="tag" aria-hidden="true"
+          /></span>
+          <span class="mini-fiche__value">Usage manquant</span>
+        }
+      </li>
+
+      <li class="mini-fiche__row" [class.mini-fiche__row--missing]="!fiche.adresse">
+        <span class="mini-fiche__tile"
+          ><actee-icon name="location-map" aria-hidden="true"
+        /></span>
+        @if (fiche.adresse; as adresse) {
+          <span class="mini-fiche__value">
+            <span class="mini-fiche__clamp">{{ adresse.rue }}</span>
+            @if (adresse.commune) {
+              <span
+                class="mini-fiche__secondary mini-fiche__truncate"
+                acteeEllipsisTooltip
+                >{{ adresse.commune }}</span
+              >
+            }
+            @if (adresse.estManuelle) {
+              <actee-badge size="small" rounded color="var(--surface-background-slight)">
+                <actee-icon name="edit" aria-hidden="true" />
+                Saisie manuelle
+              </actee-badge>
+            }
+          </span>
+        } @else {
+          <span class="mini-fiche__value">Adresse manquante</span>
+        }
+      </li>
+
+      <li
+        class="mini-fiche__row"
+        [class.mini-fiche__row--missing]="fiche.surface === null"
+      >
+        <span class="mini-fiche__tile"
+          ><actee-icon name="identity-surface" aria-hidden="true"
+        /></span>
+        <span class="mini-fiche__value">
+          @if (fiche.surface !== null) {
+            {{ fiche.surface | surface }}
+          }
+          @if (fiche.surfacesManquantes > 0) {
+            <span class="mini-fiche__secondary mini-fiche__missing-hint"
+              >{{ fiche.surfacesManquantes }}
+              {{
+                fiche.surfacesManquantes > 1 ? 'surfaces manquantes' : 'surface manquante'
+              }}</span
+            >
+          }
+        </span>
+      </li>
+
+      <li class="mini-fiche__row" [class.mini-fiche__row--missing]="fiche.pdlCount === 0">
+        <span class="mini-fiche__tile"
+          ><actee-icon name="delivery-points" aria-hidden="true"
+        /></span>
+        @if (fiche.pdlCount > 0) {
+          <span class="mini-fiche__energies">
+            @for (energie of fiche.visibleEnergies; track energie.code) {
+              <actee-icon-energy
+                [name]="energie.iconName"
+                size="var(--size-24)"
+                [title]="energie.label"
+                role="img"
+                [acteeTooltip]="energie.label"
+                [attr.aria-label]="energie.label"
+              />
+            }
+            @if (fiche.hiddenEnergiesCount > 0) {
+              <span
+                class="mini-fiche__more"
+                [acteeTooltip]="fiche.hiddenEnergiesLabel"
+                [attr.aria-label]="fiche.hiddenEnergiesCount + ' autres énergies'"
+                >+{{ fiche.hiddenEnergiesCount }}</span
+              >
+            }
+          </span>
+        } @else {
+          <span class="mini-fiche__value">Aucun PDL rattaché</span>
+        }
+      </li>
+    </ul>
+  </section>
+}

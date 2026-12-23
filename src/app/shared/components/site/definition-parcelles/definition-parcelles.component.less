@@ -1,0 +1,109 @@
+@import 'mixins/index.less';
+
+form {
+  padding: var(--spacing-12);
+
+  .adresses-response-wrapper {
+    position: relative;
+
+    .adresses-response {
+      position: absolute;
+      width: 100%;
+      left: 0;
+      top: var(--spacing-40);
+      background: var(--surface-background-empty);
+      padding: var(--spacing-12);
+      box-shadow: var(--shadow-dropover);
+      max-height: var(--size-320);
+      overflow-y: auto;
+      border-radius: var(--border-radius-standard);
+
+      button {
+        justify-content: flex-start;
+        width: 100%;
+      }
+    }
+  }
+
+  .parcelles-wrapper {
+    min-height: var(--size-96);
+    border-radius: var(--border-radius-standard);
+    border: 1px solid var(--stroke-medium);
+    background: var(--surface-background-subtle);
+    padding: var(--spacing-20);
+
+    &.empty {
+      .text-sd-regular();
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-tertiary);
+    }
+
+    .selected-parcelles {
+      .text-sd-regular();
+      display: flex;
+      justify-content: center;
+      color: var(--text-tertiary);
+      margin-bottom: var(--spacing-16);
+    }
+
+    .parcelle {
+      .text-md-regular();
+      background: var(--surface-background-empty);
+      padding: var(--spacing-16);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: var(--border-radius-standard);
+      box-shadow: var(--shadow-neutral);
+
+      .parcelle-right {
+        display: flex;
+        gap: var(--spacing-8);
+        align-items: center;
+      }
+
+      &:not(:last-child) {
+        margin-bottom: var(--spacing-16);
+      }
+
+      .ref {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-16);
+
+        i {
+          color: var(--text-success);
+          width: var(--size-16);
+          height: var(--size-16);
+        }
+      }
+
+      &.removed {
+        background: var(--surface-button-primary-disabled);
+        box-shadow: none;
+        color: var(--text-tertiary);
+
+        .ref i {
+          color: var(--text-tertiary);
+        }
+      }
+
+      .link {
+        color: var(--text-link);
+        border: none;
+        text-decoration: underline;
+        height: auto;
+        padding: 0;
+
+        &:hover {
+          background: transparent;
+          color: var(--text-link-hover);
+          border: none;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+<div class="repartition-graph-wrapper">
+  <div class="repartition-graph">
+    @for (bar of siteBars(); track bar.siteName) {
+      <div class="repartition" [style.flex]="`0 1 ${bar.percentage}%`">
+        <div
+          [acteeTooltipTitle]="bar.siteName"
+          [acteeTooltip]="`${bar.percentage}% de la consommation du PDL`"
+          class="repartition-bar"
+          [style.background]="bar.usage ? getUsageColor(bar.usage) : null"
+        >
+          <span class="sr-only"
+            >Répartition du site {{ bar.siteName }} : {{ bar.percentage }}%</span
+          >
+        </div>
+        <div class="repartition-percent">{{ bar.percentage }}%</div>
+      </div>
+    }
+    @if (remainingPercent() > 0) {
+      <div class="repartition empty" [style.flex]="`0 1 ${remainingPercent()}%`">
+        <div class="repartition-bar"></div>
+        <div class="repartition-percent">{{ remainingPercent() }}%</div>
+      </div>
+    }
+  </div>
+  <div class="repartition-percent">
+    <span [class.error]="totalPercent() > 100">{{ totalPercent() }}%</span>
+    <actee-icon
+      tabindex="0"
+      name="info-outline"
+      acteeTooltip="Affectation totale du PDL (Point de livraison)"
+    />
+  </div>
+</div>

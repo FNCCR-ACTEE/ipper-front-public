@@ -1,0 +1,57 @@
+<div class="toolbar-content">
+  <div class="toolbar-filters">
+    <div class="toolbar-search">
+      <actee-field-label
+        class="sr-only"
+        label="Rechercher un membre"
+        inputId="searchUsers"
+      ></actee-field-label>
+      <actee-input
+        [formField]="searchField"
+        inputId="searchUsers"
+        type="search"
+        placeholder="N° SIREN, nom de collectivité"
+      >
+        <actee-icon aria-hidden="true" name="search" startIcon />
+        @if (searchField().value().length > 0) {
+          <actee-icon
+            tabindex="0"
+            class="clear-search"
+            (keyup.enter)="clearSearchQuery()"
+            (click)="clearSearchQuery()"
+            name="close"
+            endIcon
+          />
+        }
+      </actee-input>
+    </div>
+    <actee-checkbox
+      checkboxId="pendingOnly"
+      [checked]="pendingOnly()"
+      (checkedChange)="onPendingOnlyChange($event)"
+    >
+      <actee-field-label
+        align="center"
+        label="En attente de validation"
+        inputId="pendingOnly"
+      />
+    </actee-checkbox>
+  </div>
+  <div class="toolbar-actions">
+    @if (resultsNumber() > 0) {
+      <div class="toolbar-results">
+        {{ resultsNumber() }} résultat{{ resultsNumber() > 1 ? 's' : '' }}
+      </div>
+    }
+    <actee-button
+      [disabled]="!canExport()"
+      [acteeTooltip]="NO_PERMISSION_MESSAGE"
+      [acteeTooltipDisabled]="canExport()"
+      (clicked)="downloadExport()"
+      variant="tertiary"
+      size="medium"
+    >
+      <actee-icon name="export" /> Exporter
+    </actee-button>
+  </div>
+</div>

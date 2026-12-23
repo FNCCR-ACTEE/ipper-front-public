@@ -1,0 +1,127 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+}
+
+.historique-card {
+  position: relative;
+  display: block;
+  border: 1px solid var(--stroke-standard);
+  border-radius: var(--border-radius-large);
+  background: var(--surface-background-empty);
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    padding: var(--spacing-20);
+  }
+
+  &__title {
+    .display-xs-medium();
+    color: var(--text-primary);
+    flex: 1;
+    margin: 0;
+  }
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+  }
+
+  &__count {
+    .text-md-regular();
+    color: var(--text-tertiary);
+    margin-right: var(--spacing-8);
+  }
+}
+
+:host td {
+  height: var(--size-48);
+  padding-inline: var(--spacing-12);
+}
+
+.volume-value {
+  .text-md-medium();
+}
+
+.detail-cell {
+  .text-sd-regular();
+}
+
+.historique-eau__edit {
+  display: flex;
+  flex-direction: column;
+  margin: var(--spacing-8);
+  border: 1px solid var(--icon-outstanding);
+  border-radius: var(--border-radius-medium);
+  overflow: hidden;
+}
+
+.historique-eau__edit-table {
+  --actee-data-table-row-gap: 0px;
+  --actee-data-table-row-radius: 0px;
+  margin-inline: calc(-1 * var(--spacing-16));
+
+  td {
+    height: var(--size-40);
+    border-bottom: 1px solid var(--stroke-standard);
+  }
+}
+
+.historique-eau__th--selection {
+  width: var(--size-36);
+}
+
+.historique-eau__header-icon {
+  color: var(--text-secondary);
+}
+
+:host .selection-cell {
+  --actee-data-table-cell-bg: var(--surface-background-empty);
+  padding: 0;
+
+  actee-checkbox {
+    justify-content: center;
+    gap: 0;
+  }
+}
+
+:host .volume-cell {
+  --actee-data-table-cell-bg: var(--surface-background-empty);
+  --actee-inline-input-bleed: 0;
+  position: relative;
+  padding: 0;
+  border-inline: 1px solid var(--stroke-standard);
+
+  input {
+    --actee-inline-input-border-radius: 0;
+    height: 100%;
+    padding-inline: var(--spacing-8) var(--spacing-36);
+  }
+}
+
+.volume-cell__suffix {
+  position: absolute;
+  inset-inline-end: var(--spacing-8);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-tertiary);
+
+  &::first-letter {
+    text-transform: none;
+  }
+}
+
+.readonly-cell {
+  --actee-data-table-cell-bg: var(--surface-background-empty);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 var(--size-12),
+    var(--neutral-90) var(--size-12) calc(var(--size-12) + 1px)
+  );
+}

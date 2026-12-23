@@ -1,0 +1,52 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.organisme-header__avatar {
+  .display-xs-bold();
+  display: flex;
+  flex: 0 0 var(--size-40);
+  align-items: center;
+  justify-content: center;
+  height: var(--size-40);
+  border-radius: 50%;
+  color: var(--text-primary);
+}
+
+.organisme-header__identity {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
+.organisme-header__invite {
+  flex-shrink: 0;
+  gap: var(--spacing-6);
+
+  actee-icon {
+    width: var(--size-16);
+    height: var(--size-16);
+  }
+}
+
+.organisme-header__name {
+  .display-sm-bold();
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.organisme-header__type {
+  .text-md-regular();
+  margin: 0;
+  color: var(--text-tertiary);
+
+  strong {
+    .text-md-bold();
+  }
+}

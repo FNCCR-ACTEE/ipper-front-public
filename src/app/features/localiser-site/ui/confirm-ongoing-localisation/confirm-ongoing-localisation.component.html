@@ -1,0 +1,14 @@
+<p role="alert" class="modal-content">
+  Vous n’avez pas terminé la localisation de ce site. Si vous cliquez sur “Localiser un
+  nouveau site”, votre saisie en cours sera perdue.
+</p>
+<div class="modal-footer" role="group" aria-label="Actions de confirmation">
+  <button acteeButton variant="secondary" size="medium" (click)="stay()">
+    <actee-icon name="close" aria-hidden="true" />
+    Rester sur la saisie en cours
+  </button>
+  <button acteeButton variant="primary" size="medium" (click)="confirmSwitch()">
+    <actee-icon name="edit" aria-hidden="true" />
+    Localiser un nouveau site
+  </button>
+</div>

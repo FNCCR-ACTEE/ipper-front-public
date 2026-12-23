@@ -1,0 +1,63 @@
+<div class="http-log-card" [style.border-left-color]="borderColor()">
+  <div class="http-log-card__header">
+    <div class="http-log-card__method-path">
+      <actee-badge [color]="methodBadgeColor()">{{ log().method }}</actee-badge>
+      <actee-badge [color]="statusConfig().badgeColor">{{
+        log().statusCode
+      }}</actee-badge>
+      <span class="path">{{ log().path }}</span>
+    </div>
+    <span class="duration" [class.slow]="isSlow()">{{ log().durationMs }}ms</span>
+  </div>
+
+  <div class="http-log-card__content">
+    @if (log().queryParams) {
+      <div class="query-params">
+        <span class="label-inline">Query:</span>
+        <code>{{ log().queryParams }}</code>
+      </div>
+    }
+
+    @if (log().userAgent) {
+      <div class="user-agent">
+        <span class="label-inline">User-Agent:</span>
+        <span class="value-text">{{ log().userAgent }}</span>
+      </div>
+    }
+
+    @if (log().requestBody) {
+      <div class="request-body">
+        <strong>Request:</strong>
+        <pre>{{ log().requestBody | json }}</pre>
+      </div>
+    }
+
+    @if (log().responseBody) {
+      <div class="response-body">
+        <strong>Response:</strong>
+        <pre>{{ log().responseBody | json }}</pre>
+      </div>
+    }
+  </div>
+
+  <div class="http-log-card__footer">
+    <div class="footer-left">
+      @if (log().ipAddress) {
+        <span class="footer-item">
+          <strong>IP:</strong> <span class="value">{{ log().ipAddress }}</span>
+        </span>
+      }
+      @if (log().userName || log().userId) {
+        <span class="footer-item">
+          <strong>User:</strong>
+          <span class="user-id">{{ log().userName || log().userId }}</span>
+        </span>
+      }
+      <span class="footer-item">
+        <strong>HTTP Request ID:</strong>
+        <span class="request-id">{{ log().id }}</span>
+      </span>
+    </div>
+    <span class="time-ago">{{ timeAgo() }}</span>
+  </div>
+</div>

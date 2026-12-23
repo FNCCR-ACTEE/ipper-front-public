@@ -1,0 +1,40 @@
+@import 'mixins/index.less';
+
+.title {
+  .display-sm-medium();
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-bottom: var(--spacing-24);
+}
+
+.todo-list {
+  li {
+    background: var(--main-accent-plus-60);
+    border-radius: var(--border-radius-standard);
+    padding: var(--spacing-24);
+
+    .todo-title {
+      .text-sd-medium();
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+      margin-bottom: var(--spacing-12);
+
+      actee-icon {
+        font-size: var(--size-14);
+      }
+    }
+
+    .todo-content {
+      display: flex;
+      justify-content: space-between;
+
+      .todo-description {
+        .text-lg-medium();
+        flex: 1;
+        max-width: 760px;
+      }
+    }
+  }
+}

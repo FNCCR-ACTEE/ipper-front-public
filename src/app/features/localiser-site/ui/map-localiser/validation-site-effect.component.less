@@ -1,0 +1,335 @@
+:host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: block;
+}
+
+@keyframes left-check {
+  0% {
+    transform: translateX(-22px);
+  }
+  85% {
+    transform: translateX(2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes right-check {
+  0% {
+    transform: translateX(-35px);
+  }
+  85% {
+    transform: translateX(2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin-pastille {
+  0% {
+    transform: scale(0) rotate(-20deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.22) rotate(358deg);
+    opacity: 1;
+  }
+  72% {
+    transform: scale(0.88) rotate(360deg);
+  }
+  86% {
+    transform: scale(1.07) rotate(360deg);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+@keyframes splat-1 {
+  0% {
+    transform: translateX(0) translateY(0) scale(0);
+    opacity: 0;
+  }
+  20% {
+    transform: translateX(0) translateY(0) scale(1.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(38px) translateY(-30px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes splat-2 {
+  0% {
+    transform: translateX(0) translateY(0) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    transform: translateX(0) translateY(0) scale(1.4) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-32px) translateY(-28px) scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes splat-3 {
+  0% {
+    transform: translateX(0) translateY(0) scale(0);
+    opacity: 0;
+  }
+  20% {
+    transform: translateX(0) translateY(0) scale(1.6);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(52px) translateY(24px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes splat-4 {
+  0% {
+    transform: translateX(0) translateY(0) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    transform: translateX(0) translateY(0) scale(1.4) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-54px) translateY(36px) scale(0) rotate(50deg);
+    opacity: 0;
+  }
+}
+
+@keyframes splat-5 {
+  0% {
+    transform: translateX(0) translateY(0) scale(0);
+    opacity: 0;
+  }
+  20% {
+    transform: translateX(0) translateY(0) scale(1.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-6px) translateY(40px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes splat-6 {
+  0% {
+    transform: translateX(0) translateY(0) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    transform: translateX(0) translateY(0) scale(1.5) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(22px) translateY(-38px) scale(0) rotate(-30deg);
+    opacity: 0;
+  }
+}
+
+@keyframes splat-7 {
+  0% {
+    transform: translateX(0) translateY(0) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    transform: translateX(0) translateY(0) scale(1.3) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-26px) translateY(-22px) scale(0) rotate(60deg);
+    opacity: 0;
+  }
+}
+
+@keyframes splat-8 {
+  0% {
+    transform: translateX(0) translateY(0) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    transform: translateX(0) translateY(0) scale(1.4) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(26px) translateY(34px) scale(0) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+.anim-wrapper {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+
+  &--fading {
+    opacity: 0;
+  }
+
+  .pastille {
+    width: 80px;
+    height: 80px;
+    background: var(--signal-success-35);
+    border-radius: 50%;
+    animation: spin-pastille 1s ease-out forwards;
+    position: relative;
+
+    .splat--1 {
+      position: absolute;
+      top: 13px;
+      left: 65px;
+      width: 6px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--signal-success-35);
+      animation: splat-1 0.7s ease-out both;
+      animation-delay: 0.6s;
+    }
+
+    .splat--2 {
+      position: absolute;
+      top: 13px;
+      left: 10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 10px;
+      background: var(--signal-success-35);
+      animation: splat-2 0.75s ease-out both;
+      animation-delay: 0.65s;
+    }
+
+    .splat--3 {
+      position: absolute;
+      top: 57px;
+      left: 58px;
+      width: 8px;
+      height: 8px;
+      border-radius: 10px;
+      background: var(--signal-success-35);
+      animation: splat-3 0.68s ease-out both;
+      animation-delay: 0.57s;
+    }
+
+    .splat--4 {
+      position: absolute;
+      top: 57px;
+      left: 15px;
+      width: 10px;
+      height: 10px;
+      border-radius: 10px;
+      background: var(--signal-success-35);
+      animation: splat-4 0.72s ease-out both;
+      animation-delay: 0.67s;
+    }
+
+    .splat--5 {
+      position: absolute;
+      top: 67px;
+      left: 37px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--signal-success-35);
+      animation: splat-5 0.65s ease-out both;
+      animation-delay: 0.61s;
+    }
+
+    .splat--6 {
+      position: absolute;
+      top: 8px;
+      left: 50px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--signal-success-35);
+      animation: splat-6 0.7s ease-out both;
+      animation-delay: 0.69s;
+    }
+
+    .splat--7 {
+      position: absolute;
+      top: 3px;
+      left: 30px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--signal-success-35);
+      animation: splat-7 0.73s ease-out both;
+      animation-delay: 0.63s;
+    }
+
+    .splat--8 {
+      position: absolute;
+      top: 40px;
+      left: 65px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--signal-success-35);
+      animation: splat-8 0.67s ease-out both;
+      animation-delay: 0.59s;
+    }
+
+    .checkmark {
+      position: relative;
+
+      .check-left {
+        position: relative;
+        height: 5px;
+        width: 22px;
+        transform: rotate(45deg);
+        left: 19px;
+        top: 43px;
+        overflow: hidden;
+
+        &::after {
+          position: absolute;
+          left: 0;
+          top: 0;
+          content: '';
+          width: 22px;
+          height: 5px;
+          background: white;
+          animation: left-check 0.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+          animation-delay: 0.3s;
+        }
+      }
+
+      .check-right {
+        content: '';
+        position: relative;
+        width: 28px;
+        height: 5px;
+        transform: rotate(-45deg);
+        left: 34px;
+        top: 32px;
+        overflow: hidden;
+
+        &::after {
+          position: absolute;
+          left: 0;
+          top: 0;
+          content: '';
+          width: 28px;
+          height: 5px;
+          background: white;
+          animation: right-check 0.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+          animation-delay: 0.5s;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+@if (op()) {
+  @switch (step()) {
+    @case (1) {
+      <ipper-user-account-info />
+    }
+    @case (2) {
+      <ipper-role-selection />
+    }
+    @case (3) {
+      <div class="actee-d-flex actee-f-column actee-g-24 pending-content">
+        <ipper-children-management />
+      </div>
+    }
+    @case (4) {
+      @if (isSuccess()) {
+        <ipper-first-connection-success />
+      } @else {
+        <div class="loader" role="status" aria-live="polite">
+          <img src="/images/loader.svg" alt="Chargement en cours" />
+        </div>
+      }
+    }
+  }
+}

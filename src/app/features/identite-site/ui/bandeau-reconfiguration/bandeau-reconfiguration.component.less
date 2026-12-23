@@ -1,0 +1,28 @@
+@import 'mixins/index.less';
+
+.bandeau-reconfiguration {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ece8e2; // pas de tokens pour cette couleur
+  border: 1px solid var(--stroke-transparent-10);
+  border-radius: var(--border-radius-standard);
+  overflow: hidden;
+  height: calc(var(--size-56) - 1px);
+  padding-right: var(--spacing-12);
+
+  .bandeau-content {
+    display: flex;
+    align-items: center;
+  }
+
+  .bandeau-text {
+    .text-sd-regular();
+    padding-left: var(--spacing-12);
+
+    .bandeau-title {
+      .text-md-bold();
+      margin-bottom: var(--spacing-4);
+    }
+  }
+}

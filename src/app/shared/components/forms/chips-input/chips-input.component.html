@@ -1,0 +1,51 @@
+@if (showEmptyTemplate()) {
+  <div class="actee-input-base-container">
+    <ng-container [ngTemplateOutlet]="emptyTemplate()!" />
+  </div>
+} @else {
+  <div
+    role="list"
+    tabindex="-1"
+    [attr.aria-label]="ariaLabel() || placeholder() || 'Liste de valeurs'"
+    [class]="containerClasses()"
+    (click)="focusInput()"
+    (keydown.enter)="focusInput()"
+  >
+    @for (chip of value(); track $index; let i = $index) {
+      <actee-chip
+        #chipElement
+        [label]="chip"
+        [focusable]="focusedChipIndex() === i"
+        [disabled]="isDisabled()"
+        [readonly]="readonly()"
+        [invalid]="invalidChips().includes(i)"
+        (removed)="removeChip(i)"
+        (keydown)="onChipKeyDown($event, i)"
+      >
+        {{ chip }}
+      </actee-chip>
+    }
+
+    @if (!readonly()) {
+      <input
+        #chipInput
+        class="actee-chips-input"
+        spellcheck="false"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        [type]="type()"
+        [class.actee-chips-input--invalid]="inputControl.invalid"
+        [placeholder]="placeholder()"
+        [formControl]="inputControl"
+        [id]="inputId()"
+        [attr.aria-label]="ariaLabel() || placeholder()"
+        (keydown)="onKeyDown($event)"
+        (blur)="onBlur()"
+        (focus)="onFocus()"
+        (paste)="onPaste($event)"
+      />
+    }
+  </div>
+}

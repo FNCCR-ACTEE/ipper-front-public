@@ -1,0 +1,86 @@
+@import 'mixins/index.less';
+
+.historique-data-row {
+  display: flex;
+  gap: var(--spacing-16);
+  width: 100%;
+}
+
+.historique-data-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: var(--border-radius-small);
+  border: 1px solid var(--stroke-transparent-10);
+  background: var(--surface-table-row);
+  padding: var(--spacing-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+
+  actee-badge {
+    width: fit-content;
+  }
+
+  &--empty {
+    opacity: 0.7;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  &__title {
+    .text-md-bold();
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: var(--size-24);
+    height: var(--size-24);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--size-16);
+
+    &--points {
+      background: var(--other-yellow);
+      border: 1px solid var(--stroke-transparent-10);
+      color: var(--text-primary);
+    }
+
+    &--conso {
+      background: var(--other-sky-blue);
+      border: 1px solid var(--stroke-transparent-10);
+      color: var(--text-primary);
+    }
+  }
+
+  &__value {
+    .text-md-regular();
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--spacing-4);
+    background: var(--surface-table-row-hover);
+    border-radius: var(--border-radius-small);
+    padding: var(--spacing-4) var(--spacing-8);
+    color: var(--text-primary);
+
+    actee-icon {
+      flex-shrink: 0;
+      font-size: var(--size-16);
+    }
+  }
+
+  &__value-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

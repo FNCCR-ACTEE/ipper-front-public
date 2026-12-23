@@ -1,0 +1,42 @@
+<form [formRoot]="form" (submit)="onSubmit()">
+  <div class="modal-content">
+    <p>
+      Renseignez les informations de consommation pour chaque type de véhicule pour
+      l'année sélectionnée.<br />
+      Si aucune donnée, renseignez 0.
+    </p>
+    <p class="form-disclaimer">Les champs marqués d'un <span>*</span> sont requis.</p>
+    <div class="conso-annee">
+      <actee-icon name="calendar" /> {{ form.annee().value() }}
+    </div>
+    <div class="energy-wrapper">
+      <ipper-vehicule-energy-form [form]="form.essence" energy="essence">
+        <actee-icon-energy name="vehicle-gas" />
+        Essence
+      </ipper-vehicule-energy-form>
+
+      <ipper-vehicule-energy-form [form]="form.diesel" energy="diesel">
+        <actee-icon-energy name="vehicle-diesel" />
+        Diesel
+      </ipper-vehicule-energy-form>
+
+      <ipper-vehicule-energy-form [form]="form.gaz" energy="gnr">
+        <actee-icon-energy name="vehicle-gnr" />
+        Gaz non routier
+      </ipper-vehicule-energy-form>
+
+      <ipper-vehicule-energy-form [form]="form.electrique" energy="electrique">
+        <actee-icon-energy name="vehicle-electric" />
+        Électrique
+      </ipper-vehicule-energy-form>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <actee-button (clicked)="close()" variant="secondary" size="medium">
+      Annuler
+    </actee-button>
+    <actee-button submit [disabled]="!form().valid()" variant="primary" size="medium">
+      Valider
+    </actee-button>
+  </div>
+</form>

@@ -1,0 +1,18 @@
+<div class="title">
+  <h1>Localisez vos sites</h1>
+  @if (nonLocatedSiteLength() > 0) {
+    <ipper-tunnel-stepper
+      class="localiser-site-stepper"
+      [steps]="steps"
+      [currentStep]="1"
+    />
+    <h2>Vous avez {{ nonLocatedSiteLength() }} sites à localiser</h2>
+  }
+
+  @if (nonLocatedSiteLength() === 0) {
+    <h2>Tous vos sites ont été localisés!</h2>
+  }
+</div>
+<actee-button variant="tertiary" (clicked)="leaveTunnel()">
+  Fermer <actee-icon name="close" aria-hidden="true" />
+</actee-button>

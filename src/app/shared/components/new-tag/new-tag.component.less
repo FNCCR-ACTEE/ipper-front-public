@@ -1,0 +1,17 @@
+@import 'mixins/index.less';
+
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.new-tag {
+  .text-sd-bold();
+  box-sizing: border-box;
+  height: var(--size-18);
+  min-height: 0;
+  padding: var(--spacing-4) var(--spacing-8);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

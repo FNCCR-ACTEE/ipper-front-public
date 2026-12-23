@@ -1,0 +1,48 @@
+<form (ngSubmit)="validateName()">
+  <div class="modal-content">
+    <p class="current-name">
+      Nom actuel du bâtiment : <strong>{{ currentName() }}</strong>
+    </p>
+
+    <actee-form-field>
+      <actee-field-label required label="Nouveau nom du bâtiment" />
+      <actee-input
+        [formControl]="batimentName"
+        name="nom"
+        inputId="nom"
+        type="text"
+        placeholder="Saisir le nom du bâtiment"
+      />
+      @if (batimentName.hasError('required') && batimentName.dirty) {
+        <actee-error-message>
+          {{ 'ER_002' | errorMessage }}
+        </actee-error-message>
+      }
+      @if (batimentName.hasError('maxlength') && batimentName.dirty) {
+        <actee-error-message>
+          {{
+            'ER_007'
+              | errorMessage: { max: batimentName.getError('maxlength')?.requiredLength }
+          }}
+        </actee-error-message>
+      }
+      @if (batimentName.hasError('forbiddenSpecialChars') && batimentName.dirty) {
+        <actee-error-message>
+          {{ 'ER_008' | errorMessage }}
+        </actee-error-message>
+      } @else if (batimentName.hasError('duplicateBatimentName') && batimentName.dirty) {
+        <actee-error-message>
+          {{ 'ER_021' | errorMessage }}
+        </actee-error-message>
+      }
+    </actee-form-field>
+  </div>
+  <div class="modal-footer">
+    <actee-button (clicked)="close()" variant="secondary" size="medium"
+      >Annuler</actee-button
+    >
+    <actee-button submit [disabled]="!batimentName.valid" variant="primary" size="medium"
+      >Enregistrer</actee-button
+    >
+  </div>
+</form>

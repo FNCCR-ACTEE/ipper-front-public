@@ -1,0 +1,76 @@
+@let user = profile();
+
+@if (user) {
+  <header class="mon-profil__header">
+    <div
+      class="mon-profil__avatar"
+      [class.mon-profil__avatar--admin]="isAdmin()"
+      aria-hidden="true"
+    >
+      {{ initials() }}
+    </div>
+    <div class="mon-profil__identity">
+      <h3 class="mon-profil__name">{{ user.prenom }} {{ user.nom }}</h3>
+      <p class="mon-profil__last-login">
+        Dernière connexion : <strong>{{ user.lastLoginLabel }}</strong>
+      </p>
+    </div>
+  </header>
+
+  <div class="mon-profil__layout">
+    <div class="mon-profil__col mon-profil__col--left">
+      <ipper-user-general-info [user]="user" subjectLabel="de l’utilisateur" />
+
+      <div class="mon-profil__illustration" aria-hidden="true">
+        <ipper-team-management-card
+          class="mon-profil__illustration-card mon-profil__illustration-card--back"
+          [member]="dummyUsers()[0]"
+          [isDummyUser]="true"
+        />
+        <ipper-team-management-card
+          class="mon-profil__illustration-card mon-profil__illustration-card--front"
+          [member]="dummyUsers()[1]"
+          [isDummyUser]="true"
+        />
+      </div>
+    </div>
+
+    <div class="mon-profil__col mon-profil__col--right">
+      <ipper-details-card role="region" aria-labelledby="mon-profil-roles-title">
+        <div slot="title" class="mon-profil__card-header">
+          <actee-icon name="folder" aria-hidden="true" />
+          <h4 id="mon-profil-roles-title">Rôles et permissions</h4>
+        </div>
+        @let collectiviteView = collectivite();
+        @if (collectiviteView) {
+          <ipper-user-roles-and-rights
+            slot="content"
+            [userData]="user"
+            [collectivite]="collectiviteView"
+            [permissionRows]="permissionRows()"
+            subjectLabel="de l’utilisateur"
+            splitLayout
+          >
+            <actee-infobox roleNote>
+              <actee-icon
+                name="info-outline"
+                slot="actee-infobox-icon"
+                aria-hidden="true"
+              />
+              <p slot="actee-infobox-content">
+                Ce rôle ne correspond pas à vos missions ?
+                <a
+                  class="mon-profil__support-link"
+                  [href]="supportFormUrl"
+                  target="_blank"
+                  rel="noopener"
+                  >Contactez le support <span class="sr-only">(nouvel onglet)</span></a
+                >.
+              </p>
+            </actee-infobox>
+          </ipper-user-roles-and-rights>
+        }
+      </ipper-details-card>
+    </div>
+  </div>
+}

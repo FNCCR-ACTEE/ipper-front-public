@@ -1,0 +1,123 @@
+.sql-log-card {
+  background: var(--surface-background-empty);
+  border-radius: var(--border-radius-standard);
+  border: 1px solid var(--stroke-medium);
+  border-left-width: 4px;
+  border-left-style: solid;
+  padding: var(--spacing-12);
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.sql-log-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-12);
+}
+
+.sql-log-card__operation-table {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex: 1;
+  min-width: 0;
+}
+
+.table-name {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-family: monospace;
+}
+
+.duration {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+
+  &.slow {
+    color: var(--color-error);
+  }
+}
+
+.sql-log-card__content {
+  margin-bottom: var(--spacing-8);
+}
+
+.query-container {
+  margin-bottom: var(--spacing-8);
+  background: var(--surface-background-subtle);
+  border-radius: var(--border-radius-small);
+  padding: var(--spacing-8);
+  overflow-x: auto;
+}
+
+.query {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.parameters-info {
+  margin-top: var(--spacing-8);
+  padding: var(--spacing-8);
+  background: var(--surface-background-subtle);
+  border-left: 3px solid var(--stroke-medium);
+  border-radius: var(--border-radius-small);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-family: monospace;
+  overflow-x: auto;
+}
+
+.sql-log-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  border-top: 1px solid var(--stroke-subtle);
+  padding-top: var(--spacing-8);
+  gap: var(--spacing-8);
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  flex: 1;
+  min-width: 0;
+}
+
+.footer-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+
+  strong {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+}
+
+.request-id,
+.user-id,
+.value {
+  font-size: 0.7rem;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.time-ago {
+  font-style: italic;
+  white-space: nowrap;
+}

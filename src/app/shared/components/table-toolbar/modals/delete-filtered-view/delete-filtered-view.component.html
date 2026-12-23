@@ -1,0 +1,21 @@
+<div class="modal-content">
+  <p class="description">
+    Êtes-vous sûr(e) de vouloir supprimer cette vue de filtres sauvegardés ?<br />
+    La suppression est définitive.
+  </p>
+</div>
+
+<div class="modal-footer">
+  <actee-button (clicked)="cancel()" variant="secondary" size="medium">
+    Annuler
+  </actee-button>
+  <actee-button
+    class="actee-delete-button"
+    (clicked)="confirm()"
+    variant="primary"
+    size="medium"
+  >
+    <actee-icon name="delete" />
+    Supprimer
+  </actee-button>
+</div>

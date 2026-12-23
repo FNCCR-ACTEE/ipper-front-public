@@ -1,0 +1,204 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+}
+
+.pdl-kpis-equivalence-status {
+  .text-sd-regular();
+  margin: 0 0 var(--spacing-8);
+  color: var(--text-error);
+}
+
+.pdl-kpis-empty {
+  width: 100%;
+  padding: var(--spacing-16);
+  border: 1px solid var(--stroke-standard);
+  border-radius: var(--spacing-12);
+  background-color: var(--surface-background-empty);
+}
+
+.pdl-kpis-empty-loading {
+  .pdl-kpis-empty-surface {
+    min-height: var(--size-224);
+  }
+}
+
+.pdl-kpis-empty-surface {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--size-240);
+  padding: var(--spacing-24) var(--spacing-16);
+  border: 1px solid var(--stroke-transparent-10);
+  border-radius: var(--border-radius-standard);
+
+  &--manual {
+    background:
+      linear-gradient(0deg, rgba(255, 255, 255, 0) -84.18%, #fff 100%),
+      linear-gradient(
+        0deg,
+        var(--other-camel-alpha-20) 0%,
+        var(--other-camel-alpha-20) 100%
+      ),
+      var(--surface-background-empty);
+  }
+
+  &--water {
+    justify-content: space-between;
+    gap: var(--spacing-24);
+    padding: var(--spacing-24) calc(var(--spacing-24) + var(--spacing-12));
+    background:
+      linear-gradient(0deg, var(--other-sky-blue-alpha-20) 0%, transparent 100%),
+      var(--surface-background-empty);
+
+    img {
+      flex-shrink: 0;
+    }
+  }
+
+  &--communicant {
+    min-height: var(--size-256);
+    background:
+      linear-gradient(0deg, rgba(255, 255, 255, 0) -84.18%, #fff 100%),
+      linear-gradient(
+        0deg,
+        var(--other-iguana-green-alpha-20) 0%,
+        var(--other-iguana-green-alpha-20) 100%
+      ),
+      var(--surface-background-empty);
+  }
+}
+
+.pdl-kpis-empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-16);
+  max-width: 450px;
+  text-align: center;
+}
+
+.pdl-kpis-empty-water-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+}
+
+.pdl-kpis-empty-water-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.pdl-kpis-empty-icon {
+  flex-shrink: 0;
+  font-size: var(--size-72);
+  color: var(--icon-secondary);
+}
+
+.pdl-kpis-empty-title {
+  margin: 0;
+  .display-xs-bold();
+  color: var(--text-primary);
+}
+
+.pdl-kpis-empty-description {
+  margin: 0;
+  .text-sd-regular();
+  color: var(--text-primary);
+}
+
+.pdl-kpis-empty-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-16);
+}
+
+.pdl-kpi-card {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-16);
+  border: 1px solid var(--stroke-standard);
+  border-radius: var(--spacing-12);
+  background-color: var(--surface-background-empty);
+}
+
+.pdl-kpi-card-title {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  .display-xs-medium();
+  color: var(--text-primary);
+}
+
+.pdl-kpi-card-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-4);
+  min-height: var(--size-24);
+}
+
+.pdl-kpi-card-value {
+  .display-lg-regular();
+  color: var(--base-main);
+}
+
+.pdl-kpi-card-unit {
+  .display-sm-regular();
+  color: var(--text-brand-2);
+}
+
+.pdl-kpi-card-footer {
+  margin: 0;
+  .text-sd-regular();
+  line-height: var(--desktop-text-sd-regular-line-height);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+
+  &--equivalence {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+}
+
+.pdl-kpi-card--water {
+  gap: var(--spacing-4);
+
+  .pdl-kpi-card-footer {
+    .text-sd-regular();
+    color: var(--text-tertiary);
+  }
+}
+
+.pdl-kpi-card-equivalence {
+  .text-sd-medium();
+  color: var(--text-primary);
+}
+
+.pdl-kpi-card-info {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-20);
+  height: var(--size-20);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--icon-tertiary);
+  font-size: var(--size-16);
+  cursor: pointer;
+}

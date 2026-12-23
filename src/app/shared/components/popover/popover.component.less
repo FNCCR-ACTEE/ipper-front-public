@@ -1,0 +1,11 @@
+.popover-wrapper {
+  position: fixed;
+  z-index: var(--context-menu-z-index);
+  opacity: 0;
+  pointer-events: none;
+
+  &--positioned {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

@@ -1,0 +1,27 @@
+<div class="creation-site-success-wrapper">
+  <div class="creation-site-success-content">
+    <div class="success-icon">
+      <actee-icon name="checkmark" />
+    </div>
+    <h1>Site ajouté avec succès</h1>
+    <p>
+      Le site <span>{{ siteName() }}</span> a bien été ajouté à la liste de
+      <span>{{ op()?.nom }}</span
+      >.
+    </p>
+    <div class="success-actions">
+      <actee-button-card size="big" (clicked)="openCreatePdl()">
+        <div class="merged-icons" slot="acteeIcon">
+          <actee-icon class="add-pdl" name="actee-delivery-point" />
+          <div class="icon-sup">
+            <actee-icon name="add" />
+          </div>
+        </div>
+        Ajouter un nouveau PDL à ce site
+      </actee-button-card>
+    </div>
+    <actee-button-link (clicked)="goToSites()">
+      Continuer vers les sites <actee-icon name="arrow-right" />
+    </actee-button-link>
+  </div>
+</div>

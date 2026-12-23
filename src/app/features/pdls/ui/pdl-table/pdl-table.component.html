@@ -1,0 +1,134 @@
+<div
+  class="tableau-curtain"
+  [class.closed]="!pdlIsLoading()"
+  role="progressbar"
+  aria-label="Chargement des données"
+>
+  <div class="tableau-loader">
+    <img src="/images/loader.svg" alt="Chargement en cours" />
+  </div>
+</div>
+@if (inventoryLength() > 0) {
+  <actee-data-table
+    class="pdl-data-table"
+    (rowClicked)="selectPdl($event)"
+    (sortValueChange)="onUpdateSorting($event)"
+    [sortable]="sortTogglesActive()"
+    [sortValue]="sortValue()"
+    [displaySortable]="true"
+    [data]="tableData()"
+    [headersConfig]="displayedColumns"
+    virtualize
+    selectedRowId="1"
+    role="table"
+    aria-label="Tableau des points de livraison"
+  >
+    <ng-template #row let-pdl="row" let-index="index">
+      @let pdlData = pdl.data;
+      <td>
+        <div class="align-start">
+          @if (pdlData.iconTypeEnergieName) {
+            <span class="energy-icon-wrapper">
+              <actee-icon-energy
+                aria-hidden="true"
+                [name]="pdlData.iconTypeEnergieName"
+              />
+              @if (hasConnectedDistributor(pdlData)) {
+                <actee-icon name="remote" class="distributor-badge" aria-hidden="true" />
+              }
+            </span>
+          }
+          <span>{{ pdlData.energieLabel }}</span>
+        </div>
+      </td>
+      <td
+        class="identifier"
+        [class.not-applicable]="
+          pdlData.pdlIdentifierStatus === PdlDataStatus.MISSING_OPTIONAL
+        "
+        [class.missing]="pdlData.pdlIdentifierStatus === PdlDataStatus.MISSING_MANDATORY"
+      >
+        {{
+          pdlData.pdlIdentifierStatus === PdlDataStatus.MISSING_MANDATORY
+            ? ''
+            : pdlData.pdlIdentifierStatus === PdlDataStatus.MISSING_OPTIONAL
+              ? ''
+              : pdlData.pdlIdentifier
+        }}
+      </td>
+      <td
+        [class.missing]="
+          pdlData.customIdentifierStatus === PdlDataStatus.MISSING_MANDATORY
+        "
+      >
+        {{
+          pdlData.customIdentifierStatus === PdlDataStatus.MISSING_MANDATORY
+            ? ''
+            : pdlData.customIdentifier
+        }}
+      </td>
+      <td>
+        @let typeRattachement = typeRattachementOption(pdlData);
+        @if (typeRattachement) {
+          <actee-badge data-test="type-rattachement" [color]="typeRattachement.color">
+            <actee-icon [name]="typeRattachement.iconName" aria-hidden="true" />
+            {{ typeRattachement.label }}
+          </actee-badge>
+        }
+      </td>
+      <td class="site-distribution-column">
+        @if (isEclairagePublic(pdlData)) {
+          <span
+            class="armoire-name"
+            data-test="armoire-name"
+            [class.armoire-name--missing]="pdlData.isRattachementMissing"
+            ipperCheckOverflow
+            #armoireOverflow="ipperCheckOverflow"
+            [acteeTooltip]="pdlData.rattachementLabel"
+            [acteeTooltipDisabled]="!armoireOverflow.isOverflowing()"
+          >
+            {{ pdlData.rattachementLabel }}
+          </span>
+        } @else {
+          <ipper-pdl-cell-repartition [sites]="pdlData.distribution.items" />
+        }
+      </td>
+      <td>
+        {{ (pdlData.lastDataUpdate | date: 'shortDate') || 'Aucune donnée' }}
+      </td>
+      <!-- <td><ipper-consentement-badge [status]="pdl.mandatStatus" /></td> -->
+    </ng-template>
+    <ng-template #emptyTemplate>
+      <div class="empty-filter-container">
+        <img src="images/empty-state.png" alt="" />
+        <h2>Aucun PDL trouvé</h2>
+        <p>
+          Vous n'avez actuellement aucun PDL répondant à cette recherche. Veuillez
+          vérifier les données.
+        </p>
+      </div>
+    </ng-template>
+  </actee-data-table>
+} @else {
+  <ipper-empty-state
+    image="images/empty-state-energy-animated.svg"
+    theme="account"
+    [canWrite]="canWrite()"
+  >
+    <h2 ipperEmptyStateTitle>
+      Vous n'avez aucun point de livraison dans votre inventaire.
+    </h2>
+    <p ipperEmptyStateDescription>
+      Cliquez sur "Ajouter un PDL" pour démarrer votre inventaire de points de livraison.
+    </p>
+    <button
+      type="button"
+      (click)="onAddPdlClick()"
+      ipperEmptyStateCta
+      acteeButton
+      variant="primary"
+    >
+      <actee-icon name="add" aria-hidden="true" /> Ajouter un PDL
+    </button>
+  </ipper-empty-state>
+}

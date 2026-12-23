@@ -1,0 +1,272 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+}
+
+.site-header {
+  // Conteneur de la requête qui fait passer la recherche dépliée par-dessus le contenu
+  // de gauche : c'est la largeur du header qui compte, pas celle du viewport (sidebar).
+  container: site-header / inline-size;
+  // Bloc conteneur du contenu de gauche quand il sort du flux (recherche dépliée) :
+  // `container-type: inline-size` n'en fait pas un à lui seul.
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--size-56);
+  border-bottom: 1px solid var(--stroke-standard);
+  gap: var(--spacing-24);
+
+  .left-content {
+    margin-left: var(--spacing-20);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-16);
+
+    h1 {
+      .text-md-regular();
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+
+      strong {
+        .text-xl-bold();
+        color: var(--text-primary);
+      }
+
+      .inventaire-info {
+        width: var(--size-24);
+        height: var(--size-24);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: var(--main-accent-plus-70);
+        color: var(--main-accent-minus-20);
+        font-size: var(--size-16);
+        padding: 0;
+        border: none;
+        cursor: pointer;
+
+        &:focus-visible {
+          outline: 2px solid var(--text-link);
+          outline-offset: 2px;
+        }
+      }
+    }
+
+    ipper-tab-switch {
+      flex: 1 0 calc(var(--size-112) * 2);
+
+      // Sous 1280px, les onglets n'affichent que leur icône (cf. `isCompact`)
+      @media (max-width: 1279.98px) {
+        flex-basis: calc(var(--size-48) * 2);
+      }
+    }
+  }
+
+  &--tools {
+    margin-right: var(--spacing-20);
+    flex: 1 1 auto;
+    display: flex;
+    gap: var(--spacing-24);
+    justify-content: end;
+
+    .icon-only-button {
+      font-size: var(--size-16);
+    }
+
+    .site-search {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1 1 auto;
+
+      .site-search__clear {
+        position: absolute;
+        font-size: var(--size-16);
+        color: var(--icon-primary);
+        right: var(--spacing-4);
+      }
+
+      &__field {
+        display: block;
+        width: 100%;
+        animation: site-search-expand 0.2s ease-out;
+
+        actee-icon {
+          color: var(--text-tertiary);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          animation: none;
+        }
+      }
+    }
+
+    .site-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-8);
+
+      // Pastille sur l'icône « Filtrer » quand des filtres sont appliqués
+      &__filter.has-active-filters actee-icon {
+        position: relative;
+
+        &::after {
+          content: '';
+          position: absolute;
+          top: calc(-1 * var(--spacing-2));
+          right: calc(-1 * var(--spacing-2));
+          width: var(--size-6);
+          height: var(--size-6);
+          border-radius: 50%;
+          background: var(--brand-primary);
+        }
+      }
+    }
+  }
+}
+
+// Quand le header ne laisse pas de place au champ à côté du contenu de gauche :
+// - pendant la saisie (focus dans le header), la recherche passe par-dessus : le contenu
+//   de gauche sort du flux (il reste affiché dessous) et la zone d'outils prend toute la
+//   largeur du header ;
+// - hors focus, une recherche saisie garde un champ lisible et le contenu de gauche se
+//   tasse (le filtre est rogné) : les onglets « Vue tableau / Vue carte » restent cliquables.
+@container site-header (width < 80rem) {
+  .site-header--search-open:not(:focus-within) {
+    .left-content {
+      flex-shrink: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .site-search__field {
+      min-width: var(--size-160);
+    }
+  }
+
+  .site-header--search-open:focus-within {
+    .left-content {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+    }
+
+    .site-header--tools {
+      position: relative;
+      z-index: 1;
+      margin-left: var(--spacing-20);
+    }
+  }
+}
+
+// Ligne de filtres : elle se déplie sous le header (hauteur + fondu + léger glissement)
+// et se replie plus vite qu'elle ne s'ouvre. Sans `interpolate-size` (Firefox, Safari),
+// la hauteur change d'un coup mais le fondu et le glissement restent.
+ipper-sites-filter-bar {
+  interpolate-size: allow-keywords;
+
+  &.sites-filter-bar--entering,
+  &.sites-filter-bar--leaving {
+    overflow: hidden;
+  }
+
+  &.sites-filter-bar--entering {
+    animation: sites-filter-bar-enter 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &.sites-filter-bar--leaving {
+    animation: sites-filter-bar-leave 180ms cubic-bezier(0.55, 0, 1, 0.45) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &.sites-filter-bar--entering,
+    &.sites-filter-bar--leaving {
+      animation-duration: 1ms;
+    }
+  }
+}
+
+@keyframes sites-filter-bar-enter {
+  from {
+    height: 0;
+    padding-block: 0;
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--spacing-8)));
+  }
+
+  to {
+    height: auto;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sites-filter-bar-leave {
+  from {
+    height: auto;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    height: 0;
+    padding-block: 0;
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--spacing-4)));
+  }
+}
+
+@keyframes site-search-expand {
+  from {
+    width: var(--size-36);
+    opacity: 0.6;
+  }
+
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+.inventaire-info-popover {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  width: var(--size-384);
+  padding: var(--spacing-8);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-8);
+    width: 100%;
+  }
+
+  &__title {
+    --actee-badge-color: var(--main-accent-minus-20);
+  }
+
+  &__body {
+    .text-md-medium();
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    color: var(--text-primary);
+
+    p {
+      .text-md-regular();
+      margin: 0;
+    }
+  }
+
+  &__link {
+    margin-top: var(--spacing-4);
+  }
+}

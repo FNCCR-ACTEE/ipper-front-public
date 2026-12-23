@@ -1,0 +1,67 @@
+<div class="consommation-site">
+  @if (!pdlsLoading() && tabs().length > 0) {
+    <ipper-consommation-site-tabs />
+  }
+
+  <div class="consommation-site__body">
+    <div class="consommation-site__heading">
+      <ipper-identite-header isSite [title]="siteName() || 'Site non identifié'" />
+      @if (showAllocatedShare()) {
+        <p class="consommation-site__share">{{ allocatedShareSentence }}</p>
+      }
+    </div>
+
+    @if (pdlsLoading()) {
+      <div class="consommation-site__loading">
+        <actee-spinner size="large" />
+        <span class="sr-only">Chargement des points de livraison</span>
+      </div>
+    } @else if (tabs().length === 0) {
+      <p class="consommation-site__empty">
+        Aucun point de livraison n'est rattaché à ce site.
+      </p>
+    } @else {
+      @if (consumptionLoading()) {
+        <div class="consommation-site__loading">
+          <actee-spinner size="large" />
+          <span class="sr-only">Chargement des consommations</span>
+        </div>
+      } @else if (chartLoadFailed()) {
+        <p class="consommation-site__empty" role="alert">
+          Les consommations n'ont pas pu être chargées. Rechargez la page pour réessayer.
+        </p>
+      } @else if (chartEmptyState(); as emptyState) {
+        <ipper-consommation-site-empty-state [kind]="emptyState" />
+      } @else {
+        <ipper-consommation-site-chart />
+      }
+
+      <section
+        class="consommation-site__contributors"
+        aria-labelledby="site-pdl-contributors"
+      >
+        <div class="consommation-site__contributors-title">
+          <h2 id="site-pdl-contributors">{{ contributorTitle() }}</h2>
+          <button
+            acteeButton
+            type="button"
+            variant="tertiary"
+            size="small"
+            iconOnly
+            [acteeTooltip]="contributorsInfo"
+            [attr.aria-label]="contributorsInfo"
+          >
+            <actee-icon name="info" aria-hidden="true" />
+          </button>
+        </div>
+        @for (pdl of displayedPdls(); track pdl.id) {
+          <ipper-pdl-card
+            [pdl]="pdl"
+            [collapsible]="displayedPdls().length > 1"
+            [startExpanded]="displayedPdls().length === 1"
+          />
+        }
+      </section>
+    }
+  </div>
+</div>

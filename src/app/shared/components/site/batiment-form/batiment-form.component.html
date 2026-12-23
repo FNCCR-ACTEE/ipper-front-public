@@ -1,0 +1,202 @@
+<div class="batiments-form">
+  @if (
+    form().nom().required() ||
+    form().surfacePlancher().required() ||
+    form().surfaceChauffee().required() ||
+    form().estChauffeRefroidi().required()
+  ) {
+    <ipper-required-fields-legend />
+  }
+  <section>
+    <div class="section-title">
+      <actee-icon name="identity-general" aria-hidden="true" /> Informations générales
+    </div>
+    <div class="batiment-form-fields">
+      <actee-form-field>
+        <actee-field-label label="Nom du bâtiment" [required]="form().nom().required()">
+          <actee-icon
+            acteeFieldTooltip
+            name="info"
+            acteeTooltip="Dénomination usuelle du bâtiment."
+          />
+        </actee-field-label>
+        <actee-input [formField]="form().nom" />
+        @if (form().nom().dirty() && form().nom().errors().length > 0) {
+          <actee-error-message>
+            {{ form().nom().errors()[0].message }}
+          </actee-error-message>
+        }
+      </actee-form-field>
+      <actee-form-field>
+        <actee-field-label label="Adresse du bâtiment" />
+        <ipper-adresse-suggestion-select
+          [formField]="form().adressePrincipale"
+          placeholder="Sélectionner une adresse"
+          [options]="adresseOptions()"
+          [suggestionsEmpty]="adresseSuggestionsEmpty()"
+          [importAdresse]="importAdresse()"
+          importAdresseAlwaysListed
+        />
+      </actee-form-field>
+      <actee-form-field>
+        <actee-field-label label="Usage principal du bâtiment" />
+        <actee-select-input [formField]="form().usagePrincipal" [options]="usageOptions">
+          <ng-template #optionTemplate let-option>
+            <actee-icon [name]="option.icon"></actee-icon>{{ option.label }}
+          </ng-template>
+        </actee-select-input>
+      </actee-form-field>
+      <actee-form-field>
+        <actee-field-label label="Année de construction" />
+        <actee-input
+          type="number"
+          [formField]="form().anneeConstruction"
+          placeholder="Saisir une année de construction"
+        />
+        @if (
+          form().anneeConstruction().dirty() &&
+          form().anneeConstruction().errors().length > 0
+        ) {
+          <actee-error-message>
+            {{ form().anneeConstruction().errors()[0].message }}
+          </actee-error-message>
+        }
+      </actee-form-field>
+    </div>
+  </section>
+  <section>
+    <div class="section-title"><actee-icon name="identity-surface" /> Surfaces</div>
+    <div class="batiment-form-fields">
+      <div class="fields-inline">
+        <actee-form-field>
+          <actee-field-label
+            label="Surface plancher"
+            [required]="form().surfacePlancher().required()"
+          >
+            <actee-icon
+              acteeFieldTooltip
+              name="info"
+              acteeTooltip="Surface intérieure en m² utilisable d’un bâtiment, calculée au niveau des murs intérieurs et en excluant les espaces non aménageables (murs, escaliers, gaines techniques, etc.)."
+            />
+          </actee-field-label>
+
+          <actee-input
+            type="number"
+            [formField]="form().surfacePlancher"
+            ariaLabel="Surface plancher du bâtiment"
+          />
+          @if (
+            form().surfacePlancher().dirty() &&
+            form().surfacePlancher().errors().length > 0
+          ) {
+            <actee-error-message>
+              {{ form().surfacePlancher().errors()[0].message }}
+            </actee-error-message>
+          }
+        </actee-form-field>
+        <actee-form-field>
+          <actee-field-label
+            label="Chauffé et/ou refroidi"
+            [required]="form().estChauffeRefroidi().required()"
+          >
+            <actee-icon
+              acteeFieldTooltip
+              name="info"
+              acteeTooltip="Le bâtiment dispose-t-il d'un système de chauffage et/ou de climatisation ?"
+            />
+          </actee-field-label>
+
+          <actee-radio-group [formField]="form().estChauffeRefroidi" class="group-fields">
+            <actee-radio [value]="true" name="estChauffeRefroidi">
+              <actee-field-label label="Oui" />
+            </actee-radio>
+            <actee-radio [value]="false" name="estChauffeRefroidi">
+              <actee-field-label label="Non" />
+            </actee-radio>
+          </actee-radio-group>
+        </actee-form-field>
+      </div>
+
+      @if (!form().surfaceChauffee().hidden()) {
+        <div class="fields-inline">
+          <actee-form-field>
+            <actee-field-label
+              label="Surface chauffée"
+              [required]="form().surfaceChauffee().required()"
+            />
+            <actee-input
+              type="number"
+              [formField]="form().surfaceChauffee"
+              ariaLabel="Surface chauffée du bâtiment"
+            />
+            @if (
+              form().surfaceChauffee().dirty() &&
+              form().surfaceChauffee().errors().length > 0
+            ) {
+              <actee-error-message>
+                {{ form().surfaceChauffee().errors()[0].message }}
+              </actee-error-message>
+            }
+          </actee-form-field>
+        </div>
+      }
+    </div>
+  </section>
+  <section>
+    <div class="section-title">
+      <actee-icon name="identity-occupation" /> Propriété et occupation
+    </div>
+    <div class="batiment-form-fields">
+      <div class="fields-inline">
+        <actee-form-field>
+          <actee-field-label label="Siren du propiétaire">
+            <actee-icon
+              acteeFieldTooltip
+              name="info"
+              acteeTooltip="SIREN de l'entité possédant le bâtiment"
+            />
+          </actee-field-label>
+
+          <actee-input type="number" [formField]="form().sirenProprietaire" />
+          @if (
+            form().sirenProprietaire().dirty() &&
+            form().sirenProprietaire().errors().length > 0
+          ) {
+            <actee-error-message>
+              {{ form().sirenProprietaire().errors()[0].message }}
+            </actee-error-message>
+          }
+        </actee-form-field>
+        <actee-form-field>
+          <actee-field-label label="Siren de l'Occupant principal">
+            <actee-icon
+              acteeFieldTooltip
+              name="info"
+              acteeTooltip="SIREN de l'organisation qui occupe principalement le bâtiment."
+            />
+          </actee-field-label>
+
+          <actee-input type="number" [formField]="form().sirenOccupant" />
+          @if (
+            form().sirenOccupant().dirty() && form().sirenOccupant().errors().length > 0
+          ) {
+            <actee-error-message>
+              {{ form().sirenOccupant().errors()[0].message }}
+            </actee-error-message>
+          }
+        </actee-form-field>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="section-title"><actee-icon name="hpe" /> Performance énergétique</div>
+    <div class="batiment-form-fields">
+      <ipper-hpe-form
+        [niveauHpeField]="form().niveauHpe"
+        [niveauHpeEnCoursField]="form().niveauHpeEnCours"
+        [niveauHpeAtteintField]="form().niveauHpeAtteint"
+        stackedCards
+      />
+    </div>
+  </section>
+</div>

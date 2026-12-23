@@ -1,0 +1,36 @@
+<ipper-tunnel-modal theme="pdl">
+  <ipper-tunnel-modal-header heading="Modifier le rattachement">
+    <button
+      slot="actions"
+      acteeButton
+      variant="tertiary"
+      size="medium"
+      (click)="quitWithoutSaving()"
+    >
+      Quitter sans enregistrer
+      <actee-icon name="close" aria-hidden="true" />
+    </button>
+  </ipper-tunnel-modal-header>
+
+  <ipper-edit-pdl-armoire />
+
+  <div ipperFooterTunnel>
+    <button
+      acteeButton
+      variant="tertiary"
+      data-test="cancel"
+      (click)="quitWithoutSaving()"
+    >
+      Annuler
+    </button>
+    <span
+      acteeTooltip="Renseignez un nom ou une adresse : l’armoire ne peut pas rester sans les deux."
+      [acteeTooltipDisabled]="!isArmoireCleared()"
+      [attr.tabindex]="isArmoireCleared() ? 0 : null"
+    >
+      <button acteeButton data-test="save" [disabled]="!canSave()" (click)="save()">
+        Enregistrer
+      </button>
+    </span>
+  </div>
+</ipper-tunnel-modal>

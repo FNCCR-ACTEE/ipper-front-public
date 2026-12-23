@@ -1,0 +1,45 @@
+<svg width="71" height="71" viewBox="0 0 71 71" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_21879_2498)">
+<rect x="15.6133" y="15.6121" width="39.4141" height="39.4141" rx="4.96925" stroke="#C4CAD4" stroke-width="0.511872"/>
+<rect x="3.58406" y="3.58308" width="63.4721" height="63.4721" rx="7.78597" stroke="#C4CAD4" stroke-width="0.511872"/>
+<ellipse cx="27.1295" cy="15.6121" rx="2.04749" ry="2.04749" fill="white"/>
+<ellipse cx="43.5084" cy="15.6121" rx="2.04749" ry="2.04749" fill="white"/>
+<ellipse cx="27.1295" cy="55.0262" rx="2.04749" ry="2.04749" fill="white"/>
+<ellipse cx="43.5084" cy="55.0262" rx="2.04749" ry="2.04749" fill="white"/>
+<circle cx="27.1292" cy="15.6121" r="1.02374" fill="#D3D8DE"/>
+<circle cx="43.512" cy="15.6121" r="1.02374" fill="#D3D8DE"/>
+<circle cx="27.1292" cy="55.0262" r="1.02374" fill="#D3D8DE"/>
+<circle cx="43.512" cy="55.0262" r="1.02374" fill="#D3D8DE"/>
+<ellipse cx="15.6139" cy="43.3812" rx="2.04749" ry="2.04749" transform="rotate(-90 15.6139 43.3812)" fill="white"/>
+<ellipse cx="15.6139" cy="27.0013" rx="2.04749" ry="2.04749" transform="rotate(-90 15.6139 27.0013)" fill="white"/>
+<ellipse cx="55.028" cy="43.3812" rx="2.04749" ry="2.04749" transform="rotate(-90 55.028 43.3812)" fill="white"/>
+<ellipse cx="55.028" cy="27.0013" rx="2.04749" ry="2.04749" transform="rotate(-90 55.028 27.0013)" fill="white"/>
+<circle cx="15.6136" cy="43.3812" r="1.02374" transform="rotate(-90 15.6136 43.3812)" fill="#D3D8DE"/>
+<circle cx="15.6136" cy="27.0012" r="1.02374" transform="rotate(-90 15.6136 27.0012)" fill="#D3D8DE"/>
+<circle cx="55.0276" cy="43.3812" r="1.02374" transform="rotate(-90 55.0276 43.3812)" fill="#D3D8DE"/>
+<circle cx="55.0276" cy="27.0013" r="1.02374" transform="rotate(-90 55.0276 27.0013)" fill="#D3D8DE"/>
+<ellipse cx="22.0234" cy="3.32418" rx="3.32418" ry="3.32418" fill="white"/>
+<ellipse cx="48.6171" cy="3.32418" rx="3.32418" ry="3.32418" fill="white"/>
+<ellipse cx="22.0234" cy="67.3147" rx="3.32418" ry="3.32418" fill="white"/>
+<ellipse cx="48.6171" cy="67.3147" rx="3.32418" ry="3.32418" fill="white"/>
+<circle cx="22.0254" cy="3.3242" r="1.66209" fill="#D3D8DE"/>
+<circle cx="48.6191" cy="3.3242" r="1.66209" fill="#D3D8DE"/>
+<circle cx="22.0254" cy="67.3147" r="1.66209" fill="#D3D8DE"/>
+<circle cx="48.6191" cy="67.3147" r="1.66209" fill="#D3D8DE"/>
+<ellipse cx="3.32418" cy="48.4082" rx="3.32418" ry="3.32418" transform="rotate(-90 3.32418 48.4082)" fill="white"/>
+<ellipse cx="3.32418" cy="21.815" rx="3.32418" ry="3.32418" transform="rotate(-90 3.32418 21.815)" fill="white"/>
+<ellipse cx="67.3164" cy="48.4084" rx="3.32418" ry="3.32418" transform="rotate(-90 67.3164 48.4084)" fill="white"/>
+<ellipse cx="67.3164" cy="21.815" rx="3.32418" ry="3.32418" transform="rotate(-90 67.3164 21.815)" fill="white"/>
+<circle cx="3.32615" cy="48.4083" r="1.66209" transform="rotate(-90 3.32615 48.4083)" fill="#D3D8DE"/>
+<circle cx="3.32615" cy="21.8145" r="1.66209" transform="rotate(-90 3.32615 21.8145)" fill="#D3D8DE"/>
+<circle cx="67.3144" cy="48.4083" r="1.66209" transform="rotate(-90 67.3144 48.4083)" fill="#D3D8DE"/>
+<circle cx="67.3144" cy="21.8145" r="1.66209" transform="rotate(-90 67.3144 21.8145)" fill="#D3D8DE"/>
+<rect x="23.0352" y="23.0345" width="24.5699" height="24.5699" rx="3.07123" fill="#D3D8DE"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M33.9705 39.3194H34.6552V35.986H35.9885V39.3194H36.6732C36.7612 38.518 37.1698 37.8567 37.8332 37.1347C37.9085 37.0534 38.3878 36.5567 38.4445 36.486C39.7536 34.8506 39.5791 32.4822 38.0446 31.0562C36.51 29.6303 34.1352 29.6298 32.6001 31.0551C31.0649 32.4804 30.8895 34.8487 32.1978 36.4847C32.2552 36.556 32.7358 37.0534 32.8098 37.134C33.4738 37.8567 33.8825 38.518 33.9705 39.3194ZM33.9885 40.6527V41.3194H36.6552V40.6527H33.9885ZM31.1578 37.3194C29.4122 35.1384 29.6453 31.9799 31.6922 30.0789C33.7391 28.1778 36.9061 28.1783 38.9524 30.08C40.9987 31.9818 41.2308 35.1403 39.4845 37.3207C39.0712 37.8354 37.9885 38.6527 37.9885 39.6527V41.3194C37.9885 42.0558 37.3915 42.6527 36.6552 42.6527H33.9885C33.2521 42.6527 32.6552 42.0558 32.6552 41.3194V39.6527C32.6552 38.6527 31.5718 37.8354 31.1578 37.3194Z" fill="#21252C"/>
+</g>
+<defs>
+<clipPath id="clip0_21879_2498">
+<rect width="70.6384" height="70.6389" fill="white"/>
+</clipPath>
+</defs>
+</svg>

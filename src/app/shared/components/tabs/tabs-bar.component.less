@@ -1,0 +1,69 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ipper-tab-link-container {
+  height: auto;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+
+  button {
+    .text-md-medium();
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: absolute;
+    background: transparent;
+    color: var(--text-primary);
+    height: var(--size-56);
+    border: none;
+    border-bottom: 4px solid transparent;
+    padding: var(--size-4) var(--spacing-20) 0;
+    box-sizing: content-box;
+    background: var(--surface-background-empty);
+    margin: 0;
+  }
+
+  .ipper-tab-list {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: clip;
+    height: var(--size-56);
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    scroll-behavior: smooth;
+
+    .ipper-tab-links {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      width: max-content;
+      min-width: 100%;
+      position: relative;
+      gap: var(--spacing-16);
+
+      .active-bar {
+        position: absolute;
+        height: var(--size-4);
+        background: var(--brand-primary);
+        bottom: 0;
+        transition:
+          left 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+          width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    }
+  }
+}

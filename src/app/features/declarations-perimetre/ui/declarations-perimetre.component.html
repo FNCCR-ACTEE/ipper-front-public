@@ -1,0 +1,17 @@
+<ipper-page-header>
+  <div class="header-content-inner">
+    <h2>
+      Déclarations de périmètre
+      <span class="header-count"
+        >({{ aVerifierCount() }}<span class="sr-only"> demandes à vérifier</span>)</span
+      >
+    </h2>
+    <div class="vertical-separator" aria-hidden="true"></div>
+    <nav class="inner-nav" aria-label="Sections des déclarations de périmètre">
+      <ipper-declarations-perimetre-tabs />
+    </nav>
+  </div>
+</ipper-page-header>
+<main class="declarations-perimetre">
+  <router-outlet />
+</main>

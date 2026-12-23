@@ -1,0 +1,34 @@
+<router-outlet />
+<ipper-favorite-op-selection />
+<ipper-modal></ipper-modal>
+<ipper-popover></ipper-popover>
+<actee-notification />
+
+@if (widgetVisible()) {
+  <div class="widget-wrapper" [class.widget-wrapper--tunnel]="isTunnel()">
+    <button
+      acteeButton
+      iconOnly
+      type="button"
+      variant="primary"
+      class="zendesk-button"
+      [ariaLabel]="widgetLabel()"
+      [ariaExpanded]="widgetOpen()"
+      (click)="toggleWidget()"
+    >
+      @if (!widgetOpen()) {
+        <img src="images/zendesk-chat.svg" alt="" />
+      } @else {
+        <actee-icon name="close" aria-hidden="true" />
+      }
+    </button>
+    @if (!widgetOpen() && unreadMessages() > 0) {
+      <span class="zendesk-button__badge" aria-hidden="true">{{ unreadMessages() }}</span>
+    }
+    @if (unreadMessages() > 0) {
+      <p class="sr-only" role="status">
+        {{ unreadMessages() }} message(s) non lu(s) dans l'assistance
+      </p>
+    }
+  </div>
+}

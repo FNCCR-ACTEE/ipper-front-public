@@ -1,0 +1,38 @@
+<actee-infobox type="warning">
+  <actee-icon acteeInfoboxIcon name="info-outline" aria-hidden="true" />
+  <p acteeInfoboxTitle>Adresse non normalisée</p>
+  <p acteeInfoboxContent>
+    Cette adresse ne sera pas vérifiée par la Base Adresse Nationale.
+  </p>
+</actee-infobox>
+
+<actee-form-field>
+  <actee-field-label label="Adresse" inputId="adresse-manuelle" />
+  <actee-input
+    inputId="adresse-manuelle"
+    placeholder="Ex : Route du village, 61120 Vimoutiers"
+    [formField]="adresseForm.adresse"
+  />
+
+  @let adresseErrors = adresseForm.adresse().errors();
+
+  @if (adresseErrors.length > 0) {
+    <actee-error-message>{{ adresseErrors[0].message }}</actee-error-message>
+  }
+</actee-form-field>
+
+<div class="saisie-adresse-manuelle__actions">
+  <button acteeButton type="button" variant="tertiary" size="medium" (click)="close()">
+    Annuler
+  </button>
+  <button
+    acteeButton
+    type="button"
+    variant="primary"
+    size="medium"
+    [disabled]="!canConfirm()"
+    (click)="confirm()"
+  >
+    Utiliser cette adresse
+  </button>
+</div>

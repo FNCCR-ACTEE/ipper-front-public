@@ -1,0 +1,89 @@
+@if (visible()) {
+  <section
+    class="bandeau-consentement"
+    aria-label="Récupération automatique des consommations d'électricité"
+  >
+    <div class="bandeau-consentement__content">
+      <div class="bandeau-consentement__copy">
+        <h3>Arrêtez de saisir vos consommations à la main</h3>
+        <p>
+          Avec un seul accord, IPPER récupère jusqu’à 36 mois d’historique puis met à jour
+          vos PDL électricité chaque mois, automatiquement.
+        </p>
+        <ul class="bandeau-consentement__badges">
+          @for (badge of badges; track badge.label) {
+            <li>
+              <actee-badge color="var(--other-yellow-green-alpha-60)" rounded>
+                <actee-icon [name]="badge.icon" aria-hidden="true" />
+                {{ badge.label }}
+              </actee-badge>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="bandeau-consentement__actions">
+        @switch (variante()) {
+          @case ('admin') {
+            <button acteeButton type="button" variant="primary" (click)="activate()">
+              Activer la récupération
+              <actee-icon name="arrow-right" aria-hidden="true" />
+            </button>
+          }
+          @case ('relancer_admin') {
+            <div class="bandeau-consentement__buttons">
+              <a acteeButton variant="primary" [href]="relancerHref()">
+                <actee-icon name="notification" aria-hidden="true" />
+                Relancer votre administrateur
+              </a>
+              <a acteeButton variant="secondary" [href]="supportHref()">
+                <actee-icon name="email" aria-hidden="true" />
+                Contacter le support
+              </a>
+            </div>
+          }
+          @case ('proposer_admin') {
+            <div class="bandeau-consentement__buttons">
+              <button
+                acteeButton
+                type="button"
+                variant="primary"
+                (click)="proposerAdministrateur()"
+              >
+                <actee-icon name="user" aria-hidden="true" />
+                Proposer un administrateur
+              </button>
+              <a acteeButton variant="secondary" [href]="supportHref()">
+                <actee-icon name="email" aria-hidden="true" />
+                Contacter le support
+              </a>
+            </div>
+          }
+        }
+        <p class="bandeau-consentement__hint">{{ hint() }}</p>
+      </div>
+    </div>
+
+    <div class="bandeau-consentement__visual">
+      @if (dismissible()) {
+        <button
+          acteeButton
+          type="button"
+          variant="secondary"
+          iconOnly
+          aria-label="Fermer le bandeau"
+          (click)="dismiss()"
+        >
+          <actee-icon name="close" aria-hidden="true" />
+        </button>
+      }
+      <picture>
+        <source
+          srcset="images/consentement-elec.svg"
+          media="(prefers-reduced-motion: reduce)"
+        />
+        <img src="images/consentement-elec-animee.svg" alt="" width="676" height="690" />
+      </picture>
+    </div>
+  </section>
+}

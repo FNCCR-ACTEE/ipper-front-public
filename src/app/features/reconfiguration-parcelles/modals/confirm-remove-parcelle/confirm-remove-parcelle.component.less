@@ -1,0 +1,78 @@
+@import 'mixins/index.less';
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+
+  p {
+    margin: 0;
+  }
+
+  .parcelle-reference {
+    .text-sd-regular();
+    color: var(--text-secondary);
+  }
+
+  .deleted-batiments {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-12);
+    padding: var(--spacing-16) var(--spacing-20);
+    border: 1px solid var(--signal-error-85);
+    border-radius: var(--border-radius-small);
+    background: var(--signal-error-95);
+
+    h2 {
+      .text-sd-medium();
+      margin: 0;
+      color: var(--text-error);
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-6);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-12);
+      padding: var(--spacing-12) var(--spacing-16);
+      border-radius: var(--border-radius-small);
+      background: var(--surface-background-empty);
+    }
+
+    .batiment-name {
+      .text-md-regular();
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-12);
+
+      actee-icon {
+        color: var(--text-error);
+      }
+    }
+
+    > p {
+      .text-sd-regular();
+    }
+  }
+
+  .pdl-info {
+    .text-sd-regular();
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-12);
+    color: var(--text-secondary);
+  }
+
+  .acknowledgement {
+    .text-sd-bold();
+  }
+}

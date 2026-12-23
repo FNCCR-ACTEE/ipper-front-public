@@ -1,0 +1,93 @@
+<button
+  acteeButton
+  type="button"
+  variant="secondary"
+  size="medium"
+  class="ipper-filter-select__trigger"
+  cdkOverlayOrigin
+  #origin="cdkOverlayOrigin"
+  aria-haspopup="listbox"
+  [attr.aria-controls]="listboxId"
+  [attr.aria-expanded]="popover.isOpen()"
+  [active]="popover.isOpen()"
+  (click)="toggle(popover)"
+  (keydown.arrowdown)="$event.preventDefault(); toggle(popover, 'first')"
+  (keydown.arrowup)="$event.preventDefault(); toggle(popover, 'last')"
+>
+  <span class="ipper-filter-select__label">{{ selectedLabel() }}</span>
+  <actee-icon
+    name="chevron-down"
+    aria-hidden="true"
+    class="ipper-filter-select__chevron"
+    [class.ipper-filter-select__chevron--open]="popover.isOpen()"
+  />
+</button>
+
+<ng-template
+  acteePopover
+  #popover="acteePopover"
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  (backdropClick)="popover.close()"
+>
+  <actee-listbox
+    role="listbox"
+    class="ipper-filter-select__listbox"
+    [id]="listboxId"
+    [attr.aria-label]="ariaLabel()"
+    [value]="value()"
+    (valueChange)="select(popover, $event)"
+  >
+    <div class="ipper-filter-list">
+      @for (filter of filters(); track filter.value) {
+        <button
+          type="button"
+          acteeListboxItem
+          role="option"
+          aria-selected="false"
+          class="ipper-filter-select__option"
+          [class.ipper-filter-select__option--error]="filter.variant === 'error'"
+          [value]="filter.value"
+        >
+          <span>
+            {{ filter.label }}
+            @if (filter.count !== undefined) {
+              <span>({{ filter.count }})</span>
+            }
+          </span>
+
+          @if (filter.value === value()) {
+            <actee-icon name="checkmark" />
+          }
+        </button>
+      }
+    </div>
+    <div class="ipper-filter-select__actions" slot="acteeListboxAfter">
+      @if (canCreateView()) {
+        <button
+          acteeButton
+          type="button"
+          variant="tertiary"
+          color="colored"
+          (click)="onCreateView(popover)"
+        >
+          <actee-icon name="add" aria-hidden="true" />
+          Créer une vue
+        </button>
+      }
+      <button
+        acteeButton
+        type="button"
+        variant="tertiary"
+        color="colored"
+        (click)="onManageViews(popover)"
+      >
+        <actee-icon name="settings" aria-hidden="true" />
+        Gérer mes vues
+      </button>
+    </div>
+  </actee-listbox>
+</ng-template>

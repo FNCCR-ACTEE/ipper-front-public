@@ -1,0 +1,16 @@
+<h2 class="admin-user-role-deletion__title">
+  Retirer les accès à cette collectivité&nbsp;?
+</h2>
+<p class="admin-user-role-deletion__body">
+  Vous êtes sur le point de supprimer le rattachement du membre à cette collectivité. Il
+  ne pourra plus y accéder, mais les données de la collectivité restent inchangées.
+</p>
+
+<div class="modal-footer" role="group" aria-label="Actions de suppression">
+  <actee-button variant="secondary" size="medium" (clicked)="close()"
+    >Annuler</actee-button
+  >
+  <actee-button variant="primary" size="medium" (clicked)="confirmDelete()">
+    Retirer les accès
+  </actee-button>
+</div>

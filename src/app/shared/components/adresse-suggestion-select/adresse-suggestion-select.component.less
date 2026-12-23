@@ -1,0 +1,86 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.adresse-suggestion__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
+.adresse-suggestion__rue,
+.adresse-suggestion__commune {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adresse-suggestion__rue {
+  .text-md-regular();
+  color: var(--text-primary);
+}
+
+.adresse-suggestion__commune {
+  .text-sd-regular();
+  color: var(--text-secondary);
+}
+
+.adresse-suggestion__badge {
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--spacing-4) var(--spacing-8);
+  white-space: nowrap;
+
+  actee-icon {
+    flex-shrink: 0;
+    font-size: var(--size-16);
+  }
+}
+
+.adresse-suggestion__empty {
+  .text-md-regular();
+  margin: 0;
+  padding: var(--spacing-12);
+  color: var(--text-secondary);
+}
+
+.adresse-suggestion__manual {
+  .text-md-medium();
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  width: 100%;
+  padding: var(--spacing-12);
+  background: transparent;
+  border: none;
+  border-radius: var(--border-radius-standard);
+  cursor: pointer;
+  color: var(--text-primary);
+  text-align: left;
+
+  span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  actee-icon {
+    flex-shrink: 0;
+    font-size: var(--size-16);
+  }
+
+  &:hover {
+    background-color: var(--surface-hover-standard);
+  }
+}
+
+.adresse-suggestion__manual-group-after {
+  padding-bottom: var(--actee-popover-padding);
+}

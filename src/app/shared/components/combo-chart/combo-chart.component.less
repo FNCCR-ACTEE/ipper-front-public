@@ -1,0 +1,44 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.combo-chart-layout {
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.combo-chart {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.axis-title {
+  .text-sd-bold();
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  flex: 0 0 auto;
+}
+
+.axis-title--bar {
+  transform: rotate(180deg);
+  color: var(--text-secondary);
+}
+
+.axis-title--line {
+  transform: rotate(180deg);
+  color: var(--text-link);
+}

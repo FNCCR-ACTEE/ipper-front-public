@@ -1,0 +1,147 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+}
+
+.cles-api-table {
+  --actee-data-table-row-gap: var(--spacing-8);
+  --actee-data-table-row-radius: var(--border-radius-standard);
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: calc(100vh - var(--size-56) - var(--size-48) - var(--size-64));
+}
+
+:host ::ng-deep .cles-api-table .actee-data-table table {
+  width: 100%;
+  min-width: 74.9375rem;
+  table-layout: fixed;
+
+  col:last-child {
+    width: 14.5rem;
+  }
+
+  td {
+    height: auto;
+    vertical-align: middle;
+    padding: var(--spacing-10) var(--spacing-12);
+    white-space: normal;
+  }
+
+  td.status-cell,
+  td.actions-host {
+    overflow: visible;
+    max-width: none;
+    text-overflow: clip;
+  }
+
+  td.status-cell {
+    white-space: nowrap;
+
+    actee-badge {
+      white-space: nowrap;
+    }
+  }
+
+  .key-cell span::first-letter {
+    text-transform: none;
+  }
+}
+
+:host.collectivites ::ng-deep .cles-api-table .actee-data-table table {
+  min-width: 79.9375rem;
+}
+
+.key-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.key-name {
+  .text-md-medium();
+  color: var(--text-primary);
+}
+
+.key-comment {
+  .text-md-regular();
+  color: var(--text-secondary);
+}
+
+.key-prefix {
+  .text-sd-regular();
+  color: var(--text-tertiary);
+}
+
+.data-cell {
+  white-space: normal;
+}
+
+.expiry {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+}
+
+.expiry--warning {
+  color: var(--text-outstanding);
+
+  actee-icon {
+    flex-shrink: 0;
+    font-size: var(--size-16);
+  }
+}
+
+.actions-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-4);
+  white-space: nowrap;
+  text-align: right;
+}
+
+// 95rem = 1520px : en dessous, les trois actions sont trop serrées.
+.actions-cell--menu {
+  display: none;
+}
+
+@media (max-width: 95rem) {
+  :host ::ng-deep .cles-api-table .actee-data-table table {
+    min-width: 63.6875rem;
+
+    col:last-child {
+      width: 3.25rem;
+    }
+  }
+
+  :host.collectivites ::ng-deep .cles-api-table .actee-data-table table {
+    min-width: 68.6875rem;
+  }
+
+  .actions-cell--inline {
+    display: none;
+  }
+
+  .actions-cell--menu {
+    display: flex;
+  }
+}
+
+button.sort-icon {
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.revoke-action {
+  --actee-button-tertiary-colored-color: var(--text-error);
+}

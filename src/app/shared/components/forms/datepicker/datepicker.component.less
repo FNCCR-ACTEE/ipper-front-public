@@ -1,0 +1,137 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  padding: var(--spacing-24);
+  background: var(--surface-background-empty);
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+}
+
+.actee-datepicker {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    .text-md-medium();
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-6);
+    color: var(--text-primary);
+  }
+
+  &__title-button {
+    .text-md-medium();
+  }
+
+  &__nav-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-30);
+    height: var(--size-30);
+    border-radius: 50%;
+    font-size: var(--size-20);
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: var(--surface-hover-standard);
+    }
+  }
+
+  &__days {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead {
+      height: var(--size-64);
+    }
+
+    th {
+      .text-sd-regular();
+      padding: 0;
+      color: var(--text-tertiary);
+      text-align: center;
+      vertical-align: top;
+    }
+
+    td {
+      box-sizing: content-box;
+      width: var(--size-30);
+      height: var(--size-30);
+      padding: var(--spacing-4);
+    }
+  }
+
+  &__day {
+    .text-sd-bold();
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-30);
+    height: var(--size-30);
+    border-radius: 50%;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background-color: var(--surface-hover-standard);
+    }
+
+    &:disabled {
+      color: var(--text-disabled);
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    &--selected,
+    &--selected:disabled {
+      background-color: var(--surface-button-primary);
+      color: var(--text-contrast);
+    }
+
+    &--selected:hover:not(:disabled) {
+      background-color: var(--surface-button-primary-hover);
+    }
+  }
+
+  &__periods {
+    display: grid;
+    width: var(--size-320);
+    max-width: 100%;
+    margin-top: var(--spacing-24);
+
+    &--months {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    &--years {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__period {
+    .text-sd-regular();
+    padding: var(--spacing-12) var(--spacing-4);
+
+    &:disabled {
+      color: var(--text-disabled);
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+  }
+}

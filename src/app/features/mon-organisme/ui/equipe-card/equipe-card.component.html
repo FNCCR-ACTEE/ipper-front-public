@@ -1,0 +1,39 @@
+<ipper-details-card role="region" aria-labelledby="mon-organisme-equipe-title">
+  <div slot="title" class="equipe-card__header">
+    <actee-icon name="team" aria-hidden="true" />
+    <h4 id="mon-organisme-equipe-title">Équipe</h4>
+  </div>
+  @if (canManageTeam()) {
+    <button
+      slot="actions"
+      acteeButton
+      type="button"
+      variant="secondary"
+      size="small"
+      (click)="manageTeam()"
+    >
+      Gérer l’équipe
+      <actee-icon name="chevron-right" aria-hidden="true" />
+    </button>
+  }
+  <div slot="content" class="equipe-card__content">
+    @if (teamLoadFailed()) {
+      <p class="equipe-card__error">L’équipe n’a pas pu être chargée.</p>
+    } @else if (hasTeam()) {
+      <ul class="equipe-card__avatars" aria-label="Membres de l’équipe">
+        @for (member of members(); track $index) {
+          <li
+            class="equipe-card__avatar"
+            [class.equipe-card__avatar--admin]="member.isAdmin"
+          >
+            <span class="equipe-card__avatar-circle" aria-hidden="true">{{
+              member.initials
+            }}</span>
+            <span class="sr-only">{{ member.fullName }}</span>
+          </li>
+        }
+      </ul>
+      <p class="equipe-card__summary">{{ summary() }}</p>
+    }
+  </div>
+</ipper-details-card>

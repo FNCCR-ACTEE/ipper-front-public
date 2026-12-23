@@ -1,0 +1,12 @@
+<div
+  class="site-history-value-badge"
+  [class.site-history-value-badge--removed]="type() === 'removed'"
+  [class.site-history-value-badge--added]="type() === 'added'"
+>
+  @if (type() === 'removed') {
+    <span class="site-history-value-badge__icon" aria-hidden="true">−</span>
+  } @else {
+    <actee-icon name="add" aria-hidden="true" />
+  }
+  <span class="site-history-value-badge__text">{{ value() }}</span>
+</div>

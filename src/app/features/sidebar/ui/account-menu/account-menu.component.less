@@ -1,0 +1,59 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  width: var(--size-288);
+}
+
+.account-menu__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-4);
+}
+
+.account-menu__avatar {
+  .text-sd-bold();
+  display: flex;
+  flex: 0 0 var(--size-32);
+  align-items: center;
+  justify-content: center;
+  height: var(--size-32);
+  border-radius: 50%;
+  background: var(--other-lavender-alpha-60);
+  color: var(--icon-primary);
+}
+
+.account-menu__infos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.account-menu__name {
+  .text-md-medium();
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-menu__role {
+  .text-sd-regular();
+  color: var(--text-tertiary);
+}
+
+.account-menu__separator {
+  height: 1px;
+  margin: var(--spacing-4) 0;
+  background-color: var(--stroke-standard);
+}
+
+actee-icon {
+  font-size: var(--size-16);
+}
+
+.account-menu__logout ::ng-deep .actee-dropover-item__button {
+  color: var(--text-error);
+}

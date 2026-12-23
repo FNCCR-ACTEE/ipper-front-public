@@ -1,0 +1,17 @@
+@let user = selectedUser();
+<div class="user-deletion-content modal-content">
+  <p>
+    Êtes-vous sûr de vouloir supprimer le membre
+    <b>{{ user?.prenom }} {{ user?.nom }}</b
+    >?
+  </p>
+  <p>Cette action ne peut être annulée.</p>
+</div>
+<div class="modal-footer">
+  <actee-button (clicked)="close()" variant="secondary" size="medium">
+    Annuler
+  </actee-button>
+  <actee-button (clicked)="deleteUser()" variant="primary" size="medium">
+    Confirmer
+  </actee-button>
+</div>

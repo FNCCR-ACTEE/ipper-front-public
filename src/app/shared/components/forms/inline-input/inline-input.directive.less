@@ -1,0 +1,145 @@
+@import 'mixins/index.less';
+@import './_inline-input.tokens.less';
+
+.actee-inline-input {
+  .text-md-regular();
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  // Bleeds into the container padding when the context asks for it (`--actee-inline-input-bleed: 1`,
+  // set by `actee-data-table` cells): the text stays aligned with read-only cells and the row keeps
+  // its height. An inherited custom property reaches an input rendered by a child component of the
+  // cell, where a `td >` selector would not.
+  --_bleed-inline: calc(
+    var(--actee-inline-input-bleed, 0) * (var(--actee-inline-input-padding-inline) + 1px)
+  );
+  --_bleed-block: calc(
+    var(--actee-inline-input-bleed, 0) * (var(--actee-inline-input-padding-block) + 1px)
+  );
+  width: calc(100% + 2 * var(--_bleed-inline));
+  min-height: var(--actee-inline-input-min-height);
+  margin: calc(-1 * var(--_bleed-block)) calc(-1 * var(--_bleed-inline));
+  padding: var(--actee-inline-input-padding-block)
+    var(--actee-inline-input-padding-inline);
+  // Transparent rather than none: forced-colors mode shows it again.
+  border: 1px solid var(--actee-inline-input-border-color);
+  border-radius: var(--actee-inline-input-border-radius);
+  background-color: var(--actee-inline-input-bg-color);
+  color: var(--actee-inline-input-color);
+  text-align: start;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+
+  &::placeholder {
+    color: var(--actee-inline-input-placeholder-color);
+  }
+
+  &:hover:not(:disabled) {
+    background-color: var(--actee-inline-input-bg-color-edit);
+  }
+
+  &:hover:not(:disabled, [aria-invalid='true']) {
+    border-color: var(--actee-inline-input-border-color-hover);
+  }
+
+  // Inset ring: an `overflow: hidden` table cell does not clip it.
+  &:focus-visible,
+  &:is(input):focus {
+    border-color: var(--actee-inline-input-border-color-focus);
+    box-shadow: inset 0 0 0 1px var(--actee-inline-input-border-color-focus);
+    background-color: var(--actee-inline-input-bg-color-edit);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--actee-inline-input-border-color-error);
+    color: var(--actee-inline-input-color-error);
+
+    &:hover:not(:disabled) {
+      border-color: var(--actee-inline-input-border-color-error-hover);
+    }
+
+    &:focus-visible,
+    &:is(input):focus {
+      border-color: var(--actee-inline-input-border-color-error);
+      box-shadow: inset 0 0 0 1px var(--actee-inline-input-border-color-error);
+    }
+  }
+
+  &.actee-inline-input--committed:focus {
+    border-color: var(--actee-inline-input-border-color-committed);
+    box-shadow: none;
+    background-color: var(--actee-inline-input-bg-color);
+    caret-color: transparent;
+
+    &[aria-invalid='true'] {
+      border-color: var(--actee-inline-input-border-color-error);
+      box-shadow: none;
+    }
+  }
+
+  &:disabled {
+    color: var(--actee-inline-input-disabled-color);
+    cursor: not-allowed;
+  }
+
+  &[readonly] {
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  @media (forced-colors: active) {
+    &:focus-visible,
+    &:is(input):focus {
+      outline: 2px solid CanvasText;
+      outline-offset: -2px;
+    }
+  }
+}
+
+.actee-inline-select {
+  cursor: pointer;
+  justify-content: space-between;
+  white-space: nowrap;
+
+  // Workaround, see `.icon-optical-align()`: not this directive's concern, to be removed once the icon or the
+  // font handles the offset. An icon inside a badge is aligned by the badge.
+  actee-icon:not(actee-badge actee-icon) {
+    .icon-optical-align();
+  }
+
+  &::after {
+    content: '';
+    flex-shrink: 0;
+    width: var(--actee-inline-input-chevron-size);
+    height: var(--actee-inline-input-chevron-size);
+    background-color: currentColor;
+    mask: url('/assets/icons/chevron-down.svg') center / contain no-repeat;
+    -webkit-mask: url('/assets/icons/chevron-down.svg') center / contain no-repeat;
+    // Hidden at rest like the cell border; `visibility` keeps its room so the label does not shift.
+    visibility: hidden;
+    transition: transform 0.2s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    @media (forced-colors: active) {
+      background-color: ButtonText;
+    }
+  }
+
+  &:is(:hover, :focus-visible, :active, [aria-expanded='true']):not(:disabled)::after {
+    visibility: visible;
+  }
+
+  &[aria-expanded='true']::after {
+    transform: rotate(180deg);
+  }
+}

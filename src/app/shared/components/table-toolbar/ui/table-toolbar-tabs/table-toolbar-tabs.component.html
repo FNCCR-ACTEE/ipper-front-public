@@ -1,0 +1,34 @@
+<div class="table-toolbar-view">
+  <div
+    [class.selected]="selectedViewId() === 'all'"
+    role="button"
+    tabindex="0"
+    (click)="onSelectView('all')"
+    (keydown.enter)="onSelectView('all')"
+    (keydown.space)="$event.preventDefault(); onSelectView('all')"
+  >
+    <ng-content select="[slot=title]" />
+  </div>
+
+  <ng-content select="[slot=viewTab]" />
+
+  @for (view of viewFilters(); track view.id) {
+    <div
+      [class.selected]="selectedViewId() === view.id"
+      role="button"
+      tabindex="0"
+      (click)="onSelectView(view.id, $event)"
+      (keydown.enter)="onSelectView(view.id)"
+      (keydown.space)="$event.preventDefault(); onSelectView(view.id)"
+    >
+      {{ view.name }}
+      <span class="view-filters-actions">
+        <actee-icon
+          name="chevron-down-active"
+          [ipperPopover]="popoverContent"
+          (clicked)="onViewFiltersActionsClick($event, view)"
+        />
+      </span>
+    </div>
+  }
+</div>

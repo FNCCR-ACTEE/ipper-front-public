@@ -1,0 +1,106 @@
+<ipper-tunnel-modal
+  theme="pdl"
+  [fullWidthContent]="currentStep() === 3 && !isEclairagePublic()"
+>
+  <ipper-tunnel-modal-header heading="Ajouter un point de livraison">
+    <button
+      slot="actions"
+      acteeButton
+      (click)="goBack()"
+      variant="tertiary"
+      size="medium"
+    >
+      Quitter {{ isSuccess() ? '' : 'sans enregistrer' }}
+      <actee-icon name="close" />
+    </button>
+    @if (!isSuccess()) {
+      <ipper-tunnel-stepper
+        slot="stepper"
+        [steps]="steps()"
+        [currentStep]="currentStep()"
+        (stepSelected)="goToStep($event)"
+      />
+    }
+  </ipper-tunnel-modal-header>
+
+  <div class="creation-pdl-content">
+    @if (!isSuccess()) {
+      <div class="creation-pdl-form">
+        @switch (currentStep()) {
+          @case (1) {
+            @if (isRattachementChoiceShown()) {
+              <ipper-select-type-rattachement />
+            } @else {
+              <ipper-select-type-energie />
+            }
+          }
+          @case (2) {
+            <ipper-pdl-step-form />
+          }
+          @case (3) {
+            @if (isEclairagePublic()) {
+              <ipper-pdl-armoire-step />
+            } @else {
+              <ipper-pdl-select-site>
+                <ipper-pdl-energy-summary
+                  size="sm"
+                  mode="pdl"
+                  [typeEnergie]="typeEnergieInfo()"
+                  [pdlIdentifier]="pdlIdentifier()"
+                  [pdlName]="pdlName()"
+                />
+              </ipper-pdl-select-site>
+            }
+          }
+          @case (4) {
+            <ipper-pdl-create-repartition>
+              <ipper-pdl-energy-summary
+                size="sm"
+                mode="pdl"
+                [typeEnergie]="typeEnergieInfo()"
+                [pdlIdentifier]="pdlIdentifier()"
+                [pdlName]="pdlName()"
+              />
+            </ipper-pdl-create-repartition>
+          }
+        }
+      </div>
+    } @else {
+      <ipper-pdl-creation-success (backToPdlListClicked)="goBackToPdl()" />
+    }
+  </div>
+
+  @if (!isSuccess()) {
+    <div ipperFooterTunnel [style.justify-content]="'space-between'">
+      @if (currentStep() > 1 || isRattachementChoiceShown()) {
+        <button acteeButton variant="tertiary" (click)="goToPreviousStep()">
+          Précédent
+        </button>
+      } @else {
+        <div></div>
+      }
+      @if (currentStep() === 4) {
+        <ipper-pdl-repartition-validation-messages
+          [missedPercentage]="missedPercentage()"
+          [totalPercentage]="totalPercentage()"
+        />
+      }
+
+      <button acteeButton [disabled]="!isCurrentStepValid()" (click)="goToNextStep()">
+        @if (currentStep() < steps().length) {
+          <span>Suivant</span>
+        } @else if (isEclairagePublic()) {
+          <span>Confirmer la création</span>
+        } @else {
+          <span>
+            @if (repartitionType() === 'site') {
+              Valider la répartition par site
+            } @else {
+              Valider la répartition par bâtiment
+            }
+          </span>
+        }
+      </button>
+    </div>
+  }
+</ipper-tunnel-modal>

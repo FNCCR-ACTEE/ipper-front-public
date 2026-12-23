@@ -1,0 +1,158 @@
+<form (ngSubmit)="validate()" [formGroup]="form">
+  <div class="modal-content">
+    <ipper-required-fields-legend />
+    <div class="row-fields">
+      <actee-form-field>
+        <actee-field-label
+          label="Année"
+          inputId="consommation-creation-annee"
+          [required]="true"
+        />
+        <actee-select-input
+          inputId="consommation-creation-annee"
+          formControlName="annee"
+          [options]="yearOptions"
+          [readonly]="periodReadonly()"
+          placeholder="Sélectionner"
+        />
+        @if (form.controls.annee.hasError('required') && form.controls.annee.touched) {
+          <actee-error-message>
+            {{ 'ER_002' | errorMessage }}
+          </actee-error-message>
+        }
+      </actee-form-field>
+
+      <actee-form-field>
+        <actee-field-label
+          label="Mois"
+          inputId="consommation-creation-mois"
+          [required]="true"
+        />
+        <actee-select-input
+          inputId="consommation-creation-mois"
+          formControlName="mois"
+          [options]="monthOptions"
+          [readonly]="periodReadonly()"
+          placeholder="Sélectionner"
+        />
+        @if (form.hasError('futurePeriod')) {
+          <actee-error-message>
+            {{
+              'ER_035'
+                | errorMessage: { maxPeriod: form.getError('futurePeriod').maxPeriod }
+            }}
+          </actee-error-message>
+        } @else if (
+          form.controls.mois.hasError('required') && form.controls.mois.touched
+        ) {
+          <actee-error-message>
+            {{ 'ER_002' | errorMessage }}
+          </actee-error-message>
+        }
+      </actee-form-field>
+    </div>
+
+    <actee-form-field>
+      <actee-field-label
+        [label]="consommationLabel()"
+        inputId="consommation-creation-consommation"
+        [required]="true"
+      />
+      <actee-input
+        inputId="consommation-creation-consommation"
+        type="number"
+        formControlName="consommation"
+        placeholder="0"
+        [ariaLabel]="consommationLabel()"
+      />
+      @if (
+        form.controls.consommation.hasError('required') &&
+        form.controls.consommation.touched
+      ) {
+        <actee-error-message>
+          {{ 'ER_002' | errorMessage }}
+        </actee-error-message>
+      }
+      @if (form.controls.consommation.hasError('min')) {
+        <actee-error-message>
+          {{ 'ER_040' | errorMessage }}
+        </actee-error-message>
+      }
+      @if (
+        form.controls.consommation.hasError('decimalFormat') ||
+        form.controls.consommation.hasError('maxDecimals')
+      ) {
+        <actee-error-message>
+          {{ 'ER_011' | errorMessage }}
+        </actee-error-message>
+      }
+    </actee-form-field>
+
+    @if (pcsInput()) {
+      <actee-infobox type="warning">
+        <actee-icon name="info-outline" acteeInfoboxIcon aria-hidden="true" />
+        <p acteeInfoboxTitle>Veuillez saisir votre consommation en kWh PCS seulement</p>
+        <p acteeInfoboxContent>
+          La conversion en kWh PCI se fait automatiquement sur l’affichage de vos
+          consommations.
+        </p>
+      </actee-infobox>
+    }
+
+    <!-- <actee-form-field>
+      <actee-field-label label="Coût (€ TTC)" inputId="consommation-creation-cout">
+        <actee-field-description>
+          <p>
+            Saisir le coût de chaque consommation améliore la qualité de vos données et de
+            leurs analyses statistiques pour votre organisation.
+          </p>
+        </actee-field-description>
+      </actee-field-label>
+      <div class="input-with-unit">
+        <actee-input
+          inputId="consommation-creation-cout"
+          type="number"
+          formControlName="coutTTC"
+          placeholder="Saisissez un montant"
+          ariaLabel="Coût TTC"
+        />
+        <span class="unit-label">€ TTC</span>
+      </div>
+      @if (form.controls.coutTTC.hasError('min')) {
+        <actee-error-message>
+          {{ 'ER_010' | errorMessage }}
+        </actee-error-message>
+      }
+      @if (
+        form.controls.coutTTC.hasError('decimalFormat') ||
+        form.controls.coutTTC.hasError('maxDecimals')
+      ) {
+        <actee-error-message>
+          {{ 'ER_011' | errorMessage }}
+        </actee-error-message>
+      }
+    </actee-form-field> -->
+  </div>
+
+  <div class="modal-footer">
+    <actee-button (clicked)="cancel()" variant="secondary" size="medium">
+      Annuler
+    </actee-button>
+    <div class="modal-footer__valid-actions">
+      <actee-button submit [disabled]="form.invalid" variant="primary" size="medium">
+        Valider
+      </actee-button>
+
+      @if (!periodReadonly()) {
+        <actee-button
+          [disabled]="form.invalid"
+          (clicked)="validateAndAdd()"
+          variant="primary"
+          size="medium"
+        >
+          Valider et ajouter une autre consommation
+        </actee-button>
+      }
+    </div>
+  </div>
+</form>

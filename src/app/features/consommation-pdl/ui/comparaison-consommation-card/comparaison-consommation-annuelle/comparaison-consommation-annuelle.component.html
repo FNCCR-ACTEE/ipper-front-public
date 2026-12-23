@@ -1,0 +1,13 @@
+@if (chartData().length === 0) {
+  <p class="empty-state" role="status">Aucune donnée annuelle à comparer</p>
+} @else {
+  <ipper-combo-chart
+    [data]="chartData()"
+    [barYAxisLabel]="yAxisLabel()"
+    [barSeriesUnit]="unitPdl()"
+    [categoryAlerts]="categoryAlerts()"
+    [categoryConflicts]="categoryConflicts()"
+    [categoryEmpties]="categoryEmpties()"
+    [tooltipFormatter]="formatTooltip"
+  />
+}

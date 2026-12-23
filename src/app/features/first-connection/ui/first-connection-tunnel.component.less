@@ -1,0 +1,34 @@
+@import 'mixins/index.less';
+
+.first-connection-actions {
+  .text-md-regular();
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+
+  &__email {
+    font-weight: 500;
+    color: var(--text-tertiary);
+  }
+}
+
+.first-connection-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.tunnel-previous-button {
+  margin-right: auto;
+}
+
+.tunnel-action-tooltip {
+  display: inline-flex;
+
+  // Bouton inactif : le span reste la cible du survol (Safari ne retargete pas les événements souris des contrôles disabled).
+  &--disabled > * {
+    pointer-events: none;
+  }
+}

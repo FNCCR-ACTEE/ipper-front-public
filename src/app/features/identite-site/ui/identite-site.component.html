@@ -1,0 +1,69 @@
+<div class="identite-site-header">
+  <div class="identite-site-header__title">
+    <h1>
+      <span>{{ siteName() }}</span>
+      @if (isVerified()) {
+        <actee-icon-status
+          aria-hidden="true"
+          acteeTooltip="Site vérifié"
+          size="var(--size-14)"
+          [name]="'verified'"
+        />
+        <span class="sr-only">Site vérifié</span>
+      }
+    </h1>
+    @if (isNotLocated()) {
+      <actee-badge rounded color="var(--signal-error-85)">
+        <actee-icon name="warning-round" aria-hidden="true" />
+        <span>Site non-localisé</span>
+      </actee-badge>
+    }
+  </div>
+
+  <div class="identite-header__right">
+    <actee-status-switch
+      [verified]="isVerified() ?? false"
+      [inactive]="isNotLocated() || isVerified()"
+      (statusChange)="updateVerified($event)"
+    />
+    <span class="identite-header__separator" aria-hidden="true"></span>
+
+    <div class="identite-header__actions" role="group" aria-label="Actions">
+      <!-- <button
+          type="button"
+          class="identite-header__action-btn"
+          aria-label="Télécharger"
+          (click)="onDownload()"
+      >
+          <actee-icon name="export" class="identite-header__action-icon" />
+      </button>
+      <button
+          type="button"
+          class="identite-header__action-btn"
+          aria-label="Partager"
+          (click)="onShare()"
+      >
+          <actee-icon name="share" class="identite-header__action-icon" />
+      </button> -->
+
+      <actee-button
+        [disabled]="!canDelete()"
+        [acteeTooltip]="NO_PERMISSION_MESSAGE"
+        [acteeTooltipDisabled]="canDelete()"
+        variant="tertiary"
+        (clicked)="onDelete()"
+        ><actee-icon name="delete" class="identite-header__action-icon"
+      /></actee-button>
+    </div>
+  </div>
+</div>
+<div class="identite-site-wrapper">
+  @if (isNotLocated()) {
+    <ipper-site-not-located-card />
+  }
+  <ipper-fiche-site />
+  <ipper-bandeau-reconfiguration />
+  <ipper-batiment-list-card />
+  <ipper-energie-list-card />
+  <ipper-energie-list-card kind="water" />
+</div>

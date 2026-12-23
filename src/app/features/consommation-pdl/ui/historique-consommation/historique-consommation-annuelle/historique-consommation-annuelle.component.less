@@ -1,0 +1,68 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+}
+
+.header-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-20);
+  height: var(--size-20);
+  margin-inline-start: var(--spacing-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--icon-tertiary);
+  font-size: var(--size-16);
+  cursor: pointer;
+}
+
+:host td {
+  height: var(--size-48);
+}
+
+:host td.is-conflict {
+  --actee-data-table-cell-bg: var(--signal-warning-90);
+  --actee-data-table-cell-bg-hover: var(--signal-warning-85);
+}
+
+:host td.is-incomplete {
+  --actee-data-table-cell-bg: var(--signal-error-95);
+  --actee-data-table-cell-bg-hover: var(--signal-error-90);
+}
+
+.detail-cell {
+  .text-sd-regular();
+
+  &__text {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.consommation-cell {
+  &__value {
+    .text-md-medium();
+  }
+
+  &__unit {
+    .text-sd-regular();
+    color: var(--text-secondary);
+    margin-left: var(--spacing-4);
+  }
+}
+
+.loading-state,
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-32);
+  margin: 0;
+  .text-md-regular();
+  color: var(--text-tertiary);
+}

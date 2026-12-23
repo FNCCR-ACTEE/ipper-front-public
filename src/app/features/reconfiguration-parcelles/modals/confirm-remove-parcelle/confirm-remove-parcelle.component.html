@@ -1,0 +1,88 @@
+@let data = impact();
+@let single = batimentsCount() === 1;
+<div class="modal-content">
+  <p class="parcelle-reference">Parcelle {{ data.reference }}</p>
+
+  <section class="deleted-batiments" aria-labelledby="deleted-batiments-title">
+    <h2 id="deleted-batiments-title">
+      @if (single) {
+        1 bâtiment sera définitivement supprimé du site
+      } @else {
+        {{ batimentsCount() }} bâtiments seront définitivement supprimés du site
+      }
+    </h2>
+    <ul>
+      @for (batiment of data.batiments; track batiment.id) {
+        <li>
+          <span class="batiment-name">
+            <actee-icon name="delete" aria-hidden="true" />
+            {{ batiment.nom }}
+          </span>
+          @if (batiment.pdlCount > 0) {
+            <actee-badge color="light-yellow">
+              <actee-icon name="actee-delivery-point" aria-hidden="true" />
+              {{ batiment.pdlCount }}
+              {{ batiment.pdlCount === 1 ? 'point de livraison' : 'points de livraison' }}
+            </actee-badge>
+          } @else {
+            <actee-badge color="var(--neutral-alpha-10)">
+              <actee-icon name="unplugged" aria-hidden="true" /> Aucun point de livraison
+            </actee-badge>
+          }
+        </li>
+      }
+    </ul>
+    <p>
+      {{ single ? 'Ses informations' : 'Leurs informations' }} et les RNB associés seront
+      également supprimés.
+    </p>
+  </section>
+
+  @if (data.pdlCount > 0) {
+    <p class="pdl-info">
+      <actee-icon name="info-outline" aria-hidden="true" />
+      @if (data.pdlCount === 1) {
+        Le point de livraison sera rattaché directement au site.
+      } @else {
+        Les {{ data.pdlCount }} points de livraison seront rattachés directement au site.
+      }
+      Vous pourrez modifier leur répartition plus tard.
+    </p>
+  }
+
+  <actee-checkbox [formField]="form" checkboxId="confirmRemoveParcelle">
+    <span class="acknowledgement">
+      @if (single) {
+        <actee-field-label
+          inputId="confirmRemoveParcelle"
+          align="left"
+          label="Je comprends que ce bâtiment et ses informations seront supprimés"
+        />
+      } @else {
+        <actee-field-label
+          inputId="confirmRemoveParcelle"
+          align="left"
+          [label]="`Je comprends que ces ${batimentsCount()} bâtiments et leurs informations seront
+        supprimés`"
+        />
+      }
+    </span>
+  </actee-checkbox>
+</div>
+<div class="modal-footer">
+  <button acteeButton (click)="close()" variant="secondary" size="medium">Annuler</button>
+  <button
+    acteeButton
+    class="ipper-delete-button"
+    [disabled]="!acknowledged()"
+    (click)="confirm()"
+    variant="primary"
+  >
+    <actee-icon name="delete" aria-hidden="true" />
+    {{
+      single
+        ? 'Supprimer la parcelle et son bâtiment'
+        : 'Supprimer la parcelle et ses bâtiments'
+    }}
+  </button>
+</div>

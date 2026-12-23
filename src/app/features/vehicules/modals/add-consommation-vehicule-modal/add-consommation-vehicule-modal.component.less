@@ -1,0 +1,24 @@
+@import 'mixins/index.less';
+
+p {
+  .text-md-regular();
+  padding: 0 0 var(--spacing-16);
+}
+
+.form-disclaimer {
+  .text-sd-regular();
+  color: var(--text-tertiary);
+  padding: 0;
+  margin-bottom: var(--spacing-24);
+
+  span {
+    color: var(--text-error);
+  }
+}
+
+.energy-wrapper {
+  padding-top: var(--spacing-8);
+  display: flex;
+  gap: var(--spacing-8);
+  flex-wrap: wrap;
+}

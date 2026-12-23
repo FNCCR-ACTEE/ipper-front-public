@@ -1,0 +1,50 @@
+@if (isOrphan()) {
+  <div class="repartition-empty" role="region" aria-labelledby="repartition-empty-title">
+    <div class="repartition-empty__surface">
+      <div class="repartition-empty__content">
+        <img src="images/empty-state/empty-state-conso-icon.svg" alt="" />
+        <div class="repartition-empty__text">
+          <h2 class="repartition-empty__title" id="repartition-empty-title">
+            Aucune répartition
+          </h2>
+          <p class="repartition-empty__description">
+            Ce PDL n’est rattaché à aucun site : sa consommation ne peut pas encore être
+            répartie. Choisissez le ou les sites concernés, puis la part de chacun.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <ipper-details-card role="region" aria-labelledby="repartition-pdl">
+    <div slot="title">
+      <h2 id="repartition-pdl" class="repartition-pdl">
+        <actee-icon aria-hidden="true" name="actee-delivery-point" />
+        Répartition de la consommation
+        {{ isRepartitionPerSite() ? 'par sites' : 'par bâtiments' }}
+        <actee-icon
+          class="info"
+          name="info-outline"
+          tabindex="0"
+          [acteeTooltip]="
+            isRepartitionPerSite()
+              ? 'Répartition définie au niveau site. Aucun détail par bâtiment.'
+              : 'Répartition définie par bâtiment lors de la création du PDL.'
+          "
+        />
+      </h2>
+    </div>
+
+    <div slot="actions" class="details-pdl-actions">
+      <actee-button-link variant="tertiary" size="medium" (clicked)="editRepartition()">
+        <actee-icon aria-hidden="true" name="edit" />
+        Modifier la répartition
+      </actee-button-link>
+    </div>
+
+    <div slot="content" class="details-pdl-content">
+      <ipper-repartition-graph />
+      <ipper-repartition-list />
+    </div>
+  </ipper-details-card>
+}

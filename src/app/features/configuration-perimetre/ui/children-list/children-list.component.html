@@ -1,0 +1,69 @@
+<div class="children-list-wrapper">
+  <div class="children-list-header">
+    <div class="children-list-resume">
+      <strong>{{ children().length }}</strong> collectivités adhérentes à {{ op()?.nom }}
+    </div>
+  </div>
+  <actee-infobox type="warning">
+    <actee-icon name="warning-round" acteeInfoboxIcon />
+    <div acteeInfoboxContent class="banatic-content">
+      <div class="banatic-text">
+        <p class="banatic-title">
+          Cette liste peut être incomplète ou inexacte (Source : BANATIC)
+        </p>
+        <p>
+          Ce listing provient de la base Banatic, qui n'est pas un référentiel fiable pour
+          identifier précisément vos collectivités adhérentes. Si ce périmètre ne
+          correspond pas à la réalité, vous pouvez le remplacer par votre propre liste.
+        </p>
+      </div>
+      <button
+        acteeButton
+        type="button"
+        variant="secondary"
+        (click)="openRemplacerListe()"
+      >
+        Remplacer la liste <actee-icon name="upload" />
+      </button>
+    </div>
+  </actee-infobox>
+  <div class="children-list">
+    <actee-field-label
+      class="sr-only"
+      label="Rechercher un organisme adhérent"
+      inputId="searchChild"
+    ></actee-field-label>
+    <actee-input
+      id="searchChild"
+      [formField]="searchField"
+      type="search"
+      placeholder="Rechercher une collectivité"
+    >
+      <actee-icon aria-hidden="true" name="search" startIcon />
+      @if (searchField().value().length > 0) {
+        <actee-icon
+          tabindex="0"
+          class="clear-search"
+          (keyup.enter)="clearSearchQuery()"
+          (click)="clearSearchQuery()"
+          name="close"
+          endIcon
+        />
+      }
+    </actee-input>
+    @if (children().length > 0) {
+      <ul class="list">
+        @for (child of children(); track $index) {
+          <li>
+            <div class="child-name">{{ child.nom }}</div>
+            <div class="child-id">SIREN {{ child.id }}</div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="empty-state-children-list">
+        Aucune collectivité adhérente n'a été trouvé
+      </div>
+    }
+  </div>
+</div>

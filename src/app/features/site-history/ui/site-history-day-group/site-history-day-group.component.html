@@ -1,0 +1,33 @@
+<div class="site-history-day-group">
+  <div class="site-history-day-group__header">
+    <span class="site-history-day-group__marker" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="site-history-day-group__toggle"
+      [attr.aria-expanded]="isExpanded(dayGroup().dateKey)"
+      (click)="toggleDateGroup(dayGroup().dateKey)"
+    >
+      <span>
+        {{ dayGroup().activities[0].createdAt | date: 'd MMMM yyyy' : '' : 'fr-FR' }}
+        ({{ dayGroup().count }})
+      </span>
+      <actee-icon
+        [name]="isExpanded(dayGroup().dateKey) ? 'chevron-up' : 'chevron-down'"
+        aria-hidden="true"
+      />
+    </button>
+  </div>
+
+  @if (isExpanded(dayGroup().dateKey)) {
+    <div class="site-history-day-group__content">
+      <div class="site-history-day-group__table">
+        @for (activity of dayGroup().activities; track activity.id; let last = $last) {
+          <ipper-site-history-row [activity]="activity" />
+          @if (!last) {
+            <div class="site-history-day-group__divider" aria-hidden="true"></div>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>

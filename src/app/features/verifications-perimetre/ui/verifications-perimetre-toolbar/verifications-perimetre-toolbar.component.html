@@ -1,0 +1,57 @@
+<div class="toolbar-content">
+  <div class="toolbar-filters">
+    <actee-form-field class="statut-filter">
+      <actee-field-label
+        class="sr-only"
+        label="Statut de la vérification"
+        inputId="filtreStatutVerification"
+      ></actee-field-label>
+      <actee-select-input
+        size="m"
+        inputId="filtreStatutVerification"
+        placeholder="Statut de la vérification"
+        [options]="statutFilterOptions()"
+        [value]="statusFilter() ?? ALL_STATUTS_FILTER_VALUE"
+        (valueChange)="onStatutFilterChange($event)"
+      >
+        <ng-template #optionTemplate let-option>
+          @if (isStatutOption(option)) {
+            <actee-badge size="small" [color]="option.badgeColor">
+              <actee-icon [name]="option.iconName" aria-hidden="true" />
+              {{ option.label }}
+            </actee-badge>
+          } @else {
+            {{ option.label }}
+          }
+        </ng-template>
+        <ng-template #inputTemplate let-selected>
+          @if (isStatutOption(selected)) {
+            <actee-badge size="small" [color]="selected.badgeColor">
+              <actee-icon [name]="selected.iconName" aria-hidden="true" />
+              {{ selected.label }}
+            </actee-badge>
+          } @else {
+            <span class="statut-filter-placeholder">Tous les statuts</span>
+          }
+        </ng-template>
+      </actee-select-input>
+    </actee-form-field>
+    <actee-form-field class="order-filter">
+      <actee-field-label
+        class="sr-only"
+        label="Ordre d'affichage"
+        inputId="filtreOrdreVerification"
+      ></actee-field-label>
+      <actee-select-input
+        size="m"
+        inputId="filtreOrdreVerification"
+        [options]="ORDER_DIRECTION_OPTIONS"
+        [value]="orderDirection()"
+        (valueChange)="onOrderDirectionChange($event)"
+      />
+    </actee-form-field>
+  </div>
+  <p class="toolbar-results" role="status">
+    {{ total() }} résultat{{ total() > 1 ? 's' : '' }}
+  </p>
+</div>

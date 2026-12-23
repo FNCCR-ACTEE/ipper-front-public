@@ -1,0 +1,67 @@
+@import 'mixins/index.less';
+
+actee-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3;
+
+  div[slot='actee-logo'] {
+    height: var(--size-22);
+
+    img {
+      height: var(--size-22);
+      margin-left: var(--spacing-8);
+    }
+  }
+
+  .navigation {
+    padding: var(--spacing-14);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  .nav-badge {
+    .text-sd-medium();
+    display: inline-flex;
+    align-items: center;
+    height: var(--size-20);
+    margin-left: auto;
+    padding-inline: var(--spacing-6);
+    border: 1px solid var(--stroke-transparent-10);
+    border-radius: var(--border-radius-small);
+    color: var(--text-primary);
+  }
+
+  .profile-label {
+    flex: 1 0 25px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+
+    .profile-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--size-24);
+      height: var(--size-24);
+      border-radius: 50%;
+      background-color: var(--color-admin);
+      color: var(--base-contrast);
+      margin-right: var(--spacing-8);
+    }
+  }
+
+  .admin-sidebar__footer {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: var(--spacing-16);
+
+    actee-button {
+      --actee-button-inner-width: 100%;
+      --actee-button-inner-justify: flex-start;
+    }
+  }
+}

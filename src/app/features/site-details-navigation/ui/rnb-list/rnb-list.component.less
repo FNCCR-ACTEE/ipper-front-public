@@ -1,0 +1,87 @@
+@import 'mixins/index.less';
+
+.rnb-warning {
+  display: flex;
+  gap: var(--spacing-10);
+  align-items: flex-start;
+  padding: var(--spacing-12);
+  background: var(--signal-error-95);
+  border: 1px solid var(--stroke-transparent-10);
+  border-radius: var(--border-radius-medium);
+
+  &__icon {
+    flex-shrink: 0;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  &__header {
+    .text-md-bold();
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  &__content {
+    .text-sd-regular();
+    color: var(--text-primary);
+    margin: 0;
+  }
+}
+
+.rnb-list-wrapper {
+  border: 1px solid var(--stroke-medium-main);
+  padding: 0 var(--spacing-8);
+  border-radius: var(--border-radius-standard);
+  max-height: var(--size-144);
+  overflow-y: auto;
+
+  li {
+    padding: var(--spacing-4) 0;
+    display: flex;
+    gap: var(--spacing-4);
+    align-items: start;
+
+    &:first-child {
+      padding-top: var(--spacing-8);
+    }
+
+    &:last-child {
+      padding-bottom: var(--spacing-8);
+    }
+
+    .rnb-list-batiment {
+      .text-sd-regular();
+      color: var(--text-primary);
+      display: flex;
+      gap: var(--spacing-8);
+      align-items: center;
+
+      .batiment-number {
+        .text-sd-bold();
+        color: var(--text-secondary);
+        width: var(--size-24);
+        height: var(--size-24);
+        border: 1px solid var(--stroke-medium);
+        background: var(--surface-background-empty);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+      }
+    }
+
+    .rnb-list {
+      .text-sd-regular();
+      color: var(--text-tertiary);
+      padding-top: calc(var(--spacing-6) - 1px);
+
+      span {
+        display: block;
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+<header class="pdl-header" [class.pdl-header--search-open]="isSearchExpanded()">
+  <div class="pdl-header__left">
+    <h1><strong>Points de livraison</strong> ({{ pdlListLength() }})</h1>
+    @if (inventoryLength() > 0) {
+      <ipper-filter-select
+        [filters]="viewOptions()"
+        [value]="selectedViewId()"
+        [canCreateView]="canCreateView()"
+        (valueChange)="selectView($event)"
+        (createView)="createView()"
+        (manageViews)="manageViews()"
+      />
+    }
+  </div>
+  @if (inventoryLength() > 0) {
+    <div class="pdl-header__tools">
+      <div class="pdl-header__search">
+        @if (isSearchExpanded()) {
+          <actee-input
+            class="pdl-header__search-field"
+            size="m"
+            type="search"
+            ariaLabel="Rechercher un PDL, un site ou une armoire"
+            placeholder="Chercher un PDL, site, armoire..."
+            [value]="searchQuery()"
+            (inputChange)="setSearchQuery($event)"
+            (inputBlur)="collapseSearchIfEmpty()"
+            (keydown.escape)="closeSearch()"
+          >
+            @if (searchQuery().length > 0) {
+              <button
+                class="pdl-header__search-clear"
+                endIcon
+                acteeButton
+                type="button"
+                variant="tertiary"
+                size="small"
+                iconOnly
+                aria-label="Effacer la recherche"
+                (click)="clearSearch()"
+              >
+                <actee-icon name="close" aria-hidden="true" />
+              </button>
+            } @else {
+              <actee-icon name="search" endIcon aria-hidden="true" />
+            }
+          </actee-input>
+        } @else {
+          <button
+            class="pdl-header__icon-button"
+            acteeButton
+            type="button"
+            variant="secondary"
+            aria-label="Rechercher un point de livraison"
+            aria-expanded="false"
+            (click)="openSearch()"
+          >
+            <actee-icon name="search" aria-hidden="true" />
+          </button>
+        }
+      </div>
+      <div class="pdl-header__actions">
+        <button
+          class="pdl-header__filter"
+          acteeButton
+          type="button"
+          variant="secondary"
+          [class.has-active-filters]="hasActiveFilters()"
+          [active]="isFiltersBarOpen() || hasActiveFilters()"
+          [attr.aria-expanded]="isFiltersBarOpen()"
+          [attr.aria-controls]="FILTER_BAR_ID"
+          (click)="toggleFiltersBar()"
+        >
+          <actee-icon name="filter" aria-hidden="true" />
+          Filtrer
+        </button>
+        <span [acteeTooltip]="NO_PERMISSION_MESSAGE" [acteeTooltipDisabled]="canWrite()">
+          <button
+            acteeButton
+            type="button"
+            variant="primary"
+            [disabled]="!canWrite()"
+            (click)="addPdl()"
+          >
+            <actee-icon name="add" aria-hidden="true" />
+            Ajouter un PDL
+          </button>
+        </span>
+      </div>
+      <span acteeTooltip="Exporter la vue">
+        <button
+          class="pdl-header__icon-button"
+          acteeButton
+          type="button"
+          variant="secondary"
+          aria-label="Exporter le tableau des points de livraison"
+          [loading]="exportLoading()"
+          (click)="downloadExport()"
+        >
+          <actee-icon name="export" aria-hidden="true" />
+        </button>
+      </span>
+    </div>
+  }
+</header>
+@if (isFiltersBarOpen()) {
+  <ipper-pdl-filter-bar />
+}

@@ -1,0 +1,82 @@
+<header class="pdl-heading">
+  <div class="pdl-identite">
+    @let energyInfo = selectedPdlEnergyInfo();
+    @if (energyInfo) {
+      <div class="pdl-energy-icon">
+        <actee-icon-energy
+          size="var(--size-24)"
+          aria-hidden="true"
+          [name]="energyInfo.iconName"
+        />
+        @if (isConnectedDistributor()) {
+          <div class="energie-connecte">
+            <actee-icon name="remote" aria-hidden="true" />
+          </div>
+        }
+      </div>
+    }
+    <div class="pdl-name">
+      @let caption = selectedPdlCaption();
+      @if (caption) {
+        <div
+          class="pdl-caption"
+          ipperCheckOverflow
+          #captionOverflow="ipperCheckOverflow"
+          [acteeTooltip]="caption"
+          [acteeTooltipDisabled]="!captionOverflow.isOverflowing()"
+        >
+          {{ caption }}
+        </div>
+      }
+      <h2
+        class="pdl-title"
+        ipperCheckOverflow
+        #titleOverflow="ipperCheckOverflow"
+        [acteeTooltip]="selectedPdlName() ?? ''"
+        [acteeTooltipDisabled]="!titleOverflow.isOverflowing()"
+      >
+        {{ selectedPdlName() }}
+      </h2>
+    </div>
+  </div>
+  <div class="pdl-site">
+    <div class="pdl-site-type">Rattachement</div>
+    @let nameList = selectedPdlSiteNameList();
+    @if (isEclairagePublic()) {
+      @let armoire = armoireName();
+      <div
+        class="pdl-site-title"
+        [class.pdl-site-title--orphan]="!armoire"
+        data-test="pdl-heading-armoire"
+      >
+        {{ armoire ?? 'Nom manquant' }}
+      </div>
+    } @else if (isOrphan()) {
+      <div class="pdl-site-title pdl-site-title--orphan">Aucun site</div>
+    } @else if (nameList) {
+      @if (nameList.length === 1) {
+        <div class="pdl-site-title">
+          {{ nameList[0] }}
+        </div>
+      } @else if (nameList.length > 1) {
+        <div class="pdl-site-title">
+          Multi-sites <actee-badge>{{ nameList.length }}</actee-badge>
+        </div>
+      }
+    }
+  </div>
+  <div class="pdl-actions">
+    <button
+      acteeButton
+      variant="tertiary"
+      iconOnly
+      aria-label="Supprimer ce PDL"
+      [disabled]="!canDelete()"
+      [acteeTooltip]="NO_PERMISSION_MESSAGE"
+      [acteeTooltipDisabled]="canDelete()"
+      (click)="onDelete()"
+    >
+      <actee-icon name="delete" class="pdl-actions__action-icon" aria-hidden="true" />
+    </button>
+  </div>
+</header>

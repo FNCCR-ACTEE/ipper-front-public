@@ -1,0 +1,92 @@
+@import 'mixins/index.less';
+@import 'details-info-list.less';
+
+:host {
+  display: block;
+  min-height: 100%;
+  box-sizing: border-box;
+  background: var(--surface-background-subtle-main);
+  padding: var(--spacing-48);
+}
+
+.demande-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  max-width: 1200px;
+  margin: 0 auto;
+
+  &__loader {
+    display: flex;
+    justify-content: center;
+    padding: var(--spacing-48);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+  }
+
+  &__name {
+    margin: 0;
+    .display-sm-bold();
+    color: var(--text-primary);
+  }
+
+  &__layout {
+    display: flex;
+    gap: var(--spacing-24);
+    align-items: flex-start;
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-20);
+    min-width: 0;
+
+    &--left {
+      flex: 0 1 var(--size-384);
+    }
+
+    &--right {
+      flex: 1 1 0;
+    }
+  }
+
+  &__card-header {
+    .details-info-header();
+  }
+
+  &__demandes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16);
+    padding: var(--spacing-16);
+  }
+
+  &__empty {
+    margin: 0;
+    padding: var(--spacing-24) var(--spacing-16);
+    text-align: center;
+    .text-md-regular();
+    color: var(--text-primary);
+  }
+}
+
+@media (max-width: 1399px) {
+  .demande-detail {
+    max-width: none;
+
+    &__layout {
+      flex-direction: column;
+    }
+
+    &__col--left,
+    &__col--right {
+      flex: 1 1 100%;
+      width: 100%;
+    }
+  }
+}

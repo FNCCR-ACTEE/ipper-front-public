@@ -1,0 +1,44 @@
+:host {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:host(.text-cell--number) input {
+  text-align: right;
+}
+
+:host(.text-cell--suffixed) {
+  ipper-edit-cell {
+    position: relative;
+  }
+
+  input {
+    padding-inline-end: calc(
+      var(--actee-inline-input-padding-inline) + var(--text-cell-suffix-width) +
+        var(--spacing-4)
+    );
+  }
+}
+
+.text-cell__suffix {
+  position: absolute;
+  inset-inline-end: 0;
+  pointer-events: none;
+
+  &::first-letter {
+    text-transform: none;
+  }
+}
+
+input[aria-invalid='true'] + .text-cell__suffix {
+  color: var(--field-color-error);
+}

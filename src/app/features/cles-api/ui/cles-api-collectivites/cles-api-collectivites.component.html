@@ -1,0 +1,22 @@
+@if (isLoading()) {
+  <div class="cles-api-collectivites__loader" role="status">
+    <ipper-loader />
+    <span class="sr-only">Chargement des clés API</span>
+  </div>
+} @else if (error()) {
+  <p class="cles-api-collectivites__error" role="alert">
+    Impossible de charger les clés API.
+  </p>
+} @else if (!hasKeys()) {
+  <div class="empty-state" role="status">
+    <img src="images/empty-state.png" alt="image d'un tiroir vide" />
+    <h2>Aucune collectivité n'a encore créé de clé API</h2>
+  </div>
+} @else {
+  <ipper-cles-api-internes-toolbar
+    searchAriaLabel="Nom de la clé, préfixe ou OP"
+    searchPlaceholder="Nom de la clé, préfixe, OP"
+    [sortableColumns]="sortableColumns"
+  />
+  <ipper-cles-api-internes-table variant="collectivites" />
+}

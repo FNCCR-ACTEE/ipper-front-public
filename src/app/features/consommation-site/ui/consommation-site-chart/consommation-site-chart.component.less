@@ -1,0 +1,171 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+}
+
+.comparaison-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+  padding: var(--spacing-20);
+  border: 1px solid var(--stroke-standard);
+  border-radius: var(--border-radius-large);
+  background: var(--surface-background-empty);
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    width: 100%;
+  }
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-8);
+  }
+
+  &__exclusion {
+    .text-sd-regular();
+    margin: 0;
+    color: var(--text-warning);
+  }
+
+  &__title-row {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--spacing-4);
+    min-width: 0;
+  }
+
+  &__title {
+    .display-xs-medium();
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  &__info {
+    flex-shrink: 0;
+  }
+
+  &__unit-switch {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 0;
+  }
+
+  &__unit-switch ::ng-deep .actee-button-link {
+    width: auto;
+    gap: var(--spacing-4);
+    padding: 0 var(--spacing-4);
+  }
+
+  &__coefficient {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-20);
+    height: var(--size-20);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--icon-tertiary);
+    font-size: var(--size-16);
+    cursor: pointer;
+  }
+
+  &__chart {
+    display: flex;
+    width: 100%;
+    height: var(--size-240);
+
+    ipper-combo-chart {
+      display: flex;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+    }
+  }
+
+  &__empty {
+    .text-md-regular();
+    margin: 0;
+    color: var(--text-tertiary);
+  }
+}
+
+.comparaison-mensuelle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+
+  &__chart {
+    height: var(--size-240);
+
+    ipper-line-chart,
+    ipper-grouped-bar-chart {
+      display: flex;
+      height: 100%;
+    }
+  }
+}
+
+.comparaison-year-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-12);
+
+  &__hint {
+    .text-sd-regular();
+    flex: 1;
+    min-width: var(--size-240);
+    margin: 0;
+    color: var(--text-tertiary);
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-12);
+  }
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    height: var(--size-36);
+    padding: 0 var(--spacing-8) 0 var(--spacing-12);
+    border: 1px solid var(--stroke-transparent-10);
+    border-radius: var(--border-radius-standard);
+    background: transparent;
+    cursor: pointer;
+
+    &--selected {
+      border-width: 1.5px;
+      border-color: var(--year-color);
+      background: color-mix(in srgb, var(--year-color) 20%, transparent);
+    }
+  }
+
+  &__chip-marker {
+    flex-shrink: 0;
+  }
+
+  &__chip-label {
+    .text-md-regular();
+    min-width: var(--size-36);
+    color: var(--text-disabled);
+    text-align: left;
+
+    .comparaison-year-legend__chip--selected & {
+      .text-md-medium();
+      color: var(--text-primary);
+    }
+  }
+}

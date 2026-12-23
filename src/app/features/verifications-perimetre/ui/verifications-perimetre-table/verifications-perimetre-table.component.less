@@ -1,0 +1,61 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+actee-data-table {
+  height: calc(100vh - var(--size-56) - var(--size-64) - var(--size-64));
+
+  td {
+    vertical-align: middle;
+  }
+
+  td.op-cell,
+  td.declarant-cell {
+    max-width: var(--size-240);
+  }
+
+  td.op-cell .op-nom {
+    .text-md-medium();
+  }
+
+  td.op-cell .op-siren,
+  td.declarant-cell .declarant-email {
+    display: block;
+    .text-sd-regular();
+    color: var(--text-tertiary);
+  }
+
+  td.declarant-cell span::first-letter {
+    text-transform: none;
+  }
+
+  td.date-cell,
+  td.nb-cell,
+  td.statut-cell,
+  td.action-cell {
+    white-space: nowrap;
+  }
+
+  td.statut-cell actee-badge actee-icon,
+  td.action-cell actee-icon {
+    font-size: var(--size-16);
+  }
+}
+
+.cell-truncate {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.verifications-paginator {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-12) var(--spacing-16);
+}

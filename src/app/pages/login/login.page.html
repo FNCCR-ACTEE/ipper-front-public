@@ -1,0 +1,10 @@
+<div class="login-container">
+  <div class="login-form">
+    <img class="login-logo" src="images/logo.svg" alt="Logo plateforme IPPER" />
+    <div class="login-info">Connectez-vous pour continuer sur la plateforme</div>
+    <ipper-identity-provider-login />
+    @if (magicLinkEnabled) {
+      <ipper-magic-link-login />
+    }
+  </div>
+</div>

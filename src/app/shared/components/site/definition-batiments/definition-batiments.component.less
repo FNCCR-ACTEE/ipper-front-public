@@ -1,0 +1,208 @@
+@import 'mixins/index.less';
+
+.definition-batiment-wrapper {
+  padding: var(--spacing-24);
+
+  .actee-infobox {
+    margin-bottom: var(--spacing-24);
+  }
+
+  .building-list-actions {
+    margin-bottom: var(--spacing-24);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .building-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-12);
+
+    .rnb-list {
+      border: 1px solid var(--stroke-transparent-10);
+      border-radius: var(--border-radius-medium);
+      overflow: hidden;
+    }
+
+    .dissociated-rnb {
+      button.hovered {
+        background: var(--surface-hover-standard);
+      }
+
+      button.selected {
+        background: var(--surface-active);
+        border-color: var(--stroke-brand);
+      }
+    }
+
+    .background {
+      width: 100%;
+      height: var(--size-40);
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0.6;
+    }
+
+    .empty-state {
+      .text-md-regular();
+      font-style: italic;
+      color: var(--text-tertiary);
+      height: var(--size-36);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--spacing-12);
+
+      &.rnb {
+        padding-left: var(--spacing-28);
+        position: relative;
+
+        .background {
+          opacity: 0.2;
+        }
+      }
+    }
+
+    .not-affiliated-building-list {
+      .header {
+        .text-md-medium();
+        color: var(--text-tertiary);
+        background: var(--surface-background-slight);
+        display: flex;
+        align-items: center;
+        height: var(--size-40);
+        padding: 0 var(--spacing-12);
+        gap: var(--spacing-12);
+
+        .dissociated-rnb-icon {
+          width: var(--size-24);
+          height: var(--size-24);
+          border: 1px solid var(--neutral-0);
+          border-radius: 50%;
+          overflow: hidden;
+          position: relative;
+
+          &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: var(--size-11);
+            width: var(--size-24);
+            transform: rotate(45deg);
+            border-bottom: 1px solid var(--neutral-0);
+          }
+        }
+      }
+    }
+
+    .building-wrapper {
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: var(--size-40);
+        padding: 0 var(--spacing-12);
+        background-blend-mode: color;
+        position: relative;
+
+        .building-left {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--spacing-12);
+          z-index: 1;
+
+          .building-number {
+            .text-sd-bold();
+            flex: 0 0 var(--size-24);
+            height: var(--size-24);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--stroke-strongest);
+          }
+
+          .building-name {
+            .text-md-bold();
+            color: var(--text-primary);
+          }
+        }
+
+        .building-right {
+          display: flex;
+          align-items: center;
+        }
+      }
+
+      .footer {
+        padding: var(--spacing-8) var(--spacing-12);
+
+        .actee-infobox {
+          margin-bottom: var(--spacing-4);
+        }
+      }
+    }
+  }
+}
+
+.rnb-selector,
+.cdk-drag-preview {
+  height: var(--size-36);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  transition: all linear 0.2s;
+  cursor: pointer;
+  padding-right: var(--spacing-12);
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  background: var(--surface-background-empty);
+  width: 100%;
+
+  &.empty-state {
+    cursor: default;
+  }
+
+  .rnb-name {
+    .text-md-regular();
+    display: flex;
+    align-items: center;
+    padding: 0 var(--spacing-12);
+    gap: var(--spacing-12);
+    z-index: 1;
+  }
+
+  &.hovered {
+    background: var(--surface-hover-standard);
+  }
+
+  &.selected {
+    background: var(--surface-active);
+    border-color: var(--stroke-brand);
+  }
+
+  .background {
+    opacity: 0.2 !important;
+  }
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+.cdk-drag-animating {
+  transition: transform 100ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drop-list-dragging .cdk-drag {
+  transition: transform 100ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.drag-icon {
+  cursor: grab;
+  color: var(--text-tertiary);
+}

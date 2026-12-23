@@ -1,0 +1,12 @@
+<section
+  class="site-chart-empty"
+  [class]="'site-chart-empty--' + kind()"
+  role="status"
+  aria-labelledby="site-chart-empty-title"
+>
+  <img [ngSrc]="content().illustration" width="158" height="120" alt="" />
+  <h2 class="site-chart-empty__title" id="site-chart-empty-title">
+    {{ content().title }}
+  </h2>
+  <p class="site-chart-empty__description">{{ content().description }}</p>
+</section>

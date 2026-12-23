@@ -1,0 +1,60 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+}
+
+.comparaison-year-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  flex-wrap: wrap;
+
+  &__hint {
+    .text-sd-regular();
+    flex: 1;
+    min-width: var(--size-240);
+    margin: 0;
+    color: var(--text-tertiary);
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-12);
+  }
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    height: var(--size-36);
+    padding: 0 var(--spacing-8) 0 var(--spacing-12);
+    border: 1px solid var(--stroke-transparent-10);
+    border-radius: var(--border-radius-standard);
+    background: transparent;
+    cursor: pointer;
+
+    &--selected {
+      border-width: 1.5px;
+      border-color: var(--year-color);
+      background: color-mix(in srgb, var(--year-color) 20%, transparent);
+    }
+  }
+
+  &__chip-marker {
+    flex-shrink: 0;
+  }
+
+  &__chip-label {
+    .text-md-regular();
+    min-width: var(--size-36);
+    color: var(--text-disabled);
+    text-align: left;
+
+    .comparaison-year-legend__chip--selected & {
+      .text-md-medium();
+      color: var(--text-primary);
+    }
+  }
+}

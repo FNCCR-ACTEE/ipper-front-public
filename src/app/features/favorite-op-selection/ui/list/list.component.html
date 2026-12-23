@@ -1,0 +1,31 @@
+<div class="favorite-op-selection-parent">
+  @let parent = parentOp();
+  @if (parent !== undefined) {
+    <div>
+      {{ parent.nom }} <span>({{ userFavoritesLength() }})</span>
+    </div>
+  }
+  @if (allSelected()) {
+    <actee-button (clicked)="deselectAll()" variant="secondary" size="small">
+      Tout désélectionner
+    </actee-button>
+  } @else {
+    <actee-button (clicked)="selectAll()" variant="secondary" size="small">
+      Tout sélectionner
+    </actee-button>
+  }
+</div>
+<ul class="favorite-op-selection-list">
+  @let ops = opList();
+  @for (op of ops; track op.id) {
+    <li>
+      <actee-dropover-item
+        variant="favorite"
+        (clicked)="toggleFavoriteOp(op.id)"
+        [selected]="isFavorite(op.id)"
+      >
+        {{ op.nom }}
+      </actee-dropover-item>
+    </li>
+  }
+</ul>

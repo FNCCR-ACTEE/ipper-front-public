@@ -1,0 +1,63 @@
+<div class="modal-content">
+  <actee-infobox type="warning">
+    <actee-icon name="info-outline" acteeInfoboxIcon aria-hidden="true" />
+    <div acteeInfoboxTitle>{{ alertTitle() }}</div>
+    <div acteeInfoboxContent>
+      Aucune valeur n'a été écrasée, choisissez celle à retenir pour le reporting.
+    </div>
+  </actee-infobox>
+
+  <ipper-required-fields-legend />
+
+  <section class="choice">
+    <actee-field-label
+      labelId="conflit-choice-label"
+      label="Choisissez la valeur à retenir pour le reporting"
+      required
+    />
+
+    <div class="choice__cards" role="group" aria-labelledby="conflit-choice-label">
+      @for (card of cards(); track card.source) {
+        <actee-button-card
+          [active]="selected() === card.source"
+          (clicked)="select(card.source)"
+        >
+          <span class="choice-card__value">
+            {{ card.valeur | consommationVolume: '-' }} {{ input().unit }}
+          </span>
+          <div acteeDescription class="choice-card__meta">
+            <span class="choice-card__date">{{ card.dateLabel }}</span>
+            <actee-badge [color]="card.badgeColor">
+              <actee-icon [name]="card.icon" aria-hidden="true" />
+              {{ card.badgeLabel }}
+            </actee-badge>
+          </div>
+        </actee-button-card>
+      }
+    </div>
+
+    @if (impact(); as impactText) {
+      <actee-infobox class="choice__impact" role="status">
+        <actee-icon name="info-outline" acteeInfoboxIcon aria-hidden="true" />
+        <div acteeInfoboxTitle>Impact reporting</div>
+        <div acteeInfoboxContent>{{ impactText }}</div>
+      </actee-infobox>
+    }
+  </section>
+</div>
+
+<div class="modal-footer">
+  <button acteeButton type="button" variant="secondary" size="medium" (click)="cancel()">
+    Annuler
+  </button>
+  <button
+    acteeButton
+    type="button"
+    variant="primary"
+    size="medium"
+    [disabled]="selected() === null"
+    (click)="confirm()"
+  >
+    Confirmer
+  </button>
+</div>

@@ -1,0 +1,82 @@
+@let view = demande();
+
+<article
+  class="demande-traitee-card"
+  [class.demande-traitee-card--accepted]="isAccepted()"
+  [class.demande-traitee-card--refused]="!isAccepted()"
+  [attr.aria-labelledby]="titleId()"
+>
+  <header class="demande-traitee-card__header">
+    <h3 class="demande-traitee-card__title" [id]="titleId()">{{ title() }}</h3>
+    <p class="demande-traitee-card__date">
+      Date de la demande : {{ view.dateDemandeLabel }}
+    </p>
+  </header>
+
+  <div class="demande-traitee-card__body">
+    <dl class="demande-traitee-card__list">
+      <div class="demande-traitee-card__field">
+        <dt>Collectivité de rattachement</dt>
+        <dd class="demande-traitee-card__ellipsis" [title]="view.collectivite">
+          {{ view.collectivite }}
+        </dd>
+      </div>
+      <div class="demande-traitee-card__field">
+        <dt>SIREN</dt>
+        <dd>{{ view.siren | siren }}</dd>
+      </div>
+      <div class="demande-traitee-card__field">
+        <dt>Rôle</dt>
+        <dd>
+          @if (view.role; as role) {
+            <actee-badge size="small" [color]="role.badgeColor">
+              <actee-icon [name]="role.iconName" aria-hidden="true" />
+              {{ role.label }}
+            </actee-badge>
+          } @else {
+            <span class="demande-traitee-card__empty">-</span>
+          }
+        </dd>
+      </div>
+      <div class="demande-traitee-card__field">
+        <dt>Prénom du responsable</dt>
+        <dd>{{ view.responsablePrenom ?? '-' }}</dd>
+      </div>
+      <div class="demande-traitee-card__field">
+        <dt>Nom du responsable</dt>
+        <dd>{{ view.responsableNom ?? '-' }}</dd>
+      </div>
+      <div class="demande-traitee-card__field demande-traitee-card__field--wide">
+        <dt>Email pro du responsable</dt>
+        <dd>
+          @if (view.responsableEmail; as email) {
+            <a
+              acteeLink
+              variant="tertiary"
+              class="demande-traitee-card__email"
+              [href]="'mailto:' + email"
+            >
+              <actee-icon name="email" leftIcon aria-hidden="true" />
+              {{ email }}
+            </a>
+          } @else {
+            -
+          }
+        </dd>
+      </div>
+      <div class="demande-traitee-card__field demande-traitee-card__field--full">
+        <dt>Contexte de la mission</dt>
+        <dd class="demande-traitee-card__context">{{ view.contexteMission ?? '-' }}</dd>
+      </div>
+    </dl>
+
+    @if (isAccepted()) {
+      <ipper-user-rights-table [permissionRows]="view.permissionRows" canToggleTable />
+    } @else {
+      <actee-infobox type="alert">
+        <h4 acteeInfoboxTitle>Motif du refus</h4>
+        <p acteeInfoboxContent>{{ view.motifRefus ?? '-' }}</p>
+      </actee-infobox>
+    }
+  </div>
+</article>

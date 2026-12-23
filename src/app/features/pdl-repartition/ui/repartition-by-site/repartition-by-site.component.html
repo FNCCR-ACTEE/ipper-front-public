@@ -1,0 +1,63 @@
+@if (hasBatimentRepartition()) {
+  <actee-infobox type="warning">
+    <strong slot="actee-infobox-title"
+      >Attention, une seule répartition est possible</strong
+    >
+    <p slot="actee-infobox-content">
+      En validant la répartition de consommation par site, les informations saisies dans
+      la répartition par bâtiment ne seront pas enregistrées.
+    </p>
+  </actee-infobox>
+}
+<p>
+  @if (form.length === 1) {
+    Veuillez affecter un pourcentage de consommation au site sélectionné.
+  } @else {
+    Veuillez répartir la consommation entre tous les sites sélectionnés.
+  }
+</p>
+<div class="form-info">Les champs marqués d’un <span>*</span> sont requis.</div>
+<ipper-repartition-site-graph />
+<div class="repartition-site-wrapper">
+  <table>
+    <thead>
+      <th [ngPlural]="form.length">
+        <ng-template ngPluralCase="=1">1 site sélectionné</ng-template>
+        <ng-template ngPluralCase="other"
+          >{{ form.length }} sites sélectionnés</ng-template
+        >
+      </th>
+      <th class="right">Surface</th>
+      <th>Répartition en pourcentage <span>*</span></th>
+    </thead>
+    <tbody>
+      @for (repartition of form; track $index) {
+        <tr>
+          <th scope="row" class="site-name">
+            <ipper-repartition-site-name [siteName]="repartition.siteName().value()" />
+          </th>
+          <td class="right">
+            {{ siteList()[repartition.siteName().value()]?.surfaceTotale ?? 0 }}m<sup
+              >2</sup
+            >
+          </td>
+          <td>
+            <actee-input
+              type="number"
+              placeholder="Saisir un pourcentage"
+              [formField]="repartition.percentage"
+              [state]="
+                repartition.percentage().dirty() &&
+                repartition.percentage().errors().length > 0
+                  ? 'error'
+                  : 'default'
+              "
+            >
+              <span endIcon>%</span>
+            </actee-input>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

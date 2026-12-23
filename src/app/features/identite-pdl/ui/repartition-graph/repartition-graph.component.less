@@ -1,0 +1,95 @@
+@import 'mixins/index.less';
+
+.repartition-graph-wrapper {
+  padding: var(--spacing-16);
+  border: 1px solid var(--stroke-standard);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-24);
+  border-radius: var(--border-radius-standard);
+
+  .repartition-percent {
+    flex: 0 0 var(--size-64);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-10);
+    color: var(--text-tertiary);
+    font-size: var(--size-12);
+
+    span {
+      .display-md-medium();
+      color: var(--brand-primary);
+    }
+
+    actee-icon {
+      font-size: var(--spacing-16);
+    }
+  }
+
+  .repartition-graph {
+    display: flex;
+    gap: var(--spacing-4);
+    flex: 1;
+    height: calc(var(--size-40) - var(--size-6));
+
+    .repartition {
+      .repartition-percent {
+        .text-md-bold();
+        color: var(--text-tertiary);
+      }
+
+      .repartition-bar {
+        height: var(--size-16);
+        border-radius: var(--size-8);
+        margin-bottom: var(--spacing-8);
+        position: relative;
+        display: block;
+        border: none;
+        width: 100%;
+        cursor: pointer;
+        border: 1px solid var(--stroke-transparent-10);
+
+        &.hovered {
+          border: 1px solid var(--stroke-transparent-20);
+        }
+
+        &:disabled {
+          cursor: default;
+        }
+
+        &::after {
+          content: '';
+          width: 100%;
+          height: var(--size-16);
+          left: 0;
+          top: 0;
+          background: transparent;
+          border-radius: var(--size-8);
+          z-index: 1;
+          position: absolute;
+          transition: all ease-in-out 0.3s;
+        }
+
+        &.hovered::after {
+          background: var(--neutral-alpha-10);
+        }
+
+        &.selected::after {
+          background: var(--neutral-alpha-20);
+        }
+      }
+
+      &.empty {
+        .repartition-bar {
+          background: repeating-linear-gradient(
+            60deg,
+            var(--surface-button-primary-disabled) 0px,
+            var(--surface-button-primary-disabled) var(--size-12),
+            var(--surface-background-mid) var(--size-12),
+            var(--surface-background-mid) var(--size-24)
+          );
+        }
+      }
+    }
+  }
+}

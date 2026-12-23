@@ -1,0 +1,62 @@
+<ipper-tunnel-modal theme="account">
+  <ipper-tunnel-modal-header>
+    <img slot="heading" ngSrc="images/logo.svg" width="120" height="18" alt="IPPER" />
+    <div slot="actions" class="organisme-exclu-account">
+      <span>{{ organisme()?.email }}</span>
+      <a acteeLink variant="secondary" [href]="logoutHref()">
+        Se déconnecter
+      </a>
+    </div>
+  </ipper-tunnel-modal-header>
+
+  <div class="organisme-exclu-wrapper">
+    <div class="organisme-exclu-card">
+      <img ngSrc="images/signup-unreferenced.svg" width="123" height="123" alt="" />
+      <h2>Votre organisme n’a pas encore accès à IPPER</h2>
+      <p>
+        IPPER n’est pas encore ouvert au périmètre de l’État<br />(services de l’État et
+        opérateurs de l’État).
+      </p>
+      <actee-badge size="big" rounded>
+        @if (organisme()?.nom; as nom) {
+          <strong
+            ipperCheckOverflow
+            #opOverflow="ipperCheckOverflow"
+            [acteeTooltip]="nom"
+            [acteeTooltipDisabled]="!opOverflow.isOverflowing()"
+            >{{ nom }}</strong
+          >
+          •
+        }
+        SIREN {{ organisme()?.siren ?? null | siren }}
+      </actee-badge>
+      <div class="op-content">
+        <div class="op-title">Où suivre votre patrimoine ?</div>
+        <div class="op-referent">
+          Le Référentiel Technique (RT) de la Direction de l’immobilier de l’État
+        </div>
+        <div class="op-description">
+          C’est aujourd’hui l’outil de suivi du patrimoine immobilier de l’État. Nous vous
+          invitons à y compléter et mettre à jour vos données.
+        </div>
+        <a
+          href="https://www.portail-immo.gouv.fr/bienvenue-sur-le-portail-de-limmobilier-de-letat"
+          target="_blank"
+          acteeButton
+          variant="secondary"
+          color="colored"
+        >
+          Accéder au Référentiel Technique
+          <actee-icon name="openinnew" />
+        </a>
+      </div>
+      <div class="ipper-info">Une ouverture d’IPPER à votre périmètre est à l’étude.</div>
+      <div class="ipper-logout">
+        Ce n'est pas vous?
+        <a acteeLink [href]="logoutHref()">
+          Se connecter avec un autre compte
+        </a>
+      </div>
+    </div>
+  </div>
+</ipper-tunnel-modal>

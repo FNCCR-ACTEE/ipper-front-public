@@ -1,0 +1,20 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
+.adresse-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adresse-manquante {
+  .text-md-medium();
+  color: var(--text-error);
+  white-space: nowrap;
+}

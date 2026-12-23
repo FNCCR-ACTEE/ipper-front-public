@@ -1,0 +1,27 @@
+@if (dragover()) {
+  <ng-container [ngTemplateOutlet]="dragoverTemplate" />
+}
+<span class="actee-file-input__hint">
+  <ng-content />
+</span>
+<ng-content
+  select="[slot=actee-file-input-helper], actee-file-input-helper, [acteeFileInputHelper]"
+/>
+<input
+  #input
+  class="actee-file-input__input"
+  type="file"
+  tabindex="-1"
+  aria-hidden="true"
+  [id]="inputId"
+  [multiple]="multiple()"
+  [accept]="accept()"
+  (change)="onInputChange()"
+/>
+
+<!-- Template -->
+<ng-template #dragoverTemplate>
+  <ng-content
+    select="[slot=actee-file-input-dragover-hint], actee-file-input-dragover-hint, [acteeFileInputDragoverHint]"
+  />
+</ng-template>

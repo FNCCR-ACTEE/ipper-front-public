@@ -1,0 +1,223 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  position: relative;
+
+  actee-badge {
+    position: absolute;
+    top: var(--spacing-12);
+    right: var(--spacing-12);
+  }
+}
+
+.identite-batiment-num {
+  .text-sd-bold();
+  flex-shrink: 0;
+  width: var(--size-24);
+  height: var(--size-24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  border: 1px solid var(--stroke-medium);
+  background: var(--surface-background-empty);
+  color: var(--text-secondary);
+  margin-top: var(--spacing-12);
+}
+
+.identite-batiment-card {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: flex-end;
+  gap: var(--spacing-24);
+  padding: var(--spacing-12);
+  border-radius: var(--border-radius-standard);
+  border: 1px solid var(--stroke-transparent-10);
+  background: var(--surface-table-row);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  height: var(--size-56);
+  box-sizing: content-box;
+
+  &:hover {
+    background: var(--surface-table-row-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+.identite-batiment-card-first-part {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  gap: var(--spacing-12);
+  min-width: 0;
+}
+
+.identite-batiment-card__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  min-width: 0;
+
+  &--info {
+    flex: 1 1 0;
+    align-items: flex-start;
+    height: var(--spacing-56);
+    justify-content: space-between;
+  }
+
+  &--energies {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  &--details {
+    flex-shrink: 0;
+    align-items: flex-end;
+    justify-content: flex-start;
+    text-align: right;
+    padding: var(--spacing-4) 0;
+  }
+}
+
+.identite-batiment-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  width: 100%;
+}
+
+.identite-batiment-card__title-link {
+  .text-md-medium();
+  color: var(--brand-primary);
+  min-width: 0;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.identite-batiment-card__surface-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.identite-batiment-card__building-icon {
+  flex-shrink: 0;
+  font-size: var(--size-20);
+  color: var(--status-success);
+
+  &--incomplete {
+    color: var(--icon-secondary);
+    opacity: 0.7;
+  }
+}
+
+.identite-batiment-card__location {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  .text-sd-regular();
+  color: var(--text-primary);
+  padding: var(--spacing-4);
+  width: 100%;
+  min-width: 0;
+
+  actee-icon {
+    flex-shrink: 0;
+    font-size: var(--size-16);
+  }
+}
+
+.identite-batiment-card__location-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.identite-batiment-card__location-icon {
+  flex-shrink: 0;
+  font-size: var(--size-16);
+  color: var(--icon-secondary);
+}
+
+.identite-batiment-card__manquante {
+  .text-sd-regular();
+  color: var(--text-error);
+}
+
+.identite-batiment-card__label {
+  .text-sd-regular();
+}
+
+.identite-batiment-card__energies-value {
+  .text-sd-regular();
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.identite-batiment-card__energies-more {
+  .text-sd-regular();
+  color: var(--text-primary);
+  background-color: var(--surface-background-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  width: var(--size-24);
+  height: var(--size-24);
+  border: 1px solid var(--stroke-medium);
+  box-sizing: border-box;
+}
+
+.identite-batiment-card__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-16);
+  justify-content: flex-end;
+}
+
+.identite-batiment-card__meta {
+  .text-sd-regular();
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--text-secondary);
+
+  &--annee {
+    width: var(--size-64);
+  }
+
+  &--surface {
+    width: var(--size-80);
+  }
+}
+
+.identite-batiment-card__meta-icon {
+  flex-shrink: 0;
+  font-size: var(--size-16);
+  color: var(--icon-secondary);
+}
+
+.identite-batiment-card__missing {
+  .text-sd-regular();
+  color: var(--text-error);
+}

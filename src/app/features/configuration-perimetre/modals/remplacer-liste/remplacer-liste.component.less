@@ -1,0 +1,148 @@
+@import 'mixins/index.less';
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+  padding-block: var(--spacing-16) 0;
+}
+
+h3 {
+  .text-md-bold();
+  margin-bottom: var(--spacing-8);
+}
+
+.etape {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-32);
+
+  @media (max-width: 48rem) {
+    flex-direction: column;
+  }
+}
+
+.etape-texte {
+  flex: 1 1 0;
+
+  p {
+    .text-md-regular();
+    margin-bottom: var(--spacing-16);
+    color: var(--text-secondary);
+  }
+
+  button[acteeLink] {
+    padding-left: 0;
+  }
+}
+
+.apercu {
+  flex: 0 0 auto;
+}
+
+.apercu-cadre {
+  width: var(--size-220);
+  border: 1px solid var(--neutral-85);
+  border-radius: var(--border-radius-medium);
+  overflow: hidden;
+}
+
+.apercu-tableur {
+  .text-sd-regular();
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  th,
+  td {
+    padding: var(--spacing-6) var(--spacing-8);
+    text-align: left;
+    white-space: nowrap;
+    border-right: 1px solid var(--surface-background-slight);
+    border-bottom: 1px solid var(--surface-background-slight);
+  }
+
+  th:last-child,
+  td:last-child {
+    border-right: 0;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+.apercu-reperes {
+  background-color: var(--surface-background-slight);
+
+  th,
+  td {
+    color: var(--text-secondary);
+    text-align: center;
+    border-bottom-color: var(--neutral-85);
+  }
+}
+
+.apercu-coin,
+.apercu-tableur tbody th {
+  width: var(--size-32);
+  background-color: var(--surface-background-subtle);
+  color: var(--neutral-65);
+  text-align: center;
+  border-right-color: var(--neutral-85);
+}
+
+.apercu-coin {
+  background-color: var(--surface-background-light);
+}
+
+.apercu-ligne-entete {
+  background-color: var(--surface-background-subtle);
+}
+
+.apercu-reperes .apercu-colonne-vide {
+  color: var(--neutral-65);
+}
+
+.apercu-vide {
+  color: var(--neutral-85);
+}
+
+.apercu-legende {
+  .text-sd-regular();
+  margin-top: var(--spacing-8);
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.etape-import {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+
+  .bloc-fichier {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+  }
+
+  .bloc-fichier--rempli {
+    padding-bottom: var(--spacing-8);
+    border-bottom: 1px solid var(--stroke-medium);
+  }
+
+  .icone-erreur {
+    margin-right: var(--spacing-4);
+    vertical-align: -0.1em;
+  }
+
+  .picto-tableur {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  button[acteeFileInput] {
+    height: var(--size-80);
+  }
+}

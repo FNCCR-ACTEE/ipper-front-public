@@ -1,0 +1,27 @@
+<actee-dropover class="account-menu" cdkTrapFocus [cdkTrapFocusAutoCapture]="true">
+  <div class="account-menu__identity">
+    <div class="account-menu__avatar" aria-hidden="true">{{ userInitials() }}</div>
+    <div class="account-menu__infos">
+      <span class="account-menu__name">{{ user()?.prenom }} {{ user()?.nom }}</span>
+      @if (userRoleLabel(); as roleLabel) {
+        <span class="account-menu__role">{{ roleLabel }}</span>
+      }
+    </div>
+  </div>
+  <div class="account-menu__separator" aria-hidden="true"></div>
+  <actee-dropover-item (clicked)="openMonProfil()">
+    <actee-icon name="account" aria-hidden="true" /> Mon profil
+  </actee-dropover-item>
+  <actee-dropover-item (clicked)="openMonOrganisme()">
+    <actee-icon name="actee-op" aria-hidden="true" /> Mon organisme
+  </actee-dropover-item>
+  @if (canAccessAdmin()) {
+    <actee-dropover-item (clicked)="openAdmin()">
+      <actee-icon name="manage" aria-hidden="true" /> Administration
+    </actee-dropover-item>
+  }
+  <div class="account-menu__separator" aria-hidden="true"></div>
+  <actee-dropover-item class="account-menu__logout" (clicked)="logout()">
+    <actee-icon name="logout" aria-hidden="true" /> Se déconnecter
+  </actee-dropover-item>
+</actee-dropover>

@@ -1,0 +1,22 @@
+.actee-loader-container {
+  position: fixed;
+  z-index: 9999;
+  width: calc(100vw - 280px);
+  background: white;
+  height: calc(100vh - 56px);
+  opacity: 1;
+  transition: all ease-out 0.2s;
+  transition-delay: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.closed {
+    z-index: -1;
+    opacity: 0;
+  }
+
+  .actee-loader {
+    width: 85px;
+  }
+}

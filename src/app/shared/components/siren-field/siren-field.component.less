@@ -1,0 +1,33 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+}
+
+.siren-field {
+  &__readonly-value {
+    .text-md-regular();
+    color: var(--text-primary);
+  }
+
+  &__valid-message {
+    .text-sd-medium();
+    color: var(--text-success);
+    padding-top: var(--spacing-8);
+    padding-bottom: var(--spacing-12);
+  }
+
+  &__organisme {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__organisme-name {
+    .text-md-bold();
+  }
+
+  &__organisme-siren {
+    .text-md-regular();
+  }
+}

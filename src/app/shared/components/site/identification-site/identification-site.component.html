@@ -1,0 +1,102 @@
+<div class="identification-site-wrapper">
+  <actee-infobox type="success" class="parcelles-resume">
+    <div slot="actee-infobox-title" class="parcelles-resume-header">
+      <div class="parcelle-resume-header-content">
+        @let parcellesLength = parcelles().length;
+        <actee-icon name="checkmark"></actee-icon> Vous avez ajouté
+        {{ parcellesLength }} parcelle{{ parcellesLength > 1 ? 's' : '' }}
+      </div>
+    </div>
+    <div slot="actee-infobox-content" class="parcelles-resume-content">
+      <div class="parcelles-list">
+        @for (parcelle of parcelles(); track $index) {
+          <div class="parcelle" data-test="parcelle">
+            {{ parcelle }}
+          </div>
+        }
+      </div>
+      <actee-button-link (clicked)="gotToDefinitonParcelles()" variant="primary"
+        >Modifier la sélection de parcelles</actee-button-link
+      >
+    </div>
+  </actee-infobox>
+  <div class="site-form" aria-describedby="required-fields-legend">
+    <ipper-required-fields-legend id="required-fields-legend" />
+    <actee-form-field>
+      <actee-field-label
+        inputId="siteName"
+        align="left"
+        label="Nom du site"
+        required
+      ></actee-field-label>
+      <actee-input
+        [formField]="form().nom"
+        inputId="siteName"
+        placeholder="Saisir le nom du site"
+        autocomplete="off"
+        type="string"
+        ariaLabel="Nom du site"
+      ></actee-input>
+      @if (form().nom().dirty() && form().nom().errors().length > 0) {
+        <actee-error-message>
+          {{ form().nom().errors()[0].message }}
+        </actee-error-message>
+      }
+    </actee-form-field>
+    <actee-form-field>
+      <actee-field-label
+        inputId="siteAdress"
+        align="left"
+        label="Adresse principale du site"
+        required
+      ></actee-field-label>
+      <ipper-adresse-suggestion-select
+        [formField]="form().adressePrincipale"
+        inputId="siteAdress"
+        placeholder="Sélectionner une adresse principale"
+        [options]="adresseOptions()"
+        [suggestionsEmpty]="adresseSuggestionsEmpty()"
+      />
+      @if (adresseUpdateRequired()) {
+        <div class="adresse-change-warning" data-test="adresse-update-required">
+          <actee-icon name="warning-triangle" />
+          Suite aux modifications, l'adresse principale de votre site doit être mise à
+          jour. Veuillez sélectionner une nouvelle adresse dans la liste déroulante
+          ci-dessus pour continuer.
+        </div>
+      } @else if (
+        form().adressePrincipale().dirty() &&
+        form().adressePrincipale().errors().length > 0
+      ) {
+        <actee-error-message>
+          {{ form().adressePrincipale().errors()[0].message }}
+        </actee-error-message>
+      }
+    </actee-form-field>
+    <actee-form-field>
+      <actee-field-label
+        inputId="siteUsage"
+        align="left"
+        label="Usage principal du site"
+        required
+      ></actee-field-label>
+      <actee-select-input
+        [formField]="form().usagePrincipal"
+        inputId="siteUsage"
+        placeholder="Sélectionner un usage principal"
+        [options]="usageOptions"
+      >
+        <ng-template #optionTemplate let-option>
+          <actee-icon [name]="option.icon"></actee-icon>{{ option.label }}
+        </ng-template>
+      </actee-select-input>
+      @if (
+        form().usagePrincipal().dirty() && form().usagePrincipal().errors().length > 0
+      ) {
+        <actee-error-message>
+          {{ form().usagePrincipal().errors()[0].message }}
+        </actee-error-message>
+      }
+    </actee-form-field>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<div class="actee-modal-stepper">
+  <p class="actee-modal-stepper__label">{{ stepLabel() }}</p>
+  <div class="actee-modal-stepper__indicators">
+    @for (step of steps(); track step) {
+      <button
+        type="button"
+        class="actee-modal-stepper__indicator"
+        [class.actee-modal-stepper__indicator--active]="isActive(step)"
+        [attr.aria-label]="'Aller à l\'étape ' + step"
+        [attr.aria-current]="isActive(step) ? 'step' : null"
+        (click)="handleStepClick(step)"
+      ></button>
+    }
+  </div>
+</div>

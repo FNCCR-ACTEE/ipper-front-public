@@ -1,0 +1,540 @@
+<ipper-details-card role="region" aria-labelledby="details-pdl">
+  <div slot="title">
+    <h2 id="details-pdl">
+      <actee-icon aria-hidden="true" name="identity" />
+      Détails du point de livraison
+    </h2>
+  </div>
+
+  <div slot="actions" class="details-pdl-actions">
+    @if (!isEditPdlInEditing()) {
+      <actee-button-link variant="tertiary" size="medium" (clicked)="enterEditMode()">
+        <actee-icon aria-hidden="true" name="edit" />
+        Modifier
+      </actee-button-link>
+    } @else {
+      <actee-button variant="tertiary" size="small" (clicked)="resetChanges()">
+        <actee-icon aria-hidden="true" name="close" />Annuler
+      </actee-button>
+      <actee-button
+        variant="primary"
+        size="small"
+        [disabled]="editPdlForm().invalid()"
+        (clicked)="updatePdl()"
+      >
+        <actee-icon aria-hidden="true" name="checkmark" />Sauvegarder
+      </actee-button>
+    }
+  </div>
+
+  <div
+    slot="content"
+    class="details-pdl-content"
+    [class.opened]="detailOpened() || isWaterMeter()"
+  >
+    <div class="details-pdl-inner">
+      <section aria-labelledby="info-generales-pdl">
+        <div class="details-pdl-heading">
+          <div>
+            <actee-icon name="identity-general" aria-hidden="true" />
+            <h3 id="info-generales-pdl">Informations du point de livraison</h3>
+          </div>
+          @if (!isEditPdlInEditing() && !isWaterMeter()) {
+            <actee-button-link (clicked)="toggleDetails()">
+              <actee-icon
+                [name]="detailOpened() ? 'chevron-up' : 'chevron-down'"
+                aria-hidden="true"
+              />
+              @if (!detailOpened()) {
+                Afficher plus d'informations
+              } @else {
+                Afficher moins d'informations
+              }
+            </actee-button-link>
+          }
+        </div>
+        @if (isEditPdlInEditing()) {
+          <div class="form-info">Les champs marqués d’un <span>*</span> sont requis.</div>
+        }
+        <div class="details-pdl-section">
+          <div class="details-pdl-col">
+            <div class="pdl-field">
+              <label for="identifiant-pdl"
+                >Identifiant PDL
+                @if (editPdlForm.pdlIdentifier().required() && isEditPdlInEditing()) {
+                  <span>*</span>
+                }
+                <actee-icon
+                  tabindex="0"
+                  name="info-outline"
+                  acteeTooltip="Composé généralement de 14 chiffres, ce numéro figure sur vos factures ou sur le compteur."
+              /></label>
+              <actee-input
+                inputId="identifiant-pdl"
+                [formField]="editPdlForm.pdlIdentifier"
+              />
+              @let pdlIdentifierField = editPdlForm.pdlIdentifier();
+              @if (isEditPdlInEditing() && pdlIdentifierField.errors().length) {
+                <actee-error-message>{{
+                  pdlIdentifierField.errors()[0].message
+                }}</actee-error-message>
+              }
+            </div>
+            @if (!editPdlForm.estCommunicant().hidden()) {
+              <div class="pdl-field">
+                <label for="type-compteur-pdl"
+                  >Type de compteur <span>*</span
+                  ><actee-icon
+                    tabindex="0"
+                    name="info-outline"
+                    acteeTooltip="Avec votre consentement, les consommations d’un compteur communicant (ex : Linky, Gazpar) sont collectées automatiquement. Dans le cas contraire, les consommations sont saisies manuellement."
+                /></label>
+                <actee-switch-button-group
+                  id="type-compteur-pdl"
+                  [formField]="editPdlForm.estCommunicant"
+                  class="ipper-switch-button-group-custom-properties"
+                >
+                  <actee-switch-button [value]="true">
+                    <actee-icon aria-hidden="true" name="remote" />
+                    <span>Communicant</span>
+                  </actee-switch-button>
+                  <actee-switch-button [value]="false">
+                    <actee-icon aria-hidden="true" name="no-remote" />
+                    <span>Non-communicant</span>
+                  </actee-switch-button>
+                  <ng-template acteeReadonlyFormValueTemplate>
+                    @if (editPdlForm.estCommunicant().value()) {
+                      <actee-badge color="light-green">
+                        <actee-icon name="remote" />
+                        <span>Communicant</span>
+                      </actee-badge>
+                    } @else {
+                      <actee-badge color="light-grey">
+                        <actee-icon name="keyboard" />
+                        <span>Non-communicant</span>
+                      </actee-badge>
+                    }
+                  </ng-template>
+                </actee-switch-button-group>
+                @let communicantField = editPdlForm.estCommunicant();
+                @if (isEditPdlInEditing() && communicantField.errors().length) {
+                  <actee-error-message>{{
+                    communicantField.errors()[0].message
+                  }}</actee-error-message>
+                }
+              </div>
+            }
+
+            <ng-template #internalFields>
+              <div class="pdl-field">
+                <label for="identifiant-interne-pdl"
+                  >Identifiant interne<actee-icon
+                    tabindex="0"
+                    name="info-outline"
+                    acteeTooltip="Identifiant interne pour mieux distinguer vos PDL. Vous pouvez choisir librement ce code (ex. : référence interne, code site)"
+                /></label>
+                <actee-input
+                  inputId="identifiant-interne-pdl"
+                  [formField]="editPdlForm.customIdentifier"
+                >
+                  <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                </actee-input>
+                @let customIdentifierField = editPdlForm.customIdentifier();
+                @if (isEditPdlInEditing() && customIdentifierField.errors().length) {
+                  <actee-error-message>{{
+                    customIdentifierField.errors()[0].message
+                  }}</actee-error-message>
+                }
+              </div>
+              <div class="pdl-field">
+                <label for="description-pdl"
+                  >Description<actee-icon
+                    tabindex="0"
+                    name="info-outline"
+                    acteeTooltip="Information complémentaires sur ce point d'énergie (localisation, accès, remarques)"
+                /></label>
+                <actee-textarea-input
+                  inputId="description-pdl"
+                  [formField]="editPdlForm.description"
+                >
+                  <ng-template acteeEmptyFormValueTemplate>
+                    {{ isWaterMeter() ? '-' : '—' }}
+                  </ng-template>
+                </actee-textarea-input>
+                @let descriptionField = editPdlForm.description();
+                @if (isEditPdlInEditing() && descriptionField.errors().length) {
+                  <actee-error-message>{{
+                    descriptionField.errors()[0].message
+                  }}</actee-error-message>
+                }
+              </div>
+            </ng-template>
+            @if (isWaterMeter()) {
+              <div class="pdl-field">
+                <label for="distributeur-eau-pdl"
+                  >Distributeur d’eau<actee-icon
+                    tabindex="0"
+                    name="info-outline"
+                    acteeTooltip="Organisme qui facture l’eau de ce compteur."
+                /></label>
+                <actee-input
+                  inputId="distributeur-eau-pdl"
+                  [formField]="editPdlForm.distributeurEau"
+                >
+                  <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                </actee-input>
+                @let distributeurEauField = editPdlForm.distributeurEau();
+                @if (isEditPdlInEditing() && distributeurEauField.errors().length) {
+                  <actee-error-message>{{
+                    distributeurEauField.errors()[0].message
+                  }}</actee-error-message>
+                }
+              </div>
+            } @else {
+              <ng-container [ngTemplateOutlet]="internalFields" />
+            }
+          </div>
+          <div class="details-pdl-col">
+            @if (isWaterMeter()) {
+              <ng-container [ngTemplateOutlet]="internalFields" />
+            }
+            @if (!editPdlForm.dateMiseEnService().hidden()) {
+              <div class="pdl-field">
+                <label for="mise-en-service-pdl">Date de mise en service</label>
+                <actee-input-datepicker
+                  id="mise-en-service-pdl"
+                  [formField]="editPdlForm.dateMiseEnService"
+                >
+                  <ng-template acteeEmptyFormValueTemplate>
+                    -
+                  </ng-template></actee-input-datepicker
+                >
+                @if (isEditPdlInEditing()) {
+                  @let dateMiseEnServiceErrors = editPdlForm.dateMiseEnService().errors();
+                  @if (
+                    hasError(
+                      dateMiseEnServiceErrors,
+                      INPUT_DATEPICKER_INVALID_FORMAT_ERROR
+                    )
+                  ) {
+                    <actee-error-message>{{
+                      'ER_014' | errorMessage
+                    }}</actee-error-message>
+                  } @else if (
+                    hasError(dateMiseEnServiceErrors, INPUT_DATEPICKER_INVALID_DATE_ERROR)
+                  ) {
+                    <actee-error-message>{{
+                      'ER_022' | errorMessage
+                    }}</actee-error-message>
+                  } @else if (dateMiseEnServiceErrors.length) {
+                    <actee-error-message>{{
+                      dateMiseEnServiceErrors[0].message
+                    }}</actee-error-message>
+                  }
+                }
+              </div>
+            }
+            @if (!editPdlForm.unit().hidden()) {
+              <div class="pdl-field">
+                <label for="unite-pdl"
+                  >Unité
+                  @if (editPdlForm.unit().required() && isEditPdlInEditing()) {
+                    <span>*</span>
+                  }
+                  <actee-icon
+                    tabindex="0"
+                    name="info-outline"
+                    acteeTooltip="L’unité n’est plus modifiable après la création. Pour utiliser une autre unité, créez un nouveau PDL."
+                  />
+                </label>
+                <actee-select-input
+                  id="unite-pdl"
+                  [formField]="editPdlForm.unit"
+                  [options]="getFieldOptionsForType('unite', selectedEnergy())"
+                ></actee-select-input>
+                @let unitField = editPdlForm.unit();
+                @if (isEditPdlInEditing() && unitField.errors().length) {
+                  <actee-error-message>{{
+                    unitField.errors()[0].message
+                  }}</actee-error-message>
+                }
+              </div>
+            }
+            @if (!editPdlForm.volumeDeStockage().hidden()) {
+              <div class="pdl-field">
+                <label for="volume-pdl">Volume de stockage</label>
+                <actee-input
+                  inputId="volume-pdl"
+                  [formField]="editPdlForm.volumeDeStockage"
+                >
+                  <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                </actee-input>
+                @let volumeDeStockageField = editPdlForm.volumeDeStockage();
+                @if (isEditPdlInEditing() && volumeDeStockageField.errors().length) {
+                  <actee-error-message>{{
+                    volumeDeStockageField.errors()[0].message
+                  }}</actee-error-message>
+                }
+              </div>
+            }
+            @if (!editPdlForm.marqueModele().hidden()) {
+              <div class="pdl-field">
+                <label for="marque-pdl">Marque, modèle</label>
+                <actee-input inputId="marque-pdl" [formField]="editPdlForm.marqueModele">
+                  <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                </actee-input>
+              </div>
+              @let marqueModeleField = editPdlForm.marqueModele();
+              @if (isEditPdlInEditing() && marqueModeleField.errors().length) {
+                <actee-error-message>{{
+                  marqueModeleField.errors()[0].message
+                }}</actee-error-message>
+              }
+            }
+
+            @if (!editPdlForm.position().hidden()) {
+              <div class="pdl-field">
+                <label for="coordonnees-pdl"
+                  >Coordonnées GPS<actee-icon
+                    tabindex="0"
+                    name="info-outline"
+                    acteeTooltip="Localisation géographique précise du point de livraison, au format latitude, longitude (ex: 48.85822, 2.34700). Latitude : -90 à 90. Longitude : -180 à 180."
+                /></label>
+                <actee-input inputId="coordonnees-pdl" [formField]="editPdlForm.position">
+                  <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                </actee-input>
+                @let positionField = editPdlForm.position();
+                @if (isEditPdlInEditing() && positionField.errors().length) {
+                  <actee-error-message>{{
+                    positionField.errors()[0].message
+                  }}</actee-error-message>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+      @if (!editPdlForm.contrat.identifiant().hidden()) {
+        <hr />
+        <section aria-labelledby="donnees-contrat">
+          <div class="details-pdl-heading">
+            <div>
+              <actee-icon name="note" aria-hidden="true" />
+              <h3 id="donnees-contrat">Données du contrat</h3>
+            </div>
+          </div>
+          <div class="details-pdl-section">
+            <div class="details-pdl-col">
+              <div class="pdl-field">
+                <label for="contrat-fournitures">Contrat de fournitures</label>
+                <actee-input
+                  inputId="contrat-fournitures"
+                  [formField]="editPdlForm.contrat.identifiant"
+                >
+                  <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                </actee-input>
+                @let contratIdentifiantField = editPdlForm.contrat.identifiant();
+                @if (isEditPdlInEditing() && contratIdentifiantField.errors().length) {
+                  <actee-error-message>{{
+                    contratIdentifiantField.errors()[0].message
+                  }}</actee-error-message>
+                }
+              </div>
+              <div class="pdl-field">
+                <label for="date-debut-contrat">Date de début du contrat</label>
+                <actee-input-datepicker
+                  inputId="date-debut-contrat"
+                  [formField]="editPdlForm.contrat.dateDebut"
+                >
+                  <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                </actee-input-datepicker>
+                @if (isEditPdlInEditing()) {
+                  @let dateDebutErrors = editPdlForm.contrat.dateDebut().errors();
+                  @if (hasError(dateDebutErrors, INPUT_DATEPICKER_INVALID_FORMAT_ERROR)) {
+                    <actee-error-message>{{
+                      'ER_014' | errorMessage
+                    }}</actee-error-message>
+                  } @else if (
+                    hasError(dateDebutErrors, INPUT_DATEPICKER_INVALID_DATE_ERROR)
+                  ) {
+                    <actee-error-message>{{
+                      'ER_022' | errorMessage
+                    }}</actee-error-message>
+                  } @else if (dateDebutErrors.length) {
+                    <actee-error-message>{{
+                      dateDebutErrors[0].message
+                    }}</actee-error-message>
+                  }
+                }
+              </div>
+              <div class="pdl-field">
+                <label for="date-fin-contrat">Date de fin du contrat</label>
+                <actee-input-datepicker
+                  inputId="date-fin-contrat"
+                  [formField]="editPdlForm.contrat.dateFin"
+                >
+                  <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                </actee-input-datepicker>
+                @if (isEditPdlInEditing()) {
+                  @let dateFinErrors = editPdlForm.contrat.dateFin().errors();
+                  @if (hasError(dateFinErrors, INPUT_DATEPICKER_INVALID_FORMAT_ERROR)) {
+                    <actee-error-message>{{
+                      'ER_014' | errorMessage
+                    }}</actee-error-message>
+                  } @else if (
+                    hasError(dateFinErrors, INPUT_DATEPICKER_INVALID_DATE_ERROR)
+                  ) {
+                    <actee-error-message>{{
+                      'ER_022' | errorMessage
+                    }}</actee-error-message>
+                  } @else if (dateFinErrors.length) {
+                    <actee-error-message>{{
+                      dateFinErrors[0].message
+                    }}</actee-error-message>
+                  }
+                }
+              </div>
+              @if (!editPdlForm.descriptionEquipements().hidden()) {
+                <div class="pdl-field">
+                  <label for="description-contrat"
+                    >Description du système et des équipements associés au PDL</label
+                  >
+                  <actee-textarea-input
+                    inputId="description-contrat"
+                    [formField]="editPdlForm.descriptionEquipements"
+                  >
+                    <ng-template acteeEmptyFormValueTemplate> — </ng-template>
+                  </actee-textarea-input>
+                  @let descriptionEquipementsField = editPdlForm.descriptionEquipements();
+                  @if (
+                    isEditPdlInEditing() && descriptionEquipementsField.errors().length
+                  ) {
+                    <actee-error-message>{{
+                      descriptionEquipementsField.errors()[0].message
+                    }}</actee-error-message>
+                  }
+                </div>
+              }
+            </div>
+            <div class="details-pdl-col">
+              @if (!editPdlForm.contrat.tarif().hidden()) {
+                <div class="pdl-field">
+                  <label for="segment-contrat"
+                    >Segment tarifaire<actee-icon
+                      tabindex="0"
+                      name="info-outline"
+                      acteeTooltip="Segment tarifaire indiqué dans votre contrat d’électricité. Classement de C1 à C5 selon la consommation, le type de compteur et la puissance."
+                  /></label>
+                  <actee-select-input
+                    id="segment-contrat"
+                    [formField]="editPdlForm.contrat.tarif"
+                    [options]="getFieldOptionsForType('segmentTarifaire', '')"
+                  >
+                    <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                  </actee-select-input>
+                </div>
+              }
+              @if (!editPdlForm.contrat.optionTarifaire().hidden()) {
+                <div class="pdl-field">
+                  <label for="tarif-contrat"
+                    >Option tarifaire<actee-icon
+                      tabindex="0"
+                      name="info-outline"
+                      acteeTooltip="Option tarifaire mentionnée sur votre facture (T1, T2, T3, T4 ou TP), définie selon votre niveau de consommation."
+                  /></label>
+                  <actee-select-input
+                    id="tarif-contrat"
+                    [formField]="editPdlForm.contrat.optionTarifaire"
+                    [options]="
+                      getFieldOptionsForType('optionTarifaire', selectedEnergy())
+                    "
+                  >
+                    <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                  </actee-select-input>
+                </div>
+              }
+              @if (!editPdlForm.contrat.profilConsommation().hidden()) {
+                <div class="pdl-field">
+                  <label for="profil-contrat"
+                    >Profil de consommation<actee-icon
+                      tabindex="0"
+                      name="info-outline"
+                      acteeTooltip="Profil indiqué sur votre facture (P11 à P19),  définie selon votre niveau de consommation."
+                  /></label>
+                  <actee-select-input
+                    id="profil-contrat"
+                    [formField]="editPdlForm.contrat.profilConsommation"
+                    [options]="
+                      getFieldOptionsForType('profilConsommation', selectedEnergy())
+                    "
+                  >
+                    <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                  </actee-select-input>
+                </div>
+              }
+              <div class="pdl-field">
+                <label for="fournisseur-contrat">Fournisseur</label>
+                <actee-input
+                  inputId="fournisseur-contrat"
+                  [formField]="editPdlForm.contrat.fournisseur"
+                >
+                  <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                </actee-input>
+                @let fournisseurField = editPdlForm.contrat.fournisseur();
+                @if (isEditPdlInEditing() && fournisseurField.errors().length) {
+                  <actee-error-message>{{
+                    fournisseurField.errors()[0].message
+                  }}</actee-error-message>
+                }
+              </div>
+              @if (!editPdlForm.contrat.prestataireReseau().hidden()) {
+                <div class="pdl-field">
+                  <label for="prestataire-contrat">Prestataire réseau</label>
+                  <actee-input
+                    inputId="prestataire-contrat"
+                    [formField]="editPdlForm.contrat.prestataireReseau"
+                  >
+                    <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                  </actee-input>
+                  @let contratprestataireReseauField =
+                    editPdlForm.contrat.prestataireReseau();
+                  @if (
+                    isEditPdlInEditing() && contratprestataireReseauField.errors().length
+                  ) {
+                    <actee-error-message>{{
+                      contratprestataireReseauField.errors()[0].message
+                    }}</actee-error-message>
+                  }
+                </div>
+              }
+              @if (!editPdlForm.contrat.puissanceSouscrite().hidden()) {
+                <div class="pdl-field">
+                  <label for="puissance-contrat"
+                    >Puissance souscrite<actee-icon
+                      tabindex="0"
+                      name="info-outline"
+                      acteeTooltip="Puissance souscrite auprès de votre fournisseur, exprimée en kVA. Cette information figure sur votre contrat."
+                  /></label>
+                  <actee-input
+                    class="flex-input"
+                    inputId="puissance-contrat"
+                    [formField]="editPdlForm.contrat.puissanceSouscrite"
+                  >
+                    <div endIcon class="unit">kVA</div>
+                    <ng-template acteeEmptyFormValueTemplate> - </ng-template>
+                  </actee-input>
+                  @let puissanceSouscriteField = editPdlForm.contrat.puissanceSouscrite();
+                  @if (isEditPdlInEditing() && puissanceSouscriteField.errors().length) {
+                    <actee-error-message>{{
+                      puissanceSouscriteField.errors()[0].message
+                    }}</actee-error-message>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</ipper-details-card>

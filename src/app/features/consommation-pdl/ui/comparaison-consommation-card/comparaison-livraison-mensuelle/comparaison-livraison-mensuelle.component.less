@@ -1,0 +1,59 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+.comparaison-livraison-mensuelle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+
+  &__chart {
+    height: var(--size-240);
+
+    ipper-grouped-bar-chart {
+      display: flex;
+      height: 100%;
+    }
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: var(--spacing-16);
+    padding: var(--spacing-24);
+  }
+
+  &__empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-48);
+    height: var(--size-48);
+    border-radius: var(--border-radius-standard);
+    background: var(--surface-background-light);
+
+    actee-icon {
+      font-size: var(--size-24);
+      color: var(--text-secondary);
+    }
+  }
+
+  &__empty-title {
+    .display-xs-bold();
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  &__empty-detail {
+    .text-md-regular();
+    margin: 0;
+    color: var(--text-primary);
+    text-align: center;
+  }
+}

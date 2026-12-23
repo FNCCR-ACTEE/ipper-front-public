@@ -1,0 +1,25 @@
+<actee-tab
+  variant="tertiary"
+  [active]="isRouteActive('identite')"
+  (activeChange)="navigateTo('identite')"
+>
+  @if (isRouteActive('identite')) {
+    <actee-icon name="identity-active" />
+  } @else {
+    <actee-icon name="identity" />
+  }
+  Identité
+</actee-tab>
+<actee-tab
+  *ipperCanRead="permissionsModule.ENERGIES_PDL"
+  variant="tertiary"
+  [active]="isRouteActive('consommations')"
+  (activeChange)="navigateTo('consommations')"
+>
+  @if (isRouteActive('consommations')) {
+    <actee-icon name="consumption-active" />
+  } @else {
+    <actee-icon name="consumption" />
+  }
+  Consommation
+</actee-tab>

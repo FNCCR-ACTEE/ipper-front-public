@@ -1,0 +1,25 @@
+@import 'mixins/index.less';
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.invitation-emails-form__required {
+  .text-sd-regular();
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.invitation-emails-form__error {
+  margin: 0;
+}
+
+.invitation-emails-form__star {
+  color: var(--text-error);
+}
+
+.modal-footer {
+  padding: 0;
+}

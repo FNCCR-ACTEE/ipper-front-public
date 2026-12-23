@@ -1,0 +1,8 @@
+<div class="page-layout">
+  <ipper-op-selector></ipper-op-selector>
+  <ipper-sidebar></ipper-sidebar>
+  <div class="page-content" [class.nav-closed]="sidebarMinimized()">
+    <router-outlet />
+    <ipper-footer [minimized]="footerMinimized()" [sticky]="footerSticky()" />
+  </div>
+</div>

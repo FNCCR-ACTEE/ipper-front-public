@@ -1,0 +1,72 @@
+@if (showEmptyTemplate()) {
+  <div class="actee-input-base-container">
+    <ng-container [ngTemplateOutlet]="emptyTemplate()!" />
+  </div>
+} @else {
+  <div class="actee-input-datepicker">
+    <div
+      #overlayOrigin="cdkOverlayOrigin"
+      class="actee-input-datepicker__input-wrapper"
+      cdkOverlayOrigin
+    >
+      <actee-input
+        [ngModel]="rawValue()"
+        [type]="computedInputType()"
+        [acteeAllowedPattern]="allowedPattern()"
+        [disabled]="isDisabled()"
+        [readonly]="readonly()"
+        [placeholder]="placeholder()"
+        [inputId]="inputId()"
+        [size]="size()"
+        [state]="state()"
+        [autocomplete]="'off'"
+        [ariaLabel]="ariaLabel() || placeholder()"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-haspopup]="hasPicker() ? 'dialog' : null"
+        [min]="computedMin()"
+        [max]="computedMax()"
+        (ngModelChange)="onModelChange($event)"
+        (inputFocus)="onInputFocus()"
+        (inputBlur)="onInputBlur()"
+      />
+      @if (!readonly() && hasPicker()) {
+        <button
+          #toggleButton
+          type="button"
+          class="actee-input-datepicker__toggle-button"
+          aria-label="Ouvrir le calendrier"
+          [disabled]="isDisabled()"
+          (mousedown)="$event.preventDefault()"
+          (click)="toggleCalendar()"
+        >
+          <actee-icon name="calendar" size="20" aria-hidden="true" />
+        </button>
+      }
+    </div>
+
+    <ng-template
+      cdkConnectedOverlay
+      cdkConnectedOverlayGrowAfterOpen
+      cdkConnectedOverlayPush
+      cdkConnectedOverlayHasBackdrop
+      [cdkConnectedOverlayOrigin]="overlayOrigin"
+      [cdkConnectedOverlayOpen]="isOpen()"
+      [cdkConnectedOverlayPositions]="overlayPositions"
+      [cdkConnectedOverlayBackdropClass]="'actee-input-datepicker__backdrop'"
+      (attach)="onOverlayAttached()"
+      (backdropClick)="onBackdropClick()"
+      (detach)="closeCalendar()"
+    >
+      <div class="actee-input-datepicker__dropdown">
+        <actee-datepicker
+          [selectedValue]="value()"
+          [minDate]="minDate()"
+          [maxDate]="maxDate()"
+          [disabledDates]="disabledDates()"
+          [disabledDays]="disabledDays()"
+          (selectedValueChange)="onDateSelected($event)"
+        />
+      </div>
+    </ng-template>
+  </div>
+}

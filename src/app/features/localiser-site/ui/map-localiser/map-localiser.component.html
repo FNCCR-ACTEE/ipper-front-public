@@ -1,0 +1,74 @@
+<div class="map-localiser-wrapper">
+  @if (selectedParcelle()) {
+    @let parcelle = selectedParcelle();
+    @if (parcelle !== null) {
+      <div class="tup-container">
+        <div class="tup-header">
+          <h2>
+            <img src="images/map-selection.svg" alt="" />
+            Sélection
+          </h2>
+          <actee-button (clicked)="clearSelection()" variant="tertiary" size="small">
+            <i class="ipper-i-close" aria-hidden="true"></i
+            ><span class="sr-only">Désélectionner la parcelle</span>
+          </actee-button>
+        </div>
+        <div class="tup-content">
+          <div class="parcelle-info">
+            <span class="parcelle-label">Référence cadastrale</span>
+            <div class="parcelle-value">
+              {{ parcelle.referenceCadastrale || parcelle.id }}
+            </div>
+          </div>
+          @if (!selectedSiteId()) {
+            <p class="no-site-selected-message">
+              Aucun site sélectionné. Veuillez cliquer sur un site dans la liste pour y
+              ajouter la parcelle.
+            </p>
+          }
+        </div>
+        <div class="tup-actions">
+          <actee-button
+            (clicked)="addParcelle()"
+            [disabled]="!selectedSiteId() || isPartOfForm()"
+          >
+            <actee-icon aria-hidden="true" name="add" /> Ajouter au site
+          </actee-button>
+        </div>
+      </div>
+    }
+  }
+  <div class="search-container" tabindex="0" (keydown.escape)="clearSearch()">
+    <actee-input
+      type="text"
+      [formField]="searchForm"
+      placeholder="Rechercher un site ou une adresse sur la carte"
+      ariaLabel="Rechercher un site ou une adresse sur la carte"
+      (keydown)="onSearchKeydown($event)"
+    >
+      <actee-icon aria-hidden="true" name="search" startIcon />
+      @if (searchQuery().length > 0) {
+        <actee-icon aria-hidden="true" name="close" (click)="clearSearch()" endIcon
+          ><span class="sr-only">Annuler la recherche</span></actee-icon
+        >
+      }
+    </actee-input>
+    @if (searchResults().length > 0) {
+      <actee-listbox #searchListbox class="search-results">
+        @for (adresse of searchResults(); track adresse.fulltext) {
+          <button type="button" acteeListboxItem (clicked)="selectAdresse(adresse)">
+            <div class="search-result-item">
+              <actee-icon aria-hidden="true" name="location" />
+              <div class="search-result-label">
+                {{ adresse.fulltext.split(',')[0] }}
+                <div>{{ adresse.fulltext.split(',')[1] }}</div>
+              </div>
+            </div>
+          </button>
+        }
+      </actee-listbox>
+    }
+  </div>
+  <div #mapContainer class="map_container"></div>
+  <ipper-validation-site-effect />
+</div>

@@ -1,0 +1,109 @@
+@if (isLoading() && rows().length === 0) {
+  <div class="loading-state" role="status" aria-live="polite" aria-busy="true">
+    <actee-spinner size="large" />
+    <span class="sr-only">Chargement de l'historique annuel</span>
+  </div>
+} @else if (rows().length === 0) {
+  <p class="empty-state" role="status">Aucun historique annuel de consommation</p>
+} @else {
+  <actee-data-table
+    [data]="rows()"
+    [headersConfig]="headersConfig()"
+    [sortable]="false"
+    [displaySortable]="false"
+  >
+    <ng-template #header let-columns="columns">
+      @for (column of columns; track $index) {
+        <th scope="col">
+          <div class="actee-data-table__header-cell">
+            {{ column.title }}
+            @if (column.tooltip) {
+              <button
+                type="button"
+                class="header-info"
+                [acteeTooltip]="column.tooltip"
+                aria-label="Coefficient appliqué"
+              >
+                <actee-icon name="info" aria-hidden="true" />
+              </button>
+            }
+          </div>
+        </th>
+      }
+    </ng-template>
+    <ng-template #row let-row="row">
+      @let data = asRow(row);
+      @let status = data.statut | consommationStatus;
+      @let isConflict = data.statut === CONSOMMATION_ANNUAL_STATUS.CONFLICT;
+      @let isIncomplete = data.statut === CONSOMMATION_ANNUAL_STATUS.MISSING_DATA;
+      <td [class.is-conflict]="isConflict" [class.is-incomplete]="isIncomplete">
+        {{ data.annee }}
+      </td>
+      <td
+        class="text-right"
+        [class.is-conflict]="isConflict"
+        [class.is-incomplete]="isIncomplete"
+      >
+        @let quantity = displayedQuantity(data);
+        @if (quantity !== null) {
+          <span class="consommation-cell__value">{{
+            quantity | consommationVolume
+          }}</span>
+          <span class="consommation-cell__unit">{{
+            energieFinaleKind() === 'gaz' ? kwhPcs() : unitPdl()
+          }}</span>
+        } @else {
+          <span class="consommation-cell__value">-</span>
+        }
+      </td>
+      @if (energieFinaleKind() === 'gaz') {
+        <td
+          class="text-right"
+          [class.is-conflict]="isConflict"
+          [class.is-incomplete]="isIncomplete"
+        >
+          @if (data.quantiteKwh !== null && data.quantiteKwh !== undefined) {
+            <span class="consommation-cell__value">{{
+              data.quantiteKwh | consommationVolume
+            }}</span>
+            <span class="consommation-cell__unit">{{ kwhPci() }}</span>
+          } @else {
+            <span class="consommation-cell__value">-</span>
+          }
+        </td>
+      }
+      <td [class.is-conflict]="isConflict" [class.is-incomplete]="isIncomplete">
+        <actee-badge
+          [color]="status.color"
+          [acteeTooltip]="status.tooltip ?? ''"
+          [acteeTooltipDisabled]="!status.tooltip"
+          acteeTooltipPositioning="top"
+        >
+          <actee-icon [name]="status.icon" aria-hidden="true" />
+          {{ status.label }}
+          @if (status.tooltip) {
+            <span class="sr-only">. {{ status.tooltip }}</span>
+          }
+        </actee-badge>
+      </td>
+      <td
+        class="detail-cell"
+        [class.is-conflict]="isConflict"
+        [class.is-incomplete]="isIncomplete"
+      >
+        @let detail = data | consommationDetailsLabel: connectedDistributorLabel();
+        <span
+          ipperCheckOverflow
+          #detailOverflow="ipperCheckOverflow"
+          class="detail-cell__text"
+          [acteeTooltip]="detail"
+          [acteeTooltipDisabled]="!detailOverflow.isOverflowing()"
+          acteeTooltipPositioning="top"
+          >{{ detail }}</span
+        >
+      </td>
+    </ng-template>
+
+    <actee-paginator [(pageIndex)]="pageIndex" [(pageSize)]="pageSize" />
+  </actee-data-table>
+}

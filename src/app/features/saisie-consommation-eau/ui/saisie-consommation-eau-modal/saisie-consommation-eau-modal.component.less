@@ -1,0 +1,114 @@
+@import 'mixins/index.less';
+
+@visible-rows: 6;
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: 0 var(--spacing-20);
+}
+
+.saisie-eau__intro,
+.saisie-eau__disclaimer,
+.saisie-eau__help {
+  .text-sd-regular();
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.saisie-eau__disclaimer span {
+  color: var(--text-error);
+}
+
+.saisie-eau__loading {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-24) 0;
+}
+
+.saisie-eau__table-head,
+.saisie-eau__first-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--spacing-16);
+  padding: 0 var(--spacing-8);
+}
+
+.saisie-eau__table-head {
+  .text-sd-bold();
+  padding-bottom: var(--spacing-8);
+  color: var(--text-primary);
+}
+
+.saisie-eau__rows {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(@visible-rows * var(--size-48) + var(--spacing-24));
+  overflow-y: auto;
+  padding: var(--spacing-2);
+}
+
+.saisie-eau__first-row {
+  padding-top: var(--spacing-6);
+  padding-bottom: var(--spacing-6);
+  border-bottom: 1px solid var(--stroke-standard);
+}
+
+.saisie-eau__year {
+  .text-md-medium();
+  color: var(--text-primary);
+}
+
+.saisie-eau__volume {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.saisie-eau__unit {
+  .text-sd-regular();
+  color: var(--text-tertiary);
+}
+
+.saisie-eau__history-head,
+.saisie-eau__history-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr var(--size-36);
+  align-items: start;
+  gap: var(--spacing-16);
+}
+
+.saisie-eau__history-head {
+  padding-inline: var(--spacing-2);
+}
+
+.saisie-eau__history-row {
+  padding-bottom: var(--spacing-12);
+}
+
+.saisie-eau__remove.actee-button {
+  width: var(--size-36);
+  height: var(--size-36);
+}
+
+.saisie-eau__add {
+  align-self: flex-start;
+}
+
+.saisie-eau__option {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  width: 100%;
+}
+
+.saisie-eau__option-hint {
+  .text-sd-regular();
+  color: var(--text-tertiary);
+}
+
+.saisie-eau__footer {
+  justify-content: space-between;
+}

@@ -1,0 +1,142 @@
+/**
+ * Color Design Tokens
+ * Generated from Figma Shared.tokens.json
+ * References primitives via CSS custom properties
+ */
+
+:root {
+  /* Surface Colors */
+  --surface-empty: var(--neutral-100);
+  --surface-subtle-neutral: var(--neutral-98);
+  --surface-slight-neutral: var(--neutral-95);
+  --surface-light-neutral: var(--neutral-90);
+  --surface-mid-neutral: var(--neutral-85);
+  --surface-subtle-primary: var(--primary-100);
+  --surface-slight-primary: var(--primary-98);
+  --surface-light-primary: var(--primary-95);
+  --surface-mid-primary: var(--primary-90);
+  --surface-tooltip: var(--neutral-10);
+
+  /* Border Colors */
+  --border-neutral-1: var(--neutral-90);
+  --border-neutral-2: var(--neutral-85);
+  --border-neutral-3: var(--neutral-80);
+  --border-neutral-4: var(--neutral-75);
+  --border-neutral-5: var(--neutral-70);
+  --border-neutral-6: var(--neutral-55);
+  --border-primary-1: var(--primary-90);
+  --border-primary-2: var(--primary-80);
+  --border-focus-field: var(--primary-35);
+
+  /* Text Colors */
+  --text-primary: var(--neutral-15);
+  --text-secondary: var(--neutral-25);
+  --text-tertiary: var(--neutral-35);
+  --text-contrast: var(--neutral-100);
+  --text-disabled: var(--neutral-55);
+  --text-brand-1: var(--primary-35);
+  --text-brand-2: var(--primary-25);
+  --text-brand-3: var(--primary-15);
+
+  /* Icon Colors - Reference text tokens for consistency */
+  --icon-primary: var(--text-primary);
+  --icon-secondary: var(--text-secondary);
+  --icon-tertiary: var(--text-tertiary);
+  --icon-brand-1: var(--text-brand-1);
+  --icon-brand-2: var(--text-brand-2);
+  --icon-brand-3: var(--text-brand-3);
+  --icon-contrast: var(--text-contrast);
+  --icon-disabled: var(--text-disabled);
+
+  /* Brand Colors */
+  --brand-primary: var(--base-main);
+  --brand-secondary: var(--base-secondary);
+  --brand-tertiary: var(--base-outstanding);
+
+  /* Text Colors */
+  --text-outstanding: var(--outstanding-accent-minus-15);
+  --text-error: var(--signal-error-40);
+  --text-contrast: var(--base-contrast);
+  --text-disabled: var(--neutral-40);
+  --text-link: var(--main-accent-base);
+  --text-link-hover: var(--main-accent-minus-10);
+  --text-link-active: var(--main-accent-minus-20);
+  --text-success: var(--signal-success-25);
+  --text-warning: var(--signal-warning-30);
+
+  /* Surface Colors */
+  --surface-background-empty: var(--neutral-100);
+  --surface-admin: var(--outstanding-accent-plus-65);
+  --surface-background-subtle: var(--neutral-98);
+  --surface-background-slight: var(--neutral-95);
+  --surface-background-light: var(--neutral-90);
+  --surface-background-mid: var(--neutral-85);
+  --surface-background-subtle-main: var(--main-accent-plus-75);
+  --surface-background-slight-main: var(--main-accent-plus-70);
+  --surface-background-light-main: var(--main-accent-plus-65);
+  --surface-background-mid-main: var(--main-accent-plus-60);
+  --surface-background-dark: var(--neutral-20);
+  --surface-background-darker: var(--neutral-15);
+  --surface-background-full: var(--neutral-10);
+  --surface-background-full-secondary: var(--secondary-accent-minus-35);
+  --surface-hover-standard: var(--neutral-alpha-15);
+  --surface-hover-table: var(--neutral-alpha-5);
+  --surface-active: var(--main-accent-alpha-15);
+  --surface-button-primary: var(--base-main);
+  --surface-button-primary-hover: var(--main-accent-minus-10);
+  --surface-button-primary-active: var(--main-accent-minus-20);
+  --surface-button-primary-disabled: var(--neutral-alpha-10);
+  --surface-button-secondary: var(--surface-background-empty);
+  --surface-button-secondary-hover: var(--surface-background-empty);
+  --surface-button-secondary-active: var(--surface-background-subtle);
+  --surface-button-secondary-disabled: var(--neutral-alpha-10);
+  --surface-success: var(--signal-success-40);
+  --surface-success-disabled: var(--signal-success-75);
+  --surface-table-row: var(--table-row-neutral);
+  --surface-table-row-hover: var(--table-row-hover);
+  --surface-table-row-active: var(--table-row-active);
+
+  /* Stroke Colors */
+  --stroke-standard: var(--neutral-90);
+  --stroke-standard-main: var(--main-accent-plus-60);
+  --stroke-medium: var(--neutral-80);
+  --stroke-medium-main: var(--main-accent-plus-50);
+  --stroke-transparent-10: var(--neutral-alpha-10);
+  --stroke-transparent-20: var(--neutral-alpha-20);
+  --stroke-strong: var(--neutral-70);
+  --stroke-strongest: var(--neutral-0);
+  --stroke-error: var(--signal-error-50);
+  --stroke-success: var(--signal-success-25);
+  --stroke-success-disabled: var(--signal-success-75);
+  --stroke-graph: var(--main-accent-plus-50);
+  --stroke-brand: var(--base-main);
+
+  /* Shadow Colors */
+  --shadow: var(--neutral-alpha-10);
+
+  /* Icon Colors - Reference text tokens for consistency */
+  --icon-active: var(--text-link);
+  --icon-hover: var(--text-link-hover);
+  --icon-error: var(--text-error);
+  --icon-outstanding: var(--text-outstanding);
+  --icon-modify: var(--signal-warning-70);
+  --icon-success: var(--text-success);
+
+  /* Status Colors */
+  --status-draft: var(--neutral-95);
+  --status-checked: var(--other-sage-green-alpha-60);
+  --status-to-modify: var(--signal-warning-85);
+  --status-invalid: var(--signal-error-85);
+  --status-review: var(--secondary-accent-plus-40);
+  --status-waiting-for-jury: var(--main-accent-plus-35);
+  --status-pending-agreement: var(--signal-warning-80);
+  --status-funds-available: var(--other-iguana-green-alpha-60);
+  --status-alert: var(--other-coral-alpha-60);
+  --status-deleted: var(--signal-error-85);
+  --status-closed: var(--other-lavender-alpha-60);
+
+  /** LEGACY COLORS, kept to avoid breaking changes **/
+  --status-processing: var(--signal-warning-55);
+  --status-done: var(--signal-success-50);
+  --status-waiting: var(--signal-warning-80);
+}

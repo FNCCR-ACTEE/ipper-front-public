@@ -1,0 +1,40 @@
+<ipper-details-card>
+  <div slot="title" class="bloc-collectivites-adherentes__header">
+    <actee-icon name="actee-op" aria-hidden="true" />
+    <h4>
+      Collectivités adhérentes
+      @if (isDeclared()) {
+        <span class="bloc-collectivites-adherentes__count"
+          >({{ collectivitesCount() }})</span
+        >
+      }
+    </h4>
+  </div>
+  @if (isDeclared()) {
+    <div slot="actions" class="bloc-collectivites-adherentes__actions">
+      <button
+        acteeButton
+        type="button"
+        variant="secondary"
+        size="small"
+        (click)="contactSupport()"
+      >
+        <actee-icon name="assist" aria-hidden="true" />
+        Contacter le support
+      </button>
+      @if (canEditList()) {
+        <button acteeButton type="button" size="small" (click)="editList()">
+          <actee-icon name="upload" aria-hidden="true" />
+          Modifier la liste
+        </button>
+      }
+    </div>
+  }
+  <div slot="content" class="bloc-collectivites-adherentes__content">
+    @if (isDeclared()) {
+      <ipper-collectivites-declarees />
+    } @else {
+      <ipper-encart-collectivites-adherentes />
+    }
+  </div>
+</ipper-details-card>

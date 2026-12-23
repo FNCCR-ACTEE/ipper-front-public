@@ -1,0 +1,121 @@
+@import 'mixins/index.less';
+
+:host {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  flex-shrink: 0;
+  height: var(--size-56);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--other-lilac-alpha-60);
+  padding: 0 var(--spacing-16) 0 var(--spacing-24);
+
+  h1 {
+    .text-lg-bold();
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-16);
+
+    .icon-wrapper {
+      background: var(--surface-background-empty);
+      border-radius: var(--border-radius-small);
+      width: var(--size-24);
+      height: var(--size-24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
+
+.configuration-perimetre-wrapper {
+  background: var(--other-lilac-alpha-20);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+
+  .configuration-perimetre-content {
+    width: 100%;
+    max-width: calc(var(--size-384) * 4);
+    padding: 0 var(--spacing-48);
+    margin: var(--size-48) 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--spacing-48);
+    align-items: stretch;
+
+    .intro {
+      flex: 1 1 var(--size-320);
+      max-width: var(--size-384);
+      min-width: 0;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-16);
+
+      h2 {
+        .display-sm-bold();
+      }
+
+      p {
+        .text-md-regular();
+        color: var(--text-tertiary);
+      }
+
+      actee-infobox {
+        margin-top: var(--spacing-8);
+      }
+
+      .infobox-support {
+        margin-top: auto;
+      }
+
+      .support-content {
+        .text-sd-regular();
+        line-height: var(--desktop-text-sd-regular-line-height);
+        color: var(--text-primary);
+
+        p {
+          margin: 0;
+          color: inherit;
+        }
+
+        .support-titre {
+          font-size: var(--size-14);
+        }
+
+        .lien-support {
+          padding: 0;
+          font-size: var(--size-13);
+          color: var(--text-primary);
+          text-decoration: underline;
+        }
+
+        .support-texte {
+          font-size: var(--size-13);
+        }
+      }
+    }
+
+    ipper-children-list,
+    ipper-resultat-import {
+      flex: 1 1 var(--size-384);
+      min-width: 0;
+      min-height: 0;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}

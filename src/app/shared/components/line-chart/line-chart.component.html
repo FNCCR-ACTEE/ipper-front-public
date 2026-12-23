@@ -1,0 +1,7 @@
+<div class="line-chart-layout">
+  @if (yAxisLabel()) {
+    <span class="axis-title">{{ yAxisLabel() }}</span>
+  }
+
+  <div echarts [options]="chartOptions()" [autoResize]="true" class="line-chart"></div>
+</div>

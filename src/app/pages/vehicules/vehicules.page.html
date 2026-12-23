@@ -1,0 +1,57 @@
+<ipper-page-header>
+  <div class="header-content-inner">
+    <h2 data-testid="page-heading-accueil">Véhicules</h2>
+    <a
+      class="vehicules-help-link"
+      acteeButton
+      variant="tertiary"
+      [href]="helpUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <actee-icon name="help" aria-hidden="true" />
+      En savoir plus sur les véhicules
+      <span class="sr-only">(nouvel onglet)</span>
+    </a>
+  </div>
+</ipper-page-header>
+@if (isLoading() && hasNoConsommations()) {
+  <div class="vehicules-loading" role="status">
+    <img ngSrc="images/loader.svg" width="85" height="85" alt="Chargement en cours" />
+  </div>
+} @else if (showEmptyState()) {
+  <div class="vehicules-empty">
+    <ipper-empty-state
+      image="images/empty-state-vehicles-animated.svg"
+      theme="vehicles"
+      [canWrite]="canWrite()"
+    >
+      <h2 ipperEmptyStateTitle>
+        Vous n'avez aucune donnée de consommation de votre flotte de véhicules.
+      </h2>
+      <p ipperEmptyStateDescription>
+        Renseignez les informations de consommation et le nombre de véhicules pour cette
+        année.
+      </p>
+      <button
+        type="button"
+        ipperEmptyStateCta
+        acteeButton
+        variant="primary"
+        (click)="openAddConsommation()"
+      >
+        <actee-icon name="add" aria-hidden="true" /> Renseigner des données
+      </button>
+    </ipper-empty-state>
+  </div>
+} @else {
+  <div class="vehicules-content">
+    <section>
+      <ipper-vehicules-graph />
+      <ipper-vehicules-actions />
+    </section>
+    <section>
+      <ipper-vehicules-historique />
+    </section>
+  </div>
+}

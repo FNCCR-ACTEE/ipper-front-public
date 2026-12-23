@@ -1,0 +1,65 @@
+<actee-data-table
+  [data]="dataTable()"
+  [headersConfig]="DISPLAYED_COLUMNS"
+  [aria-busy]="isLoading()"
+  [emptyTableMessage]="emptyTableMessage()"
+  aria-label="Demandes de vérification de périmètre"
+>
+  <ng-template #row let-row="row">
+    @let verification = row.data;
+    <td class="date-cell">{{ verification.declaredAt | date: DATE_TIME_FORMAT }}</td>
+    <td class="op-cell">
+      <span class="cell-truncate op-nom">{{ verification.opNom }}</span>
+      <span class="op-siren">{{ verification.opId | siren }}</span>
+    </td>
+    <td class="statut-cell">
+      <actee-badge size="small" [color]="verification.statut.badgeColor">
+        <actee-icon [name]="verification.statut.iconName" aria-hidden="true" />
+        {{ verification.statut.label }}
+      </actee-badge>
+    </td>
+    <td class="declarant-cell">
+      <span class="cell-truncate">{{ verification.declarant }}</span>
+      <span
+        class="cell-truncate declarant-email"
+        ipperCheckOverflow
+        #emailOverflow="ipperCheckOverflow"
+        [acteeTooltip]="verification.declaredByEmail"
+        [acteeTooltipDisabled]="!emailOverflow.isOverflowing()"
+        >{{ verification.declaredByEmail }}</span
+      >
+    </td>
+    <td class="source-cell">{{ verification.sourceLabel }}</td>
+    <td class="nb-cell">{{ verification.nbEnfants }}</td>
+    <td class="action-cell">
+      @if (verification.isAVerifier) {
+        <button
+          acteeLink
+          type="button"
+          [aria-label]="'Vérifier le périmètre de ' + verification.opNom"
+          (click)="openDetail(verification)"
+        >
+          <actee-icon name="lookup" leftIcon aria-hidden="true" />
+          Vérifier
+        </button>
+      } @else {
+        <button
+          acteeLink
+          type="button"
+          [aria-label]="'Détails du périmètre de ' + verification.opNom"
+          (click)="openDetail(verification)"
+        >
+          <actee-icon name="info" leftIcon aria-hidden="true" />
+          Détails
+        </button>
+      }
+    </td>
+  </ng-template>
+</actee-data-table>
+<actee-paginator
+  class="verifications-paginator"
+  [length]="total()"
+  [pageSize]="pageSize()"
+  [pageIndex]="pageIndex()"
+  (pageIndexChange)="onPageChange($event)"
+/>

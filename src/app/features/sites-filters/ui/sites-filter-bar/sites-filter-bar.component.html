@@ -1,0 +1,189 @@
+<div class="sites-filter-bar">
+  <div class="sites-filter-bar__filters">
+    @for (filter of filters(); track filter.key) {
+      @let isOpen = openFilter() === filter.key;
+      @let selectedCount = count(filter.key);
+      <div
+        class="sites-filter-bar__control"
+        [class.is-open]="isOpen"
+        [acteeTooltip]="permissionMessage"
+        [acteeTooltipDisabled]="canRead()"
+      >
+        <button
+          acteeButton
+          variant="secondary"
+          size="medium"
+          [active]="isOpen"
+          [disabled]="!canRead()"
+          [attr.aria-expanded]="isOpen"
+          [attr.aria-haspopup]="filter.key === 'surface' ? 'dialog' : 'listbox'"
+          (click)="toggle(filter.key)"
+        >
+          <span>{{ filter.label }}</span>
+          @if (selectedCount > 0) {
+            <actee-badge color="var(--signal-warning-60)" size="small">{{
+              selectedCount
+            }}</actee-badge>
+          }
+          <actee-icon name="chevron-down" aria-hidden="true" />
+        </button>
+
+        @if (isOpen) {
+          @if (filter.key === 'surface') {
+            <form
+              class="sites-filter-bar__panel sites-filter-bar__panel--surface"
+              [formRoot]="form"
+            >
+              <div class="sites-filter-bar__header">
+                <p class="sites-filter-bar__title">Surface plancher</p>
+                <button
+                  acteeLink
+                  type="button"
+                  variant="tertiary"
+                  [disabled]="!surfaceActive()"
+                  (click)="clear('surface')"
+                >
+                  Tout effacer
+                </button>
+              </div>
+              <div class="sites-filter-bar__separator"></div>
+              @let surfaceMinField = form.surfaceMin();
+              @let surfaceMaxField = form.surfaceMax();
+              <div class="sites-filter-bar__surface-fields">
+                <div class="sites-filter-bar__surface-field">
+                  <actee-field-label
+                    label="Minimum"
+                    size="small"
+                    inputId="sites-filter-surface-min"
+                    [state]="surfaceMinField.errors().length ? 'error' : 'default'"
+                  />
+                  <actee-input
+                    inputId="sites-filter-surface-min"
+                    ariaLabel="Surface minimale"
+                    type="number"
+                    placeholder="-"
+                    [formField]="form.surfaceMin"
+                    [state]="surfaceMinField.errors().length ? 'error' : 'default'"
+                  >
+                    <span endIcon>m²</span>
+                  </actee-input>
+                </div>
+                <div class="sites-filter-bar__surface-field">
+                  <actee-field-label
+                    label="Maximum"
+                    size="small"
+                    inputId="sites-filter-surface-max"
+                    [state]="surfaceMaxField.errors().length ? 'error' : 'default'"
+                  />
+                  <actee-input
+                    inputId="sites-filter-surface-max"
+                    ariaLabel="Surface maximale"
+                    type="number"
+                    placeholder="-"
+                    [formField]="form.surfaceMax"
+                    [state]="surfaceMaxField.errors().length ? 'error' : 'default'"
+                  >
+                    <span endIcon>m²</span>
+                  </actee-input>
+                </div>
+              </div>
+              @for (message of surfaceMessages(); track message) {
+                <actee-error-message role="alert">{{ message }}</actee-error-message>
+              }
+            </form>
+          } @else {
+            @let key = asCheckboxKey(filter.key);
+            <actee-listbox
+              class="sites-filter-bar__panel"
+              multiple
+              role="listbox"
+              [attr.aria-label]="filter.label"
+              [maxHeight]="270"
+              [value]="selection(key)"
+              (valueChange)="onSelectionChange(key, $event)"
+            >
+              <div slot="acteeListboxHeader" class="sites-filter-bar__header">
+                <p class="sites-filter-bar__title">{{ filter.label }}</p>
+                <button
+                  acteeLink
+                  type="button"
+                  variant="tertiary"
+                  [disabled]="selectedCount === 0"
+                  (click)="clear(key)"
+                >
+                  Tout effacer
+                </button>
+                <div class="sites-filter-bar__separator"></div>
+              </div>
+              @for (option of filter.options; track option.value) {
+                <button
+                  type="button"
+                  acteeListboxItem
+                  role="option"
+                  aria-selected="false"
+                  [value]="option.value"
+                >
+                  <span class="sites-filter-bar__option-content">
+                    <span class="sites-filter-bar__option-label">{{ option.label }}</span>
+                    @switch (key) {
+                      @case ('energyTypes') {
+                        @if (option.iconName) {
+                          <actee-icon-energy [name]="option.iconName" />
+                        }
+                      }
+                      @case ('usages') {
+                        <span
+                          class="sites-filter-bar__usage-icon"
+                          [style.background]="asUsage(option.value) | usageColor"
+                        >
+                          <actee-icon [name]="asUsage(option.value) | usageIcon" />
+                        </span>
+                      }
+                    }
+                  </span>
+                </button>
+              } @empty {
+                <p class="sites-filter-bar__empty">Aucune valeur sur ce périmètre</p>
+              }
+            </actee-listbox>
+          }
+        }
+      </div>
+    }
+  </div>
+
+  <span class="sites-filter-bar__results" role="status"
+    >{{ resultsCount() }} résultats</span
+  >
+
+  <button
+    acteeLink
+    type="button"
+    class="sites-filter-bar__action"
+    [disabled]="!hasActiveFilters()"
+    (click)="clearAll()"
+  >
+    <actee-icon name="refresh" aria-hidden="true" />
+    Tout effacer
+  </button>
+
+  @if (canSaveView()) {
+    <button acteeLink type="button" class="sites-filter-bar__action" (click)="saveView()">
+      <actee-icon name="save" aria-hidden="true" />
+      Sauvegarder la vue
+    </button>
+  }
+
+  <button
+    acteeButton
+    type="button"
+    class="sites-filter-bar__close"
+    variant="tertiary"
+    size="small"
+    iconOnly
+    aria-label="Masquer les filtres"
+    (click)="close()"
+  >
+    <actee-icon name="close" aria-hidden="true" />
+  </button>
+</div>

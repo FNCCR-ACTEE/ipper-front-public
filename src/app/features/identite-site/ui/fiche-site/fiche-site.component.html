@@ -1,0 +1,196 @@
+@let selectedSite = site();
+<ipper-details-card
+  [isEditMode]="isEditMode()"
+  role="region"
+  aria-labelledby="fiche-identite-site"
+>
+  <div slot="title">
+    <h2 id="fiche-identite-site">
+      <actee-icon name="note" />
+      Fiche d'identité du site
+    </h2>
+  </div>
+
+  <div slot="actions" class="identite-site-actions">
+    @if (!isEditMode()) {
+      <actee-button-link
+        [disabled]="!canWrite()"
+        [acteeTooltip]="NO_PERMISSION_MESSAGE"
+        [acteeTooltipDisabled]="canWrite()"
+        variant="tertiary"
+        size="medium"
+        (clicked)="enterEditMode()"
+      >
+        <actee-icon name="edit" />
+        Modifier
+      </actee-button-link>
+    } @else {
+      <actee-button variant="secondary" size="small" (clicked)="cancelEdit()">
+        Annuler
+      </actee-button>
+      <actee-button variant="primary" size="small" (clicked)="saveEdit()">
+        Sauvegarder
+      </actee-button>
+    }
+  </div>
+
+  <div slot="content">
+    @if (selectedSite) {
+      <div class="identite-card-elements">
+        <div class="identite-card-column">
+          <div class="identite-card-element">
+            <span class="form-field-label">Nom du site</span>
+            <actee-input [formField]="siteForm.nom" />
+            @let nomErrors = siteForm.nom().errors();
+
+            @if (nomErrors.length > 0) {
+              <actee-error-message>{{ nomErrors[0].message }}</actee-error-message>
+            }
+          </div>
+
+          <div class="identite-card-element" aria-labelledby="adresse-principale-site">
+            <span id="adresse-principale-site" class="form-field-label"
+              >Adresse principale du site</span
+            >
+            <ipper-adresse-suggestion-select
+              [formField]="siteForm.adresse"
+              [options]="adresseOptions()"
+              [suggestionsEmpty]="adresseSuggestionsEmpty()"
+              [currentAdresse]="currentAdresse()"
+              [importAdresse]="importAdresse()"
+            >
+              <ng-template acteeEmptyFormValueTemplate>
+                @if (adresseDisplay(); as adresse) {
+                  <span class="identite-adresse-non-verifiee">
+                    <span>{{ adresse.texte }}</span>
+                    @if (adresse.source !== 'ban') {
+                      <ipper-adresse-non-verifiee-badge [source]="adresse.source" />
+                    }
+                  </span>
+                } @else {
+                  <span class="identite-adresse-manquante">Manquante</span>
+                }
+              </ng-template>
+            </ipper-adresse-suggestion-select>
+          </div>
+
+          <div class="identite-card-element" aria-labelledby="usage-principal-site">
+            <span id="usage-principal-site" class="form-field-label"
+              >Usage principal du site</span
+            >
+            <actee-select-input
+              [formField]="siteForm.usagePrincipal"
+              [options]="usageOptions"
+            >
+              <ng-template #optionTemplate let-option>
+                <actee-icon [name]="option.icon" />{{ option.label }}
+              </ng-template>
+            </actee-select-input>
+          </div>
+        </div>
+
+        <div class="identite-card-column">
+          <dl class="identite-card-element">
+            <dt class="identity-card-element-header">
+              Surface totale plancher
+              <actee-icon
+                name="info"
+                acteeTooltip="Surface totale de plancher du site"
+                class="identite-label-icon"
+              />
+            </dt>
+            <dd class="identity-card-element-value">
+              {{ selectedSite.surfaceTotale | surface }}
+              @if (surfaceManquanteCount() > 0) {
+                <span class="identite-warning" [ngPlural]="surfaceManquanteCount()">
+                  <ng-template ngPluralCase="=1"
+                    >({{ surfaceManquanteCount() }} surface manquante)</ng-template
+                  >
+                  <ng-template ngPluralCase="other"
+                    >({{ surfaceManquanteCount() }} surfaces manquantes)</ng-template
+                  >
+                </span>
+              }
+            </dd>
+          </dl>
+
+          <dl class="identite-card-element">
+            <dt class="identity-card-element-header">
+              Parcelle(s) cadastrale(s)
+              <actee-icon
+                name="info"
+                acteeTooltip="Références cadastrales des parcelles"
+                class="identite-label-icon"
+              />
+            </dt>
+            <dd class="identity-card-element-value">
+              @if (batiments().length > 0) {
+                <ul class="identite-parcelles-list" ipperFitItems #fit="ipperFitItems">
+                  @for (ref of parcellesRefs(); track ref) {
+                    <li
+                      ipperFitItem
+                      class="identite-parcelles-item"
+                      [class.identite-parcelles-item--hidden]="
+                        $index >= fit.visibleCount()
+                      "
+                    >
+                      <span>{{ ref }}</span>
+                    </li>
+                  }
+                  <li
+                    ipperFitItemsMore
+                    class="identite-parcelles-item identite-parcelles-item-more"
+                    [class.identite-parcelles-item-more--hidden]="fit.hiddenCount() === 0"
+                  >
+                    <button
+                      type="button"
+                      class="identite-parcelles-more-button"
+                      [acteeTooltip]="remainingParcellesTooltip(fit.visibleCount())"
+                    >
+                      +{{ fit.hiddenCount() }}
+                      <span class="sr-only">parcelles masquées à l'écran</span>
+                    </button>
+                  </li>
+                </ul>
+              } @else {
+                <span class="identite-parcelle-placeholder">—</span>
+              }
+            </dd>
+          </dl>
+
+          <dl class="identite-card-element">
+            <dt class="identity-card-element-header">
+              Performance énergétique
+              <actee-icon
+                name="info"
+                acteeTooltip="Répartition des bâtiments par performance énergétique"
+                class="identite-label-icon"
+              />
+            </dt>
+            <dd class="identity-card-element-value">
+              @if (batiments().length > 0) {
+                <div class="identite-hpe-badges">
+                  @for (status of NIVEAU_HPE_ORDER; track status) {
+                    @if (hpeCountsByStatus()[status] > 0) {
+                      <div class="identite-hpe-badge">
+                        <span class="identite-hpe-badge__count">{{
+                          hpeBuildingCountLabel(hpeCountsByStatus()[status])
+                        }}</span>
+                        <ipper-batiment-hpe-icon
+                          [niveau]="status"
+                          [tooltipText]="getNiveauHpeTooltip(status)"
+                        />
+                      </div>
+                    }
+                  }
+                </div>
+              } @else {
+                <span class="identite-hpe-placeholder">—</span>
+              }
+            </dd>
+          </dl>
+        </div>
+      </div>
+    }
+  </div>
+</ipper-details-card>

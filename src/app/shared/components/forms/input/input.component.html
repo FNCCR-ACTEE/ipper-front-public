@@ -1,0 +1,33 @@
+<div [class]="containerClasses()">
+  <ng-content select="[startIcon]" />
+
+  @if (showEmptyTemplate()) {
+    <ng-container [ngTemplateOutlet]="emptyTemplate()!" />
+  } @else if (readonly()) {
+    <span class="actee-input__readonly-value">{{ value() }}</span>
+  }
+
+  <input
+    autocorrect="off"
+    autocapitalize="off"
+    spellcheck="false"
+    [id]="inputId()"
+    [class]="inputClasses()"
+    [hidden]="readonly()"
+    [type]="type()"
+    [min]="min()"
+    [max]="max()"
+    [placeholder]="placeholder()"
+    [disabled]="isDisabled()"
+    [ngModel]="value()"
+    [attr.autocomplete]="autocomplete()"
+    [attr.aria-label]="ariaLabel() || placeholder()"
+    [aria-describedby]="ariaDescribedBy() || null"
+    [attr.aria-invalid]="state() === 'error'"
+    (ngModelChange)="onModelChange($event)"
+    (blur)="onBlur()"
+    (focus)="onFocus()"
+  />
+
+  <ng-content select="[endIcon]" />
+</div>

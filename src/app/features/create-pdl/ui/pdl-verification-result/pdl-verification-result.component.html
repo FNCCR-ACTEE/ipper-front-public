@@ -1,0 +1,83 @@
+<section
+  class="verification-result"
+  aria-labelledby="verification-result-title"
+  aria-live="polite"
+>
+  <header class="result-header">
+    <ipper-pdl-energy-summary
+      [typeEnergie]="typeEnergieInfo()"
+      [isEclairagePublic]="isEclairagePublic()"
+    />
+    <h2 id="verification-result-title" class="result-title">
+      Résultats de la vérification
+    </h2>
+  </header>
+
+  <actee-form-field>
+    <actee-field-label label="N° PRM ou PDL" inputId="verified-pdl-identifier" required />
+    <actee-input
+      inputId="verified-pdl-identifier"
+      [value]="verifiedPdlIdentifier() ?? ''"
+      [disabled]="true"
+      autocomplete="off"
+    >
+      <actee-button-link endIcon variant="tertiary" (clicked)="resetVerification()">
+        Saisir un autre numéro
+      </actee-button-link>
+    </actee-input>
+  </actee-form-field>
+
+  <ul class="indicator-list" role="list">
+    <li class="indicator">
+      <span class="indicator-icon" aria-hidden="true">
+        <actee-icon name="checkmark" />
+      </span>
+      <div class="indicator-content">
+        <p class="indicator-title">Numéro valide</p>
+      </div>
+    </li>
+    <li class="indicator">
+      <span
+        class="indicator-icon"
+        [class.indicator-icon--muted]="!verificationResult()?.data"
+        aria-hidden="true"
+      >
+        <actee-icon name="sync-check" />
+      </span>
+      <div class="indicator-content">
+        @if (verificationResult()?.data && !verificationResult()?.consentGiven) {
+          <p class="indicator-title">
+            Informations partielles récupérées automatiquement
+          </p>
+          <p class="indicator-description">
+            Certaines informations du compteur ont été récupérées automatiquement auprès
+            de votre distributeur. Avec votre consentement, davantage d’informations
+            pourront être récupérées (exemple: données du contrat).
+          </p>
+        } @else {
+          <p class="indicator-title">Informations récupérées automatiquement</p>
+          <p class="indicator-description">
+            Les informations du compteur ont été récupérées automatiquement auprès de
+            votre distributeur.
+          </p>
+        }
+      </div>
+    </li>
+    <li class="indicator">
+      <span
+        class="indicator-icon"
+        [class.indicator-icon--muted]="!verificationResult()?.data?.estCommunicant"
+        aria-hidden="true"
+      >
+        <actee-icon name="remote" />
+      </span>
+      <div class="indicator-content">
+        <p class="indicator-title">Compteur communicant</p>
+        <p class="indicator-description">
+          Avec votre consentement, ses données de consommation seront collectées
+          automatiquement.
+        </p>
+      </div>
+    </li>
+  </ul>
+</section>

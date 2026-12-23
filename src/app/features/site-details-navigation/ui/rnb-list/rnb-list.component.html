@@ -1,0 +1,30 @@
+@if (isRnbDataReady()) {
+  @if (hasRnbAssocies()) {
+    <ul class="rnb-list-wrapper">
+      @for (batiment of rnbList(); track batiment.id; let i = $index) {
+        <li>
+          <div class="rnb-list-batiment">
+            <div class="batiment-number">{{ batiment.occurence }}</div>
+            <span class="rnb-label">N° RNB:</span>
+          </div>
+          <div class="rnb-list">
+            @for (rnb of batiment.rnbs; track rnb) {
+              <span>{{ rnb }}</span>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="rnb-warning" role="note">
+      <actee-icon class="rnb-warning__icon" name="warning-triangle" aria-hidden="true" />
+      <div class="rnb-warning__body">
+        <p class="rnb-warning__header">RNB non-associés</p>
+        <p class="rnb-warning__content">
+          Pour avoir accès à la cartographie 3D, pensez à configurer votre site pour
+          associer des RNB à chacun de vos bâtiments.
+        </p>
+      </div>
+    </div>
+  }
+}

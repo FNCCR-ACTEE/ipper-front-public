@@ -1,0 +1,38 @@
+<div class="modal-content">
+  <actee-infobox type="information">
+    <div slot="actee-infobox-title" class="hpe-infobox-title">
+      <span class="hpe-infobox-title__label">
+        <actee-icon name="info" aria-hidden="true" />
+        Quelle est la performance énergétique de ce bâtiment ?
+      </span>
+      <actee-badge color="var(--main-accent-plus-70)" rounded>Facultatif</actee-badge>
+    </div>
+    <p slot="actee-infobox-content">
+      Si votre bâtiment respecte le standard RT 2012, il peut être considéré comme
+      performant et correspond au seuil HPE (Haute Performance Énergétique) défini par la
+      directive européenne EPBD.
+    </p>
+  </actee-infobox>
+
+  <ipper-hpe-form
+    [niveauHpeField]="form.niveauHpe"
+    [niveauHpeEnCoursField]="form.niveauHpeEnCours"
+    [niveauHpeAtteintField]="form.niveauHpeAtteint"
+  />
+</div>
+
+<div class="modal-footer">
+  <button acteeButton type="button" variant="secondary" size="medium" (click)="close()">
+    Annuler
+  </button>
+  <button
+    acteeButton
+    type="button"
+    variant="primary"
+    size="medium"
+    [disabled]="form().invalid()"
+    (click)="validate()"
+  >
+    Valider
+  </button>
+</div>

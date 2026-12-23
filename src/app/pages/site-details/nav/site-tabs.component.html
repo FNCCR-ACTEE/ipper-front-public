@@ -1,0 +1,33 @@
+<actee-tab
+  variant="tertiary"
+  [active]="isRouteActive('identite')"
+  (activeChange)="navigateTo('identite')"
+>
+  @if (isRouteActive('identite')) {
+    <actee-icon name="identity-active" aria-hidden="true" />
+  } @else {
+    <actee-icon name="identity" aria-hidden="true" />
+  }
+  Identité
+</actee-tab>
+<actee-tab
+  *ipperCanRead="permissionsModule.ENERGIES_PDL"
+  variant="tertiary"
+  [active]="isRouteActive('consommation')"
+  (activeChange)="navigateTo('consommation')"
+>
+  @if (isRouteActive('consommation')) {
+    <actee-icon name="consumption-active" aria-hidden="true" />
+  } @else {
+    <actee-icon name="consumption" aria-hidden="true" />
+  }
+  Consommation
+</actee-tab>
+<actee-tab
+  variant="tertiary"
+  [active]="isRouteActive('historique')"
+  (activeChange)="navigateTo('historique')"
+>
+  <actee-icon name="history" aria-hidden="true" />
+  Historique
+</actee-tab>

@@ -1,0 +1,157 @@
+<ng-template #successActions let-pdlCardLabel="pdlCardLabel">
+  <div class="pdl-creation-success__cards">
+    <actee-button-card size="big" (clicked)="addConsumption()">
+      <actee-icon class="pdl-creation-success__icon-accent" name="pdl-consumption" />
+      Ajouter une consommation
+    </actee-button-card>
+
+    <actee-button-card size="big" (clicked)="openCreatedPdl()">
+      <actee-icon class="pdl-creation-success__icon-accent" name="connect-path" />
+      {{ pdlCardLabel }}
+    </actee-button-card>
+  </div>
+
+  <actee-button-link variant="primary" (clicked)="addAnotherPdlClicked()">
+    <actee-icon name="add" />
+    Ajouter un autre point de livraison
+  </actee-button-link>
+</ng-template>
+
+@if (isEclairagePublic()) {
+  <div class="pdl-creation-success">
+    <div class="pdl-creation-success__hero">
+      <img
+        ngSrc="images/create-pdl/succes-eclairage-public.svg"
+        width="135"
+        height="135"
+        alt=""
+      />
+      <div class="pdl-creation-success__heading">
+        <ipper-pdl-energy-summary
+          size="sm"
+          mode="pdl"
+          [typeEnergie]="typeEnergieInfo()"
+          [pdlIdentifier]="pdlIdentifier()"
+          [pdlName]="pdlName()"
+        />
+        <p class="pdl-creation-success__title">
+          Compteur d’éclairage public ajouté avec succès
+        </p>
+        <p
+          class="pdl-creation-success__description"
+          data-test="succes-eclairage-description"
+        >
+          @if (armoireName()) {
+            Le compteur {{ pdlIdentifier() }} est rattaché à l’éclairage public sous le
+            nom « {{ armoireName() }} ».
+          } @else {
+            Le compteur {{ pdlIdentifier() }} est rattaché à l’éclairage public.
+          }
+          Il apparaît maintenant dans « Points de livraison » et sur la page Éclairage
+          public. Sa consommation n’est répartie sur aucun site.
+        </p>
+      </div>
+    </div>
+
+    @if (isEnergyEligibleForConsent()) {
+      <ipper-bandeau-consentement />
+    }
+
+    <ng-container
+      *ngTemplateOutlet="
+        successActions;
+        context: {
+          pdlCardLabel: 'Consulter la fiche du compteur',
+        }
+      "
+    />
+  </div>
+} @else if (isWaterMeter()) {
+  <div class="pdl-creation-success">
+    <div class="pdl-creation-success__hero">
+      <img
+        ngSrc="images/create-pdl/succes-compteur-eau.svg"
+        width="131"
+        height="131"
+        alt=""
+      />
+      <div class="pdl-creation-success__heading">
+        <ipper-pdl-energy-summary
+          size="sm"
+          mode="pdl"
+          [typeEnergie]="typeEnergieInfo()"
+          [pdlIdentifier]="pdlIdentifier()"
+          [pdlName]="pdlName()"
+        />
+        <p class="pdl-creation-success__title">Compteur d’eau rattaché avec succès</p>
+        <p class="pdl-creation-success__description" data-test="succes-eau-description">
+          {{ waterMeterSuccessDescription() }}
+        </p>
+      </div>
+    </div>
+
+    <ng-container
+      *ngTemplateOutlet="
+        successActions;
+        context: {
+          pdlCardLabel: 'Consulter la fiche du compteur d’eau',
+        }
+      "
+    />
+  </div>
+} @else {
+  <div class="pdl-creation-success">
+    <div class="pdl-creation-success__hero">
+      <img
+        ngSrc="images/create-pdl/succes-point-de-livraison.png"
+        width="131"
+        height="131"
+        alt=""
+      />
+      <div class="pdl-creation-success__heading">
+        <ipper-pdl-energy-summary
+          size="sm"
+          mode="pdl"
+          [typeEnergie]="typeEnergieInfo()"
+          [pdlIdentifier]="pdlIdentifier()"
+          [pdlName]="pdlName()"
+        />
+        <p class="pdl-creation-success__title">Point de livraison rattaché avec succès</p>
+        <p class="pdl-creation-success__description" data-test="succes-pdl-description">
+          {{ pdlSuccessDescription() }}
+        </p>
+      </div>
+    </div>
+
+    @if (isEnergyEligibleForConsent()) {
+      <ipper-bandeau-consentement />
+    }
+
+    <div class="pdl-creation-success__cards">
+      <actee-button-card size="big" (clicked)="addAnotherPdlClicked()">
+        <actee-icon
+          name="delivery-points-add"
+          class="pdl-creation-success__icon-accent"
+        />
+        Ajouter un autre point de livraison
+      </actee-button-card>
+
+      <actee-button-card size="big" (clicked)="addConsumption()">
+        <actee-icon class="pdl-creation-success__icon-success" name="pdl-consumption" />
+        Ajouter une {{ pdlConsumptionType() }} pour ce point de livraison
+      </actee-button-card>
+    </div>
+
+    @if (isFromSite()) {
+      <actee-button-link variant="primary" (clicked)="backToSite()">
+        Retour à mon site
+        <actee-icon name="arrow-right" />
+      </actee-button-link>
+    } @else {
+      <actee-button-link variant="primary" (clicked)="backToPdlListClicked()">
+        Retour au tableau des points de livraison
+        <actee-icon name="arrow-right" />
+      </actee-button-link>
+    }
+  </div>
+}

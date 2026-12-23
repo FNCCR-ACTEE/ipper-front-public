@@ -1,0 +1,60 @@
+@import 'mixins/index.less';
+
+.pending-content {
+  width: calc(var(--size-384) * 2);
+}
+
+.verification-droits {
+  .text-md-medium();
+  background: var(--surface-background-empty);
+  border: 1px solid var(--stroke-medium);
+  border-radius: var(--border-radius-standard);
+  padding: var(--spacing-16);
+
+  .form-invite-wrapper {
+    display: flex;
+    margin-top: var(--spacing-32);
+    flex-direction: column;
+    gap: var(--spacing-32);
+
+    .invite {
+      border-radius: var(--border-radius-small);
+      border: 1px solid var(--stroke-transparent-10);
+      background: var(--surface-background-subtle);
+      padding: var(--spacing-16);
+
+      .op-name {
+        .text-lg-bold();
+        margin-bottom: var(--spacing-16);
+      }
+
+      .op-siren {
+        .text-md-medium();
+      }
+
+      hr {
+        margin: var(--spacing-16) 0;
+        border-top: 1px solid var(--stroke-standard);
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+      }
+
+      .field-inline {
+        display: flex;
+        align-items: start;
+        gap: var(--spacing-16);
+        margin-bottom: var(--spacing-16);
+
+        actee-form-field {
+          flex: 1;
+        }
+      }
+
+      .field-email {
+        display: block;
+        margin-bottom: var(--spacing-16);
+      }
+    }
+  }
+}

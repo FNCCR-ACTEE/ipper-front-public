@@ -1,0 +1,39 @@
+<ipper-page-header>
+  <div class="header-content-inner">
+    <div>Légal</div>
+    <nav aria-label="navigation des pages légales">
+      <actee-tabs-bar>
+        <actee-tab
+          [active]="isActive('mentions-legales')"
+          (activeChange)="goTo('mentions-legales')"
+        >
+          Mentions légales
+        </actee-tab>
+        <actee-tab
+          [active]="isActive('politique-de-confidentialite')"
+          (activeChange)="goTo('politique-de-confidentialite')"
+        >
+          Politique de confidentialité
+        </actee-tab>
+        <actee-tab [active]="isActive('cgu')" (activeChange)="goTo('cgu')">
+          CGU
+        </actee-tab>
+        <actee-tab [active]="isActive('cookies')" (activeChange)="goTo('cookies')">
+          Cookies
+        </actee-tab>
+        <actee-tab
+          [active]="isActive('accessibilite')"
+          (activeChange)="goTo('accessibilite')"
+        >
+          Accessibilité
+        </actee-tab>
+      </actee-tabs-bar>
+    </nav>
+  </div>
+</ipper-page-header>
+<div class="page-content">
+  <div class="legal-page-wrapper">
+    <router-outlet />
+  </div>
+</div>
+<ipper-footer />

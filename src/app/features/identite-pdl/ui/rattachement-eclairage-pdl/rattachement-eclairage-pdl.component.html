@@ -1,0 +1,76 @@
+<ipper-details-card role="region" aria-labelledby="rattachement-eclairage-pdl">
+  <div slot="title">
+    <h2 id="rattachement-eclairage-pdl">
+      <actee-icon aria-hidden="true" name="actee-delivery-point" />
+      Rattachement
+    </h2>
+  </div>
+
+  @if (canEditRattachement()) {
+    <div slot="actions">
+      <actee-button-link
+        variant="tertiary"
+        size="medium"
+        data-test="edit-rattachement"
+        (clicked)="editRattachement()"
+      >
+        <actee-icon aria-hidden="true" name="edit" />
+        Modifier le rattachement
+      </actee-button-link>
+    </div>
+  }
+
+  <div slot="content" class="rattachement-content">
+    <div class="armoire-card">
+      <img
+        ngSrc="images/create-pdl/rattachement-eclairage-public.svg"
+        width="121"
+        height="99"
+        alt=""
+      />
+      <div class="armoire-card__body">
+        <div class="armoire-card__identity">
+          @let name = armoireName();
+          <p
+            class="armoire-card__name"
+            [class.armoire-card__name--missing]="!name"
+            data-test="armoire-name"
+          >
+            {{ name ?? 'Nom manquant' }}
+          </p>
+          @let adresse = armoireAdresse();
+          <p class="armoire-card__adresse" data-test="armoire-adresse">
+            <span
+              class="armoire-card__pin"
+              [class.armoire-card__pin--missing]="!adresse"
+              aria-hidden="true"
+            >
+              <actee-icon name="location-map" />
+            </span>
+            {{ adresse ?? 'Localisation manquante' }}
+          </p>
+        </div>
+        <actee-badge rounded color="var(--other-yellow-80)">
+          <actee-icon name="streetlighting" aria-hidden="true" />
+          Éclairage public
+        </actee-badge>
+      </div>
+    </div>
+
+    <actee-infobox type="neutral">
+      <actee-icon slot="actee-infobox-icon" name="info" aria-hidden="true" />
+      <p acteeInfoboxContent>
+        Toute la consommation de ce compteur est comptée dans l’<button
+          class="eclairage-public-link"
+          acteeLink
+          type="button"
+          data-test="rattachement-go-to-eclairage-public"
+          (click)="goToEclairagePublic()"
+        >
+          éclairage public</button
+        >. Elle n’est répartie sur aucun site et n’entre pas dans le bilan de vos
+        bâtiments.
+      </p>
+    </actee-infobox>
+  </div>
+</ipper-details-card>

@@ -1,0 +1,12 @@
+<actee-tabs-bar>
+  <actee-tab [active]="isVerificationsActive()" (activeChange)="goTo(tabs.VERIFICATIONS)">
+    <actee-icon name="checkmark" aria-hidden="true" />
+    {{ verificationsLabel() }}
+  </actee-tab>
+  @if (canWriteAdministration()) {
+    <actee-tab [active]="!isVerificationsActive()" (activeChange)="goTo(tabs.IMPORT)">
+      <actee-icon name="upload" aria-hidden="true" />
+      Import hors plateforme
+    </actee-tab>
+  }
+</actee-tabs-bar>

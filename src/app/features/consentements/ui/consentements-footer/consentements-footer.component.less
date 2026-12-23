@@ -1,0 +1,109 @@
+@import 'mixins/index.less';
+
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.consentements-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-56);
+  padding: var(--spacing-48) var(--spacing-128);
+  background: var(--surface-background-empty);
+  border-top: 1px solid var(--stroke-standard);
+  box-shadow: 0 calc(-1 * var(--spacing-8)) var(--spacing-24) 0 rgba(37, 37, 37, 0.12);
+}
+
+.consentements-footer__legal {
+  flex: 0 1 25rem;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.consentements-footer__title {
+  margin: 0;
+  .display-sm-bold();
+  color: var(--text-primary);
+}
+
+.consentements-footer__text {
+  margin: 0;
+  .text-md-regular();
+  color: var(--text-secondary);
+}
+
+.consentements-footer__mailto {
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: var(--spacing-2);
+
+  &:hover {
+    color: var(--text-link-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--stroke-brand);
+    outline-offset: var(--spacing-2);
+    border-radius: var(--spacing-2);
+  }
+}
+
+.consentements-footer__form {
+  flex: 1 1 20rem;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-48);
+}
+
+.consentements-footer__fields {
+  flex: 1 1 16rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.consentements-footer__checkbox-label {
+  .text-md-medium();
+  color: var(--text-primary);
+}
+
+.consentements-footer__strong {
+  font-weight: 700;
+}
+
+.consentements-footer__link {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  .text-md-medium();
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: var(--spacing-2);
+
+  &:hover {
+    color: var(--text-link-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--stroke-brand);
+    outline-offset: var(--spacing-2);
+    border-radius: var(--spacing-2);
+  }
+}
+
+@media (max-width: 1350px) {
+  .consentements-footer {
+    gap: var(--spacing-12);
+  }
+}

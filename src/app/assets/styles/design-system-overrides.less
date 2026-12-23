@@ -1,0 +1,104 @@
+actee-paginator actee-button.page-button .actee-button {
+  border-radius: var(--border-radius-small, 4px);
+}
+
+actee-input[type='search'] {
+  input {
+    padding-left: var(--spacing-24);
+  }
+}
+
+.actee-button.ipper-delete-button {
+  --actee-button-bg: var(--signal-error-50);
+  --actee-button-bg-hover: var(--signal-error-30);
+  --actee-button-bg-active: var(--signal-error-25);
+}
+
+ipper-sites-edit-table .actee-data-table table {
+  border-spacing: 0;
+  padding: 0;
+
+  thead::after {
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  tr:not(.empty-table) td {
+    box-shadow: inset 0 -1px 0 var(--table-border);
+
+    & + td {
+      box-shadow:
+        inset 0 -1px 0 var(--table-border),
+        inset 1px 0 0 var(--table-border);
+    }
+
+    &.sites-edit-table__nom-cell {
+      box-shadow:
+        inset 0 -1px 0 var(--table-border),
+        inset 1px 0 0 var(--table-border),
+        inset -1px 0 0 var(--table-border);
+    }
+
+    &.sites-edit-table__nom-cell + td {
+      box-shadow: inset 0 -1px 0 var(--table-border);
+    }
+
+    &:first-child,
+    &:last-child {
+      border-radius: 0;
+    }
+  }
+}
+
+// actee-data-table ne permet pas de poser une classe sur le <tr> d'une ligne
+ipper-sites-edit-table tr:has(> .selection-cell) {
+  --actee-data-table-cell-bg: var(--secondary-accent-plus-40);
+
+  &:has(> .selection-cell--sub-row) {
+    --actee-data-table-cell-bg: var(--surface-background-empty);
+  }
+}
+
+ipper-sites-edit-table tr:has(> .selection-cell--selected) {
+  --actee-data-table-cell-bg: var(--signal-error-95);
+  --actee-data-table-cell-bg-hover: var(--signal-error-90);
+
+  &:has(> .selection-cell--sub-row) {
+    --actee-data-table-cell-bg: var(--signal-error-98);
+    --actee-data-table-cell-bg-hover: var(--signal-error-95);
+  }
+}
+
+ipper-pdl-select-site,
+ipper-pdl-table {
+  // A terme le data-table va migrer dans le design-system
+  actee-data-table {
+    tr {
+      cursor: pointer;
+    }
+  }
+}
+
+actee-data-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.actee-data-table table td.cell-center {
+  text-align: center;
+}
+
+// Promote drawer to its own GPU compositing layer for smooth animation
+.drawer.drawer-over {
+  will-change: transform;
+}
+
+// Waiting for Drawer top bar implementation
+.selected-site-wrapper {
+  nav {
+    actee-button.active button,
+    actee-button.active button:hover:not(:disabled) {
+      background-color: var(--surface-background-empty);
+    }
+  }
+}

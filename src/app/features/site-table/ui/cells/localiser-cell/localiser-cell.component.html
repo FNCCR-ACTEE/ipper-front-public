@@ -1,0 +1,14 @@
+<div class="row-action-cell__content">
+  <button
+    acteeButton
+    type="button"
+    variant="primary"
+    size="small"
+    [acteeTooltip]="LOCALISER_TOOLTIP"
+    [attr.aria-label]="'Localiser le site ' + (siteNom() || 'sans nom')"
+    (click)="localiser.emit()"
+  >
+    <actee-icon name="location-target" aria-hidden="true" />
+    Localiser
+  </button>
+</div>

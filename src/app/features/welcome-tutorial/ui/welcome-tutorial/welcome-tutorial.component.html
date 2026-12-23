@@ -1,0 +1,121 @@
+<main class="content">
+  <div class="inner">
+    <div class="titles">
+      <p class="overline">Par où commencer&nbsp;?</p>
+      <h1 #heading tabindex="-1">Que pouvez-vous faire sur IPPER&nbsp;?</h1>
+    </div>
+
+    <ol class="steps">
+      @for (step of steps(); track step.id) {
+        @let active = step.id === currentStep().id;
+        <li
+          class="step"
+          [class.active]="active"
+          [attr.aria-current]="active ? 'step' : null"
+        >
+          <p class="step-title">{{ step.title }}</p>
+          @if (active) {
+            <p class="step-description">
+              @if (step.description) {
+                {{ step.description }}
+              } @else {
+                Retrouvez les réponses aux questions fréquentes sur
+                <a
+                  [href]="faqUrl"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="notre FAQ (ouvre un nouvel onglet)"
+                  >notre FAQ</a
+                >
+                ou
+                <a
+                  [href]="supportFormUrl"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="contactez notre équipe support (ouvre un nouvel onglet)"
+                  >contactez notre équipe support</a
+                >.
+              }
+            </p>
+          }
+        </li>
+      }
+    </ol>
+
+    <div class="navigation">
+      <button
+        acteeButton
+        variant="tertiary"
+        size="medium"
+        [disabled]="isFirstStep()"
+        (click)="goToPrevious()"
+      >
+        <actee-icon name="arrow-left" aria-hidden="true" />
+        Précédent
+      </button>
+
+      <div class="pagination" aria-hidden="true">
+        @for (step of steps(); track step.id) {
+          <span class="dot" [class.active]="step.id === currentStep().id"></span>
+        }
+      </div>
+
+      <button
+        acteeButton
+        size="medium"
+        [variant]="isLastStep() ? 'primary' : 'tertiary'"
+        (click)="goToNextOrExit()"
+      >
+        @if (isLastStep()) {
+          Terminer
+        } @else {
+          Suivant
+          <actee-icon name="arrow-right" aria-hidden="true" />
+        }
+      </button>
+    </div>
+
+    @if (!isOpenedFromHome()) {
+      <div class="access">
+        @if (!isLastStep()) {
+          <button acteeButton variant="primary" size="medium" (click)="exit()">
+            Accéder à IPPER
+          </button>
+        }
+      </div>
+    }
+
+    <p class="sr-only" aria-live="polite">
+      Étape {{ stepNumber() }} sur {{ steps().length }} : {{ currentStep().title }}
+    </p>
+  </div>
+</main>
+
+<div class="panel">
+  <div class="card">
+    @for (step of steps(); track step.id) {
+      <img
+        [ngSrc]="step.image"
+        [class.visible]="step.id === currentStep().id"
+        [class]="'illustration illustration--' + step.id"
+        width="1200"
+        height="800"
+        loading="eager"
+        alt=""
+      />
+    }
+  </div>
+</div>
+
+@if (isOpenedFromHome()) {
+  <button
+    class="close-button"
+    acteeButton
+    variant="tertiary"
+    size="medium"
+    (click)="exit()"
+  >
+    <actee-icon name="close" aria-hidden="true" />
+    Fermer
+  </button>
+}

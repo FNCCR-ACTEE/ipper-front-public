@@ -1,0 +1,154 @@
+<div class="actee-data-table">
+  <div class="actee-data-table__scroll" cdkScrollable>
+    <table
+      [class.fixed-layout]="hasFixedColumns()"
+      [style.min-width]="fixedTableMinWidth()"
+      [class.is-virtualized]="virtualize()"
+      [attr.aria-rowcount]="virtualize() ? renderedData().length + 1 : null"
+    >
+      @if (rendersColgroup()) {
+        <colgroup>
+          @if (expandable()) {
+            <col class="expand-col-width" />
+          }
+          @for (column of headersConfig(); track $index) {
+            <col [style.width]="column.width || null" />
+          }
+        </colgroup>
+      }
+      <thead>
+        <tr [attr.aria-rowindex]="virtualize() ? 1 : null">
+          @if (expandable()) {
+            <th class="expand-cell"></th>
+          }
+          <ng-container
+            [ngTemplateOutlet]="headerTemplate() ?? defaultHeaderTemplate"
+            [ngTemplateOutletContext]="headerContext()"
+          />
+        </tr>
+      </thead>
+      @if (virtualize()) {
+        <tbody
+          acteeDataTableVirtualBody
+          [rows]="renderedData()"
+          [rowRenderer]="rowRenderer"
+          [emptyRowRenderer]="emptyRowRenderer"
+          [estimatedRowSize]="estimatedRowSize()"
+          [colspan]="colspan()"
+          [scrollToRowIndex]="selectedRowIndex()"
+        ></tbody>
+      } @else {
+        <tbody
+          acteeDataTableBody
+          [rows]="renderedData()"
+          [rowRenderer]="rowRenderer"
+          [emptyRowRenderer]="emptyRowRenderer"
+        ></tbody>
+      }
+    </table>
+
+    <div
+      acteeInfiniteScroll
+      [loadResult]="data()"
+      [disabled]="infiniteScrollDisabled()"
+      (loadMore)="loadNextRows.emit()"
+    ></div>
+  </div>
+
+  <ng-content select="actee-paginator" />
+</div>
+
+<ng-template #defaultEmptyTemplate>
+  {{ emptyTableMessage() }}
+</ng-template>
+
+<ng-template #defaultHeaderTemplate>
+  @for (column of headersConfig(); track $index) {
+    <th
+      scope="col"
+      [id]="columnIds()[$index]"
+      [acteeTooltip]="column.tooltip || ''"
+      [acteeTooltipDisabled]="column.tooltip === undefined"
+    >
+      <div class="actee-data-table__header-cell">
+        {{ column.title }}
+        @if (displaySortable()) {
+          <div
+            [acteeTooltip]="sortingDisabledTooltip()"
+            [acteeTooltipDisabled]="sortable()"
+          >
+            <div
+              class="sort-icon"
+              [acteeTooltip]="sortingIconTooltip()"
+              [class.active-desc]="
+                sortValue().active === column.title && sortValue().direction === 'desc'
+              "
+              [class.active-asc]="
+                sortValue().active === column.title && sortValue().direction === 'asc'
+              "
+              [class.disabled]="!sortable()"
+              [attr.role]="sortable() ? 'button' : null"
+              [attr.tabindex]="sortable() ? '0' : null"
+              (click)="sort(column.title)"
+              (keyup.enter)="sort(column.title)"
+              (keyup.space)="sort(column.title)"
+            ></div>
+          </div>
+        }
+      </div>
+    </th>
+  }
+</ng-template>
+
+<ng-template
+  #rowRenderer
+  let-row="row"
+  let-index="index"
+  let-dataIndex="dataIndex"
+  let-ariaRowIndex="ariaRowIndex"
+>
+  <tr
+    [attr.data-site-id]="row.id"
+    [attr.data-index]="dataIndex"
+    [attr.aria-rowindex]="ariaRowIndex"
+    [class.selected]="selectedRowId() === row.id"
+    [class.expanded]="row.isExpanded === true || row.isSubRow === true"
+    [class.group-row]="row.isGroup === true"
+    [style.--actee-data-table-row-size.px]="rowSize(row, index)"
+    [class.last-sub-row]="isLastSubItem(renderedData(), index, row)"
+    [class.error]="row.isError === true"
+    (click)="onRowClick($event, row.id)"
+  >
+    @if (expandable()) {
+      <td class="expand-cell">
+        @let chevron = row.isExpanded ? 'chevron-up' : 'chevron-down';
+        @let showChevron = !row.isSubRow && row.canExpand !== false;
+        <button
+          acteeButton
+          type="button"
+          variant="tertiary"
+          size="small"
+          iconOnly
+          [class.none]="!showChevron"
+          [aria-label]="row.isExpanded ? 'Masquer le contenu' : 'Afficher le contenu'"
+          [aria-expanded]="showChevron ? row.isExpanded === true : null"
+          (click)="showChevron && expand(row.id); $event.stopPropagation()"
+        >
+          <actee-icon aria-hidden="true" [name]="chevron" />
+        </button>
+      </td>
+    }
+    <ng-container
+      [ngTemplateOutlet]="rowTemp()"
+      [ngTemplateOutletContext]="{ row: row, index: index, columnIds: columnIds() }"
+    />
+  </tr>
+</ng-template>
+
+<ng-template #emptyRowRenderer>
+  <tr class="empty-table">
+    <td [attr.colspan]="colspan()">
+      <ng-container [ngTemplateOutlet]="emptyTemplate() ?? defaultEmptyTemplate" />
+    </td>
+  </tr>
+</ng-template>

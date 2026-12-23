@@ -1,0 +1,94 @@
+@import 'mixins/index.less';
+
+// L'empty state a un `min-height: 100%` : sans conteneur intermédiaire, ce
+// 100 % vaut la page entière et se cumule avec l'en-tête, d'où la scrollbar.
+:host:has(ipper-empty-state),
+:host:has(.eclairage-public-loading) {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--content-height) + var(--size-56));
+  min-height: 0;
+  overflow: hidden;
+}
+
+.header-content-inner h2 {
+  .text-xl-bold();
+}
+
+.eclairage-public-help-link {
+  gap: var(--spacing-6);
+  margin-left: auto;
+  margin-right: var(--spacing-20);
+
+  actee-icon {
+    font-size: var(--size-16);
+  }
+}
+
+.eclairage-public-loading,
+.eclairage-public-empty {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.eclairage-public-loading {
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface-background-subtle);
+
+  img {
+    width: 85px;
+    height: 85px;
+  }
+}
+
+.eclairage-public-empty:has(ipper-eclairage-public-rattachement) {
+  overflow-y: auto;
+  background: var(--surface-background-subtle);
+
+  ipper-eclairage-public-rattachement {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    padding: var(--spacing-24) var(--spacing-32);
+  }
+}
+
+.eclairage-public-empty ipper-empty-state {
+  flex: 1 1 auto;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+}
+
+.eclairage-public-content {
+  background: var(--surface-background-subtle);
+  min-height: 100vh;
+  padding: var(--spacing-32);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+
+  section {
+    display: flex;
+    gap: var(--spacing-24);
+
+    @media (max-width: 1350px) {
+      flex-direction: column;
+    }
+
+    div {
+      flex: 1;
+    }
+
+    ipper-eclairage-public-actions {
+      flex: 0 0 var(--size-320);
+
+      @media (max-width: 1350px) {
+        flex: 1;
+      }
+    }
+  }
+}

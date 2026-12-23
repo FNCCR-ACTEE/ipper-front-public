@@ -1,0 +1,108 @@
+<div class="recapitulatif-batiments-wrapper">
+  <div class="recapitulatif">
+    @let site = formValues();
+    @let buildingList = site?.batiments;
+    @if (site) {
+      <div class="card-site">
+        <div class="site-name">Site: {{ site.nom }}</div>
+        <ul class="info-list">
+          <li>
+            <div class="info-key">Adresse du site</div>
+            <div class="info-description">{{ siteAdresse() }}</div>
+          </li>
+          <li>
+            <div class="info-key">Usage principale du site</div>
+            <div class="info-description">{{ site.usagePrincipal | usage }}</div>
+          </li>
+          <li>
+            <div class="info-key">Références cadastrale</div>
+            <div class="info-description">
+              @for (parcelle of site.parcelles; track parcelle) {
+                <div class="parcelle">{{ parcelle }}</div>
+              }
+            </div>
+          </li>
+        </ul>
+      </div>
+    }
+    @if (buildingList) {
+      @for (batiment of buildingList; track batiment.id; let i = $index) {
+        <actee-accordeon
+          compact
+          (openedChange)="toggleBatiment(batiment.id)"
+          [opened]="selectedBatiment() === batiment.id"
+        >
+          <actee-accordeon-header>
+            <div class="building-header">
+              <div class="building-header--title">
+                <div
+                  class="building-occurence"
+                  [style.background]="buildingColors().get(batiment.id)"
+                >
+                  {{ i + 1 }}
+                </div>
+                {{ batiment.nom }}
+              </div>
+            </div>
+          </actee-accordeon-header>
+          <actee-accordeon-content>
+            <div class="building-info-wrapper">
+              <div class="building-info-container">
+                <div class="section-title">
+                  <actee-icon name="identity-general" /> Informations générales
+                </div>
+                <ul class="building-info">
+                  <li>
+                    @let buildingAdresseList = buildingAdresses();
+                    <div class="info-key">Adresse du bâtiment</div>
+                    <div class="info-value">
+                      {{ buildingAdresseList ? buildingAdresseList[i] || '-' : '-' }}
+                    </div>
+                  </li>
+                  <li>
+                    <div class="info-key">Usage principal du bâtiment</div>
+                    <div class="info-value">{{ batiment.usagePrincipal | usage }}</div>
+                  </li>
+                  <li>
+                    <div class="info-key">Année de construction</div>
+                    <div class="info-value">{{ batiment.anneeConstruction || '-' }}</div>
+                  </li>
+                  <li>
+                    <div class="info-key">Chauffé et/ou refroidi</div>
+                    <div class="info-value">
+                      {{ batiment.estChauffeRefroidi ? 'Oui' : 'Non' }}
+                    </div>
+                  </li>
+                </ul>
+                <hr />
+                <div class="section-title">
+                  <actee-icon name="identity-occupation" /> Propriété et occupation
+                </div>
+                <ul class="building-info">
+                  <li>
+                    <div class="info-key">SIREN du Proprietaire</div>
+                    <div class="info-value">{{ batiment.sirenProprietaire || '-' }}</div>
+                  </li>
+                  <li>
+                    <div class="info-key">SIREN de l'occupant principal</div>
+                    <div class="info-value">{{ batiment.sirenOccupant || '-' }}</div>
+                  </li>
+                </ul>
+                <hr />
+                <div class="section-title">
+                  <actee-icon name="identity-surface" /> Surfaces
+                </div>
+                <ul class="building-info">
+                  <li>
+                    <div class="info-key">Surface plancher</div>
+                    <div class="info-value">{{ batiment.surfacePlancher || '-' }}</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </actee-accordeon-content>
+        </actee-accordeon>
+      }
+    }
+  </div>
+</div>

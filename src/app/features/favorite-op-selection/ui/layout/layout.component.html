@@ -1,0 +1,17 @@
+<!-- TODO a11y: ce panneau coulissant est masqué hors écran via CSS (position: fixed + left/right négatif)
+     mais reste visible pour les assistive technologies et Playwright.
+     Ajouter [attr.aria-hidden]="!isOpened()" et [attr.inert]="!isOpened()" sur le :host
+     pour le rendre invisible au DOM accessible quand il est fermé.
+     Pattern WAI-ARIA Disclosure : https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/ -->
+<div class="favorite-op-selection-header">
+  <div class="favorite-op-selection-header--title">
+    <h2>Configurez votre périmètre de gestion d'inventaire</h2>
+    Sélectionnez les communes que vous gérez au quotidien comme favoris
+  </div>
+  <actee-button (clicked)="close()" variant="tertiary">
+    Annuler <actee-icon name="close" />
+  </actee-button>
+</div>
+<ipper-favorite-op-selection-search-bar />
+<ipper-favorite-op-selection-list />
+<ipper-favorite-op-selection-footer />

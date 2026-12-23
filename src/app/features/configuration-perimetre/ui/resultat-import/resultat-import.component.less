@@ -1,0 +1,215 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.resultat-import-wrapper {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--border-radius-standard);
+  background: var(--surface-background-empty);
+  border: 1px solid var(--stroke-transparent-10);
+  padding: var(--spacing-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+
+  .resultat-entete {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .resultat-titre {
+    .display-sm-bold();
+    margin: 0;
+  }
+
+  .resultat-search {
+    flex-shrink: 0;
+
+    actee-input {
+      display: block;
+    }
+  }
+
+  .resultat-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-16);
+
+    .resultat-resume {
+      .text-md-regular();
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-12);
+      flex-wrap: wrap;
+
+      strong {
+        .display-xs-bold();
+      }
+    }
+  }
+
+  .tag-doublons {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    background: var(--neutral-90);
+    border-radius: var(--border-radius-full, 999px);
+    padding: var(--spacing-4) var(--spacing-8);
+    .text-sd-regular();
+    color: var(--text-primary);
+    cursor: help;
+  }
+
+  .resultat-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--spacing-16);
+    overflow-y: auto;
+    container-name: resultat-body;
+    container-type: inline-size;
+  }
+
+  .bloc {
+    flex: 1 1 var(--size-320);
+    min-width: 0;
+    border: 1px solid var(--stroke-standard);
+    border-radius: var(--border-radius-medium);
+    padding: var(--spacing-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-12);
+    min-height: 0;
+
+    &.bloc-retenues .bloc-titre {
+      color: var(--signal-success-25);
+    }
+
+    &.bloc-ignores {
+      order: -1;
+
+      .bloc-titre {
+        color: var(--signal-error-40);
+      }
+    }
+
+    .bloc-titre {
+      .text-md-bold();
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--spacing-8);
+
+      .bloc-titre-principal {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-8);
+        margin-right: auto;
+        white-space: nowrap;
+      }
+
+      .pastille {
+        width: var(--size-8);
+        height: var(--size-8);
+        border-radius: 50%;
+        flex-shrink: 0;
+
+        &.pastille--success {
+          background: var(--signal-success-25);
+        }
+
+        &.pastille--error {
+          background: var(--signal-error-40);
+        }
+      }
+    }
+
+    .bloc-texte {
+      .text-sd-regular();
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .empty-state-resultat {
+      .text-md-regular();
+      color: var(--text-tertiary);
+      text-align: center;
+      margin-bottom: var(--spacing-16);
+    }
+
+    .list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      min-height: 0;
+
+      li {
+        padding: var(--spacing-12) var(--spacing-8);
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-8);
+
+        &:not(:last-child) {
+          border-bottom: 1px solid var(--stroke-standard);
+        }
+
+        .ligne-ok {
+          color: var(--signal-success-25);
+          flex-shrink: 0;
+        }
+
+        .ligne-nom {
+          .text-md-regular();
+          flex: 1;
+          min-width: 0;
+        }
+
+        .ligne-siren,
+        .ligne-valeur {
+          .text-md-regular();
+          color: var(--text-tertiary);
+          flex-shrink: 0;
+        }
+
+        .ligne-motif-icone,
+        .ligne-valeur--invalide {
+          color: var(--signal-error-40);
+          flex-shrink: 0;
+        }
+
+        .ligne-motif {
+          .text-md-regular();
+          flex: 1;
+          min-width: 0;
+        }
+      }
+    }
+  }
+}
+
+@container resultat-body (min-width: 41rem) {
+  .resultat-import-wrapper .bloc {
+    max-height: 100%;
+
+    &.bloc-ignores {
+      order: 0;
+    }
+
+    .list {
+      flex: 1;
+      overflow-y: auto;
+    }
+  }
+}

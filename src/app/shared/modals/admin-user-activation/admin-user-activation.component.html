@@ -1,0 +1,27 @@
+<h2 class="tm-user-activation__title">Activer ce compte&nbsp;?</h2>
+<p class="tm-user-activation__body">
+  Le membre pourra se connecter à la plateforme avec les accès qui lui sont attribués.
+</p>
+@if (showCguWarning()) {
+  <actee-infobox type="alert">
+    <actee-icon slot="actee-infobox-icon" aria-hidden="true" name="warning-round" />
+    <p acteeInfoboxContent>
+      <strong>Attention, ce membre n'a pas encore accepté de CGU</strong>
+    </p>
+  </actee-infobox>
+}
+
+<div class="modal-footer" role="group" aria-label="Actions d'activation">
+  <button acteeButton type="button" variant="secondary" size="medium" (click)="close()">
+    Annuler
+  </button>
+  <button
+    acteeButton
+    type="button"
+    variant="primary"
+    size="medium"
+    (click)="confirmActivate()"
+  >
+    Activer le compte
+  </button>
+</div>

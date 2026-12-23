@@ -1,0 +1,41 @@
+<div class="comparaison-year-legend">
+  <p class="comparaison-year-legend__hint">
+    Cliquez sur une année pour l'ajouter ou la masquer
+  </p>
+
+  <div class="comparaison-year-legend__chips" role="group" aria-label="Années affichées">
+    @for (year of availableYears(); track year) {
+      <button
+        type="button"
+        class="comparaison-year-legend__chip"
+        [class.comparaison-year-legend__chip--selected]="isYearVisible(year)"
+        [style.--year-color]="getYearColorVar(year)"
+        [attr.aria-pressed]="isYearVisible(year)"
+        [acteeTooltip]="MAX_YEARS_TOOLTIP"
+        [acteeTooltipDisabled]="!isYearToggleBlocked(year)"
+        (click)="toggleYear(year)"
+      >
+        <img
+          class="comparaison-year-legend__chip-marker"
+          [src]="getYearMarkerUri(year)"
+          width="12"
+          height="12"
+          alt=""
+        />
+        <span class="comparaison-year-legend__chip-label">{{ year }}</span>
+      </button>
+    }
+  </div>
+
+  <button
+    acteeButton
+    type="button"
+    variant="tertiary"
+    size="medium"
+    [disabled]="!canResetYears()"
+    (click)="resetYears()"
+  >
+    <actee-icon name="refresh" aria-hidden="true" />
+    Réinitialiser
+  </button>
+</div>

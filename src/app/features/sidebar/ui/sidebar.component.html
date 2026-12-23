@@ -1,0 +1,140 @@
+<actee-sidebar [minimized]="minimized()" (minimizedChange)="toggleSidebar()">
+  <div slot="actee-logo">
+    <img src="images/logo.svg" alt="" />
+  </div>
+  <div slot="actee-op">
+    <actee-sidebar-item
+      (clicked)="openOpSelector()"
+      bordered
+      acteeTooltip="Ouvrir le panneau de sélection des organismes publics"
+      [acteeTooltipDisabled]="!minimized()"
+    >
+      <div class="op-name">
+        <div class="op-initials" [style.background]="selectedOpColor()">
+          {{ selectedOpAcronym() }}
+        </div>
+        {{ selectedOp()?.nom }}
+      </div>
+      <actee-icon name="chevron-right" />
+    </actee-sidebar-item>
+  </div>
+  <div
+    role="navigation"
+    aria-label="Navigation principale"
+    class="navigation"
+    slot="actee-navigation"
+  >
+    <actee-sidebar-item
+      acteeTooltip="Aller à l'accueil"
+      [acteeTooltipDisabled]="!minimized()"
+      aria-label="Aller à l'accueil"
+      [active]="activatedRoute() === routes.DASHBOARD"
+      (clicked)="goTo(routes.DASHBOARD)"
+    >
+      <actee-icon
+        [name]="activatedRoute() === routes.DASHBOARD ? 'home-active' : 'home'"
+      />
+      Accueil
+    </actee-sidebar-item>
+    <actee-sidebar-item
+      acteeTooltip="Aller aux sites"
+      [acteeTooltipDisabled]="!minimized()"
+      *ipperCanRead="permissionModules.SITES_BATIMENTS"
+      aria-label="Aller aux Sites"
+      [active]="activatedRoute() === routes.SITES"
+      (clicked)="goTo(routes.SITES)"
+    >
+      <actee-icon [name]="activatedRoute() === routes.SITES ? 'site-active' : 'site'" />
+      Sites
+    </actee-sidebar-item>
+    <actee-sidebar-item
+      acteeTooltip="Aller aux points de livraison"
+      [acteeTooltipDisabled]="!minimized()"
+      *ipperCanRead="permissionModules.ENERGIES_PDL"
+      aria-label="Aller aux points de livraison"
+      [active]="activatedRoute() === routes.PDL"
+      (clicked)="goTo(routes.PDL)"
+    >
+      <actee-icon
+        [name]="
+          activatedRoute() === routes.PDL
+            ? 'actee-delivery-point-active'
+            : 'actee-delivery-point'
+        "
+      />
+      Points de livraison
+    </actee-sidebar-item>
+    <actee-sidebar-item
+      acteeTooltip="Aller aux véhicules"
+      [acteeTooltipDisabled]="!minimized()"
+      *ipperCanRead="permissionModules.FLOTTE_VEHICULES"
+      aria-label="Aller aux véhicules"
+      [active]="activatedRoute() === routes.VEHICULES"
+      (clicked)="goTo(routes.VEHICULES)"
+    >
+      <actee-icon
+        [name]="activatedRoute() === routes.VEHICULES ? 'vehicles-active' : 'vehicles'"
+      />
+      Véhicules
+    </actee-sidebar-item>
+    <actee-sidebar-item
+      acteeTooltip="Aller à l'éclairage public"
+      [acteeTooltipDisabled]="!minimized()"
+      *ipperCanRead="permissionModules.ECLAIRAGE_PUBLIC"
+      aria-label="Aller sur l'éclairage public"
+      [active]="activatedRoute() === routes.ECLAIRAGE_PUBLIC"
+      (clicked)="goTo(routes.ECLAIRAGE_PUBLIC)"
+    >
+      <actee-icon
+        [name]="
+          activatedRoute() === routes.ECLAIRAGE_PUBLIC
+            ? 'street-lightning-active'
+            : 'street-lightning'
+        "
+      />
+      Éclairage public
+    </actee-sidebar-item>
+    <actee-sidebar-item
+      acteeTooltip="Aller à Équipe & accès distants"
+      [acteeTooltipDisabled]="!minimized()"
+      *ipperCanRead="permissionModules.GESTION_EQUIPE"
+      aria-label="Aller sur Équipe et accès distants"
+      [active]="activatedRoute() === routes.GESTION_EQUIPE"
+      (clicked)="goTo(routes.GESTION_EQUIPE)"
+    >
+      <actee-icon
+        [name]="activatedRoute() === routes.GESTION_EQUIPE ? 'user-active' : 'user'"
+      />
+      Équipe & accès distants
+    </actee-sidebar-item>
+  </div>
+  <div class="sidebar-footer" slot="actee-footer">
+    <actee-sidebar-item
+      acteeTooltip="Accéder à l'aide et ressources"
+      [acteeTooltipDisabled]="!minimized()"
+      ipperTrackEvent="help_clicked"
+      (clicked)="openDoc()"
+    >
+      <actee-icon name="help" /> Aides et ressources
+    </actee-sidebar-item>
+    <ipper-ask-question-card
+      acteeTooltip="Contactez le support"
+      [acteeTooltipDisabled]="!minimized()"
+      [minimized]="minimized()"
+    ></ipper-ask-question-card>
+    <actee-sidebar-item
+      acteeTooltip="Ouvrir le menu du compte"
+      [acteeTooltipDisabled]="!minimized()"
+      aria-label="Ouvrir le menu du compte"
+      bordered
+      [active]="isMonEspaceActive()"
+      [ipperPopover]="accountMenu"
+    >
+      <div class="profile-label">
+        <div class="profile-icon">{{ userInitials() }}</div>
+        {{ user()?.prenom }} {{ user()?.nom }}
+      </div>
+      <actee-icon name="chevron-down" />
+    </actee-sidebar-item>
+  </div>
+</actee-sidebar>

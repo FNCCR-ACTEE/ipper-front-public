@@ -1,0 +1,19 @@
+@import 'mixins/index.less';
+
+.reasons {
+  display: flex;
+  align-items: stretch;
+  gap: var(--spacing-16);
+
+  actee-button-card {
+    flex: 1;
+
+    ::ng-deep .button-card {
+      height: 100%;
+    }
+
+    actee-icon {
+      font-size: var(--size-24);
+    }
+  }
+}

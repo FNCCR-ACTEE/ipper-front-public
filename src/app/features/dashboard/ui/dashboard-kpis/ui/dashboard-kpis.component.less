@@ -1,0 +1,59 @@
+@import 'mixins/index.less';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.kpis-title {
+  .display-sm-medium();
+  color: var(--text-primary);
+}
+
+.kpis-list {
+  display: flex;
+  gap: var(--spacing-24);
+}
+
+.kpi-card {
+  flex: 1 1 0;
+  border: 1px solid var(--stroke-standard);
+  border-left: 4px solid var(--stroke-standard);
+  background: var(--surface-background-subtle);
+  border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0;
+  padding: var(--spacing-12) var(--spacing-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.kpi-value {
+  .text-lg-bold();
+  color: var(--text-primary);
+}
+
+.kpi-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  .text-sd-regular();
+  color: var(--text-secondary);
+
+  actee-icon {
+    font-size: var(--size-16);
+    color: var(--text-primary);
+  }
+}
+
+.kpi-card--lavender {
+  border-left-color: var(--other-lavender);
+}
+
+.kpi-card--dark-green {
+  border-left-color: var(--other-dark-green);
+}
+
+.kpi-card--sunset {
+  border-left-color: var(--other-sunset);
+}

@@ -1,0 +1,45 @@
+<article class="card">
+  <div class="card__header">
+    <actee-icon name="note" aria-hidden="true" />
+    <h3>{{ title() }}</h3>
+  </div>
+  <div class="card__body recap">
+    <div class="recap__column">
+      <div class="field">
+        <p class="field__label">Préfixe de la clé</p>
+        <p class="field__value">{{ keyPrefix() || '—' }}</p>
+      </div>
+      <div class="field">
+        <p class="field__label">Commentaire</p>
+        <p class="field__value">{{ commentaire() || '—' }}</p>
+      </div>
+      <div class="field">
+        <p class="field__label">Données accessibles (lecture seule)</p>
+        <p class="field__value field__value--muted">{{ scopeSummary() || '—' }}</p>
+      </div>
+      <button class="recap__docs" acteeLink type="button" (click)="openDocs.emit()">
+        Consulter la documentation de l’API IPPER
+        <actee-icon rightIcon name="arrow-outward" aria-hidden="true" />
+      </button>
+    </div>
+    <div class="recap__column">
+      <div class="field">
+        <p class="field__label">Créée le</p>
+        <p class="field__value">
+          {{ createdAtLabel() }}
+          @if (createdByName()) {
+            par {{ createdByName() }}
+          }
+        </p>
+      </div>
+      <div class="field">
+        <p class="field__label">Expire le</p>
+        <p class="field__value">{{ expiresAtLabel() }}</p>
+      </div>
+      <div class="field">
+        <p class="field__label">Dernière utilisation</p>
+        <p class="field__value">{{ lastUsedLabel() }}</p>
+      </div>
+    </div>
+  </div>
+</article>

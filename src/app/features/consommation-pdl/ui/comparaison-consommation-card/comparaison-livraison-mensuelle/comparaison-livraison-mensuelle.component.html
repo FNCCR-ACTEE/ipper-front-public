@@ -1,0 +1,27 @@
+<div class="comparaison-livraison-mensuelle">
+  <div class="comparaison-livraison-mensuelle__chart">
+    @if (hasVisibleYears()) {
+      <ipper-grouped-bar-chart
+        [categories]="categories()"
+        [series]="chartSeries()"
+        [yAxisLabel]="yAxisLabel()"
+        [seriesUnit]="unitPdl()"
+        [tooltipFormatter]="formatTooltip"
+      />
+    } @else {
+      <div class="comparaison-livraison-mensuelle__empty" role="status">
+        <div class="comparaison-livraison-mensuelle__empty-icon" aria-hidden="true">
+          <actee-icon name="calendar" />
+        </div>
+        <p class="comparaison-livraison-mensuelle__empty-title">
+          Aucune année sélectionnée
+        </p>
+        <p class="comparaison-livraison-mensuelle__empty-detail">
+          Cliquez sur une année pour afficher le graphique.
+        </p>
+      </div>
+    }
+  </div>
+
+  <ipper-comparaison-year-legend />
+</div>

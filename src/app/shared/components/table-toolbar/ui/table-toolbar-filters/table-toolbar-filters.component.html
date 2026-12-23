@@ -1,0 +1,88 @@
+<div class="table-toolbar-actions">
+  <div class="table-filters">
+    <div class="table-search">
+      <actee-input
+        [disabled]="!canRead()"
+        [acteeTooltip]="NO_PERMISSION_MESSAGE"
+        [acteeTooltipDisabled]="canRead()"
+        type="search"
+        [ngModel]="searchQuery()"
+        (ngModelChange)="onSearchQueryChange($event)"
+        [placeholder]="searchPlaceholder()"
+      >
+        <actee-icon name="search" startIcon />
+        @if (searchQuery().length > 0) {
+          <actee-icon
+            class="clear-search"
+            (click)="onClearSearch()"
+            name="close"
+            endIcon
+          />
+        }
+      </actee-input>
+
+      <actee-button
+        [disabled]="!canRead()"
+        [acteeTooltip]="NO_PERMISSION_MESSAGE"
+        [acteeTooltipDisabled]="canRead()"
+        (clicked)="onFilterClick()"
+        variant="secondary"
+        size="medium"
+      >
+        <actee-icon name="filter"></actee-icon>
+        Filtrer
+        @if (filterCount() > 0) {
+          <actee-badge [color]="'orange'" [size]="'small'">
+            {{ filterCount() }}
+          </actee-badge>
+        }
+      </actee-button>
+
+      <actee-button
+        [disabled]="!canRead()"
+        [acteeTooltip]="NO_PERMISSION_MESSAGE"
+        [acteeTooltipDisabled]="canRead()"
+        (clicked)="onSortClick()"
+        variant="secondary"
+        size="medium"
+      >
+        <actee-icon name="sort"></actee-icon>
+        Trier
+        @if (sortCount() > 0) {
+          <actee-badge [color]="'orange'" [size]="'small'">
+            {{ sortCount() }}
+          </actee-badge>
+        }
+      </actee-button>
+
+      @if (canSaveViewFilters()) {
+        <actee-button
+          [disabled]="!canRead()"
+          [acteeTooltip]="NO_PERMISSION_MESSAGE"
+          [acteeTooltipDisabled]="canRead()"
+          variant="secondary"
+          size="medium"
+          (clicked)="onSaveFiltersClick()"
+        >
+          <actee-icon name="tag"></actee-icon>
+          Sauvegarder cette vue
+        </actee-button>
+      }
+
+      @if (canEditViewFilters()) {
+        <actee-button
+          variant="secondary"
+          size="medium"
+          [ipperPopover]="editPopoverContent"
+          (clicked)="onEditViewFiltersActionsClick($event)"
+        >
+          <actee-icon name="tag"></actee-icon>
+          Options de sauvegarde
+        </actee-button>
+      }
+    </div>
+    <div class="table-tools">
+      <ng-content select="[slot=actions]" />
+    </div>
+  </div>
+</div>

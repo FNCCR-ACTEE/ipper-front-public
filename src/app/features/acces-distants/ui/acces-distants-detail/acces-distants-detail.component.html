@@ -1,0 +1,56 @@
+@if (isLoading() && !key()) {
+  <p class="key-detail__status" role="status">Chargement de la clé…</p>
+} @else if (key(); as key) {
+  <section class="key-detail">
+    <header class="key-detail__bar">
+      <div class="key-detail__identity">
+        <h2>{{ key.name }}</h2>
+        <actee-badge rounded [color]="statusColor[key.status]">{{
+          key.statusLabel
+        }}</actee-badge>
+      </div>
+      @if (key.canRenew || key.canRevoke) {
+        <div class="key-detail__actions">
+          @if (key.canRevoke) {
+            <button
+              acteeButton
+              type="button"
+              variant="secondary"
+              size="small"
+              (click)="revoke(key)"
+            >
+              Révoquer
+            </button>
+          }
+          @if (key.canRenew) {
+            <button
+              acteeButton
+              type="button"
+              variant="primary"
+              size="small"
+              [disabled]="creationBlocked()"
+              (click)="renew(key)"
+            >
+              Renouveler la clé
+            </button>
+          }
+        </div>
+      }
+    </header>
+    <div class="key-detail__body">
+      <ipper-acces-distants-key-summary
+        title="Informations de la clé"
+        [keyPrefix]="key.keyPrefix"
+        [commentaire]="key.commentaire"
+        [scopeSummary]="key.scopeSummary"
+        [createdAtLabel]="key.createdAtLabel"
+        [createdByName]="key.createdByName"
+        [expiresAtLabel]="key.expiresAtLabel"
+        [lastUsedLabel]="key.lastUsedLabel"
+        (openDocs)="openDocs()"
+      />
+    </div>
+  </section>
+} @else {
+  <p class="key-detail__status" role="status">Cette clé est introuvable.</p>
+}

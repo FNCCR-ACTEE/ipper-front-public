@@ -1,0 +1,24 @@
+<ipper-details-card role="region" aria-labelledby="user-general-info-title">
+  <div slot="title" class="user-card-header">
+    <actee-icon name="identity-general" aria-hidden="true" />
+    <h2 id="user-general-info-title" class="tm-card__title">Informations générales</h2>
+  </div>
+  <dl slot="content" class="user-card-content">
+    <div>
+      <dt>Nom {{ subjectLabel() }}</dt>
+      <dd>{{ user().nom }}</dd>
+    </div>
+    <div>
+      <dt>Prénom {{ subjectLabel() }}</dt>
+      <dd>{{ user().prenom }}</dd>
+    </div>
+    <div>
+      <dt>Adresse email</dt>
+      <dd>{{ user().email }}</dd>
+    </div>
+    <div>
+      <dt>Date de création</dt>
+      <dd>{{ user().createdAtLabel }}</dd>
+    </div>
+  </dl>
+</ipper-details-card>

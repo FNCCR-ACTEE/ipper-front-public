@@ -1,0 +1,62 @@
+<div class="reconfiguration-success">
+  <div class="success-hero">
+    <div class="success-icon" aria-hidden="true">
+      <actee-icon name="checkmark" />
+    </div>
+    <h1>Site modifié avec succès</h1>
+    <p>
+      Le site<a
+        tabindex="0"
+        (keyup.enter)="goToSite()"
+        (click)="goToSite()"
+        acteeLink
+        variant="primary"
+        [title]="'Aller vers le site' + siteName()"
+        >{{ siteName() }}</a
+      >a bien été modifié
+    </p>
+  </div>
+
+  @if (deletedBatimentNoms().length > 0 && impactedPdlCount() > 0) {
+    @if (impactedPdlCount() > 1) {
+      <actee-infobox type="warning">
+        <actee-icon name="warning-round" slot="actee-infobox-icon" />
+        <div slot="actee-infobox-title">
+          Répartition de vos {{ impactedPdlCount() }} points de livraison à vérifier
+        </div>
+        <div slot="actee-infobox-content">
+          La suppression {{ deletedBatimentsLabel() }} a fait repasser leur ventilation au
+          niveau du site. Vous pouvez les ajuster à tout moment depuis la fiche du site ou
+          la fiche des PDL concernés.
+        </div>
+      </actee-infobox>
+    } @else {
+      <actee-infobox type="warning">
+        <actee-icon name="warning-round" slot="actee-infobox-icon" />
+        <div slot="actee-infobox-title">
+          Répartition de votre point de livraison à vérifier
+        </div>
+        <div slot="actee-infobox-content">
+          La suppression {{ deletedBatimentsLabel() }} a fait repasser sa ventilation au
+          niveau du site. Vous pouvez l'ajuster à tout moment depuis la fiche du site ou
+          la fiche du PDL concerné.<br />
+        </div>
+      </actee-infobox>
+    }
+  }
+
+  <div class="success-actions">
+    <actee-button-card size="big" (clicked)="goToCreatePdl()">
+      <actee-icon name="delivery-points-add" class="icon-accent" />
+      Ajouter un nouveau PDL à ce site
+    </actee-button-card>
+    <actee-button-card size="big" (clicked)="goToSite()">
+      <actee-icon name="site" />
+      Retour à la fiche site : {{ siteName() }}
+    </actee-button-card>
+  </div>
+
+  <actee-button-link variant="primary" (clicked)="goToSites()">
+    Retour au tableau des sites <actee-icon name="arrow-right" />
+  </actee-button-link>
+</div>

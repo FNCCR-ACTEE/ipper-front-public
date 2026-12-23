@@ -1,0 +1,25 @@
+<dl>
+  <dt>
+    {{ label() }}
+    @if (modified()) {
+      <span class="sr-only"> (modifié)</span>
+    }
+  </dt>
+  <dd>
+    <div class="field-value">
+      @if (modified()) {
+        <span>
+          <span class="sr-only">Valeur initiale : </span>
+          <ng-content select="[initial]" />
+        </span>
+        <actee-icon name="arrow-right" aria-hidden="true" />
+      }
+      <span [class.new-value]="modified()">
+        @if (modified()) {
+          <span class="sr-only">Nouvelle valeur : </span>
+        }
+        <ng-content />
+      </span>
+    </div>
+  </dd>
+</dl>

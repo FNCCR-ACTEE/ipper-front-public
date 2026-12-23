@@ -1,0 +1,114 @@
+<div class="pending-content">
+  <div class="title">
+    <h1>Vérification de votre droit d'accès</h1>
+    <p class="subtitle">
+      Pour activer votre accès, nous devons confirmer que vous intervenez bien dans le
+      cadre d'une mission confiée par votre organisation ou collectivité.
+    </p>
+  </div>
+  <div class="verification-droits">
+    <h2>
+      Merci d'indiquer, pour chaque collectivité, les coordonnées de la personne qui vous
+      a chargé de cette mission ou qui supervise la relation contractuelle vous permettant
+      d'utiliser la plateforme.
+    </h2>
+    <div class="form-invite-wrapper">
+      @for (group of form.controls; track $index) {
+        <div class="invite" [formGroup]="group">
+          <div class="op-name">{{ group.controls.opName.value }}</div>
+          <div class="op-siren">{{ group.controls.opId.value | siren }}</div>
+          <hr />
+          <div class="field-inline">
+            <actee-form-field>
+              <actee-field-label align="left" label="Prénom" required />
+              <actee-input
+                formControlName="contactPrenom"
+                placeholder="Marie"
+                [ariaLabel]="
+                  'prénom de l\'administrateur de ' + group.controls.opName.value
+                "
+              />
+              @if (
+                group.controls.contactPrenom.hasError('required') &&
+                group.controls.contactPrenom.dirty
+              ) {
+                <actee-error-message>{{ 'ER_002' | errorMessage }}</actee-error-message>
+              }
+            </actee-form-field>
+            <actee-form-field>
+              <actee-field-label align="left" label="Nom" required />
+              <actee-input
+                formControlName="contactNom"
+                placeholder="Dupont"
+                [ariaLabel]="'nom de l\'administrateur de ' + group.controls.opName.value"
+              />
+              @if (
+                group.controls.contactNom.hasError('required') &&
+                group.controls.contactNom.dirty
+              ) {
+                <actee-error-message>{{ 'ER_002' | errorMessage }}</actee-error-message>
+              }
+            </actee-form-field>
+          </div>
+          <actee-form-field class="field-email">
+            <actee-field-label
+              align="left"
+              label="Email professionnel de cette personne"
+              required
+            />
+            <actee-input
+              formControlName="contactEmail"
+              placeholder="marie.dupont@collectivite.fr"
+              [ariaLabel]="'email de l\'administrateur de ' + group.controls.opName.value"
+            />
+            @if (
+              group.controls.contactEmail.hasError('required') &&
+              group.controls.contactEmail.dirty
+            ) {
+              <actee-error-message>{{ 'ER_002' | errorMessage }}</actee-error-message>
+            } @else if (
+              group.controls.contactEmail.hasError('email') &&
+              group.controls.contactEmail.dirty
+            ) {
+              <actee-error-message
+                >Vous devez saisir un email valide.</actee-error-message
+              >
+            }
+          </actee-form-field>
+          <actee-form-field>
+            <actee-field-label align="left" label="Contexte de la mission" required>
+              <actee-field-description>
+                Expliquez en quelques mots dans quel cadre vous intervenez et pourquoi
+                cette personne peut confirmer votre accès.
+              </actee-field-description>
+            </actee-field-label>
+            <actee-textarea-input
+              formControlName="justification"
+              placeholder="“Ex : Je réalise l’inventaire pour la commune de [xxx]. Mme Dupont supervise la mission.”"
+              [ariaLabel]="'contexte de la mission pour ' + group.controls.opName.value"
+            />
+            @if (
+              group.controls.justification.hasError('required') &&
+              group.controls.justification.dirty
+            ) {
+              <actee-error-message>{{ 'ER_002' | errorMessage }}</actee-error-message>
+            } @else if (
+              group.controls.justification.hasError('maxlength') &&
+              group.controls.justification.dirty
+            ) {
+              <actee-error-message>{{
+                'ER_007'
+                  | errorMessage
+                    : {
+                        max: group.controls.justification.getError('maxlength')
+                          ?.requiredLength,
+                      }
+              }}</actee-error-message>
+            }
+          </actee-form-field>
+        </div>
+      }
+    </div>
+  </div>
+  <ipper-cgu-opt-in />
+</div>

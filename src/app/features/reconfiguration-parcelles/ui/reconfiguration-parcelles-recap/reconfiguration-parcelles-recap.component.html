@@ -1,0 +1,98 @@
+@let recap = siteRecap();
+<div class="reconfiguration-parcelles-recap">
+  <div class="recap-heading">
+    <h1>Résumé des modifications</h1>
+    <p>
+      Consultez le détail des modifications apportées. Aucune de ces modifications ne sera
+      enregistrée tant que vous ne les aurez pas validées.
+    </p>
+  </div>
+
+  <section class="site-resume" aria-labelledby="site-name">
+    <div class="site-heading">
+      <h2 id="site-name">Site : {{ recap.nom.current }}</h2>
+      @if (recap.isModified) {
+        <actee-badge color="var(--main-accent-alpha-20)" size="small">
+          <actee-icon name="edit" aria-hidden="true" /> Modifié
+        </actee-badge>
+      }
+    </div>
+
+    <dl class="site-info">
+      @if (recap.nom.modified) {
+        <div class="field modified">
+          <dt>Nom du site<span class="sr-only"> (modifié)</span></dt>
+          <dd>
+            <del
+              ><span class="sr-only">Valeur initiale : </span>{{ recap.nom.initial }}</del
+            >
+            <span class="new-value">
+              <actee-icon name="arrow-right" aria-hidden="true" />
+              <span class="sr-only">Nouvelle valeur : </span>{{ recap.nom.current }}
+            </span>
+          </dd>
+        </div>
+      }
+
+      <div class="field" [class.modified]="recap.adresse.modified">
+        <dt>Adresse du site</dt>
+        <dd>
+          @if (recap.adresse.modified) {
+            <del>
+              <span class="sr-only">Valeur initiale : </span>
+              {{ recap.adresse.initial | noValue }}
+            </del>
+            <span class="new-value">
+              <actee-icon name="arrow-right" aria-hidden="true" />
+              <span class="sr-only">Nouvelle valeur : </span>{{ recap.adresse.current }}
+            </span>
+          } @else {
+            {{ recap.adresse.current | noValue }}
+          }
+        </dd>
+      </div>
+
+      <div class="field" [class.modified]="recap.usage.modified">
+        <dt>Usage principal du site</dt>
+        <dd>
+          @if (recap.usage.modified) {
+            <del>
+              <span class="sr-only">Valeur initiale : </span>
+              {{ recap.usage.initial | usage | noValue }}
+            </del>
+            <span class="new-value">
+              <actee-icon name="arrow-right" aria-hidden="true" />
+              <span class="sr-only">Nouvelle valeur : </span>
+              {{ recap.usage.current | usage | noValue }}
+            </span>
+          } @else {
+            {{ recap.usage.current | usage | noValue }}
+          }
+        </dd>
+      </div>
+
+      <div class="field" [class.modified]="recap.parcellesModified">
+        <dt>Références cadastrales ({{ recap.parcellesCount }})</dt>
+        <dd>
+          <ul>
+            @for (change of recap.parcelles; track change.reference) {
+              @switch (change.status) {
+                @case ('supprimee') {
+                  <li class="removed">
+                    <del>{{ change.reference }}</del> (supprimée)
+                  </li>
+                }
+                @case ('ajoutee') {
+                  <li class="added">{{ change.reference }} (ajoutée)</li>
+                }
+                @default {
+                  <li>{{ change.reference }}</li>
+                }
+              }
+            }
+          </ul>
+        </dd>
+      </div>
+    </dl>
+  </section>
+</div>

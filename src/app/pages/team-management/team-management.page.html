@@ -1,0 +1,28 @@
+<ipper-page-header>
+  <div class="header-content-inner">
+    <h2 data-testid="page-heading-gestion-equipe">Équipe & accès distants</h2>
+    <span class="header-separator" aria-hidden="true"></span>
+    <nav aria-label="Équipe et accès distants">
+      <actee-tabs-bar>
+        <actee-tab [active]="!isRemote()" (activeChange)="showUsers()">
+          <actee-icon [name]="isRemote() ? 'user' : 'user-active'" aria-hidden="true" />
+          Utilisateurs ({{ memberCount() }})
+        </actee-tab>
+        @if (isAdmin()) {
+          <actee-tab [active]="isRemote()" (activeChange)="showRemoteAccess()">
+            <actee-icon [name]="isRemote() ? 'locked' : 'lock'" aria-hidden="true" />
+            Accès distants ({{ activeKeyCount() }})
+          </actee-tab>
+        }
+      </actee-tabs-bar>
+    </nav>
+  </div>
+</ipper-page-header>
+@if (isRemote()) {
+  <ipper-acces-distants-list />
+} @else {
+  <div class="team-management-page__content">
+    <ipper-team-management-list />
+  </div>
+}
+<router-outlet />

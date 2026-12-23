@@ -1,0 +1,28 @@
+<div class="accordeon">
+  <div
+    tabindex="0"
+    class="accordeon-header"
+    [class.compact]="compact()"
+    [class.opened]="opened()"
+    (click)="toggleAccordeon()"
+    (keyup.space)="toggleAccordeon()"
+  >
+    <div class="accordeon-header--content">
+      <ng-content select="actee-accordeon-header, [slot='actee-accordeon-header']" />
+    </div>
+    @if (compact()) {
+      <actee-button-link class="toggle-button">
+        <actee-icon [name]="opened() ? 'chevron-up' : 'chevron-down'" /> Voir les détails
+      </actee-button-link>
+    } @else {
+      <actee-button class="toggle-button" variant="tertiary">
+        <actee-icon [name]="opened() ? 'chevron-up' : 'chevron-down'" />
+      </actee-button>
+    }
+  </div>
+  <div class="accordeon-content" [class.opened]="opened()">
+    <div>
+      <ng-content select="actee-accordeon-content, [slot='actee-accordeon-content']" />
+    </div>
+  </div>
+</div>

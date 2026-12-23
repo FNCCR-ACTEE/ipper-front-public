@@ -1,0 +1,68 @@
+@import 'mixins/index.less';
+
+:host {
+  --tab-switch-padding: calc(var(--spacing-2) + 1px);
+  --tab-switch-gap: calc(var(--spacing-2) / 2);
+  border-radius: var(--border-radius-standard);
+  background: var(--ipper-tab-switch-bg, var(--surface-background-slight));
+  display: flex;
+  align-items: center;
+  gap: var(--tab-switch-gap);
+  position: relative;
+  width: 100%;
+  height: var(--size-32);
+  padding: var(--tab-switch-padding);
+  box-sizing: content-box;
+
+  .active-mask {
+    box-sizing: content-box;
+    position: absolute;
+    height: var(--size-32);
+    padding: 1px 0;
+    background: var(--ipper-tab-switch-bg-active, var(--surface-background-empty));
+    border-radius: var(--border-radius-small);
+    box-shadow: var(--ipper-tab-switch-shadow-active, var(--shadow-neutral));
+    z-index: 0;
+    // Largeur d'un onglet : boîte de padding moins le padding et les gaps, divisée par le nombre d'onglets
+    --tab-switch-tab-width: calc(
+      (
+          100% - 2 * var(--tab-switch-padding) - (var(--tab-switch-count) - 1) *
+            var(--tab-switch-gap)
+        ) /
+        var(--tab-switch-count)
+    );
+    width: var(--tab-switch-tab-width);
+    left: calc(
+      var(--tab-switch-padding) + var(--tab-switch-index) *
+        (var(--tab-switch-tab-width) + var(--tab-switch-gap))
+    );
+    transition: left ease-in-out 0.3s;
+  }
+
+  button {
+    .text-md-medium();
+    color: var(--ipper-tab-switch-color, var(--text-primary));
+    background: transparent;
+    border: none;
+    padding: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--size-36);
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+    transition: color linear 0.3s;
+
+    &.active {
+      color: var(--ipper-tab-switch-color-active, var(--brand-primary));
+    }
+  }
+}
+
+:host(.tab-switch--secondary) {
+  --ipper-tab-switch-bg: var(--secondary-85);
+  --ipper-tab-switch-bg-active: var(--secondary-35);
+  --ipper-tab-switch-color: var(--text-tertiary);
+  --ipper-tab-switch-color-active: var(--text-contrast);
+}

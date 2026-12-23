@@ -1,0 +1,26 @@
+@if (rows().length === 0) {
+  <ng-container [ngTemplateOutlet]="emptyRowRenderer()" />
+} @else {
+  @if (paddingTop() > 0) {
+    <tr class="actee-data-table__spacer" aria-hidden="true">
+      <td [attr.colspan]="colspan()" [style.height.px]="paddingTop()"></td>
+    </tr>
+  }
+  <!-- `track item.key` et non `$index` : sinon `measureElement` croise les hauteurs. -->
+  @for (item of virtualItems(); track item.key) {
+    <ng-container
+      [ngTemplateOutlet]="rowRenderer()"
+      [ngTemplateOutletContext]="{
+        row: rows()[item.index],
+        index: item.index,
+        dataIndex: item.index,
+        ariaRowIndex: item.index + 2,
+      }"
+    />
+  }
+  @if (paddingBottom() > 0) {
+    <tr class="actee-data-table__spacer" aria-hidden="true">
+      <td [attr.colspan]="colspan()" [style.height.px]="paddingBottom()"></td>
+    </tr>
+  }
+}

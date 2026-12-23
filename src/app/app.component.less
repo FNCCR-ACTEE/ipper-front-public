@@ -1,0 +1,41 @@
+@import 'mixins/index.less';
+
+.widget-wrapper {
+  position: fixed;
+  right: var(--spacing-24);
+  bottom: var(--spacing-44);
+  z-index: calc(var(--backdrop-drawer-z-index) - 2);
+
+  &.widget-wrapper--tunnel {
+    bottom: var(--spacing-96);
+  }
+
+  .zendesk-button {
+    width: var(--size-56);
+    height: var(--size-56);
+    border-radius: 50%;
+    box-shadow: var(--shadow-raised);
+    font-size: var(--size-24);
+    --actee-button-bg: var(--secondary-accent-plus-5);
+    --actee-button-bg-hover: var(--secondary-accent-plus-15);
+    --actee-button-bg-active: var(--secondary-accent-plus-15);
+  }
+
+  .zendesk-button__badge {
+    .text-sd-medium();
+    z-index: 1;
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: var(--size-20);
+    height: var(--size-20);
+    padding: 0 var(--spacing-4);
+    border-radius: var(--size-20);
+    background-color: var(--signal-error-50);
+    color: var(--text-contrast);
+  }
+}

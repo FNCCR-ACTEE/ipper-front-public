@@ -1,0 +1,7 @@
+// Marianne (`ascent-override: 95%`) centers its capitals and accents about 1px above the middle of the
+// line box, where a flex-centered `actee-icon` sits: nudge an icon placed next to a label up to match.
+// Workaround: this belongs to `actee-icon` itself (em-based offset) or to the font metrics, not to each
+// container that lays out an icon next to a label. Applied per container until then.
+.icon-optical-align() {
+  translate: 0 -1px;
+}

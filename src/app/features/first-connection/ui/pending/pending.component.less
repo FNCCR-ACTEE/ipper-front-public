@@ -1,0 +1,126 @@
+@import 'mixins/index.less';
+
+.pending-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-32);
+}
+
+img {
+  width: var(--size-128);
+}
+
+h1 {
+  .display-sm-bold();
+}
+
+p {
+  .text-md-regular();
+  color: var(--text-secondary);
+
+  strong {
+    .text-md-medium();
+  }
+}
+
+.pending-steps {
+  width: 100%;
+
+  strong {
+    .text-md-bold();
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-24);
+    border-left: 2px solid var(--stroke-standard);
+    margin-left: var(--spacing-12);
+    margin-top: var(--spacing-16);
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: calc(var(--size-4) * -1);
+      bottom: 0;
+      background-color: var(--surface-background-subtle);
+      width: var(--size-4);
+      height: var(--size-8);
+    }
+
+    li {
+      display: flex;
+      gap: var(--spacing-12);
+      margin-left: calc((var(--spacing-14) + 1px) * -1);
+
+      &.success {
+        .step-icon {
+          border-color: var(--signal-success-80);
+          background-color: var(--signal-success-95);
+          color: var(--icon-success);
+        }
+
+        .step-content {
+          color: var(--text-primary);
+        }
+
+        .step-title {
+          color: var(--text-primary);
+        }
+      }
+
+      &.en-cours {
+        .step-icon {
+          border-color: var(--main-accent-minus-5);
+          background-color: var(--icon-active);
+          color: var(--icon-contrast);
+        }
+
+        .step-content {
+          color: var(--text-primary);
+        }
+
+        .step-title {
+          .text-md-bold();
+          color: var(--text-primary);
+        }
+      }
+
+      .step-content {
+        .text-sd-regular();
+        color: var(--text-tertiary);
+      }
+
+      .step-title {
+        .text-md-medium();
+        color: var(--text-tertiary);
+        margin-bottom: var(--spacing-8);
+      }
+
+      .step-icon {
+        flex: 0 0 var(--size-28);
+        height: var(--size-28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--stroke-standard);
+        background-color: var(--surface-background-subtle);
+        border-radius: 50%;
+        color: var(--icon-secondary);
+        font-size: var(--size-16);
+        outline: var(--spacing-4) solid var(--surface-background-subtle);
+      }
+    }
+  }
+}
+
+.pending-footer {
+  text-align: center;
+
+  div {
+    .text-sd-regular();
+    margin-bottom: var(--spacing-16);
+  }
+}

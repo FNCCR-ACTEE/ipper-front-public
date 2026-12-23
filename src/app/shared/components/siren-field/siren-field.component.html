@@ -1,0 +1,42 @@
+@if (readonly()) {
+  @if (value()) {
+    <p class="siren-field__readonly-value">
+      {{ value() | siren }}
+      @if (organisme()) {
+        ({{ organisme()?.nom }})
+      }
+    </p>
+  } @else {
+    -
+  }
+} @else {
+  <div class="input-with-icon">
+    <actee-input
+      type="text"
+      autocomplete="off"
+      [state]="state()"
+      [inputId]="inputId()"
+      [placeholder]="placeholder()"
+      [disabled]="disabled()"
+      [(value)]="value"
+      (inputBlur)="onBlur()"
+    />
+    @if (pending()) {
+      <actee-icon class="loading" name="refresh" aria-hidden="true" />
+    }
+  </div>
+  <span class="sr-only" aria-live="polite">
+    @if (pending()) {
+      Vérification du numéro SIREN en cours.
+    }
+  </span>
+  @if (organisme(); as op) {
+    <p class="siren-field__valid-message">{{ validMessage() }}</p>
+    @if (!hideOrganisme()) {
+      <actee-badge color="var(--main-accent-plus-70)" class="siren-field__organisme">
+        <p class="siren-field__organisme-name">{{ op.nom }}</p>
+        <p class="siren-field__organisme-siren">SIREN {{ value() | siren }}</p>
+      </actee-badge>
+    }
+  }
+}
